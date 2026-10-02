@@ -50,14 +50,19 @@ def build(quiet=False):
                  .replace('<!--ASSETS-->', ''))
     wr(os.path.join(web, 'index.html'), html)
     # ---------- один файл ----------
-    tag = lambda f: '<script>\n%s</script>' % esc_inline(rd('js/' + f))
-    parts = [tag(f) for f in man['scripts']]
+    # Всё внутри, но с ленивой загрузкой: ядро (data.js + app.js) выполняется сразу, а код групп и контент уроков
+    # лежат «спящими» блоками <script type="text/plain" data-lazy="…"> и запускаются при первом заходе (см. core/lazy.js).
+    sleep = lambda path, body: '<script type="text/plain" data-lazy="%s">\n%s</script>' % (path, esc_inline(body))
+    parts = ['<script>\n%s</script>' % esc_inline(bundle(data_files)), '<script>\n%s</script>' % esc_inline(bundle(app_files))]
     for g, v in groups.items():
-        parts += [tag(f) for f in v['files']] + ['<script>Lazy.mark(%s)</script>' % json.dumps(g)]
-    parts += [tag(f) for f in content]
-    lazy1 = '<script>window.__LAZY=%s;window.__INLINE=true</script>' % json.dumps(lazy_map)
+        extra = ''
+        if g == 'studio' and assets:
+            extra = 'document.body.insertAdjacentHTML("beforeend",%s);\n' % json.dumps(asset_html, ensure_ascii=False).replace('</', '<\\/')
+        parts.append(sleep('groups/%s.js' % g, bundle(v['files']) + extra + 'Lazy.mark(%s);\n' % json.dumps(g)))
+    parts += [sleep(f, rd('js/' + f)) for f in content]
+    lazy1 = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps(lazy_map)
     html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % rd('styles.css'))
-                  .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', asset_html))
+                  .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', ''))
     wr(os.path.join(DIST, 'ai-academy.html'), html1)
     if not quiet: report(web, html1)
 

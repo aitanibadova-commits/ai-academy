@@ -1,5 +1,5 @@
 == out/crawl_d.txt
-D #/lesson/claude-mastery-1-1?p=intro lesson {"overflow": 1444}
+D #/lesson/claude-mastery-1-1?p=intro lesson {"overflow": 1442}
 D ERRORS 0
 exit 0
 == out/crawl_m.txt
@@ -20,7 +20,7 @@ ERRORS []
 exit 0
 == out/t30.txt
 swipe sub 0 -> 1
-ERRORS ['console:Failed to load resource: net::ERR_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_FAILED'
+ERRORS ['console:Failed to load resource: net::ERR_FILE_NOT_FOUND', 'console:Failed to load resource: net::ERR_FILE_NOT_FOUND', 'console:Failed to load resource: net::ERR_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 
 exit 0
 == out/t33.txt
     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
@@ -43,7 +43,7 @@ exit 0
 m_ ERRORS []
 exit 0
 == out/t_mode.txt
-m hidden step link ['advanced', 'podcast', 'Продвинутый режим: все этапы и панели\n✕\nПростой режим: только главное\n']
+m hidden step link ['advanced', 'podcast', 'Простой режим: только главное\n✕\nВключили продвинутый режим — в нём ест']
 ERRORS []
 exit 0
 == out/t_onb.txt

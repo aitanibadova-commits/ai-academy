@@ -15,7 +15,12 @@
 const Lazy=(()=>{
   const base=(()=>{ try{ const s=document.currentScript&&document.currentScript.src; if(s) return s.replace(/[^/]*$/,''); }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } return 'js/' })();
   const GROUPS=window.__LAZY||{}; const files=new Map(), groups=new Map(), marks=new Set(), markWait=new Map();
-  function load(path,attempt){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=base+path+(attempt?'?r='+attempt:''); s.async=false;
+  /* Один файл (ai-academy.html): код групп и уроков лежит внутри страницы «спящим» — <script type="text/plain" data-lazy="путь">.
+     Браузер его не разбирает и не выполняет, пока он не нужен; при первом заходе текст переносится в обычный скрипт
+     и выполняется. Скорость старта — как у многофайловой версии, сеть не нужна, файл открывается двойным щелчком. */
+  const embedded=path=>{ const el=document.querySelector('script[type="text/plain"][data-lazy="'+path+'"]'); if(!el) return null;
+    return new Promise((res,rej)=>{ try{ const s=document.createElement('script'); s.text=el.textContent; el.remove(); document.head.appendChild(s); res() }catch(e){ rej(e) } }) };
+  function load(path,attempt){ const emb=embedded(path); if(emb) return emb; return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=base+path+(attempt?'?r='+attempt:''); s.async=false;
     s.onload=()=>res(); s.onerror=()=>{ s.remove(); rej(new Error($t('lazy.ne_udalos_zagruzit')+path)) }; document.head.appendChild(s) }) }
   function script(path){
     if(window.__INLINE) return Promise.resolve();
