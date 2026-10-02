@@ -49,7 +49,7 @@ ${L?`<${$t('mento.tekuschiy_urok')}>«${lTitle(L)}» (${cTitle(findCourse(L.cour
     hist[hist.length-1]={role:'user',content:head+hist[hist.length-1].content};
     if(hist[0].role!=='user') hist.shift();
     return await AI.complete({system:'',messages:hist,onText,signal,tier:'default'}) },
-  offline(q,hits){ const why=window.claude?$t('mento.model_claude_poka'):$t('mento.eta_kopiya_otkryta');
+  offline(q,hits){ const why=window.claude?.__hosted?$t('host.mentor_offline'):window.claude?$t('mento.model_claude_poka'):$t('mento.eta_kopiya_otkryta');
     return `${$t('mento.nastavnik_rabotaet_v')} ${why}\n\n`+(hits.length?`${$t('mento.vot_chto_est')}`+hits.map(h=>`### ${h.h}\n${h.t}${$t('mento.urok_2')}${h.L.title}»_`).join('\n\n'):$t('mento.v_materialah_kursa')) }
 };
 

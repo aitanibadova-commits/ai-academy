@@ -26,10 +26,11 @@ const ErrorLog=(()=>{
     try{
       const message=msgOf(err); if(NOISE.test(message)) return null;
       const rec={t:Date.now(),where:String(where||'app'),message:message.slice(0,500),stack:String(err&&err.stack||'').split('\n').slice(0,6).join('\n').slice(0,1200),page:document.body&&document.body.dataset.page||'',route:(location.hash||'').split('?')[0].slice(0,80)};
+      if(opts.warn) rec.level='warn'; /* уровень — до сохранения, иначе после перезагрузки предупреждение выглядит как ошибка */
       const prev=list[list.length-1];
       if(prev&&prev.message===rec.message&&prev.where===rec.where&&rec.t-prev.t<2000){ prev.n=(prev.n||1)+1; prev.t=rec.t } else list.push(rec);
       if(list.length>MAX) list=list.slice(-MAX); persist();
-      if(opts.warn){ rec.level='warn'; console.warn('[AI Academy]',rec.where+':',err) } else console.error('[AI Academy]',rec.where+':',err);
+      if(opts.warn){ console.warn('[AI Academy]',rec.where+':',err) } else console.error('[AI Academy]',rec.where+':',err);
       subs.forEach(f=>{ try{ f(rec) }catch(e){ /* сам журнал ошибок никогда не должен ломать приложение */ } });
       if(opts.notify&&Date.now()-lastToast>8000&&typeof toast==='function'){ lastToast=Date.now(); try{ toast(tr('Действие не выполнено из-за ошибки — она записана в «Диагностику».','That action failed — the error was saved to “Diagnostics”.')) }catch(e){ /* сам журнал ошибок никогда не должен ломать приложение */ } }
       return rec;

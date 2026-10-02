@@ -36,6 +36,9 @@ python3 tools/build.py
   сохранена: код страниц и контент уроков лежат внутри файла «спящими» блоками `<script type="text/plain" data-lazy>`
   и запускаются только при первом заходе на страницу (см. `js/core/lazy.js`).
 
+* `hosted/site/` — та же версия для **своего хостинга** (Netlify): аккаунты, данные и модель через свой сервер
+  (`hosted/server/`, см. `hosted/README.md`). Публикация: `node hosted/deploy.mjs`.
+
 После изменения текстов уроков: `python3 tools/gen_lesson_index.py file://…/dist/ai-academy.html`
 пересчитает длительность уроков (`data/lesson-index.js`).
 
@@ -60,4 +63,5 @@ python3 tests/smoke.py                                      # быстрая п�
 python3 tools/perf.py dist/web                              # скорость на 4G / 3G
 python3 tests/contrast2.py light|dark                       # контраст текста
 python3 tests/a11y.py                                       # подписи полей, имена кнопок, клавиатура
+tests/t_hosted.sh                                           # свой хостинг: регистрация → 2FA → сброс → удаление (локальный сервер)
 ```

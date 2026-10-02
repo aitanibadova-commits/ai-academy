@@ -5,7 +5,7 @@ function authShell(inner,stage){ return `<div class="wrap">${stage?setupBar(stag
     <div class="stage-copy" data-float="5"><p class="display" style="font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.2">${$t('auth.registraciya_celi_lich')}</p><p class="small t2" style="margin-top:10px;max-width:36ch">${$t('auth.ves_progress_zametki')}</p></div></div>
 </div></div>` }
 const pwRules=`<ul class="pw-rules" aria-live="polite"><li data-r="len">${$t('auth.ne_menee_8')}</li><li data-r="let">${$t('auth.bukvy')}</li><li data-r="num">${$t('auth.cifry')}</li><li data-r="mix">${$t('auth.zaglavnaya_i_strochnay')}</li><li data-r="ent">${$t('auth.ne_ugadyvaetsya_ne')}</li></ul>`;
-const storeNote=()=>Auth.platform?$t('auth.p_class_xs'):$t('auth.p_class_xs_2');
+const storeNote=()=>Auth.hosted?$t('host.store_note'):Auth.platform?$t('auth.p_class_xs'):$t('auth.p_class_xs_2');
 Pages.signup=(q)=>{ if(!Auth.isReady) return authShell('<div class="skeleton" style="height:320px"></div>',1);
   const nx=q.get('next')?'?next='+encodeURIComponent(q.get('next')):'';
   if(Auth.platform&&Auth.platform.account) return authShell(`<h1 class="h2">${$t('auth.u_vas_uzhe')}</h1><p class="t2" style="margin:10px 0 18px">${$t('auth.na_etom_vhode')} <b>${esc(Auth.platform.account.email)}</b>.</p><a class="btn primary lg" style="width:100%" href="#/login${nx}">${$t('auth.voyti')}</a><p class="small muted" style="margin-top:14px"><a href="#/reset" style="color:var(--ice)">${$t('auth.zabyli_parol')}</a></p>`,1);
@@ -32,6 +32,15 @@ Pages.login=(q)=>{ if(!Auth.isReady) return authShell('<div class="skeleton" sty
     <button class="btn primary lg" style="width:100%;margin-top:10px" type="submit" id="authBtn">${$t('auth.voyti')}</button>
   </form>${storeNote()}`) };
 Pages.reset=()=>{ if(!Auth.isReady) return authShell('<div class="skeleton" style="height:240px"></div>');
+  /* свой хостинг: писем нет — личность подтверждает ключ восстановления, который выдаётся при регистрации */
+  if(Auth.hosted) return authShell(`<h1 class="h2">${$t('auth.vosstanovlenie_parolya')}</h1><p class="small t2" style="margin:8px 0 18px">${$t('host.reset_intro')}</p>
+  <form id="resetForm" novalidate>${$t('auth.label_class_label')}
+    <label class="label" for="rKey">${$t('host.recovery_key')}</label><input class="input" id="rKey" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" required><p class="field-err" id="e-rkey"></p>
+    <label class="label" for="fPw">${$t('auth.novyy_parol')}</label><div class="pw"><input class="input" id="fPw" type="password" autocomplete="new-password" required><button type="button" class="btn sm ghost" data-act="pwToggle" aria-label="${$t('auth.pokazat_parol')}">${$t('auth.pokazat')}</button></div>
+    <div class="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>${pwRules}
+    <label class="label" for="fPw2">${$t('auth.povtorite_parol')}</label><input class="input" id="fPw2" type="password" autocomplete="new-password" required><p class="field-err" id="e-reset"></p>
+    <button class="btn primary lg" style="width:100%;margin-top:10px" type="submit">${$t('auth.sohranit_i_voyti')}</button></form>
+  <p class="xs muted" style="margin-top:14px">${$t('host.reset_no_key')}</p><div class="row" style="margin-top:10px"><a class="btn ghost sm" href="#/login">${$t('auth.ko_vhodu')}</a></div>`);
   if(!Auth.canReset()) return authShell(`<h1 class="h2">${$t('auth.vosstanovlenie_parolya')}</h1><p class="t2" style="margin:10px 0">${Auth.platform?$t('auth.dlya_etogo_vhoda'):$t('auth.v_etoy_kopii')}</p><div class="row" style="margin-top:14px"><a class="btn primary" href="#/signup">${$t('auth.zaregistrirovatsya')}</a><a class="btn ghost" href="#/login">${$t('auth.ko_vhodu')}</a></div>`);
   const acc=Auth.platform.account; return authShell(`<h1 class="h2">${acc?$t('auth.novyy_parol'):$t('auth.zadayte_parol')}</h1>
   <div class="sso-card"><img src="${esc(Auth.platform.me.avatarUrl)}" alt="" width="40" height="40" style="border-radius:50%"><div><b class="small" style="display:block">${esc(acc?.email||Auth.platform.legacy?.name||$t('auth.vash_akkaunt'))}</b><span class="xs muted">${$t('auth.lichnost_podtverzhdena')}</span></div></div>
@@ -50,7 +59,9 @@ function authAfter(mode,q){ if(!Auth.isReady) return; Hero3D.mount($('#stage3d')
   const done=()=>{ Hero3D.pulse(); renderNavAuth(); Signals.log('visit'); Transit.wave=true; toast(`${$t('auth.dobro_pozhalovat')} ${Store.get().name}!`); const next=q.get('next');
     setTimeout(()=>Router.go(Store.get().plan?(next||'#/dashboard'):'#/onboarding'+(next?'?next='+encodeURIComponent(next):'')),REDUCED?0:450) };
   if(rf){ rf.addEventListener('submit',async e=>{ e.preventDefault(); const p1=$('#fPw').value,p2=$('#fPw2').value, er=$('#e-reset'); er.textContent='';
+    if($('#e-remail')) $('#e-remail').textContent=''; if($('#e-rkey')) $('#e-rkey').textContent='';
     if($('#rEmail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#rEmail').value)){ $('#e-remail').textContent=$t('auth.vvedite_email'); return }
+    if(Auth.hosted&&!($('#rKey')?.value||'').trim()){ $('#e-rkey').textContent=$t('host.need_recovery'); $('#rKey').focus(); return }
     if(!pwStrength(p1).ok){ er.textContent=$t('auth.parol_slishkom_prostoy'); return } if(p1!==p2){ er.textContent=$t('auth.paroli_ne_sovpadayut'); return }
     if(typeof Sec!=='undefined') Sec.resetRecovery=($('#rKey')?.value||'').trim()||null;
     try{ await Auth.resetPassword(p1,null,$('#rEmail')?.value); toast($t('auth.parol_sohranen')); done() }catch(x){ er.textContent=x.msg||$t('auth.ne_udalos_sohranit') } }); return }

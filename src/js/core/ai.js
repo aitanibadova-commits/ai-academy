@@ -5,7 +5,9 @@
 const AI=(()=>{
   const providers={}; let active='mock'; const listeners=new Set();
   const api={register(p){providers[p.id]=p}, use(id){active=id; listeners.forEach(f=>f())}, get current(){return providers[active]}, onChange(f){listeners.add(f)},
-    async complete(opts){ try{ return await providers[active].complete(opts) }catch(e){ if(e&&e.code==='cancelled') throw e; if(active!=='mock'){ if(e&&e.code==='not_granted'){ api.denied=true; api.use('mock'); toast($t('ai.dostup_k_modeli')) } else if(e&&e.code==='rate_limited'){ toast($t('ai.slishkom_mnogo_zaproso')) } return providers.mock.complete(opts) } throw e } }};
+    async complete(opts){ try{ return await providers[active].complete(opts) }catch(e){ if(e&&e.code==='cancelled') throw e; if(active!=='mock'){ if(e&&e.code==='not_granted'){ api.denied=true; api.use('mock'); toast($t('ai.dostup_k_modeli')) } else if(e&&e.code==='rate_limited'){ toast($t('ai.slishkom_mnogo_zaproso')) }
+      /* свой хостинг: сервер объясняет, почему ответа нет (нет ключа, исчерпан лимит, нет связи) — говорим честно и отвечаем по материалам */
+      else if(e&&e.msg){ if(e.code==='not_configured'){ api.denied=true; api.use('mock') } toast(e.msg) } return providers.mock.complete(opts) } throw e } }};
   return api;
 })();
 /* Mock: детерминированные учебные ответы — платформа работает без внешних ключей */

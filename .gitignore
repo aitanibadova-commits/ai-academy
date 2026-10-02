@@ -5,3 +5,6 @@ tools/node_modules/
 orig.html
 *.pyc
 __pycache__/
+
+# Local Netlify folder
+.netlify

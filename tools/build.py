@@ -8,6 +8,9 @@
       js/groups/<имя>.js       — группы страниц, подгружаются при первом заходе (урок, кабинет, студия…)
       js/data/lessons/**.js    — контент уроков, по файлу на урок
   dist/ai-academy.html         — один файл для офлайна: всё встроено, порядок тот же.
+  hosted/site/                 — та же многофайловая версия для своего хостинга (Netlify): index.html дополнительно
+                                 задаёт window.AIA_HOSTED — приложение работает с сервером /api (см. js/core/hosted.js);
+  hosted/netlify.toml          — настройки хостинга: папки, заголовки безопасности (CSP — та же, что в js/core/crypto.js).
 Порядок и состав задаёт src/manifest.json:
   scripts — грузятся сразу (по порядку); файлы data/* и core/palette.js уходят в data.js, остальные — в app.js;
   groups  — {имя: {deps, files}} ленивые группы; content — файлы контента уроков;
@@ -64,7 +67,51 @@ def build(quiet=False):
     html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % rd('styles.css'))
                   .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', ''))
     wr(os.path.join(DIST, 'ai-academy.html'), html1)
+    build_hosted(web, html)
     if not quiet: report(web, html1)
+
+def build_hosted(web, html):
+    """Сборка для своего хостинга: копия dist/web + флаг AIA_HOSTED + netlify.toml с заголовками безопасности."""
+    hosted = os.path.join(ROOT, 'hosted')
+    if not os.path.isdir(hosted): return
+    site = os.path.join(hosted, 'site'); shutil.rmtree(site, ignore_errors=True); shutil.copytree(web, site)
+    flag = '<script>window.AIA_HOSTED={api:"/api"}</script>\n'
+    assert '<script>window.__LAZY=' in html
+    wr(os.path.join(site, 'index.html'), html.replace('<script>window.__LAZY=', flag + '<script>window.__LAZY=', 1))
+    csp = re.search(r'const CSP_POLICY="([^"]+)"', rd('js/core/crypto.js')).group(1)
+    csp = csp.replace("object-src 'none'", "object-src 'none'; frame-ancestors 'none'")
+    wr(os.path.join(hosted, 'netlify.toml'), NETLIFY_TOML % {'csp': csp})
+
+NETLIFY_TOML = """# Файл создаётся сборкой (tools/build.py) — правьте шаблон там.
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# страница и код: index.html всегда свежий, скрипты — короткий кэш (имена файлов не меняются между версиями)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "%(csp)s"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), geolocation=(), microphone=(self)"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+"""
 
 def report(web, html1):
     gz = lambda p: len(gzip.compress(open(p, 'rb').read(), 9))

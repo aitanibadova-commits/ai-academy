@@ -2,7 +2,7 @@
    VIDEO — YouTube: встраивание на собственном хостинге, карточка-ссылка в среде Claude
    (политика безопасности опубликованной страницы не разрешает сторонние iframe)
    ========================================================= */
-const EMBED_VIDEOS=location.protocol.startsWith('http')&&!window.claude;
+const EMBED_VIDEOS=location.protocol.startsWith('http')&&(!window.claude||!!window.claude.__hosted);
 const ytUrl=(id,start)=>`https://www.youtube.com/watch?v=${id}${start?'&t='+start+'s':''}`;
 const ytSearch=q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 function videoBlock(list,q,lg='ru'){ const [a,b]=pal(q||'v');

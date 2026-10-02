@@ -8,7 +8,7 @@
 /* транспорт: только HTTPS; CSP для собственного хостинга (в песочнице Claude действует политика платформы) */
 const CSP_POLICY="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; connect-src 'self' https://api.pwnedpasswords.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests";
 (()=>{ try{ if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname)){ location.replace('https:'+location.href.slice(5)); return }
-  if(!window.claude&&/^https?:$/.test(location.protocol)){ const m=document.createElement('meta'); m.httpEquiv='Content-Security-Policy'; m.content=CSP_POLICY; document.head.prepend(m) } }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } })();
+  if((!window.claude||window.claude.__hosted)&&/^https?:$/.test(location.protocol)){ const m=document.createElement('meta'); m.httpEquiv='Content-Security-Policy'; m.content=CSP_POLICY; document.head.prepend(m) } }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } })();
 
 const b64e=buf=>{ const a=new Uint8Array(buf); let s=''; for(let i=0;i<a.length;i+=0x8000) s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000)); return btoa(s) };
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -60,7 +60,8 @@ const Sec={ tok:null, pendLog:[], notice:null, recovery:null, cache:[],
   checkLock(email){ const f=this.fget(email); if(f.until>Date.now()) throw {field:'password',msg:`${$t('crypt.slishkom_mnogo_neudach')} ${Math.ceil((f.until-Date.now())/1000)} ${$t('crypt.s')}`} },
   fail(email){ const f=this.fget(email); f.n=(f.n||0)+1; f.log=[...(f.log||[]),Date.now()].slice(-20); if(f.n>=5) f.until=Date.now()+Math.min(15*60e3,30e3*2**(f.n-5)); this.fset(email,f) },
   async onPassword(acc,pw,save,o={}){
-    if(acc.totp&&acc.totp.enabled&&!o.register&&!o.reset){ const c=String(o.totp||'').replace(/\s/g,''); if(!c) throw {field:'totp',need2fa:true,msg:$t('crypt.vvedite_6_znachnyy')};
+    /* o.verified — код уже проверил сервер (свой хостинг) */
+    if(acc.totp&&acc.totp.enabled&&!o.register&&!o.reset&&!o.verified){ const c=String(o.totp||'').replace(/\s/g,''); if(!c) throw {field:'totp',need2fa:true,msg:$t('crypt.vvedite_6_znachnyy')};
       let ok=await TOTP.verify(acc.totp.secret,c); if(!ok){ const h=await sha256hex(c.toUpperCase().replace(/-/g,'')); const i=(acc.totp.backup||[]).indexOf(h); if(i>=0){ ok=true; acc={...acc,totp:{...acc.totp,backup:acc.totp.backup.filter((_,j)=>j!==i)}}; this.pendLog.push(['backup_code_used',{}]) } }
       if(!ok){ this.fail(acc.email); throw {field:'totp',need2fa:true,msg:$t('crypt.kod_ne_podoshel')} } }
     try{ const r=await SecureStore.unlock(pw,acc); acc={...acc,enc:r.enc}; this.recovery=r.recovery||null }catch(e){ console.warn('encryption unlock',e) }

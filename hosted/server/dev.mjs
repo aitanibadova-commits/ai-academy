@@ -1,0 +1,42 @@
+// Локальный запуск сайта вместе с сервером — для проверки перед публикацией (npm run dev).
+// Хранилище — локальный эмулятор Netlify Blobs (папка .dev-data), страница — папка site/, API — тот же код, что на Netlify.
+// Без ключа ANTHROPIC_API_KEY модель отвечает честно «не подключена»; DEV_FAKE_AI=1 — учебная заглушка ответов (для автотестов).
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { BlobsServer } from '@netlify/blobs/server';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = path.join(ROOT, 'site');
+const PORT = +process.env.PORT || 8888;
+const DATA = process.env.DEV_DATA || path.join(ROOT, '.dev-data');
+
+const blobs = new BlobsServer({ directory: DATA, token: 'dev' });
+const { port: bport } = await blobs.start();
+process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ edgeURL: `http://127.0.0.1:${bport}`, uncachedEdgeURL: `http://127.0.0.1:${bport}`, siteID: 'local', token: 'dev' })).toString('base64');
+
+if (process.env.DEV_FAKE_AI === '1') {
+  const { startFakeAi } = await import('./fake-ai.mjs');
+  process.env.ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || 'dev-key';
+  process.env.AIA_ANTHROPIC_URL = await startFakeAi(0, process.env.ANTHROPIC_API_KEY);
+}
+
+const { handle } = await import('./app.mjs');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+
+http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host}`);
+  if (url.pathname.startsWith('/api/')) {
+    const chunks = []; for await (const c of req) chunks.push(c);
+    const ctl = new AbortController(); res.on('close', () => { if (!res.writableEnded) ctl.abort(); });
+    const headers = new Headers(); for (const [k, v] of Object.entries(req.headers)) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
+    const r = await handle(new Request(url, { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks), signal: ctl.signal }));
+    const h = {}; r.headers.forEach((v, k) => { h[k] = v; }); res.writeHead(r.status, h);
+    if (r.body) { const rd = r.body.getReader(); try { for (;;) { const { done, value } = await rd.read(); if (done) break; res.write(value); } } catch { /* клиент закрыл соединение */ } }
+    res.end(); return;
+  }
+  let p = path.normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, ''); if (!p || p.endsWith('/')) p += 'index.html';
+  const file = path.join(SITE, p); if (!file.startsWith(SITE)) { res.writeHead(403); res.end(); return; }
+  fs.readFile(file, (e, data) => { if (e) { res.writeHead(404); res.end('not found'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' }); res.end(data); });
+}).listen(PORT, () => console.log(`AI Academy: http://localhost:${PORT}`));

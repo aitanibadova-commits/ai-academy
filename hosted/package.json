@@ -1,0 +1,14 @@
+{
+  "name": "ai-academy-hosted",
+  "private": true,
+  "type": "module",
+  "description": "AI Academy на своём хостинге: сайт + сервер (вход, данные, модель) на Netlify",
+  "scripts": {
+    "deploy": "node deploy.mjs",
+    "dev": "node server/dev.mjs"
+  },
+  "engines": { "node": ">=18.18" },
+  "dependencies": {
+    "@netlify/blobs": "^11.0.0"
+  }
+}
