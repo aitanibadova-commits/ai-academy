@@ -1,0 +1,7 @@
+dist/
+snap*/
+tests/out/
+tools/node_modules/
+orig.html
+*.pyc
+__pycache__/

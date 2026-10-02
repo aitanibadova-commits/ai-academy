@@ -1,0 +1,107 @@
+[
+ [
+  "Как LLM генерирует текст",
+  "ai-foundations-1-1",
+  "data/lessons/ai-foundations/1-1.js"
+ ],
+ [
+  "Обучение моделей и что оно значит для вас",
+  "ai-foundations-1-2",
+  "data/lessons/ai-foundations/1-2.js"
+ ],
+ [
+  "Контекстное окно и внимание",
+  "ai-foundations-1-3",
+  "data/lessons/ai-foundations/1-3.js"
+ ],
+ [
+  "Токены, стоимость и скорость",
+  "ai-foundations-1-4",
+  "data/lessons/ai-foundations/1-4.js"
+ ],
+ [
+  "Где модели ошибаются",
+  "ai-foundations-1-5",
+  "data/lessons/ai-foundations/1-5.js"
+ ],
+ [
+  "Анатомия сильного промпта",
+  "ai-foundations-2-1",
+  "data/lessons/ai-foundations/2-1.js"
+ ],
+ [
+  "Few-shot и эталоны качества",
+  "ai-foundations-2-2",
+  "data/lessons/ai-foundations/2-2.js"
+ ],
+ [
+  "Рассуждение и декомпозиция задач",
+  "ai-foundations-2-3",
+  "data/lessons/ai-foundations/2-3.js"
+ ],
+ [
+  "Структурированный вывод",
+  "ai-foundations-2-4",
+  "data/lessons/ai-foundations/2-4.js"
+ ],
+ [
+  "Цепочки промптов и итерации",
+  "ai-foundations-2-5",
+  "data/lessons/ai-foundations/2-5.js"
+ ],
+ [
+  "Длинные документы",
+  "ai-foundations-3-1",
+  "data/lessons/ai-foundations/3-1.js"
+ ],
+ [
+  "Извлечение данных в схему",
+  "ai-foundations-3-2",
+  "data/lessons/ai-foundations/3-2.js"
+ ],
+ [
+  "Таблицы и расчёты",
+  "ai-foundations-3-3",
+  "data/lessons/ai-foundations/3-3.js"
+ ],
+ [
+  "Факты, источники и RAG",
+  "ai-foundations-3-4",
+  "data/lessons/ai-foundations/3-4.js"
+ ],
+ [
+  "Выбор модели под задачу",
+  "ai-foundations-4-1",
+  "data/lessons/ai-foundations/4-1.js"
+ ],
+ [
+  "Экономика: подписки и API",
+  "ai-foundations-4-2",
+  "data/lessons/ai-foundations/4-2.js"
+ ],
+ [
+  "Безопасность и prompt injection",
+  "ai-foundations-4-3",
+  "data/lessons/ai-foundations/4-3.js"
+ ],
+ [
+  "Системные промпты и персональные ассистенты",
+  "ai-foundations-5-1",
+  "data/lessons/ai-foundations/5-1.js"
+ ],
+ [
+  "Оценка качества: evals",
+  "ai-foundations-5-2",
+  "data/lessons/ai-foundations/5-2.js"
+ ],
+ [
+  "От промпта к workflow и агентам",
+  "ai-foundations-5-3",
+  "data/lessons/ai-foundations/5-3.js"
+ ],
+ [
+  "Capstone: AI-система для вашей работы",
+  "ai-foundations-6-1",
+  "data/lessons/ai-foundations/6-1.js"
+ ]
+]

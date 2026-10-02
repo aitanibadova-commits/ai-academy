@@ -1,0 +1,218 @@
+{
+ "scripts": [
+  "core/errors.js",
+  "core/palette.js",
+  "data/courses.js",
+  "core/catalog.js",
+  "data/models.js",
+  "data/tools.js",
+  "data/prompts.js",
+  "data/practices.js",
+  "data/projects.js",
+  "data/community.js",
+  "data/lesson-index.js",
+  "core/lazy.js",
+  "core/content.js",
+  "core/util.js",
+  "core/store.js",
+  "core/ai.js",
+  "core/prompt-score.js",
+  "core/lesson-blocks.js",
+  "core/search.js",
+  "ui/components.js",
+  "ui/dialog.js",
+  "ui/sys-banner.js",
+  "ui/forms.js",
+  "pages/home.js",
+  "pages/catalog.js",
+  "pages/course.js",
+  "pages/models.js",
+  "pages/tools.js",
+  "pages/prompts.js",
+  "pages/projects.js",
+  "pages/community.js",
+  "pages/common.js",
+  "data/onboarding.js",
+  "core/plan.js",
+  "pages/plan.js",
+  "ui/nav-auth.js",
+  "core/video.js",
+  "core/pro-lessons.js",
+  "pages/review.js",
+  "pages/exams.js",
+  "ui/physics.js",
+  "core/vault.js",
+  "core/auth.js",
+  "pages/auth.js",
+  "core/mentor.js",
+  "ui/chat.js",
+  "core/enroll.js",
+  "core/automation.js",
+  "data/courses.en.js",
+  "core/i18n.js",
+  "core/i18n-lang.js",
+  "core/program.js",
+  "core/memory.js",
+  "core/signals.js",
+  "core/adaptation.js",
+  "core/followup.js",
+  "ui/chapters.js",
+  "core/idb.js",
+  "core/mentor-actions.js",
+  "ui/page-head.js",
+  "pages/journey.js",
+  "pages/progress.js",
+  "pages/portfolio.js",
+  "pages/my-courses.js",
+  "pages/course-tabs.js",
+  "ui/wash.js",
+  "core/lesson-meta.js",
+  "core/keeper.js",
+  "ui/undo.js",
+  "core/ts-notes.js",
+  "core/files.js",
+  "core/media-store.js",
+  "core/media-hints.js",
+  "core/resume.js",
+  "pages/resume-widgets.js",
+  "core/search-moments.js",
+  "core/signals-ext.js",
+  "ui/chat-voice.js",
+  "ui/hotkeys.js",
+  "core/notify-video.js",
+  "core/crypto.js",
+  "core/guard.js",
+  "core/zip.js",
+  "core/storage-mgr.js",
+  "core/security-notices.js",
+  "core/router.js",
+  "core/actions.js",
+  "ui/search.js",
+  "ui/hero3d.js",
+  "ui/nav-scroll.js",
+  "core/boot.js",
+  "pages/studio-route.js",
+  "core/complete-undo.js"
+ ],
+ "inline_assets": [
+  {
+   "id": "pipelineSrc",
+   "src": "assets/media_pipeline.py"
+  },
+  {
+   "id": "pipelineReadme",
+   "src": "assets/pipeline-README.md"
+  }
+ ],
+ "groups": {
+  "tours": {
+   "deps": [],
+   "files": [
+    "ui/tour.js",
+    "ui/tour-scenarios.js"
+   ]
+  },
+  "lesson": {
+   "deps": [
+    "tours"
+   ],
+   "files": [
+    "pages/lesson-base.js",
+    "core/slides.js",
+    "pages/lesson-stages.js",
+    "core/trainer.js",
+    "core/lab.js",
+    "core/podcast.js",
+    "core/lesson-rhythm.js",
+    "core/lesson-phases.js",
+    "core/deck.js",
+    "ui/slides-player.js",
+    "ui/video-player.js",
+    "ui/ts-note.js",
+    "core/podcast-engine.js",
+    "core/lesson-export.js",
+    "pages/lesson.js",
+    "core/media-config.js",
+    "core/narr-markup.js",
+    "ui/robo-host.js",
+    "core/voice.js",
+    "core/media-pipeline.js"
+   ]
+  },
+  "account": {
+   "deps": [
+    "lesson"
+   ],
+   "files": [
+    "pages/account-diagnostics.js",
+    "pages/account-v4.js",
+    "pages/account-memory.js",
+    "pages/account-media.js",
+    "pages/account-security.js"
+   ]
+  },
+  "studio": {
+   "deps": [
+    "lesson"
+   ],
+   "files": [
+    "pages/studio.js"
+   ]
+  },
+  "admin": {
+   "deps": [],
+   "files": [
+    "pages/admin.js"
+   ]
+  },
+  "simulator": {
+   "deps": [],
+   "files": [
+    "pages/simulator.js"
+   ]
+  },
+  "practice": {
+   "deps": [],
+   "files": [
+    "pages/practice.js"
+   ]
+  },
+  "onboarding": {
+   "deps": [],
+   "files": [
+    "pages/onboarding.js"
+   ]
+  },
+  "methodologist": {
+   "deps": [],
+   "files": [
+    "pages/program.js",
+    "pages/mentor.js",
+    "pages/signals.js"
+   ]
+  }
+ },
+ "content": [
+  "data/lessons/ai-foundations/1-1.js",
+  "data/lessons/ai-foundations/1-2.js",
+  "data/lessons/ai-foundations/1-3.js",
+  "data/lessons/ai-foundations/1-4.js",
+  "data/lessons/ai-foundations/1-5.js",
+  "data/lessons/ai-foundations/2-1.js",
+  "data/lessons/ai-foundations/2-2.js",
+  "data/lessons/ai-foundations/2-3.js",
+  "data/lessons/ai-foundations/2-4.js",
+  "data/lessons/ai-foundations/2-5.js",
+  "data/lessons/ai-foundations/3-1.js",
+  "data/lessons/ai-foundations/3-2.js",
+  "data/lessons/ai-foundations/3-3.js",
+  "data/lessons/ai-foundations/3-4.js",
+  "data/lessons/ai-foundations/4-1.js",
+  "data/lessons/ai-foundations/4-2.js",
+  "data/lessons/ai-foundations/4-3.js",
+  "data/lessons/ai-foundations/5-1.js",
+  "data/lessons/ai-foundations/5-2.js",
+  "data/lessons/ai-foundations/5-3.js",
+  "data/lessons/ai-foundations/6-1.js"
+ ]
+}
