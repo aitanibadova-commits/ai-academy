@@ -13,12 +13,12 @@ function scorePrompt(p){
   const w={structure:.15,clarity:.15,context:.2,constraints:.15,format:.2,specificity:.15};
   const total=t?Math.round(Object.keys(c).reduce((a,k)=>a+c[k]*w[k],0)):0;
   const tips=[];
-  if(c.context<60) tips.push(['Контекст','Опишите продукт, аудиторию и исходные данные — модель не знает вашей ситуации.']);
-  if(c.format<60) tips.push(['Формат вывода','Укажите, в каком виде нужен ответ: таблица, список шагов, JSON.']);
-  if(c.constraints<60) tips.push(['Ограничения','Добавьте рамки: объём, срок, бюджет, чего избегать.']);
-  if(c.specificity<60) tips.push(['Конкретика','Задайте роль и измеримую цель — например, метрику и её значение.']);
-  if(c.structure<60) tips.push(['Структура','Разбейте промпт на блоки: роль → задача → контекст → формат.']);
-  if(c.clarity<60) tips.push(['Ясность','Начните с глагола действия: «проанализируй», «составь», «сравни».']);
+  if(c.context<60) tips.push([$t('prompscore.kontekst'),$t('prompscore.opishite_produkt_audit')]);
+  if(c.format<60) tips.push([$t('prompscore.format_vyvoda'),$t('prompscore.ukazhite_v_kakom')]);
+  if(c.constraints<60) tips.push([$t('prompscore.ogranicheniya'),$t('prompscore.dobavte_ramki_obem')]);
+  if(c.specificity<60) tips.push([$t('prompscore.konkretika'),$t('prompscore.zadayte_rol_i')]);
+  if(c.structure<60) tips.push([$t('prompscore.struktura'),$t('prompscore.razbeyte_prompt_na')]);
+  if(c.clarity<60) tips.push([$t('prompscore.yasnost'),$t('prompscore.nachnite_s_glagola')]);
   return {total,c,tips};
 }
 const CRIT_RU={structure:'Structure',clarity:'Clarity',context:'Context',constraints:'Constraints',format:'Output format',specificity:'Specificity'};

@@ -4,7 +4,7 @@ const Keeper={ t:{}, save(lid,patch){ const cur=Work.get(lid); Work.cache[lid]={
   flushAll(){ Object.keys(this.t).forEach(l=>this.flush(l)) },
   pos(lid,patch){ this.save(lid,w=>({pos:{...(w.pos||{}),...patch,at:Date.now()}})) } };
 addEventListener('pagehide',()=>Keeper.flushAll()); document.addEventListener('visibilitychange',()=>{ if(document.hidden) Keeper.flushAll() });
-const SaveInd={ set(st){ const el=$('#saveInd'); if(!el) return; const v=st||Vault.status; const m={saving:['warn',tx('Сохраняем…','Saving…')],offline:['err',tx('Нет сети — сохранено на устройстве','Offline — saved on this device')],saved:['ok',tx('Сохранено','Saved')],local:['ok',tx('Сохранено на устройстве','Saved on this device')]}[v]||['ok',tx('Сохранено','Saved')];
+const SaveInd={ set(st){ const el=$('#saveInd'); if(!el) return; const v=st||Vault.status; const m={saving:['warn',$t('keepe.saving')],offline:['err',$t('keepe.offline_saved_on')],saved:['ok',$t('keepe.saved')],local:['ok',$t('keepe.saved_on_this')]}[v]||['ok',$t('keepe.saved')];
   el.className='save-ind '+m[0]; el.innerHTML=`<i></i>${m[1]}` } };
 Vault.onStatus(()=>SaveInd.set());
 

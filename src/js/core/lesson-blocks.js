@@ -5,27 +5,27 @@ function lessonBlocks(L){
   if(lessonLang(L)==='en') return genericBlocksEn(L);
   const c=courseBy(L.course)||{models:['Claude'],title:''};
   const B=[];
-  B.push({type:'videos',list:[],q:L.title+' нейросеть '+(c.models[0]||'')});
+  B.push({type:'videos',list:[],q:L.title+$t('lessoblock.neyroset')+(c.models[0]||'')});
   const special={
-    'Что такое AI':['Искусственный интеллект в этом курсе — это языковые и мультимодальные модели, которые продолжают текст, анализируют файлы и выполняют действия через инструменты.','Модель не «знает» ответ как база данных — она предсказывает наиболее вероятное продолжение, опираясь на закономерности из обучения и на то, что вы дали ей в запросе. Отсюда два следствия: качество ответа сильно зависит от вашего запроса, а факты нужно проверять.'],
-    'Как работают LLM':['Большая языковая модель читает текст как последовательность токенов и шаг за шагом предсказывает следующий. Всё «понимание» — это результат обучения на огромных объёмах текста и последующей настройки на полезные ответы.','Практический вывод: модель лучше справляется с задачами, где вы описали, что считается хорошим результатом.'],
-    'Context Window':['Контекстное окно — объём текста, который модель видит одновременно: системные инструкции, ваш промпт, файлы и история диалога.','Когда контекст переполняется, ранние детали теряются. Сдвиньте ползунок ниже, чтобы увидеть, что помещается в окно.'],
-    'Tokens':['Модель считает не слова, а токены — фрагменты текста. В английском токен в среднем около ¾ слова, в русском токенов на слово обычно больше.','Токены определяют стоимость запросов к API и то, сколько текста поместится в контекст. Введите текст в счётчик ниже.'],
-    'Limitations':['Главные ограничения: галлюцинации (уверенные, но неверные ответы), устаревшие знания после даты обучения, ошибки в точных вычислениях и чувствительность к формулировке.','Правило: чем выше цена ошибки, тем строже проверка — источники, пересчёт, второй взгляд человека.'],
-    'Prompt Engineering':['Хороший промпт отвечает на четыре вопроса: кто выполняет задачу (роль), что нужно сделать (задача), что модели нужно знать (контекст) и как выглядит результат (формат).','Ниже — шаблон. Скопируйте его и попробуйте в тренажёре промптов: система оценит структуру, ясность, контекст, ограничения, формат и конкретику.']
+    'Что такое AI':[$t('lessoblock.iskusstvennyy_intellek'),$t('lessoblock.model_ne_znaet')],
+    'Как работают LLM':[$t('lessoblock.bolshaya_yazykovaya_mo'),$t('lessoblock.prakticheskiy_vyvod_mo')],
+    'Context Window':[$t('lessoblock.kontekstnoe_okno_obem'),$t('lessoblock.kogda_kontekst_perepol')],
+    'Tokens':[$t('lessoblock.model_schitaet_ne'),$t('lessoblock.tokeny_opredelyayut_st')],
+    'Limitations':[$t('lessoblock.glavnye_ogranicheniya_'),$t('lessoblock.pravilo_chem_vyshe')],
+    'Prompt Engineering':[$t('lessoblock.horoshiy_prompt_otvech'),$t('lessoblock.nizhe_shablon_skopiruy')]
   };
-  const paras=special[L.title]||[`В этом уроке разбираем тему «${L.title}» на реальной рабочей задаче. Сначала — зачем это нужно и где даёт эффект, затем — пошаговый разбор с ${c.models[0]}, и в конце — короткое самостоятельное задание.`,
-    `Ключевая идея: результат зависит не от «волшебной фразы», а от того, насколько ясно вы описали задачу, контекст и критерии качества. Мы будем каждый раз проверять ответ модели по этим критериям.`];
+  const paras=special[L.title]||[`${$t('lessoblock.v_etom_uroke')}${L.title}${$t('lessoblock.na_realnoy_rabochey')} ${c.models[0]}${$t('lessoblock.i_v_konce')}`,
+    `${$t('lessoblock.klyuchevaya_ideya_rezu')}`];
   B.push({type:'text',heading:L.title,paras});
   if(L.title==='Tokens') B.push({type:'interactive',widget:'tokens'});
   if(L.title==='Context Window') B.push({type:'interactive',widget:'context'});
   if(L.kind==='interactive'&&!special[L.title]) B.push({type:'interactive',widget:'compare'});
-  B.push({type:'prompt',title:'Шаблон для этого урока',text:`Ты — {{роль}}.\nЗадача: ${L.title.toLowerCase()} для {{ситуация}}.\nКонтекст: {{контекст}}\nФормат: список из 5 пунктов, каждый — действие и ожидаемый результат.`});
-  if(c.cat==='dev'||c.cat==='analytics') B.push({type:'code',lang:c.cat==='dev'?'typescript':'sql',code:c.cat==='dev'?`// Запрос к AI через слой провайдеров платформы\nconst answer = await ai.complete({\n  system: "Ты — senior-разработчик. Отвечай кодом и кратким объяснением.",\n  messages: [{ role: "user", content: task }],\n});`:`-- Выручка по когортам\nSELECT date_trunc('month', first_order) AS cohort,\n       COUNT(DISTINCT user_id) AS users,\n       SUM(revenue) AS revenue\nFROM orders_by_user\nGROUP BY 1\nORDER BY 1;`});
-  B.push({type:'quiz',q:`Что сильнее всего повышает качество ответа в теме «${L.title}»?`,opts:['Длинный промпт','Чёткая задача, контекст и формат результата','Вежливые формулировки','Повторить запрос несколько раз'],a:1});
-  B.push({type:'checklist',title:'Перед следующим уроком',items:['Посмотрел пример и повторил его','Сохранил шаблон промпта','Выполнил мини-задание']});
+  B.push({type:'prompt',title:$t('lessoblock.shablon_dlya_etogo'),text:`${$t('lessoblock.ty')} {{${$t('lessoblock.rol')}}}${$t('lessoblock.zadacha')} ${L.title.toLowerCase()} ${$t('lessoblock.dlya')} {{${$t('lessoblock.situaciya')}}}${$t('lessoblock.kontekst')} {{${$t('ai.kontekst')}}}${$t('lessoblock.format_spisok_iz')}`});
+  if(c.cat==='dev'||c.cat==='analytics') B.push({type:'code',lang:c.cat==='dev'?'typescript':'sql',code:c.cat==='dev'?`${$t('lessoblock.zapros_k_ai')} = await ai.complete({\n  system: "${$t('lessoblock.ty_senior_razrabotchik')}",\n  messages: [{ role: "user", content: task }],\n});`:`${$t('lessoblock.vyruchka_po_kogortam')}'month', first_order) AS cohort,\n       COUNT(DISTINCT user_id) AS users,\n       SUM(revenue) AS revenue\nFROM orders_by_user\nGROUP BY 1\nORDER BY 1;`});
+  B.push({type:'quiz',q:`${$t('lessoblock.chto_silnee_vsego')}${L.title}»?`,opts:[$t('lessoblock.dlinnyy_prompt'),$t('lessoblock.chetkaya_zadacha_konte'),$t('lessoblock.vezhlivye_formulirovki'),$t('lessoblock.povtorit_zapros_neskol')],a:1});
+  B.push({type:'checklist',title:$t('lessoblock.pered_sleduyuschim_uro'),items:[$t('lessoblock.posmotrel_primer_i'),$t('lessoblock.sohranil_shablon_promp'),$t('lessoblock.vypolnil_mini_zadanie')]});
   B.push(genericLab(L));
-  if(L.idx===0) B.push({type:'download',files:[['Конспект урока.pdf','240 КБ'],['Шаблоны промптов.md','12 КБ']]});
+  if(L.idx===0) B.push({type:'download',files:[[$t('lessoblock.konspekt_uroka_pdf'),$t('lessoblock.240_kb')],[$t('lessoblock.shablony_promptov_md'),$t('lessoblock.12_kb')]]});
   return B;
 }
 const BLOCK_TYPES=['text','video','image','interactive','quiz','code','prompt','simulator','ai-task','assignment','download','checklist'];

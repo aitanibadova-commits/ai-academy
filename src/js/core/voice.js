@@ -6,9 +6,9 @@ mountDeck=function(host,L){ _mountDeck8(host,L); const deck=$('.deck',host); if(
   const play=host.querySelector('[data-d="play"]'); const mo=new MutationObserver(()=>RoboHost.set(host,/Пауза|Pause|❚❚/.test(play.textContent))); mo.observe(play,{childList:true,characterData:true,subtree:true}); Router.onLeave(()=>mo.disconnect());
   MediaStore.voice(L).then(v=>{ if(!v||!document.body.contains(host)||!(v.timings||[]).length) return; attachVoiceTrack(host,L,v) }) };
 function attachVoiceTrack(host,L,v){ const S=Deck.build(L), tm=v.timings; const au=new Audio(v.url); au.preload='metadata'; let on=true; const q=s=>host.querySelector(`[data-d="${s}"]`);
-  const tools=host.querySelector('.mtools'); tools.insertAdjacentHTML('afterbegin',`<span class="badge ok" title="Озвучка урока записана голосом платформы">🎙 ${tx('Голос урока','Lesson voice')}</span>`);
+  const tools=host.querySelector('.mtools'); tools.insertAdjacentHTML('afterbegin',`<span class="badge ok" title="${$t('voice.ozvuchka_uroka_zapisan')}">🎙 ${$t('voice.lesson_voice')}</span>`);
   const slideAt=t=>{ let k=0; tm.forEach((x,i)=>{ if(x.start<=t+.05) k=i }); return k };
-  const ctl=q('play'), vbtn=q('voice'); vbtn.innerHTML=`🎙 ${tx('Запись','Recording')}`; vbtn.setAttribute('aria-pressed','true');
+  const ctl=q('play'), vbtn=q('voice'); vbtn.innerHTML=`🎙 ${$t('voice.recording')}`; vbtn.setAttribute('aria-pressed','true');
   const goSlide=k=>{ const b=host.querySelector(`[data-go-s="${k}"]`); if(b&&!b.classList.contains('cur')){ b.dispatchEvent(new MouseEvent('click',{bubbles:true})); if(!au.paused){ ctl.textContent=T(lessonLang(L),'pause'); RoboHost.set(host,true) } } };
   /* перехватываем управление: при включённой записи слайды следуют за звуком */
   ctl.addEventListener('click',e=>{ if(!on) return; e.stopImmediatePropagation(); if(au.paused){ const cur=+(host.querySelector('[data-go-s].cur')?.dataset.goS||0); if(Math.abs(slideAt(au.currentTime)-cur)>0) au.currentTime=tm[cur]?.start||0; au.playbackRate=+q('rate').value||1; au.play().catch(()=>{}); ctl.textContent=T(lessonLang(L),'pause'); RoboHost.set(host,true); q('big').hidden=true } else { au.pause() } },true);
@@ -18,7 +18,7 @@ function attachVoiceTrack(host,L,v){ const S=Deck.build(L), tm=v.timings; const 
   au.addEventListener('ended',()=>{ RoboHost.set(host,false); setPhase(L.id,'video') });
   host.addEventListener('click',e=>{ const b=e.target.closest('[data-go-s],.tr-line,[data-ch]'); if(!b||!on||!e.isTrusted) return; setTimeout(()=>{ const cur=+(host.querySelector('[data-go-s].cur')?.dataset.goS||0); au.currentTime=(tm[cur]?.start||0) },0) });
   q('rate').addEventListener('change',()=>au.playbackRate=+q('rate').value||1);
-  vbtn.addEventListener('click',e=>{ e.stopImmediatePropagation(); on=!on; if(!on){ au.pause() } vbtn.innerHTML=on?`🎙 ${tx('Запись','Recording')}`:`🔇 ${tx('Тихий режим','Silent')}`; vbtn.setAttribute('aria-pressed',on) },true);
+  vbtn.addEventListener('click',e=>{ e.stopImmediatePropagation(); on=!on; if(!on){ au.pause() } vbtn.innerHTML=on?`🎙 ${$t('voice.recording')}`:`🔇 ${$t('voice.silent')}`; vbtn.setAttribute('aria-pressed',on) },true);
   const w=Work.get(L.id); if(w.voiceT>3) au.currentTime=w.voiceT;
   document.addEventListener('visibilitychange',function vis(){ if(document.hidden) au.pause(); if(!document.body.contains(host)) document.removeEventListener('visibilitychange',vis) });
   Router.onLeave(()=>{ if(au.currentTime>0) Keeper.save(L.id,{voiceT:au.currentTime}); au.pause(); au.src='' }); const st=host.__stop; host.__stop=()=>{ au.pause(); st&&st() } }

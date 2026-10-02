@@ -2,7 +2,7 @@
 document.documentElement.dataset.theme=Store.get().theme==='light'?'light':'dark';
 if(Store.get().notifsRead) $('#notifDot').hidden=true;
 renderNavAuth();
-Vault.onStatus(()=>{ const d=$('.sync-dot'); if(!d) return; const st={saved:['ok','Сохранено в облаке'],saving:['warn','Сохраняем…'],offline:['err','Нет связи — повторим автоматически'],local:['muted','Данные на этом устройстве']}[Vault.status]; d.className='sync-dot '+st[0]; d.title=st[1] });
+Vault.onStatus(()=>{ const d=$('.sync-dot'); if(!d) return; const st={saved:['ok',$t('navauth.sohraneno_v_oblake')],saving:['warn',$t('navauth.sohranyaem')],offline:['err',$t('navauth.net_svyazi_povtorim')],local:['muted',$t('navauth.dannye_na_etom')]}[Vault.status]; d.className='sync-dot '+st[0]; d.title=st[1] });
 initAssistant();
 Auth.init();
 AI.onChange(()=>{ $$('.ai-src').forEach(e=>e.outerHTML=aiBadge()) });

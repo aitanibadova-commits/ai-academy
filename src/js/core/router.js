@@ -22,7 +22,7 @@ const Router=(()=>{
     for(const [re,name] of ROUTES){ const m=path.match(re); if(m){page=name;arg=m[1];arg2=m[2];break} }
     const matched=ROUTES.some(([re])=>re.test(path));
     const PROTECTED=['lesson','dashboard','plan','onboarding','account','review','exam','simulator','mentor','signals','progress','portfolio','mycourses','program'];
-    if(matched&&!Auth.isReady&&PROTECTED.includes(page)){ const main=$('#main'); main.innerHTML='<div class="wrap"><div class="skeleton" style="height:48px;width:40%"></div><div class="skeleton" style="height:260px;margin-top:20px"></div><p class="small muted" style="margin-top:14px">Загружаем ваш кабинет…</p></div>'; return }
+    if(matched&&!Auth.isReady&&PROTECTED.includes(page)){ const main=$('#main'); main.innerHTML=$t('route.div_class_wrap'); return }
     if(matched&&!Auth.user&&(PROTECTED.includes(page)||(page==='practice'&&arg)||(page==='projects'&&arg))){ location.replace('#/signup?next='+encodeURIComponent('#'+raw)); return }
     if(matched&&page==='lesson'&&!LESSONS[arg]) (Store.get().customCourses||[]).forEach(hydrateCustom);
     if(matched&&Auth.user&&page==='lesson'){ const L=LESSONS[arg]; if(L&&!isEnrolled(L.course)){ location.replace('#/course/'+L.course+'?locked=1'); return } }
@@ -30,9 +30,9 @@ const Router=(()=>{
     /* ленивый контент: если странице нужен контент уроков, которого ещё нет, — показываем загрузку и ждём */
     const groups=matched?groupNeeds(page,arg,q):null, need=matched?contentNeeds(page,arg,arg2):null;
     if((groups&&!groups.every(Lazy.ready))||(need&&!need.every(Content.has))){ const main=$('#main'), at=location.hash; Hero3D.unmount();
-      main.innerHTML=`<div class="wrap" aria-busy="true"><div class="skeleton" style="height:48px;width:40%"></div><div class="skeleton" style="height:260px;margin-top:20px"></div><p class="small muted" style="margin-top:14px" role="status">${page==='lesson'?tx('Загружаем урок…','Loading the lesson…'):tx('Загружаем раздел…','Loading…')}</p></div>`;
+      main.innerHTML=`<div class="wrap" aria-busy="true"><div class="skeleton" style="height:48px;width:40%"></div><div class="skeleton" style="height:260px;margin-top:20px"></div><p class="small muted" style="margin-top:14px" role="status">${page==='lesson'?$t('route.loading_the_lesson'):$t('route.loading')}</p></div>`;
       Promise.all([...(groups||[]).map(Lazy.need),Content.ensure(need||[])]).then(()=>{ if(location.hash===at) render() },e=>{ if(location.hash!==at) return;
-        main.innerHTML=`<div class="wrap" style="padding:64px 0;max-width:620px"><div class="card" role="alert" style="padding:28px"><h1 class="h3">${tx('Не удалось загрузить материалы','Couldn’t load the materials')}</h1><p class="muted" style="margin-top:8px">${tx('Похоже, пропало подключение к интернету. Ваш прогресс сохранён.','It looks like the connection dropped. Your progress is saved.')}</p><button class="btn primary" type="button" id="contentRetry" style="margin-top:16px">${tx('Повторить','Try again')}</button></div></div>`;
+        main.innerHTML=`<div class="wrap" style="padding:64px 0;max-width:620px"><div class="card" role="alert" style="padding:28px"><h1 class="h3">${$t('route.couldn_t_load')}</h1><p class="muted" style="margin-top:8px">${$t('route.it_looks_like')}</p><button class="btn primary" type="button" id="contentRetry" style="margin-top:16px">${$t('route.try_again')}</button></div></div>`;
         $('#contentRetry').onclick=()=>render() });
       return }
     const main=$('#main'); Hero3D.unmount(); CUR_LANG=page==='lesson'&&LESSONS[arg]?lessonLang(LESSONS[arg]):page==='exam'?courseLang('ai-foundations'):'ru'; $('#nudge')&&$('#nudge').remove();
@@ -45,10 +45,10 @@ const Router=(()=>{
     // nav state
     const base='#/'+path.split('/')[1];
     $$('.nav-links a,.tabbar a').forEach(a=>a.getAttribute('href')===base||(base==='#/'&&a.getAttribute('href')==='#/')||(base==='#/course'&&a.getAttribute('href')==='#/courses')||(['#/progress','#/portfolio','#/my-courses','#/program','#/signals'].includes(base)&&a.getAttribute('href')==='#/dashboard')||(base==='#/lesson'&&a.getAttribute('href')==='#/courses')||(base==='#/model'&&a.getAttribute('href')==='#/models')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    const titles={signals:'Сигналы обучения',progress:'Прогресс и навыки',portfolio:'Портфолио',mycourses:'Мои курсы',program:'Моя программа',mentor:'AI-методолог',reset:'Восстановление пароля',account:'Личный кабинет',review:'Повторение',exam:'Экзамен',signup:'Регистрация',login:'Вход',onboarding:'Персональный план',plan:'Мой план',home:'AI Academy — Master AI',courses:'Курсы',course:'Курс',lesson:'Урок',simulator:'AI Simulator',practice:'Practice',dashboard:'My AI Journey',models:'AI Models',model:'AI Model',tools:'AI Tools',prompts:'Prompt Library',projects:'Projects',community:'Community',admin:'Admin CMS'};
+    const titles={signals:$t('journ.signaly_obucheniya'),progress:$t('journ.progress_i_navyki'),portfolio:$t('route.portfolio'),mycourses:$t('journ.moi_kursy'),program:$t('journ.moya_programma'),mentor:$t('chat.ai_metodolog'),reset:$t('crypt.vosstanovlenie_parolya'),account:$t('route.lichnyy_kabinet'),review:$t('revie.povtorenie'),exam:$t('route.ekzamen'),signup:$t('navauth.registraciya'),login:$t('crypt.vhod'),onboarding:$t('route.personalnyy_plan'),plan:$t('navauth.moy_plan'),home:'AI Academy — Master AI',courses:$t('home.kursy'),course:$t('route.kurs'),lesson:$t('i18n.urok'),simulator:'AI Simulator',practice:'Practice',dashboard:'My AI Journey',models:'AI Models',model:'AI Model',tools:'AI Tools',prompts:'Prompt Library',projects:'Projects',community:'Community',admin:'Admin CMS'};
     /* заголовок вкладки — всегда про текущую страницу: название курса, урока, модели, задания */
     const named=page==='course'&&courseBy(arg)?cTitle(courseBy(arg)):page==='lesson'&&LESSONS[arg]?lTitle(LESSONS[arg]):page==='model'&&modelBy(arg)?modelBy(arg).name:page==='practice'&&arg?(PRACTICE.find(t=>t.id===arg)||{}).title:page==='projects'&&arg?(PROJECTS.find(t=>t.id===arg)||{}).title:null;
-    const pageTitle=!matched?'Страница не найдена':named||titles[page]||{studio:'Студия видеоуроков',exam:'Экзамен'}[page]||'';
+    const pageTitle=!matched?$t('commo.stranica_ne_naydena'):named||titles[page]||{studio:$t('route.studiya_videourokov'),exam:$t('route.ekzamen')}[page]||'';
     document.title=(matched&&page==='home'||!pageTitle?'':pageTitle+' · ')+'AI Academy';
     /* прокрутка: при «Назад/Вперёд» в браузере возвращаем туда, где человек был (урок восстанавливает своё место сам);
        при обычном переходе — наверх; keepScroll — перерисовка той же страницы без прыжка */

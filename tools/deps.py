@@ -3,7 +3,7 @@
 python3 tools/deps.py groups.json  → для каждой группы: имена, на которые ссылаются файлы вне группы."""
 import json,re,subprocess,sys,os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); JS=os.path.join(ROOT,'src','js')
-m=json.load(open(os.path.join(ROOT,'src','manifest.json'))); files=m['scripts']
+m=json.load(open(os.path.join(ROOT,'src','manifest.json'))); files=m['scripts']+[f for g in m.get('groups',{}).values() for f in g['files']]
 src={f:open(os.path.join(JS,f)).read() for f in files}
 defs={}
 for f in files:

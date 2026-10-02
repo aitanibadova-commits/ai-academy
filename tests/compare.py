@@ -11,8 +11,15 @@ async def run(p,url,mobile):
   await pg.goto(url); await pg.wait_for_timeout(1500); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000); await pg.evaluate(T)
   out={}
   async def visit(h,w=900):
-    await pg.evaluate(f"location.hash={json.dumps(h)}"); await pg.wait_for_timeout(w); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
-    out[h]=await pg.evaluate("document.querySelector('#main').innerText")
+    # ждём, пока страница отрисуется и текст перестанет меняться (анимации переходов, ленивая загрузка)
+    await pg.evaluate(f"location.hash={json.dumps(h)}"); await pg.wait_for_timeout(300); prev=None; same=0
+    for _ in range(80):
+      await pg.wait_for_timeout(150); cur=await pg.evaluate("document.querySelector('#main [aria-busy=true]')?null:document.querySelector('#main').innerText")
+      if cur is not None and cur==prev: same+=1
+      else: same=0
+      prev=cur
+      if same>=4: break
+    out[h]=prev or ''
   for h in ['#/','#/courses','#/course/ai-foundations','#/course/ai-foundations/program','#/models','#/tools','#/prompts','#/projects','#/practice','#/admin','#/studio','#/signup']: await visit(h)
   await pg.fill('#fName','Мария'); await pg.fill('#fEmail','m@ex.com'); await pg.fill('#fPw','Lunar-Otter-58'); await pg.fill('#fPw2','Lunar-Otter-58'); await pg.check('#fTerms'); await pg.click('#authBtn'); await pg.wait_for_function("document.body.dataset.page!=='signup'",timeout=40000); await pg.wait_for_timeout(3500)
   await pg.evaluate(T); await visit('#/onboarding'); await pg.click('[data-act=onbSkipAll]'); await pg.wait_for_timeout(1500)
@@ -20,6 +27,11 @@ async def run(p,url,mobile):
   for h in ['#/','#/dashboard','#/plan','#/program','#/progress','#/portfolio','#/my-courses','#/signals','#/review','#/exam/1','#/exam/final','#/course/ai-foundations/program','#/course/prompt-engineering','#/studio']+[f'#/account?tab={t}' for t in ['profile','learning','media','files','storage','settings']]: await visit(h)
   for lid in ['ai-foundations-1-1','ai-foundations-3-2','ai-foundations-6-1','prompt-engineering-1-1']:
     for k in await pg.evaluate(f"(typeof Lazy!=='undefined'?Lazy.need('lesson'):Promise.resolve()).then(()=>PHASES_FOR(LESSONS['{lid}']))"): await visit(f'#/lesson/{lid}?p={k}',800)
+  # английская версия урока: тексты через tx()/$t() должны переключаться так же
+  await pg.evaluate("Store.set({courseLang:{'ai-foundations':'en'}})")
+  for k in await pg.evaluate("(typeof Lazy!=='undefined'?Lazy.need('lesson'):Promise.resolve()).then(()=>PHASES_FOR(LESSONS['ai-foundations-2-1']))"): await visit(f'#/lesson/ai-foundations-2-1?p={k}&en=1',800)
+  miss=await pg.evaluate("typeof I18N!=='undefined'?[...I18N.missing]:[]")
+  if miss: errs.append('i18n missing: '+','.join(miss[:10]))
   await b.close(); return out,errs
 async def main():
   a,b=sys.argv[1],sys.argv[2]; mobile=len(sys.argv)>3

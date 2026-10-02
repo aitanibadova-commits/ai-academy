@@ -18,12 +18,12 @@ const SIMPLE_KEYS=['intro','video','theory','check','summary'];
 function lessonKeys(L){ const all=PHASES_FOR(L); if(!LessonMode.simple()||lessonType(L)==='capstone') return all; const k=all.filter(x=>SIMPLE_KEYS.includes(x)); return k.length>=3?k:all }
 
 function theorySteps(L){ const P=isPro(L)?proData(L):null, X=proX(L), out=[];
-  if(!P) return [{k:'blocks',h:tx('Материал урока','Lesson material')}];
+  if(!P) return [{k:'blocks',h:$t('lessophase.lesson_material')}];
   P.s.forEach(([h,p],i)=>out.push({k:'sec',h,p,ref:'s'+i,micro:X&&i<4?X.micro[i]:null,mi:i}));
   if(X) X.sx.forEach(([h,p],i)=>out.push({k:'sec',h,p,ref:'x'+i,micro:X.micro[4+i],mi:4+i,x:1}));
-  if(P.widget) out.splice(Math.min(2,out.length),0,{k:'widget',h:tx('Попробуйте руками','Try it hands-on'),w:P.widget,ref:'w'});
-  if(P.cs) out.push({k:'case',h:tx('Кейс: ','Case: ')+P.cs.title,ref:'case'});
-  out.push({k:'tools',h:tx('Ошибки и рабочие шаблоны','Mistakes & working templates'),ref:'tools'});
+  if(P.widget) out.splice(Math.min(2,out.length),0,{k:'widget',h:$t('lessophase.try_it_hands'),w:P.widget,ref:'w'});
+  if(P.cs) out.push({k:'case',h:$t('lessophase.case')+P.cs.title,ref:'case'});
+  out.push({k:'tools',h:$t('lessophase.mistakes_working_templ'),ref:'tools'});
   return out }
 const secRef=sec=>sec<4?'s'+sec:'x'+(sec-4);
 function subByRef(L,ref){ const st=theorySteps(L); if(/^\d+$/.test(ref)) return Math.min(+ref,st.length-1); const k=st.findIndex(s=>s.ref===ref); return k<0?0:k }
@@ -35,12 +35,12 @@ function phaseWeights(L){ const X=proX(L), P=isPro(L)?proData(L):null; const ks=
   const sum=ks.reduce((a,k)=>a+(raw[k]||4),0), f=L.mins/sum; return Object.fromEntries(ks.map(k=>[k,Math.max(1,Math.round((raw[k]||4)*f))])) }
 
 function phaseTakeaways(L,k){ const X=proX(L), P=isPro(L)?proData(L):null; const first=t=>splitSent(t)[0]||t;
-  if(!P) return [tx('Этап пройден — всё, что вы сделали, сохранено в уроке.','Step done — everything you did is saved in the lesson.')];
+  if(!P) return [$t('lessophase.step_done_everything')];
   if(k==='intro') return (X?.learn||P.s.map(x=>x[0])).slice(0,2);
   if(k==='video'||k==='theory') return P.s.slice(0,2).map(([h,p])=>`${h}: ${first(p)}`);
   if(k==='deep') return X?[first(X.why[0]),`${X.edge[0][0]} — ${first(X.edge[0][1])}`]:[];
   if(k==='podcast') return X?[X.pod[X.pod.length-1][1]]:[];
-  if(k==='check'){ const s=quizStats(L); return [tx(`Верных ответов: ${s.ok} из ${s.n}.`,`Correct answers: ${s.ok} of ${s.n}.`),tx('Вопросы с ошибками вернутся в интервальном повторении.','Questions you missed will come back in spaced review.')] }
-  if(k==='practice'){ const r=(Work.get(L.id).runs||[]).length; return [r?tx(`Запусков в тренажёре: ${r}. Все версии промпта сохранены.`,`Practice runs: ${r}. Every prompt version is saved.`):tx('Черновик промпта сохранён — его можно взять в лабораторную одной кнопкой.','Your prompt draft is saved — pull it into the lab with one click.')] }
-  if(k==='lab'){ const b=(Store.get().labs||{})[L.id]?.best; return b!=null?[tx(`Лучший балл лабораторной: ${b}/100.`,`Best lab score: ${b}/100.`)]:[] }
+  if(k==='check'){ const s=quizStats(L); return [$t('lessophase.correct_answers_0',[s.ok,s.n]),$t('lessophase.questions_you_missed')] }
+  if(k==='practice'){ const r=(Work.get(L.id).runs||[]).length; return [r?$t('lessophase.practice_runs_0',[r]):$t('lessophase.your_prompt_draft')] }
+  if(k==='lab'){ const b=(Store.get().labs||{})[L.id]?.best; return b!=null?[$t('lessophase.best_lab_score',[b])]:[] }
   return [] }

@@ -16,7 +16,7 @@ const Lazy=(()=>{
   const base=(()=>{ try{ const s=document.currentScript&&document.currentScript.src; if(s) return s.replace(/[^/]*$/,''); }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } return 'js/' })();
   const GROUPS=window.__LAZY||{}; const files=new Map(), groups=new Map(), marks=new Set(), markWait=new Map();
   function load(path,attempt){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=base+path+(attempt?'?r='+attempt:''); s.async=false;
-    s.onload=()=>res(); s.onerror=()=>{ s.remove(); rej(new Error('Не удалось загрузить '+path)) }; document.head.appendChild(s) }) }
+    s.onload=()=>res(); s.onerror=()=>{ s.remove(); rej(new Error($t('lazy.ne_udalos_zagruzit')+path)) }; document.head.appendChild(s) }) }
   function script(path){
     if(window.__INLINE) return Promise.resolve();
     if(!files.has(path)) files.set(path, load(path,0).catch(()=>new Promise(r=>setTimeout(r,800)).then(()=>load(path,1))).catch(e=>{ files.delete(path); ErrorLog.add('lazy',e); throw e }));
@@ -49,6 +49,8 @@ function groupNeeds(page,arg,q){
     case 'practice': return ['practice'];
     case 'onboarding': return ['onboarding'];
     case 'mentor': case 'program': case 'signals': return ['methodologist'];
+    case 'signup': case 'login': case 'reset': return ['auth'];
+    case 'models': case 'model': case 'tools': case 'prompts': case 'projects': case 'community': case 'progress': case 'portfolio': case 'mycourses': case 'plan': return ['pages'];
     default: return null;
   }
 }

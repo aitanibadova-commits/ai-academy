@@ -22,7 +22,7 @@ def wr(path, text):
 def bundle(files):
     # файлы склеиваются в один скрипт; каждый помечен комментарием с исходным путём
     return ''.join('/* ==== %s ==== */\n%s\n' % (f, rd('js/' + f).rstrip('\n')) for f in files)
-IS_DATA = lambda f: f.startswith('data/') or f == 'core/palette.js'
+IS_DATA = lambda f: f.startswith('data/') or f in ('core/palette.js', 'core/i18n-base.js')
 
 def build(quiet=False):
     man = json.load(open(os.path.join(SRC, 'manifest.json')))

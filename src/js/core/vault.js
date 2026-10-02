@@ -7,7 +7,7 @@
    ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ (правило для всего кода):
    • Vault — истина для пользовательских данных: прогресс (документ state), заметки и черновики урока (work_*),
      чаты (chat_*), файлы (file_*), аккаунт. Порядок чтения: ожидающая запись → облако → IndexedDB → localStorage.
-   • Store — производное состояние в памяти + быстрый кэш в localStorage («aia:state:<uid>»). Любое изменение
+   • Store — производное состояние в памяти + быстрый кэш в localStorage («aia:state:<uid>:<слайс>», см. core/store.js). Любое изменение
      Store отправляется в Vault (Store.remote → документ state). При входе облачная копия сливается с локальной
      (StorageMgr.mergeState: берётся более новая по _ts).
    • localStorage напрямую — только настройки устройства и сессия: aia:session, тема, язык, флаги «показано»,
@@ -61,7 +61,7 @@ const Work={ cache:{},
 const Files={ cache:{},
   async loadAll(){ this.cache={}; const all=await Vault.list('file_'); Object.entries(all).forEach(([k,v])=>this.cache[k.slice(5)]=v) },
   list(){ return Object.entries(this.cache).map(([id,f])=>({id,...f})).sort((a,b)=>b.created-a.created) },
-  async add(file){ if(file.size>150000) throw new Error('Файл больше 150 КБ'); const total=Object.values(this.cache).reduce((a,f)=>a+(f.size||0),0); if(total+file.size>20*1048576) throw new Error('Хранилище файлов заполнено (20 МБ). Удалите ненужные файлы в кабинете.'); const text=await file.text(); const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  async add(file){ if(file.size>150000) throw new Error($t('vault.fayl_bolshe_150')); const total=Object.values(this.cache).reduce((a,f)=>a+(f.size||0),0); if(total+file.size>20*1048576) throw new Error($t('vault.hranilische_faylov_zap')); const text=await file.text(); const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
     this.cache[id]={name:file.name,type:file.type||'text/plain',size:file.size,text,created:Date.now()}; Vault.put('file_'+id,this.cache[id]); return id },
   remove(id){ delete this.cache[id]; Vault.del('file_'+id) } };
 

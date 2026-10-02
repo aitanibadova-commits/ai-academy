@@ -17,7 +17,7 @@ async def main():
         await pg.evaluate("enroll('ai-foundations'); enroll('prompt-engineering'); Store.set({tours:{home:1,dashboard:1,course:1,lesson2:1,account:1},lessonMode:'advanced'})")
         ev=lambda js: pg.evaluate(js)
         async def shot(n,full=False): await pg.screenshot(path=f'{S}/v7_{n}.png',full_page=full)
-        await ev("location.hash='#/lesson/ai-foundations-1-1'"); await pg.wait_for_timeout(1800); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
+        await ev("location.hash='#/lesson/ai-foundations-1-1'"); await pg.wait_for_timeout(1800); await pg.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
         print('hash',await ev('location.hash'),'phases',await ev("[...document.querySelectorAll('#l7Path .ph')].map(b=>b.dataset.key).join(',')"))
         print('now',await ev("document.querySelector('#l7Now').innerText"))
         # tour
@@ -85,23 +85,23 @@ async def main():
         print('after complete', await ev('location.hash'), 'undo', await ev("document.querySelector('#undoToast')?.innerText"), 'done', await ev("!!Store.get().done['ai-foundations-1-1']"))
         await shot('after_complete')
         # practical lesson
-        await ev("location.hash='#/lesson/ai-foundations-2-1'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
+        await ev("location.hash='#/lesson/ai-foundations-2-1'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
         print('practical', await ev("LX.keys.join(',')"), await ev("[...document.querySelectorAll('#l7Path .ph span')].map(x=>x.firstChild.textContent).join('|')"))
         # generic
-        await ev("location.hash='#/lesson/prompt-engineering-1-1'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
+        await ev("location.hash='#/lesson/prompt-engineering-1-1'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
         print('generic', await ev("LX.keys.join(',')"), 'slides', await ev("Deck.build(LESSONS['prompt-engineering-1-1']).length"))
         await pg.click('#phNext'); await pg.wait_for_timeout(400); await pg.click('#interGo'); await pg.wait_for_timeout(1200); await shot('generic_video')
         print('generic video tabs', await ev("[...document.querySelectorAll('[data-mt]')].map(b=>b.textContent).join('|')"))
         await ev("document.querySelector('[data-mt=podcast]').click()"); await pg.wait_for_timeout(600); print('generic pod lines', await ev("document.querySelectorAll('.pod2 .pod-line').length"))
         # upload video to lesson 1-2
-        await ev("location.hash='#/lesson/ai-foundations-1-2?p=video'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
+        await ev("location.hash='#/lesson/ai-foundations-1-2?p=video'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
         await pg.set_input_files('#vUp', S+'/test.webm'); await pg.wait_for_timeout(2500)
         print('video tabs after upload', await ev("[...document.querySelectorAll('[data-mt]')].map(b=>b.textContent).join('|')"), 'video el', await ev("!!document.querySelector('.vp video')"))
         await pg.wait_for_timeout(800)
         await ev("document.querySelector('.vp video').currentTime=8"); await pg.click('[data-v=play]'); await pg.wait_for_timeout(1500); await pg.click('[data-v=play]'); await pg.wait_for_timeout(500)
         print('vid saved', await ev("JSON.stringify(Work.get('ai-foundations-1-2').vid)"))
         await shot('video')
-        await ev("location.hash='#/dashboard'"); await pg.wait_for_timeout(1000); await ev("location.hash='#/lesson/ai-foundations-1-2'"); await pg.wait_for_timeout(2500); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
+        await ev("location.hash='#/dashboard'"); await pg.wait_for_timeout(1000); await ev("location.hash='#/lesson/ai-foundations-1-2'"); await pg.wait_for_timeout(2500); await pg.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
         print('resume overlay', await ev("document.querySelector('[data-v=resume]')?.innerText"))
         await shot('video_resume')
         # podcast upload in practical lesson video tab
@@ -114,7 +114,7 @@ async def main():
         await ev("openSearch()"); await pg.fill('#searchInput','температура'); await pg.wait_for_timeout(500); print('search', await ev("document.querySelector('#searchResults').innerText.slice(0,300)")); await shot('search')
         await ev("closeAll()")
         # EN lesson
-        await ev("Store.set({courseLang:{'ai-foundations':'en'}}); location.hash='#/lesson/ai-foundations-3-1'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
+        await ev("Store.set({courseLang:{'ai-foundations':'en'}}); location.hash='#/lesson/ai-foundations-3-1'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
         print('EN', await ev("document.querySelector('#l7Now').innerText"), '|', await ev("document.querySelector('.l7-hook')?.innerText.slice(0,80)"))
         await shot('en')
         # mobile
@@ -124,10 +124,10 @@ async def main():
         await mp.fill('#fName','Аня'); await mp.fill('#fEmail','a@ex.com'); await mp.fill('#fPw','Secret123'); await mp.fill('#fPw2','Secret123'); await mp.check('#fTerms'); await mp.click('#authBtn'); await mp.wait_for_function("document.body.dataset.page!=='signup'",timeout=40000); await mp.wait_for_timeout(1400)
         await mp.click('[data-act=onbSkipAll]'); await mp.wait_for_timeout(900); await mp.evaluate("enroll('ai-foundations'); Store.set({lessonMode:'advanced',tourDone:1,tours:{home:1,dashboard:1,course:1,lesson2:1,account:1},lessonMode:'advanced'})")
         for ph in ['intro','video','theory','deep','podcast','check','summary']:
-            await mp.evaluate(f"location.hash='#/lesson/ai-foundations-1-1?p={ph}'"); await mp.wait_for_timeout(1300); await mp.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000); await mp.screenshot(path=f'{S}/v7m_{ph}.png')
+            await mp.evaluate(f"location.hash='#/lesson/ai-foundations-1-1?p={ph}'"); await mp.wait_for_timeout(1300); await mp.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000); await mp.screenshot(path=f'{S}/v7m_{ph}.png')
             print('m',ph,await mp.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), await mp.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2&&!e.closest('.phases,.subnav,.tr,.chips,.dk-prog,.viz-table,pre,.pod2-tr,#ambient,.p-left,.p-right')).slice(0,3).map(e=>e.className).join(' ; ')"))
         # swipe
-        await mp.evaluate("location.hash='#/lesson/ai-foundations-1-1?p=theory'"); await mp.wait_for_timeout(1200); await mp.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
+        await mp.evaluate("location.hash='#/lesson/ai-foundations-1-1?p=theory'"); await mp.wait_for_timeout(1200); await mp.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
         s0=await mp.evaluate('LX.sub')
         await mp.evaluate("""(()=>{const el=document.querySelector('.l7-sec');const t=(x)=>new Touch({identifier:1,target:el,clientX:x,clientY:400});el.dispatchEvent(new TouchEvent('touchstart',{touches:[t(300)],changedTouches:[t(300)],bubbles:true}));el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[t(120)],bubbles:true}))})()""")
         await mp.wait_for_timeout(500); print('swipe sub', s0, '->', await mp.evaluate('LX.sub'))

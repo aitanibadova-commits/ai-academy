@@ -15,5 +15,5 @@ const lessonByTitle=(t,slug)=>Object.values(LESSONS).find(l=>l.title===t&&(!slug
 const uid7=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 function lessonType(L){ if(!isPro(L)) return 'short'; if(lessonMeta(L)?.capstone) return 'capstone'; return [1,2].includes(L.module)?'practical':'deep' }
-const PH_DEF={intro:['Старт','Start'],video:['Видеоурок','Video lesson'],theory:['Теория','Theory'],deep:['Глубже','Go deeper'],podcast:['Подкаст','Podcast'],check:['Проверка','Check'],practice:['Тренажёр','Practice'],lab:['Лабораторная','Lab'],summary:['Итоги','Wrap-up']};
-const phName=(L,k)=>k==='practice'&&lessonType(L)==='practical'?tx('Попробуйте сами','Try it first'):tx(...PH_DEF[k]);
+const PH_DEF={intro:[$t('lessometa.start'),'Start'],video:[$t('i18n.videourok'),'Video lesson'],theory:[$t('i18n.teoriya'),'Theory'],deep:[$t('lessometa.glubzhe'),'Go deeper'],podcast:[$t('lessometa.podkast'),'Podcast'],check:[$t('i18n.proverka'),'Check'],practice:[$t('i18n.trenazher'),'Practice'],lab:[$t('i18n.laboratornaya'),'Lab'],summary:[$t('i18n.itogi'),'Wrap-up']};
+const phName=(L,k)=>k==='practice'&&lessonType(L)==='practical'?$t('lessometa.try_it_first'):tx(...PH_DEF[k]);

@@ -1,0 +1,60 @@
+== out/crawl_d.txt
+D #/lesson/claude-mastery-1-1?p=intro lesson {"overflow": 1444}
+D ERRORS 0
+exit 0
+== out/crawl_m.txt
+M #/lesson/ai-foundations-3-2?p=lab lesson {"bad": ["null"]}
+M ERRORS 0
+exit 0
+== out/mobile_lesson.txt
+sheet [True, 109, 780, 780]
+ERRORS []
+exit 0
+== out/nav_ux.txt
+sheet closed True focus back #pRight
+ERRORS []
+exit 0
+== out/t20.txt
+m lesson True
+ERRORS []
+exit 0
+== out/t30.txt
+swipe sub 0 -> 1
+ERRORS ['console:Failed to load resource: net::ERR_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_FAILED'
+exit 0
+== out/t33.txt
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.
+exit 1
+== out/t34.txt
+hotkeys True
+[]
+exit 0
+== out/t40.txt
+deleted #/ False reg {} leftover keys 0
+ERRORS []
+exit 0
+== out/t42.txt
+after pw change notes старая заметка
+[]
+exit 0
+== out/t60.txt
+  m_acc done steps 6
+m_ ERRORS []
+exit 0
+== out/t_mode.txt
+m hidden step link ['advanced', 'podcast', 'Продвинутый режим: все этапы и панели\n✕\nПростой режим: только главное\n']
+ERRORS []
+exit 0
+== out/t_onb.txt
+skip ['#/plan?fresh=1', 'Фрилансер', 'Пробовал пару раз', None]
+ERRORS []
+exit 0
+== out/t_store.txt
+after reload [130, 'simple', 'Старый']
+ERRORS []
+exit 0
+== out/t_ux.txt
+explain simpler [True, 'Авторегрессия']
+native dialogs [] ERRORS []
+exit 0

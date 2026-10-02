@@ -17,7 +17,7 @@ async def main():
         await pg.click('[data-act=onbSkipAll]'); await pg.wait_for_timeout(1000)
         await ev("enroll('ai-foundations'); Store.set({lessonMode:'advanced',tourDone:1,tours:{home:1,dashboard:1,course:1,lesson2:1,account:1},lessonMode:'advanced'})")
         # notes encrypted
-        await ev("location.hash='#/lesson/ai-foundations-1-1?p=video'"); await pg.wait_for_timeout(1800); await pg.wait_for_function("!document.querySelector('#main [aria-busy=true]')",timeout=20000)
+        await ev("location.hash='#/lesson/ai-foundations-1-1?p=video'"); await pg.wait_for_timeout(1800); await pg.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
         print('robot', await ev("!!document.querySelector('.deck .robo')"), 'narr say', await ev("Deck.build(LESSONS['ai-foundations-1-1'])[3].say.slice(0,100)"))
         await pg.click('[data-d=play]'); await pg.wait_for_timeout(1500); print('talk', await ev("document.querySelector('.robo').classList.contains('talk')")); await pg.screenshot(path=S+'/v8_deck.png'); await pg.click('[data-d=play]')
         await ev("Keeper.save('ai-foundations-1-1',{notes:'секретная заметка про клиента'}); Keeper.flushAll()"); await pg.wait_for_timeout(1500)

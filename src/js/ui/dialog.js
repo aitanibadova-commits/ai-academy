@@ -13,12 +13,12 @@ const Dialog=(()=>{
   new MutationObserver(()=>{ if(pending&&!$('#modal').classList.contains('open')) finish(pending.cancelValue) }).observe($('#modal'),{attributes:true,attributeFilter:['class']});
   function open(html,label,cancelValue){ if(pending) finish(pending.cancelValue); return new Promise(res=>{ openModal(html,label); pending=v=>res(v); pending.cancelValue=cancelValue }) }
   const btns=(ok,cancel,danger)=>`<div class="row" style="justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap"><button type="button" class="btn ghost" data-dlg="cancel">${esc(cancel)}</button><button type="${'submit'}" class="btn ${danger?'danger':'primary'}" data-dlg="ok">${esc(ok)}</button></div>`;
-  function confirm({title,text='',ok=tx('Подтвердить','Confirm'),cancel=tx('Отмена','Cancel'),danger=false}){
+  function confirm({title,text='',ok=$t('dialo.confirm'),cancel=$t('dialo.cancel'),danger=false}){
     const p=open(`<form class="dlg" novalidate><h2 class="h3" id="dlgT">${esc(title)}</h2>${text?`<p class="t2" style="margin-top:10px">${esc(text)}</p>`:''}${btns(ok,cancel,danger)}</form>`,title,false);
     bind(()=>true); if(!danger) setTimeout(()=>$('#modalBody [data-dlg=ok]')?.focus(),70); return p }
-  function prompt({title,text='',label='',value='',placeholder='',type='text',inputmode='',autocomplete='off',ok=tx('Сохранить','Save'),cancel=tx('Отмена','Cancel')}){
+  function prompt({title,text='',label='',value='',placeholder='',type='text',inputmode='',autocomplete='off',ok=$t('dialo.save'),cancel=$t('dialo.cancel')}){
     const p=open(`<form class="dlg" novalidate><h2 class="h3">${esc(title)}</h2>${text?`<p class="t2" style="margin-top:10px">${esc(text)}</p>`:''}<label class="label" for="dlgIn" style="margin-top:16px">${esc(label||title)}</label><input class="input" id="dlgIn" type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}" autocomplete="${autocomplete}" ${inputmode?`inputmode="${inputmode}"`:''} enterkeyhint="done" autofocus><p class="field-err" id="dlgErr" role="alert"></p>${btns(ok,cancel,false)}</form>`,title,null);
-    bind(()=>{ const v=$('#dlgIn').value; if(!v.trim()){ $('#dlgErr').textContent=tx('Заполните поле','Please fill this in'); $('#dlgIn').setAttribute('aria-invalid','true'); $('#dlgIn').focus(); return undefined } return v }); return p }
+    bind(()=>{ const v=$('#dlgIn').value; if(!v.trim()){ $('#dlgErr').textContent=$t('dialo.please_fill_this'); $('#dlgIn').setAttribute('aria-invalid','true'); $('#dlgIn').focus(); return undefined } return v }); return p }
   function bind(getValue){ const f=$('#modalBody form.dlg'); if(!f) return;
     f.onsubmit=e=>{ e.preventDefault(); const v=getValue(); if(v===undefined) return; const p=pending; pending=null; closeAll(); p&&p(v) };
     $('[data-dlg=cancel]',f).onclick=()=>{ closeAll() } }
