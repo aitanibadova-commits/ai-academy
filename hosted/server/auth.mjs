@@ -3,7 +3,7 @@
 // Пароль на сервере хранится только как хэш scrypt; сеанс — случайный токен в HttpOnly-cookie (сервер хранит его хэш).
 import crypto from 'node:crypto';
 import * as S from './store.mjs';
-import { json, err, sha256, token, now, cookies, sessionCookie, clientIp, normEmail, validEmail, readJson } from './util.mjs';
+import { json, err, sha256, token, now, cookies, sessionCookie, SESSION_COOKIE, clientIp, normEmail, validEmail, readJson } from './util.mjs';
 import { verifyTotp, verifyBackup } from './totp.mjs';
 
 const SESSION_DAYS = 30;
@@ -28,13 +28,24 @@ async function createSession(user, remember, req) {
   const list = ((await S.get('us/' + user.id)) || []).filter(Boolean).slice(-49); list.push(h); await S.set('us/' + user.id, list);
   return sessionCookie(t, remember ? SESSION_DAYS * 86400 : undefined);
 }
+/* Кэш проверенных сеансов в памяти экземпляра функции (10 секунд): частые запросы одного ученика (автосохранение)
+   не ходят каждый раз в хранилище. Выход и «завершить сеансы» убирают запись сразу; на других экземплярах
+   закрытый сеанс перестаёт действовать не позже чем через 10 секунд. */
+const SESS_TTL = 10e3, sessCache = new Map();
+const forget = h => sessCache.delete(h);
 export async function currentUser(req) {
-  const t = cookies(req).aia_s; if (!t) return null;
-  const h = sha256(t); const s = await S.get('s/' + h); if (!s || s.exp < now()) return null;
-  const u = await S.get('u/' + s.uid); return u ? { user: u, sessionHash: h } : null;
+  const t = cookies(req)[SESSION_COOKIE]; if (!t || t.length > 200) return null;
+  const h = sha256(t); const c = sessCache.get(h);
+  if (c && c.until > now() && c.exp > now()) return { user: c.user, sessionHash: h };
+  const s = await S.get('s/' + h); if (!s || s.exp < now()) { forget(h); return null; }
+  const u = await S.get('u/' + s.uid); if (!u) { forget(h); return null; }
+  if (sessCache.size > 5000) sessCache.clear();
+  sessCache.set(h, { user: u, exp: s.exp, until: now() + SESS_TTL });
+  return { user: u, sessionHash: h };
 }
 async function dropSessions(uid, keepHash) {
   const list = (await S.get('us/' + uid)) || [];
+  list.filter(h => h !== keepHash).forEach(forget);
   await Promise.all(list.filter(h => h !== keepHash).map(h => S.del('s/' + h)));
   await S.set('us/' + uid, keepHash ? [keepHash] : []);
 }
@@ -91,7 +102,7 @@ export async function handleAuth(req, sub) {
   }
 
   if (sub === 'logout' && req.method === 'POST') {
-    const t = cookies(req).aia_s; if (t) { const h = sha256(t); const s = await S.get('s/' + h); await S.del('s/' + h); if (s) await S.set('us/' + s.uid, ((await S.get('us/' + s.uid)) || []).filter(x => x !== h)); }
+    const t = cookies(req)[SESSION_COOKIE]; if (t) { const h = sha256(t); forget(h); const s = await S.get('s/' + h); await S.del('s/' + h); if (s) await S.set('us/' + s.uid, ((await S.get('us/' + s.uid)) || []).filter(x => x !== h)); }
     return json({ ok: true }, 200, { 'set-cookie': sessionCookie('', 0) });
   }
 
@@ -113,7 +124,7 @@ export async function handleAuth(req, sub) {
     const b = (await readJson(req, 8192)) || {};
     if (!(await checkPw(b.old || '', c.user))) return err(401, 'bad_credentials');
     if (!strongEnough(b.password)) return err(400, 'weak_password');
-    Object.assign(c.user, await hashPw(b.password)); await S.set('u/' + c.user.id, c.user); await dropSessions(c.user.id, c.sessionHash);
+    Object.assign(c.user, await hashPw(b.password)); await S.set('u/' + c.user.id, c.user); await dropSessions(c.user.id, c.sessionHash); forget(c.sessionHash);
     return json({ ok: true });
   }
   if (sub === 'sessions/end-others' && req.method === 'POST') { await dropSessions(c.user.id, c.sessionHash); return json({ ok: true }); }

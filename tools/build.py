@@ -90,7 +90,9 @@ NETLIFY_TOML = """# Файл создаётся сборкой (tools/build.py) 
 [functions]
   node_bundler = "esbuild"
 
-# страница и код: index.html всегда свежий, скрипты — короткий кэш (имена файлов не меняются между версиями)
+# Кэш: Netlify отдаёт файлы со своего CDN по всему миру и сбрасывает его при каждой публикации; браузер
+# переспрашивает «не изменилось ли?» (ответ 304 — без загрузки), поэтому после обновления все сразу получают новую версию
+# и старые части никогда не смешиваются с новыми.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -103,14 +105,16 @@ NETLIFY_TOML = """# Файл создаётся сборкой (tools/build.py) 
     Cross-Origin-Opener-Policy = "same-origin"
 
 [[headers]]
-  for = "/index.html"
-  [headers.values]
-    Cache-Control = "no-cache"
-
-[[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=300, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ответы сервера: не кэшируются нигде и не встраиваются в чужие страницы
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    Cross-Origin-Resource-Policy = "same-origin"
 """
 
 def report(web, html1):

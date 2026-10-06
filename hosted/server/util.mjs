@@ -13,9 +13,12 @@ export function cookies(req) {
   const out = {}; (req.headers.get('cookie') || '').split(/;\s*/).forEach(p => { const i = p.indexOf('='); if (i > 0) out[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); });
   return out;
 }
+// Имя cookie с приставкой __Host-: браузер примет её только по HTTPS, только от этого же домена и только на весь сайт —
+// поддомен или подменённая страница не сможет её подложить или перезаписать.
+export const SESSION_COOKIE = '__Host-aia_s';
 export function sessionCookie(value, maxAgeSec) {
   // HttpOnly — недоступна скриптам страницы; SameSite=Lax — не уходит с запросами с чужих сайтов
-  const parts = [`aia_s=${value}`, 'Path=/', 'HttpOnly', 'Secure', 'SameSite=Lax'];
+  const parts = [`${SESSION_COOKIE}=${value}`, 'Path=/', 'HttpOnly', 'Secure', 'SameSite=Lax'];
   if (maxAgeSec === 0) parts.push('Max-Age=0'); else if (maxAgeSec) parts.push(`Max-Age=${maxAgeSec}`);
   return parts.join('; ');
 }
