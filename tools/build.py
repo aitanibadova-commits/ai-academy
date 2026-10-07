@@ -27,9 +27,22 @@ def bundle(files):
     return ''.join('/* ==== %s ==== */\n%s\n' % (f, rd('js/' + f).rstrip('\n')) for f in files)
 IS_DATA = lambda f: f.startswith('data/') or f in ('core/palette.js', 'core/i18n-base.js')
 
+def script_index():
+    """Сценарии видеоуроков (data/scripts/<курс>/<модуль>-<номер>.js) → data/script-index.js: id урока → файл.
+    Индекс пересоздаётся при каждой сборке, поэтому новый сценарий достаточно положить в папку."""
+    base = os.path.join(SRC, 'js', 'data', 'scripts'); files = {}
+    if os.path.isdir(base):
+        for course in sorted(os.listdir(base)):
+            for f in sorted(os.listdir(os.path.join(base, course))):
+                if re.fullmatch(r'\d+-\d+\.js', f): files['%s-%s' % (course, f[:-3])] = 'data/scripts/%s/%s' % (course, f)
+    js = ('/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   SCRIPT_FILES — сценарии видеоуроков (и теория) обычных уроков: id урока → файл, грузится лениво (Content.ensure("script:"+id)). */\n'
+          'const SCRIPT_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
+    wr(os.path.join(SRC, 'js', 'data', 'script-index.js'), js)
+    return list(files.values())
+
 def build(quiet=False):
     man = json.load(open(os.path.join(SRC, 'manifest.json')))
-    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', [])
+    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index()
     assets = man.get('inline_assets', [])
     lazy_map = {g: {'deps': v.get('deps', [])} for g, v in groups.items()}
     asset_html = '\n'.join('<script type="text/plain" id="%s">%s</script>' % (a['id'], rd(a['src'])) for a in assets)

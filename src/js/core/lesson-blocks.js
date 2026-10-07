@@ -16,7 +16,10 @@ function lessonBlocks(L){
   };
   const paras=special[L.title]||[`${$t('lessoblock.v_etom_uroke')}${L.title}${$t('lessoblock.na_realnoy_rabochey')} ${c.models[0]}${$t('lessoblock.i_v_konce')}`,
     `${$t('lessoblock.klyuchevaya_ideya_rezu')}`];
-  B.push({type:'text',heading:L.title,paras});
+  /* есть сценарий урока (SCRIPTS) — теория из него: вступление, разделы, пример, ошибки; иначе — короткий шаблон */
+  const SC=SCRIPTS[L.id];
+  if(SC){ B.push({type:'lead',text:SC.lead}); [...SC.s,...(SC.sx||[])].forEach(([h,p])=>B.push({type:'section',h,p})); if(SC.cs) B.push({type:'case',...SC.cs}); if(SC.err&&SC.err.length) B.push({type:'mistakes',items:SC.err}) }
+  else B.push({type:'text',heading:L.title,paras});
   if(L.title==='Tokens') B.push({type:'interactive',widget:'tokens'});
   if(L.title==='Context Window') B.push({type:'interactive',widget:'context'});
   if(L.kind==='interactive'&&!special[L.title]) B.push({type:'interactive',widget:'compare'});

@@ -22,11 +22,15 @@ async def goto(pg, hash_):
     await pg.wait_for_function('!document.querySelector("#main [aria-busy=true]")', timeout=15000)
 
 async def login_form(pg, email, pw, totp=None):
-    await goto(pg, '#/login'); await pg.fill('#fEmail', email); await pg.fill('#fPw', pw); await pg.click('#authBtn')
+    await goto(pg, '#/login'); await pg.wait_for_timeout(700)  # переход страниц анимирован — даём форме отрисоваться окончательно
+    for _ in range(3):
+        await pg.fill('#fEmail', email); await pg.fill('#fPw', pw)
+        if await pg.evaluate("document.querySelector('#fEmail').value.length>0"): break
+    await pg.click('#authBtn')
     if totp is not None:
         try: await pg.wait_for_selector('#fTotp', timeout=10000)
         except Exception:
-            print('login form state:', await pg.evaluate("[location.hash, ...[...document.querySelectorAll('.field-err')].map(e=>e.textContent), JSON.stringify(ErrorLog.list().slice(-3))]")); raise
+            print('login form state:', await pg.evaluate("[location.hash, ...[...document.querySelectorAll('.field-err')].map(e=>e.textContent), JSON.stringify(ErrorLog.list().slice(-3))]")); print('renders:', await pg.evaluate('window.__rr||null')); raise
         await pg.fill('#fTotp', await totp() if callable(totp) else totp); await pg.click('#authBtn')
 
 async def main():
@@ -138,10 +142,11 @@ async def main():
         # ---------- 10. выход и вход заново (новый пароль + 2FA) ----------
         await e.evaluate('Actions.logout()'); await e.wait_for_function('!Auth.user && location.hash==="#/"'); await e.wait_for_timeout(600)
         check('выход закрыл сеанс на сервере', await e.evaluate("fetch('/api/auth/me').then(r=>r.json()).then(j=>j.user)") is None)
+        await e.evaluate("(()=>{ window.__rr=[]; const R=Router.render; Router.render=function(...a){ window.__rr.push((location.hash)+' '+String(new Error().stack).split('\\n').slice(2,5).join(' | ')); return R.apply(this,a) }; Object.assign(Router.render,R) })()")
         await login_form(e, EMAIL, PW3, totp=lambda: e.evaluate(f"TOTP.code('{secret}')"))
         try: await e.wait_for_function('Auth.user', timeout=30000)
         except Exception:
-            print('state:', await e.evaluate("[location.hash, ...[...document.querySelectorAll('.field-err')].map(e=>e.textContent), JSON.stringify(ErrorLog.list().slice(-3))]")); raise
+            print('state:', await e.evaluate("[location.hash, ...[...document.querySelectorAll('.field-err')].map(e=>e.textContent), JSON.stringify(ErrorLog.list().slice(-3))]")); print('renders:', await e.evaluate('window.__rr')); raise
         check('вход с новым паролем и 2FA', await e.evaluate('Store.get().xp') >= 777)
         # ---------- 11. удаление аккаунта ----------
         await e.evaluate('Auth.deleteAccount()')

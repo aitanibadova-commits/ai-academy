@@ -637,7 +637,9 @@ function vizHtml(v){ if(!v) return '';
   if(v.kind==='quote') return `<blockquote class="viz-quote"><p>«${esc(v.text)}»</p><cite>— ${esc(v.by||'')}</cite></blockquote>`;
   if(v.kind==='code') return `<pre class="viz-code">${esc(v.text)}</pre>`; return '' }
 const Deck={ cache:{},
-  build(L){ const key=L.id+':'+lessonLang(L)+':'+CUR_LANG; if(this.cache[key]) return this.cache[key]; const P=isPro(L)?proData(L):null, X=proX(L), lg=lessonLang(L), c=findCourse(L.course); let S=[];
+  build(L){ const key=L.id+':'+lessonLang(L)+':'+CUR_LANG; if(this.cache[key]) return this.cache[key]; /* у обычного урока — сценарий (SCRIPTS), устроенный так же, как pro-контент: тот же сборщик даёт подробный видеоурок */
+    const SC=!isPro(L)&&lessonLang(L)==='ru'?SCRIPTS[L.id]:null;
+    const P=isPro(L)?proData(L):SC?{lead:SC.lead,s:SC.s,cs:SC.cs,err:SC.err||[]}:null, X=isPro(L)?proX(L):SC?{hook:SC.hook,learn:SC.learn||[],sx:SC.sx||[],viz:(SC.viz||[]).slice(),err2:[],why:[SC.why||SC.lead]}:null, lg=lessonLang(L), c=findCourse(L.course); let S=[];
     if(!P){ S=buildSlides(L).map(s=>({kind:s.k==='title'?'title':s.k==='end'?'cta':s.k==='case'?'case':'point',chapter:s.k==='title'?$t('deck.intro'):s.k==='end'?$t('deck.summary'):s.h,title:s.h,body:s.k==='title'?s.sub:'',bullets:s.bul,say:s.say})); return this.cache[key]=S }
     const intro=$t('deck.intro'), sum=$t('deck.summary');
     S.push({kind:'title',chapter:intro,title:lTitle(L),body:cTitle(c),say:P.lead});
@@ -660,6 +662,8 @@ const Deck={ cache:{},
     if(s.kind==='quote') return `<div class="sl-card sl-quote">${num}<h3 class="sl-h">${esc(s.title)}</h3><blockquote class="viz-quote"><p>${esc(s.body)}</p></blockquote></div>`;
     if(s.kind==='case') return `<div class="sl-card sl-case">${num}<h3 class="sl-h">${esc(s.title)}</h3>${bul}</div>`;
     return `<div class="sl-card sl-${s.kind}">${num}<h3 class="sl-h">${esc(s.title)}</h3>${bul}</div>` } };
+/* сценарий урока догрузился — раскадровки пересобираются */
+Content.on(()=>{ Deck.cache={} });
 /* ==== ui/motion-deck.js ==== */
 /* =========================================================
    MotionDeck — видеоурок в стиле «моушн-графика на сетке».

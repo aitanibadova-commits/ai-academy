@@ -37,19 +37,28 @@
 
 Пример запуска с настройками: `node deploy.mjs --limit 50 --site-limit 1000`.
 
-## Нейроголос для видеоуроков (необязательно)
+## Нейроголос для видеоуроков (рекомендуется, бесплатно)
 
-Видеоуроки озвучивает лучший голос браузера ученика (в Edge — нейроголоса Svetlana и Dmitry). Чтобы все слышали один
-профессиональный голос, подключите ElevenLabs: в настройках сайта на Netlify (Site configuration → Environment variables) добавьте
+Без настройки видеоуроки озвучивает голос браузера ученика (у всех разный). Чтобы все слышали один приятный голос —
+подключите **Microsoft Azure Speech** (у него есть бесплатный месячный лимит; каждая фраза озвучивается один раз и
+сохраняется на сервере, поэтому весь курс обычно в него укладывается):
 
-| Переменная | Что это |
+1. portal.azure.com → создать ресурс **Speech** (тариф **Free F0**), регион, например, West Europe.
+2. В ресурсе: Keys and Endpoint → скопировать **KEY 1** и **Location/Region**.
+3. Netlify → ваш сайт → Site configuration → Environment variables → добавить:
+
+| Переменная | Значение |
 |---|---|
-| `ELEVENLABS_API_KEY` | ключ ElevenLabs (elevenlabs.io → Profile → API Keys) |
-| `ELEVENLABS_VOICE_ID` | ID голоса из библиотеки ElevenLabs (Voices → нужный голос → Copy voice ID) |
-| `TTS_DAILY_CHARS` / `TTS_SITE_DAILY_CHARS` | лимиты новых символов в день на ученика / на сайт (по умолчанию 30 000 / 400 000) |
+| `AZURE_SPEECH_KEY` | KEY 1 |
+| `AZURE_SPEECH_REGION` | регион, например `westeurope` |
+| `AZURE_TTS_VOICE` | необязательно; по умолчанию `ru-RU-SvetlanaNeural` (ещё: `ru-RU-DariyaNeural`, `ru-RU-DmitryNeural`) |
 
-Каждая фраза озвучивается один раз и сохраняется на сервере — дальше она бесплатна для всех учеников.
-После изменения переменных нажмите Deploys → Trigger deploy.
+4. Deploys → Trigger deploy. В плеере урока появится «✦ Нейроголос».
+
+**Свой или клонированный голос** — через ElevenLabs (платный тариф): `ELEVENLABS_API_KEY` и `ELEVENLABS_VOICE_ID`
+(ID голоса из их библиотеки или вашего клона). Если заданы и Azure, и ElevenLabs — используется Azure.
+
+Лимиты новых символов в день: `TTS_DAILY_CHARS` (на ученика, по умолчанию 30 000) и `TTS_SITE_DAILY_CHARS` (на сайт, 400 000).
 
 ## Расходы
 

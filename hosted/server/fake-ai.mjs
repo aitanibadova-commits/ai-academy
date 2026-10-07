@@ -9,6 +9,10 @@ function wav(sec) { const sr = 8000, n = Math.round(sr * sec), b = Buffer.alloc(
 export async function startFakeAi(port = 0, key = 'dev-key') {
   const srv = http.createServer((req, res) => {
     let body = ''; req.on('data', c => body += c); req.on('end', () => {
+      if (req.url.startsWith('/azure')) { // заглушка Azure Speech: SSML на входе, звук на выходе
+        if (req.headers['ocp-apim-subscription-key'] !== (process.env.AZURE_SPEECH_KEY || 'dev-az') || !/<voice name="ru-RU-|<voice name="en-US-/.test(body)) { res.writeHead(401); res.end('{}'); return; }
+        const text = body.replace(/<[^>]+>/g, ''); res.writeHead(200, { 'content-type': 'audio/wav' }); res.end(wav(Math.min(4, 0.3 + text.length * 0.012))); return;
+      }
       if (req.url.startsWith('/tts/')) { // заглушка нейроголоса: короткий тон, длительность ~ длине текста
         if (req.headers['xi-api-key'] !== (process.env.ELEVENLABS_API_KEY || 'dev-tts')) { res.writeHead(401); res.end('{}'); return; }
         const text = (JSON.parse(body || '{}').text) || ''; res.writeHead(200, { 'content-type': 'audio/wav' }); res.end(wav(Math.min(4, 0.3 + text.length * 0.012))); return;

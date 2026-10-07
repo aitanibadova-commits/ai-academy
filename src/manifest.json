@@ -14,6 +14,7 @@
   "data/projects.js",
   "data/community.js",
   "data/lesson-index.js",
+  "data/script-index.js",
   "core/lazy.js",
   "core/content.js",
   "core/util.js",

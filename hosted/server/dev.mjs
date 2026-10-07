@@ -22,6 +22,8 @@ if (process.env.DEV_FAKE_AI === '1') {
   process.env.AIA_ANTHROPIC_URL = await startFakeAi(0, process.env.ANTHROPIC_API_KEY);
   process.env.ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY || 'dev-tts';
   process.env.AIA_TTS_URL = process.env.AIA_ANTHROPIC_URL.replace('/v1/messages', '/tts');
+  process.env.AZURE_SPEECH_KEY = process.env.AZURE_SPEECH_KEY || 'dev-az'; process.env.AZURE_SPEECH_REGION = process.env.AZURE_SPEECH_REGION || 'dev';
+  process.env.AIA_AZURE_URL = process.env.AIA_ANTHROPIC_URL.replace('/v1/messages', '/azure');
 }
 
 const { handle } = await import('./app.mjs');
