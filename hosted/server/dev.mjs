@@ -20,6 +20,8 @@ if (process.env.DEV_FAKE_AI === '1') {
   const { startFakeAi } = await import('./fake-ai.mjs');
   process.env.ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || 'dev-key';
   process.env.AIA_ANTHROPIC_URL = await startFakeAi(0, process.env.ANTHROPIC_API_KEY);
+  process.env.ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY || 'dev-tts';
+  process.env.AIA_TTS_URL = process.env.AIA_ANTHROPIC_URL.replace('/v1/messages', '/tts');
 }
 
 const { handle } = await import('./app.mjs');

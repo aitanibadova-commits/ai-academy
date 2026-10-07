@@ -24,7 +24,7 @@ Pages.account=(q)=>{ const u=Auth.user, s=Store.get(), tab=q.get('tab')||'profil
   if(tab==='settings') body=`<div class="stack" style="max-width:520px">
     <label class="check"><input type="checkbox" data-set="theme" ${s.theme==='light'?'checked':''}> ${$t('accouv4.svetlaya_tema')}</label>
     <label class="check"><input type="checkbox" data-set="noPhysics" ${s.noPhysics?'checked':''}> ${$t('accouv4.uproschennaya_animaciy')}</label>
-    <label class="check"><input type="checkbox" data-set="vOn" ${s.vOn===true?'checked':''}> ${$t('accouv4.ozvuchka_slaydov_golos')}</label>
+    <label class="check"><input type="checkbox" data-set="vOn" ${s.vOn!==false?'checked':''}> ${$t('accouv4.ozvuchka_slaydov_golos')}</label>
     <label class="check"><input type="checkbox" data-set="sound" ${s.sound!==false?'checked':''}> ${$t('accouv4.tihie_zvukovye_effekty')}</label>
     <div><label class="label" for="accTs">${$t('accouv4.razmer_teksta_v')}</label><input type="range" id="accTs" min="0.9" max="1.25" step="0.05" value="${s.textSize||1}" style="width:100%"></div></div>`;
   if(tab==='diagnostics') body=diagTab();

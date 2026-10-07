@@ -401,5 +401,13 @@ I18N.add({
  "lesso.explain_the_part":["Объясни совсем просто раздел «{0}» из урока «{1}»: бытовая аналогия и пример из моей работы.","Explain the part “{0}” of “{1}” very simply: an everyday analogy and an example from my work."],
  "lesso.explain_0_very":["Объясни тему «{0}» совсем просто: бытовая аналогия и пример из моей работы.","Explain “{0}” very simply: an everyday analogy and an example from my work."],
  "lesso.switched_to_advanced":["Включили продвинутый режим — в нём есть этап «{0}». Вернуть простой можно вверху урока.","Switched to Advanced mode — it has the “{0}” step. You can switch back at the top of the lesson."],
- "lesso.finish_0_first":["Сначала пройдите этап «{0}»","Finish “{0}” first"]
+ "lesso.finish_0_first":["Сначала пройдите этап «{0}»","Finish “{0}” first"],
+ "motio.form":["ФОРМА", "FORM"],
+ "motio.items":["пункта", "items"],
+ "motio.video_lesson":["видеоурок", "video lesson"],
+ "motio.situation":["ситуация", "situation"],
+ "motio.key_idea":["ключевая мысль", "key idea"],
+ "motio.until_the_end":["до конца урока", "until the end"],
+ "motio.voice_label":["Голос", "Voice"],
+ "motio.neuro_voice":["Нейроголос", "Neural voice"]
 });

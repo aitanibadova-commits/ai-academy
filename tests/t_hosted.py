@@ -80,6 +80,20 @@ async def main():
         await bpg.evaluate('Vault.flushNow()'); await bpg.wait_for_timeout(300)
         srv = await bpg.evaluate(f"fetch('/api/db?doc=data/users/{uid}/state').then(r=>r.json()).then(j=>j.data.xp)")
         check('изменения без связи ушли на сервер, когда связь вернулась', srv >= 778, srv)
+        # ---------- 5в. видеоурок: моушн-сцены и нейроголос сервера (с кэшем фраз) ----------
+        tts_calls = []
+        bpg.on('response', lambda r: tts_calls.append(r.status) if r.url.endswith('/api/tts') else None)
+        await bpg.evaluate("Store.set({tours:{home:1,dashboard:1,course:1,lesson2:1,account:1,lesson:1},lessonMode:'advanced'}); COURSES.forEach(c=>enroll(c.slug)); location.hash='#/lesson/ai-foundations-1-1?p=video'")
+        await bpg.reload(); await bpg.wait_for_selector('.deck.mo', timeout=20000); await bpg.wait_for_timeout(800)
+        check('видеоурок в стиле моушн-графики', await bpg.evaluate("!!document.querySelector('.deck.mo .mo-scene') && !!document.querySelector('.mo-hud [data-d=tc]')"))
+        check('нейроголос выбран по умолчанию', await bpg.evaluate("document.querySelector('[data-d=vsel]').value") == '__neuro')
+        await bpg.click('[data-d=play]'); await bpg.wait_for_timeout(4000)
+        st = await bpg.evaluate("new Promise(res=>{ let hit=false, n=0; const t=setInterval(()=>{ n=Math.max(n,document.querySelectorAll('.sl-cc .cw').length); hit=hit||!!document.querySelector('.sl-cc .cw.past, .sl-cc .cw.on') },50); setTimeout(()=>{ clearInterval(t); res([n,hit]) },1500) })")
+        check('нейроголос: фразы озвучены сервером, слова подсвечиваются', len(tts_calls) >= 2 and all(c == 200 for c in tts_calls) and st[0] > 0 and st[1], [tts_calls, st])
+        await bpg.click('[data-d=play]')
+        n1 = len(tts_calls)
+        again = await bpg.evaluate("fetch('/api/tts',{method:'POST',headers:{'X-AIA':'1','content-type':'application/json'},body:JSON.stringify({text:Deck.build(LESSONS['ai-foundations-1-1'])[0].say.split(/(?<=[.!?])\\s+/)[0],lang:'ru'})}).then(r=>[r.status,r.headers.get('content-type')])")
+        check('готовая фраза отдаётся из хранилища', again[0] == 200, again)
         # ---------- 6. неверный пароль ----------
         cx, x = await page(b, errs, 'X')
         await goto(x, '#/')

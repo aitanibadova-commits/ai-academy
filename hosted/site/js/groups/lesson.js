@@ -402,7 +402,15 @@ I18N.add({
  "lesso.explain_the_part":["Объясни совсем просто раздел «{0}» из урока «{1}»: бытовая аналогия и пример из моей работы.","Explain the part “{0}” of “{1}” very simply: an everyday analogy and an example from my work."],
  "lesso.explain_0_very":["Объясни тему «{0}» совсем просто: бытовая аналогия и пример из моей работы.","Explain “{0}” very simply: an everyday analogy and an example from my work."],
  "lesso.switched_to_advanced":["Включили продвинутый режим — в нём есть этап «{0}». Вернуть простой можно вверху урока.","Switched to Advanced mode — it has the “{0}” step. You can switch back at the top of the lesson."],
- "lesso.finish_0_first":["Сначала пройдите этап «{0}»","Finish “{0}” first"]
+ "lesso.finish_0_first":["Сначала пройдите этап «{0}»","Finish “{0}” first"],
+ "motio.form":["ФОРМА", "FORM"],
+ "motio.items":["пункта", "items"],
+ "motio.video_lesson":["видеоурок", "video lesson"],
+ "motio.situation":["ситуация", "situation"],
+ "motio.key_idea":["ключевая мысль", "key idea"],
+ "motio.until_the_end":["до конца урока", "until the end"],
+ "motio.voice_label":["Голос", "Voice"],
+ "motio.neuro_voice":["Нейроголос", "Neural voice"]
 });
 /* ==== pages/lesson-base.js ==== */
 /* ---------- LESSON PLAYER ---------- */
@@ -460,7 +468,12 @@ function buildSlides(L){ const B=lessonBlocks(L); const c=findCourse(L.course); 
     if(b.type==='mistakes') S.push({k:'list',h:T(lg,'mistakes'),bul:b.items,say:T(lg,'mistakes')+'. '+b.items.map(x=>x.replace(/\.?$/,'.')).join(' ')}) });
   S.push({k:'end',h:T(lg,'endH'),bul:T(lg,'endB'),say:T(lg,'endSay')});
   return S }
-const Voice={ v:null, lg:'ru', ready:false, pick(lg){ lg=lg||this.lg; this.lg=lg; if(!('speechSynthesis' in window)) return null; const vs=speechSynthesis.getVoices(); const re=new RegExp('^'+lg,'i'); const pref=lg==='en'?/google us|samantha|aria|jenny|guy|natural|daniel/i:/google|milena|irina|svetlana|dmitry|pavel|yandex|natural/i; this.v=vs.find(v=>re.test(v.lang)&&pref.test(v.name))||vs.find(v=>re.test(v.lang))||null; this.ready=true; return this.v } };
+/* Голос озвучки: из голосов браузера выбираем самый естественный — нейроголоса (Natural/Online в Edge),
+   затем Google, затем известные хорошие системные. Выбор ученика (Store.vVoice[язык]) важнее авто-выбора. */
+const Voice={ v:null, lg:'ru', ready:false,
+  rank(v){ const n=v.name; return (/natural|neural|online/i.test(n)?40:0)+(/google/i.test(n)?20:0)+(/svetlana|dariya|dmitry|milena|yandex|aria|jenny|guy|andrew|ava|emma|samantha/i.test(n)?10:0)+(v.localService===false?2:0) },
+  list(lg){ if(!('speechSynthesis' in window)) return []; const re=new RegExp('^'+(lg||this.lg),'i'); return speechSynthesis.getVoices().filter(v=>re.test(v.lang)).sort((a,b)=>this.rank(b)-this.rank(a)) },
+  pick(lg){ lg=lg||this.lg; this.lg=lg; if(!('speechSynthesis' in window)) return null; const vs=this.list(lg); const want=((typeof Store!=='undefined'&&Store.get().vVoice)||{})[lg]; this.v=vs.find(v=>v.name===want)||vs[0]||null; this.ready=true; return this.v } };
 if('speechSynthesis' in window){ Voice.pick(); speechSynthesis.onvoiceschanged=()=>Voice.pick() }
 
 /* YouTube: открытие в новой вкладке с запасным вариантом, если браузер блокирует окно */
@@ -647,32 +660,140 @@ const Deck={ cache:{},
     if(s.kind==='quote') return `<div class="sl-card sl-quote">${num}<h3 class="sl-h">${esc(s.title)}</h3><blockquote class="viz-quote"><p>${esc(s.body)}</p></blockquote></div>`;
     if(s.kind==='case') return `<div class="sl-card sl-case">${num}<h3 class="sl-h">${esc(s.title)}</h3>${bul}</div>`;
     return `<div class="sl-card sl-${s.kind}">${num}<h3 class="sl-h">${esc(s.title)}</h3>${bul}</div>` } };
+/* ==== ui/motion-deck.js ==== */
+/* =========================================================
+   MotionDeck — видеоурок в стиле «моушн-графика на сетке».
+   Каждый слайд раскадровки (Deck.build) становится сценой: чёрный фон с белой сеткой, фиолетовое свечение,
+   крупный жирный текст, который появляется по словам, тонкие рамки, «терминал», бумажная карточка «ФОРМА»,
+   дуга с бегущей точкой, контурные графики. Сцены собираются из данных урока автоматически — для всех уроков сразу.
+   • MotionDeck.scene(slide, i, n) — HTML сцены (заменяет Deck.card).
+   • MotionDeck.chrome() — фон и HUD плеера (сетка, свечение, таймкод, звуковая волна, уголки).
+   • MotionDeck.caption(text) — субтитр из слов; MotionDeck.mark(el, charIndex) — подсветка произносимого слова.
+   Анимации — только CSS; при «уменьшить движение» всё показывается сразу, без анимации.
+   ========================================================= */
+const MotionDeck=(()=>{
+  /* служебные слова не выделяем — выделяем самое длинное «смысловое» слово, как ключевое в ролике */
+  const STOP=/^(и|в|во|на|с|со|к|ко|о|об|от|до|по|за|из|у|не|ни|что|как|это|а|но|для|при|или|же|ли|бы|так|все|всё|the|a|an|of|to|in|on|and|or|for|with|is|are|it|this|that)$/i;
+  const clean=w=>w.replace(/[^\p{L}\p{N}-]/gu,'');
+  function words(t,o={}){ const ws=String(t||'').split(/\s+/).filter(Boolean); let ki=-1;
+    if(o.key!==false&&ws.length>2){ let best=0; ws.forEach((w,k)=>{ const c=clean(w); if(c.length>best&&c.length>4&&!STOP.test(c)){ best=c.length; ki=k } }) }
+    const lastV=o.last?Math.max(1,Math.ceil(ws.length/3)):0;
+    return ws.map((w,k)=>`<span class="mw${k===ki?' mk':''}${lastV&&k>=ws.length-lastV&&ws.length>1?' mv':''}" style="--i:${(o.base||0)+k}">${esc(w)}</span>`).join(' ') }
+  const pad=x=>String(x).padStart(2,'0');
+  const kick=(s,i,n)=>`<div class="mo-kick mono"><b>${pad(i+1)}</b><span>/${pad(n)}</span><em>${esc(s.chapter||'')}</em></div>`;
+  /* контурные фигуры, как в ролике: квадрат, круг, треугольник — медленно вращаются */
+  const SHAPES=['<rect x="22" y="22" width="76" height="76"/>','<circle cx="60" cy="60" r="40"/>','<path d="M60 18 L102 96 H18 Z"/>'];
+  const shape=k=>`<svg class="mo-shape" viewBox="0 0 120 120" aria-hidden="true">${SHAPES[k%3]}</svg>`;
+  const lines=b=>(b||[]).map(x=>Array.isArray(x)?x:[null,x]);
+
+  function viz(v,s,i){
+    if(v.kind==='split') return `<div class="mo-split"><div class="mo-box bad"><span class="mo-tag mono">✕ ${$t('deck.weak')}</span><p>${esc(v.bad).replace(/\n/g,'<br>')}</p></div>
+      <div class="mo-link" aria-hidden="true"><i></i><b></b></div>
+      <div class="mo-box good"><span class="mo-tag mono">✓ ${$t('deck.strong')}</span><p>${esc(v.good).replace(/\n/g,'<br>')}</p></div></div>${v.note?`<p class="mo-note mono">› ${esc(v.note)}</p>`:''}`;
+    if(v.kind==='table') return `<div class="mo-paper"><div class="mo-paper-h"><b>${esc(v.title||s.title||'')}</b><span class="mono">${$t('motio.form')} ${i+1}<br>${v.rows.length} × ${v.head.length}</span></div>
+      <table class="mo-table"><thead><tr>${v.head.map(h=>`<th class="mono">${esc(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map((r,k)=>`<tr style="--i:${k}">${r.map((c,j)=>`<td${j===0?' class="b"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if(v.kind==='chart'){ const mx=Math.max(...v.values,1), n=v.values.length;
+      return `<div class="mo-chart">${v.values.map((x,k)=>`<div class="mo-bar" style="--i:${k};--h:${Math.max(4,Math.round(x/mx*100))}%"><b class="mono">${esc(String(x))}${esc(v.unit||'')}</b><i></i><span>${esc(String(v.labels[k]).slice(0,40))}</span></div>`).join('')}</div>${v.note?`<p class="mo-note mono">› ${esc(v.note)}</p>`:''}` }
+    if(v.kind==='flow') return `<div class="mo-flow" style="--n:${v.steps.length}"><div class="mo-rail" aria-hidden="true"><b></b></div>${v.steps.map((st,k)=>`<div class="mo-step" style="--i:${k}"><span class="mono">${pad(k+1)}</span><p>${esc(st)}</p></div>`).join('')}</div>`;
+    if(v.kind==='quote') return `<blockquote class="mo-quote"><p>«${words(v.text,{key:false})}»</p><cite class="mono">— ${esc(v.by||'')}</cite></blockquote>`;
+    if(v.kind==='code') return `<div class="mo-term"><div class="mo-term-bar mono"><i></i><i></i><i></i><span>prompt.txt</span></div><pre class="mo-code">${esc(v.text)}</pre></div>`;
+    return '' }
+
+  function scene(s,i,n){ const k=kick(s,i,n), bul=lines(s.bullets);
+    /* длинное название или длинное слово — кегль меньше, чтобы заголовок не вылезал за кадр */
+    const fit=t=>{ const ws=String(t||'').split(/\s+/); const lw=Math.max(0,...ws.map(w=>w.length)); return lw>16||String(t).length>56?' xl':lw>11||String(t).length>34?' long':'' };
+    if(s.kind==='title') return `<div class="mo-scene mo-title">${k}<p class="mo-eye mono">${esc(s.body||'')}</p><h3 class="mo-mega${fit(s.title)}">${words(s.title,{key:false,last:true})}</h3><div class="mo-rule" aria-hidden="true"><i></i></div><p class="mo-sub mono">${$t('motio.video_lesson')} · AI Academy</p></div>`;
+    if(s.kind==='hook') return `<div class="mo-scene mo-hook">${k}<h3 class="mo-h">${words(s.title)}</h3><div class="mo-term"><div class="mo-term-bar mono"><i></i><i></i><i></i><span>${$t('motio.situation')}.txt</span></div><p class="mo-type">${words(s.body,{key:false})}<span class="mo-caret" aria-hidden="true"></span></p></div></div>`;
+    if(s.kind==='point') return `<div class="mo-scene mo-point">${k}<div class="mo-cols"><div class="mo-main"><h3 class="mo-h">${words(s.title)}</h3>
+      ${s.body?`<div class="mo-frame"><span class="mo-tag mono">// ${$t('motio.key_idea')}</span><p>${words(s.body,{key:false,base:3})}</p></div>`:''}
+      ${bul.length?`<ul class="mo-list mono">${bul.map(([,b],j)=>`<li style="--i:${j}">› ${esc(b)}</li>`).join('')}</ul>`:''}</div><div class="mo-deco" aria-hidden="true">${shape(i)}</div></div></div>`;
+    /* у таблицы заголовок — в шапке карточки «ФОРМА», отдельный не дублируем */
+    if(s.kind==='viz') return `<div class="mo-scene mo-viz mo-v-${s.visual.kind}">${k}${s.visual.kind==='table'?'':`<h3 class="mo-h sm">${words(s.title)}</h3>`}${viz(s.visual,s,i)}</div>`;
+    if(s.kind==='quote') return `<div class="mo-scene mo-quotesc">${k}<p class="mo-eye mono">${esc(s.title)}</p><blockquote class="mo-quote"><p>${words(s.body)}</p></blockquote></div>`;
+    if(s.kind==='case'){ const [a,m,r]=[bul[0]||[],bul[1]||[],bul[2]||[]];
+      return `<div class="mo-scene mo-case">${k}<h3 class="mo-h sm">${words(s.title)}</h3><div class="mo-arcwrap">
+        <svg class="mo-arc" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M150 205 Q500 -70 850 205"/><circle r="9"><animateMotion dur="2.6s" begin="0.4s" fill="freeze" path="M150 205 Q500 -70 850 205"/></circle></svg>
+        <div class="mo-box a"><span class="mo-tag mono">${esc(a[0]||'')}</span><p>${esc(a[1]||'')}</p></div>
+        <div class="mo-box m"><span class="mo-tag mono">${esc(m[0]||'')}</span><p>${esc(m[1]||'')}</p></div>
+        <div class="mo-box b"><span class="mo-tag mono">${esc(r[0]||'')}</span><p>${esc(r[1]||'')}</p></div></div></div>` }
+    if(s.kind==='cta') return `<div class="mo-scene mo-cta">${k}<div class="mo-cols"><div class="mo-main"><h3 class="mo-mega sm${fit(s.title)}">${words(s.title,{key:false,last:true})}</h3>
+      ${bul.length?`<ul class="mo-list mono">${bul.map(([,b],j)=>`<li style="--i:${j+2}">› ${esc(b)}</li>`).join('')}</ul>`:''}</div>
+      <div class="mo-film" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>`;
+    /* list и всё прочее — бумажная карточка «ФОРМА» */
+    return `<div class="mo-scene mo-listsc">${k}<div class="mo-paper"><div class="mo-paper-h"><b>${esc(s.title||'')}</b><span class="mono">${$t('motio.form')} ${i+1}<br>${bul.length} ${$t('motio.items')}</span></div>
+      <ol class="mo-items">${bul.map(([h,b],j)=>`<li style="--i:${j}"><span class="mono">${pad(j+1)}</span><p>${h?`<b>${esc(h)}</b> `:''}${esc(b)}</p></li>`).join('')}</ol></div></div>` }
+
+  const chrome=()=>`<div class="mo-bg" aria-hidden="true"><i class="mo-glow"></i><i class="mo-glow two"></i></div>
+    <div class="mo-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="mo-hud mono" aria-hidden="true"><span class="mo-dot"></span><b data-d="tc">00:00.00</b><small>${$t('motio.until_the_end')}</small></div>
+    <div class="mo-wave" aria-hidden="true">${'<i></i>'.repeat(14)}</div>`;
+
+  /* субтитр: слова с позициями символов — для подсветки по событиям голоса (onboundary) или по расчёту времени */
+  function caption(text){ let pos=0; return String(text||'').split(/(\s+)/).map(w=>{ const at=pos; pos+=w.length; return /^\s+$/.test(w)||!w?w:`<span class="cw" data-c="${at}">${esc(w)}</span>` }).join('') }
+  function mark(el,ci){ if(!el) return; let cur=null; el.querySelectorAll('.cw').forEach(w=>{ const c=+w.dataset.c; if(c<=ci) cur=w; w.classList.toggle('past',c<ci) }); el.querySelectorAll('.cw.on').forEach(w=>w!==cur&&w.classList.remove('on')); if(cur){ cur.classList.add('on'); cur.classList.remove('past') } }
+  /* положение свечения меняется от сцены к сцене — фон «живёт», как в ролике */
+  const glow=i=>{ const r=x=>((Math.sin(i*12.9898+x)*43758.5453)%1+1)%1; return {x:Math.round(15+r(1)*70),y:Math.round(15+r(2)*60)} };
+  return { scene, chrome, caption, mark, glow, words };
+})();
+Deck.card=(s,i,n)=>MotionDeck.scene(s,i,n);
+
+/* NeuroVoice — нейроголос сайта (свой хостинг, /api/tts). Есть, только если владелец сайта подключил его в настройках
+   сервера (ELEVENLABS_API_KEY) и ученик вошёл. Готовые фразы хранятся в памяти страницы (до 120), повтор — без запроса.
+   Ошибка или исчерпанный лимит — честное сообщение и переход на голос браузера. */
+const NeuroVoice={ cache:new Map(), off:false,
+  avail(){ return !this.off&&typeof Hosted!=='undefined'&&!!Hosted&&!!Hosted.ttsOn&&typeof Auth!=='undefined'&&!!Auth.user },
+  chosen(lg){ if(!this.avail()) return false; const want=(Store.get().vVoice||{})[lg]; return want==null||want==='__neuro' },
+  get(text,lg){ const k=lg+'|'+text; if(this.cache.has(k)) return this.cache.get(k);
+    if(this.cache.size>=120){ const [k0,p0]=this.cache.entries().next().value; this.cache.delete(k0); p0.then(u=>setTimeout(()=>URL.revokeObjectURL(u),60000)).catch(()=>{}) }
+    const p=Hosted.tts(text,lg).then(b=>URL.createObjectURL(b)); this.cache.set(k,p); p.catch(()=>this.cache.delete(k)); return p },
+  failed(e){ if(e&&(e.code==='quota'||e.code==='not_configured')){ this.off=true; if(e.msg) toast(e.msg) } else ErrorLog.add('neuro-voice',e,{warn:true}) } };
 /* ==== ui/slides-player.js ==== */
-/* ---------- плеер слайдов: тихий режим по умолчанию, озвучка браузером — только по кнопке ---------- */
-function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Work.get(L.id); let i=Math.min(w.slide||0,S.length-1), si=0, playing=false, tok=0, timer=null, rate=Store.get().vRate||1, voiceOn=Store.get().vOn===true, cc=true; const seen=new Set(w.seen||[]);
+/* ---------- плеер видеоурока: моушн-сцены (ui/motion-deck.js) + озвучка голосом браузера ----------
+   Озвучка включена по умолчанию (её можно выключить кнопкой «Голос» — выбор запоминается).
+   Субтитр показывает фразу целиком и подсвечивает произносимое слово: по событиям голоса (onboundary),
+   а если браузер их не присылает или голос выключен — по расчёту времени. Таймкод вверху — сколько осталось до конца. */
+function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Work.get(L.id); let i=Math.min(w.slide||0,S.length-1), si=0, playing=false, tok=0, timer=null, rate=Store.get().vRate||1, voiceOn=Store.get().vOn!==false, cc=true; const seen=new Set(w.seen||[]);
   const sents=k=>splitSent(S[k].say); const chapters=[]; S.forEach((s,k)=>{ if(!chapters.length||chapters[chapters.length-1].t!==s.chapter) chapters.push({t:s.chapter,k}) });
-  host.innerHTML=`<div class="deck" tabindex="0" aria-label="${$t('slideplaye.slide_video_lesson')}"><div class="sl-bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="dk-stage" data-d="stage"></div><div class="sl-cc" data-d="cc" aria-live="polite"></div>
+  host.innerHTML=`<div class="deck mo" tabindex="0" aria-label="${$t('slideplaye.slide_video_lesson')}">${MotionDeck.chrome()}<div class="dk-stage" data-d="stage"></div><div class="sl-cc" data-d="cc" aria-live="polite"></div>
     <button class="sl-big" data-d="big" aria-label="${$t('slideplaye.play')}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
     <div class="mctrl"><button class="btn sm icon" data-d="prev" aria-label="${$t('slideplaye.previous_slide')}">‹</button><button class="btn sm primary" data-d="play" style="min-width:108px">${T(lg,'watch')}</button><button class="btn sm icon" data-d="next" aria-label="${$t('slideplaye.next_slide')}">›</button>
       <span class="xs muted mono" data-d="count"></span><div class="dk-prog" data-d="prog">${chapters.map((ch,j)=>{ const end=(chapters[j+1]?.k??S.length); return `<div class="dk-seg" style="flex:${end-ch.k}" title="${esc(ch.t)}">${S.slice(ch.k,end).map((_,m)=>`<button data-go-s="${ch.k+m}" aria-label="${$t('slideplaye.slide')} ${ch.k+m+1}"><i></i></button>`).join('')}</div>` }).join('')}</div>
       <select class="select sm" data-d="rate" aria-label="${$t('slideplaye.speed')}">${[.75,1,1.25,1.5,2].map(r=>`<option value="${r}" ${r==rate?'selected':''}>${r}×</option>`).join('')}</select>
       <button class="btn sm ghost" data-d="voice" aria-pressed="${voiceOn}" title="${$t('slideplaye.browser_voice_narratio')}">${voiceOn?'🔊':'🔇'} ${$t('slideplaye.voice')}</button><button class="btn sm ghost" data-d="ccb" aria-pressed="true">CC</button><button class="btn sm ghost icon" data-d="fs" title="${$t('slideplaye.fullscreen_f')}">⤢</button></div>
-    <div class="mtools"><button class="btn sm" data-d="note">✎ ${$t('slideplaye.note_on_this')} <span data-d="nlabel"></span></button><span class="xs muted">${$t('slideplaye.silent_mode_slides')}</span></div>
+    <div class="mtools"><label class="xs muted mo-vlabel">${$t('motio.voice_label')} <select class="select sm" data-d="vsel" aria-label="${$t('motio.voice_label')}"></select></label><button class="btn sm" data-d="note">✎ ${$t('slideplaye.note_on_this')} <span data-d="nlabel"></span></button><span class="xs muted">${$t('slideplaye.silent_mode_slides')}</span></div>
     <div class="media-side"><div class="ms-head"><b class="small">${$t('slideplaye.chapters')}</b></div><div class="chips ms-chaps">${chapters.map(ch=>`<button class="chip" data-ch="${ch.k}">${esc(ch.t)}</button>`).join('')}</div>
       <div class="ms-head" style="margin-top:14px"><b class="small">${$t('slideplaye.transcript')}</b><input class="input sm" data-d="find" placeholder="${$t('slideplaye.search_transcript')}" aria-label="${$t('slideplaye.search_transcript_2')}"></div>
       <div class="tr" data-d="tr">${S.map((s,k)=>`<div class="tr-slide" data-trs="${k}"><span class="tr-n">${String(k+1).padStart(2,'0')} · ${esc(s.title)}</span>${sents(k).map((t,j)=>`<button class="tr-line" data-sl="${k}" data-si="${j}">${esc(t)}</button>`).join('')}</div>`).join('')}</div></div>`;
-  const q=s=>host.querySelector(`[data-d="${s}"]`); const stage=q('stage');
+  const q=s=>host.querySelector(`[data-d="${s}"]`); const stage=q('stage'); const deckEl=$('.deck',host);
+  /* расчёт длительности фраз — для таймкода «до конца» и подсветки слов без событий голоса */
+  const est=t=>voiceOn?Math.max(900,t.length*66)/rate:Math.max(1800,t.length*62)/rate;
+  let t0=0, raf=0, wordTimer=null, gotB=false;
+  const left=()=>{ let ms=0; for(let k=i;k<S.length;k++){ const n=sents(k); for(let j=(k===i?si:0);j<n.length;j++) ms+=est(n[j]); if(k>i) ms+=450 } if(playing) ms-=Math.min(performance.now()-t0,est(sents(i)[si]||'')); return Math.max(0,ms) };
+  const tc=()=>{ const ms=left(), el=q('tc'); if(el) el.textContent=`${String(Math.floor(ms/60000)).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}.${String(Math.floor(ms/10)%100).padStart(2,'0')}`; if(playing) raf=requestAnimationFrame(tc) };
   const markTr=()=>{ $$('.tr-line',host).forEach(b=>b.classList.toggle('cur',+b.dataset.sl===i&&+b.dataset.si===si)); const c=$('.tr-line.cur',host)||$(`[data-trs="${i}"]`,host); const box=q('tr'); if(c&&box) box.scrollTo({top:c.offsetTop-box.offsetTop-60,behavior:REDUCED?'auto':'smooth'}) };
   const draw=(dir=1)=>{ const s=S[i]; seen.add(i); Keeper.save(L.id,{slide:i,seen:[...seen],sent:si}); if(seen.size/S.length>=.8) setPhase(L.id,'video');
-    stage.innerHTML=Deck.card(s,i,S.length); stage.firstElementChild.style.setProperty('--dir',dir); q('count').textContent=`${i+1}/${S.length}`; q('nlabel').textContent=`· ${i+1}`;
+    stage.innerHTML=Deck.card(s,i,S.length); stage.firstElementChild.style.setProperty('--dir',dir); const g=MotionDeck.glow(i); deckEl.style.setProperty('--gx',g.x+'%'); deckEl.style.setProperty('--gy',g.y+'%'); q('count').textContent=`${i+1}/${S.length}`; q('nlabel').textContent=`· ${i+1}`;
     $$('[data-go-s]',host).forEach((b,k)=>{ b.className=k<i?'done':k===i?'cur':''; $('i',b).style.width=k<i?'100%':'0' }); $$('[data-ch]',host).forEach(b=>b.setAttribute('aria-pressed',String(S[+b.dataset.ch].chapter===S[i].chapter))); reveal(); if(typeof ui==='function') ui() };
-  const reveal=()=>{ q('cc').textContent=cc&&playing?(sents(i)[si]||''):''; q('cc').hidden=!cc||!playing; const cur=$('[data-go-s].cur i',host); if(cur) cur.style.width=(playing?Math.round((si+1)/sents(i).length*100):0)+'%'; markTr() };
-  const stop=()=>{ tok++; clearTimeout(timer); try{ speechSynthesis.cancel() }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } };
-  const say=(text,done)=>{ const my=++tok; const fin=()=>{ if(my===tok) done() };
-    if(voiceOn&&Voice.pick(lg)){ try{ const u=new SpeechSynthesisUtterance(text); u.voice=Voice.v; u.lang=Voice.v.lang; u.rate=rate; u.onend=fin; u.onerror=fin; speechSynthesis.speak(u); timer=setTimeout(fin,Math.max(4000,text.length*140/rate)); return }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } }
-    timer=setTimeout(fin,Math.max(1800,text.length*62)/rate) };
+  const reveal=()=>{ q('cc').innerHTML=cc&&playing?MotionDeck.caption(sents(i)[si]||''):''; if(!playing) tc(); q('cc').hidden=!cc||!playing; const cur=$('[data-go-s].cur i',host); if(cur) cur.style.width=(playing?Math.round((si+1)/sents(i).length*100):0)+'%'; markTr() };
+  const stop=()=>{ tok++; clearTimeout(timer); if(au){ au.onended=au.onerror=null; au.pause() } clearInterval(wordTimer); cancelAnimationFrame(raf); try{ speechSynthesis.cancel() }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } };
+  /* нейроголос сервера (если включён на сайте и выбран) — один <audio> на плеер; следующая фраза загружается заранее */
+  let au=null; const neuro=()=>voiceOn&&NeuroVoice.chosen(lg);
+  const nextText=()=>sents(i)[si+1]||(S[i+1]?sents(i+1)[0]:'');
+  const say=(text,done)=>{ const my=++tok; const fin=()=>{ if(my===tok){ clearInterval(wordTimer); MotionDeck.mark(q('cc'),text.length); done() } };
+    /* подсветка слов: по событиям голоса браузера, по времени записи нейроголоса или по расчёту времени */
+    t0=performance.now(); gotB=false; clearInterval(wordTimer); let dur=est(text); wordTimer=setInterval(()=>{ if(my!==tok){ clearInterval(wordTimer); return }
+      if(au&&!au.paused&&au.duration>0) MotionDeck.mark(q('cc'),Math.floor(au.currentTime/au.duration*text.length)); else if(!gotB) MotionDeck.mark(q('cc'),Math.floor((performance.now()-t0)/dur*text.length)) },90);
+    cancelAnimationFrame(raf); raf=requestAnimationFrame(tc);
+    const browser=()=>{ if(my!==tok) return; t0=performance.now();
+      if(voiceOn&&Voice.pick(lg)){ try{ const u=new SpeechSynthesisUtterance(text); u.voice=Voice.v; u.lang=Voice.v.lang; u.rate=rate; u.onend=fin; u.onerror=fin; u.onboundary=e=>{ if(my!==tok||e.charIndex==null) return; gotB=true; MotionDeck.mark(q('cc'),e.charIndex) }; speechSynthesis.speak(u); timer=setTimeout(fin,Math.max(4000,text.length*140/rate)); return }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } }
+      timer=setTimeout(fin,Math.max(1800,text.length*62)/rate) };
+    if(neuro()){ NeuroVoice.get(text,lg).then(url=>{ if(my!==tok) return; au=au||new Audio(); au.src=url; au.playbackRate=rate; au.onended=fin; au.onerror=browser;
+        au.onloadedmetadata=()=>{ if(au.duration>0) dur=au.duration*1000/rate }; t0=performance.now(); au.play().then(()=>{ const nx=nextText(); if(nx) NeuroVoice.get(nx,lg).catch(()=>{}) }).catch(browser);
+        timer=setTimeout(fin,Math.max(8000,text.length*200/rate)) })
+      .catch(e=>{ NeuroVoice.failed(e); browser() }); return }
+    browser() };
   const step=()=>{ if(!playing) return; const n=sents(i); if(si>=n.length){ if(i<S.length-1){ i++; si=0; draw(1); timer=setTimeout(step,REDUCED?0:450) } else { playing=false; ui(); setPhase(L.id,'video') } return } reveal(); Keeper.save(L.id,{sent:si}); say(n[si],()=>{ si++; step() }) };
-  function ui(){ q('play').textContent=playing?T(lg,'pause'):T(lg,'watch'); q('big').hidden=playing||seen.size>1||i>0 }
+  function ui(){ deckEl.classList.toggle('playing',playing); q('play').textContent=playing?T(lg,'pause'):T(lg,'watch'); q('big').hidden=playing||seen.size>1||i>0 }
   const play=()=>{ if(playing){ playing=false; stop(); ui(); reveal(); return } if(i===S.length-1&&si>=sents(i).length){ i=0; si=0; draw() } playing=true; ui(); step(); MediaHint.show('tr',$t('slideplaye.click_any_transcript'),q('tr')) };
   const goto=(k,sj=0)=>{ stop(); const dir=k>=i?1:-1; i=Math.max(0,Math.min(S.length-1,k)); si=sj; draw(dir); if(playing) step() };
   q('play').onclick=play; q('big').onclick=play; q('prev').onclick=()=>goto(i-1); q('next').onclick=()=>goto(i+1);
@@ -680,6 +801,11 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
   $$('.tr-line',host).forEach(b=>b.onclick=()=>{ if(String(getSelection()).length>2) return; goto(+b.dataset.sl,+b.dataset.si) });
   q('rate').onchange=e=>{ rate=+e.target.value; Store.set({vRate:rate}); if(playing){ stop(); step() } };
   q('voice').onclick=()=>{ voiceOn=!voiceOn; Store.set({vOn:voiceOn}); q('voice').innerHTML=`${voiceOn?'🔊':'🔇'} ${$t('slideplaye.voice')}`; q('voice').setAttribute('aria-pressed',voiceOn); if(voiceOn&&!Voice.pick(lg)) toast(T(lg,'noVoice')); if(playing){ stop(); step() } };
+  /* выбор голоса: список голосов браузера для языка урока, лучшие — сверху */
+  const fillVoices=()=>{ const sel=q('vsel'); if(!sel) return; const vs=Voice.list(lg), nv=NeuroVoice.avail(); sel.closest('label').hidden=!vs.length&&!nv; Voice.pick(lg); const nc=NeuroVoice.chosen(lg);
+    sel.innerHTML=(nv?`<option value="__neuro" ${nc?'selected':''}>✦ ${$t('motio.neuro_voice')}</option>`:'')+vs.map(v=>`<option value="${esc(v.name)}" ${!nc&&Voice.v&&v.name===Voice.v.name?'selected':''}>${esc(v.name.replace(/^Microsoft\s+|\s+-\s+.*$/g,''))}</option>`).join('') };
+  fillVoices(); try{ speechSynthesis.addEventListener('voiceschanged',fillVoices); Router.onLeave(()=>speechSynthesis.removeEventListener('voiceschanged',fillVoices)) }catch(e){ /* в браузере нет синтеза речи — список голосов скрыт */ }
+  q('vsel').onchange=e=>{ Store.set(st=>({vVoice:{...(st.vVoice||{}),[lg]:e.target.value}})); Voice.pick(lg); if(!voiceOn){ voiceOn=true; Store.set({vOn:true}); q('voice').innerHTML=`🔊 ${$t('slideplaye.voice')}`; q('voice').setAttribute('aria-pressed',true) } if(playing){ stop(); step() } };
   q('ccb').onclick=()=>{ cc=!cc; q('ccb').setAttribute('aria-pressed',cc); reveal() };
   const fs=()=>{ const el=$('.deck',host); try{ document.fullscreenElement?document.exitFullscreen():el.requestFullscreen() }catch(e){ toast($t('slideplaye.fullscreen_is_unavaila')) } }; q('fs').onclick=fs;
   q('note').onclick=()=>noteDialog(L,'slides',i,`${$t('slideplaye.slide_2')} ${i+1}`,S[i].title);

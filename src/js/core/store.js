@@ -15,7 +15,7 @@ const Store=(()=>{
 const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedPrompts:[],portfolio:[],practice:{},activity:{},projectsProgress:{},
     customCourses:[],customLessons:{},posts:[],lastLesson:null,theme:'dark',notifsRead:false,achievements:[],plan:null,tasks:{},textSize:1,labs:{},exams:{},review:{},enrolled:{},phases:{},qAns:{},setup:0,lastPhase:{}});
   const SLICES={
-    user:['name','avatar','theme','textSize','lang','noPhysics','sound','vOn','registered','createdAt'],
+    user:['name','avatar','theme','textSize','lang','noPhysics','sound','vOn','vVoice','registered','createdAt'],
     progress:['xp','done','quiz','qAns','activity','achievements','practice','labs','exams','review','projectsProgress','portfolio','phases','lastPhase','lastLesson','bestPrompt','tasks'],
     plan:['plan','program','memory','setup','enrolled','courseLang','adapt','sig','moods'],
     content:['notes','bookmarks','savedPrompts','customCourses','customLessons','posts','library','trash','liked'],

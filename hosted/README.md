@@ -37,6 +37,20 @@
 
 Пример запуска с настройками: `node deploy.mjs --limit 50 --site-limit 1000`.
 
+## Нейроголос для видеоуроков (необязательно)
+
+Видеоуроки озвучивает лучший голос браузера ученика (в Edge — нейроголоса Svetlana и Dmitry). Чтобы все слышали один
+профессиональный голос, подключите ElevenLabs: в настройках сайта на Netlify (Site configuration → Environment variables) добавьте
+
+| Переменная | Что это |
+|---|---|
+| `ELEVENLABS_API_KEY` | ключ ElevenLabs (elevenlabs.io → Profile → API Keys) |
+| `ELEVENLABS_VOICE_ID` | ID голоса из библиотеки ElevenLabs (Voices → нужный голос → Copy voice ID) |
+| `TTS_DAILY_CHARS` / `TTS_SITE_DAILY_CHARS` | лимиты новых символов в день на ученика / на сайт (по умолчанию 30 000 / 400 000) |
+
+Каждая фраза озвучивается один раз и сохраняется на сервере — дальше она бесплатна для всех учеников.
+После изменения переменных нажмите Deploys → Trigger deploy.
+
 ## Расходы
 
 * **Netlify.** Бесплатного тарифа хватает небольшой школе. Точные лимиты — на https://www.netlify.com/pricing.

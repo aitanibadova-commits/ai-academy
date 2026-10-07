@@ -121,6 +121,7 @@
     "core/lesson-rhythm.js",
     "core/lesson-phases.js",
     "core/deck.js",
+    "ui/motion-deck.js",
     "ui/slides-player.js",
     "ui/video-player.js",
     "ui/ts-note.js",

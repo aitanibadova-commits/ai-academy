@@ -11,7 +11,12 @@ function buildSlides(L){ const B=lessonBlocks(L); const c=findCourse(L.course); 
     if(b.type==='mistakes') S.push({k:'list',h:T(lg,'mistakes'),bul:b.items,say:T(lg,'mistakes')+'. '+b.items.map(x=>x.replace(/\.?$/,'.')).join(' ')}) });
   S.push({k:'end',h:T(lg,'endH'),bul:T(lg,'endB'),say:T(lg,'endSay')});
   return S }
-const Voice={ v:null, lg:'ru', ready:false, pick(lg){ lg=lg||this.lg; this.lg=lg; if(!('speechSynthesis' in window)) return null; const vs=speechSynthesis.getVoices(); const re=new RegExp('^'+lg,'i'); const pref=lg==='en'?/google us|samantha|aria|jenny|guy|natural|daniel/i:/google|milena|irina|svetlana|dmitry|pavel|yandex|natural/i; this.v=vs.find(v=>re.test(v.lang)&&pref.test(v.name))||vs.find(v=>re.test(v.lang))||null; this.ready=true; return this.v } };
+/* Голос озвучки: из голосов браузера выбираем самый естественный — нейроголоса (Natural/Online в Edge),
+   затем Google, затем известные хорошие системные. Выбор ученика (Store.vVoice[язык]) важнее авто-выбора. */
+const Voice={ v:null, lg:'ru', ready:false,
+  rank(v){ const n=v.name; return (/natural|neural|online/i.test(n)?40:0)+(/google/i.test(n)?20:0)+(/svetlana|dariya|dmitry|milena|yandex|aria|jenny|guy|andrew|ava|emma|samantha/i.test(n)?10:0)+(v.localService===false?2:0) },
+  list(lg){ if(!('speechSynthesis' in window)) return []; const re=new RegExp('^'+(lg||this.lg),'i'); return speechSynthesis.getVoices().filter(v=>re.test(v.lang)).sort((a,b)=>this.rank(b)-this.rank(a)) },
+  pick(lg){ lg=lg||this.lg; this.lg=lg; if(!('speechSynthesis' in window)) return null; const vs=this.list(lg); const want=((typeof Store!=='undefined'&&Store.get().vVoice)||{})[lg]; this.v=vs.find(v=>v.name===want)||vs[0]||null; this.ready=true; return this.v } };
 if('speechSynthesis' in window){ Voice.pick(); speechSynthesis.onvoiceschanged=()=>Voice.pick() }
 
 /* YouTube: открытие в новой вкладке с запасным вариантом, если браузер блокирует окно */

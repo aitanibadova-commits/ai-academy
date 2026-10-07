@@ -14,3 +14,6 @@ export async function list(prefix) {
   for await (const page of st().list({ prefix, paginate: true })) page.blobs.forEach(b => keys.push(b.key));
   return keys;
 }
+// двоичные данные (озвучка): хранятся как есть, без JSON
+export const getBuf = key => st().get(key, { type: 'arrayBuffer' });
+export const setBuf = (key, buf) => st().set(key, buf);

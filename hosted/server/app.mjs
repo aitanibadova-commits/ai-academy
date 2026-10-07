@@ -7,6 +7,7 @@ import * as S from './store.mjs';
 import { handleAuth, currentUser } from './auth.mjs';
 import { handleDb } from './db.mjs';
 import { handleAi } from './ai.mjs';
+import { handleTts, ttsEnabled } from './tts.mjs';
 
 export async function handle(req) {
   try {
@@ -14,10 +15,11 @@ export async function handle(req) {
     if (req.method !== 'GET' && req.headers.get('x-aia') !== '1') return err(400, 'csrf');
     if (path.startsWith('auth/')) return await handleAuth(req, path.slice(5));
     // проверка после публикации: хранилище отвечает, ключ модели задан (сам ключ не раскрывается)
-    if (path === 'status' && req.method === 'GET') { await S.get('status/ping'); return json({ ok: true, ai: !!process.env.ANTHROPIC_API_KEY }); }
+    if (path === 'status' && req.method === 'GET') { await S.get('status/ping'); return json({ ok: true, ai: !!process.env.ANTHROPIC_API_KEY, tts: ttsEnabled() }); }
     const c = await currentUser(req); if (!c) return err(401, 'no_session');
     if (path === 'db') return await handleDb(req, c.user);
     if (path === 'ai') return await handleAi(req, c.user);
+    if (path === 'tts') return await handleTts(req, c.user);
     if (path === 'health') return new Response('ok');
     return err(400, 'not_found');
   } catch (e) {

@@ -2,9 +2,17 @@
 // Используется только локально (npm run dev с DEV_FAKE_AI=1); на Netlify не публикуется — функция её не импортирует.
 import http from 'node:http';
 
+function wav(sec) { const sr = 8000, n = Math.round(sr * sec), b = Buffer.alloc(44 + n * 2);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin(i / sr * 2 * Math.PI * 440) * 3000), 44 + i * 2); return b; }
 export async function startFakeAi(port = 0, key = 'dev-key') {
   const srv = http.createServer((req, res) => {
     let body = ''; req.on('data', c => body += c); req.on('end', () => {
+      if (req.url.startsWith('/tts/')) { // заглушка нейроголоса: короткий тон, длительность ~ длине текста
+        if (req.headers['xi-api-key'] !== (process.env.ELEVENLABS_API_KEY || 'dev-tts')) { res.writeHead(401); res.end('{}'); return; }
+        const text = (JSON.parse(body || '{}').text) || ''; res.writeHead(200, { 'content-type': 'audio/wav' }); res.end(wav(Math.min(4, 0.3 + text.length * 0.012))); return;
+      }
       if (req.headers['x-api-key'] !== key) { res.writeHead(401); res.end('{"error":"bad key"}'); return; }
       const msgs = (JSON.parse(body || '{}').messages) || []; const last = msgs.length ? msgs[msgs.length - 1].content : '';
       res.writeHead(200, { 'content-type': 'text/event-stream' });

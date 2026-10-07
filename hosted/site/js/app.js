@@ -104,6 +104,14 @@ const Hosted=(()=>{
     try{ for(;;){ const {done,value}=await reader.read(); if(done) break; text+=dec.decode(value,{stream:true}); o.onText&&o.onText({text}) } }
     catch(e){ if(o.signal&&o.signal.aborted) throw fail(0,'cancelled'); throw fail(0,'upstream',{msg:$t('host.ai_upstream')}) }
     text+=dec.decode(); if(!text) throw fail(502,'upstream',{msg:$t('host.ai_upstream')}); return {text} }
+  /* нейроголос: фраза → звук (Blob); сервер отдаёт готовое из хранилища или озвучивает и сохраняет */
+  async function tts(text,lang,signal){
+    let r; try{ r=await call('POST','/tts',{text,lang},{raw:true,signal}) }
+    catch(e){ throw e.code==='user_limit'||e.code==='site_limit'?fail(e.status,'quota',{msg:$t('host.tts_limit')}):e.code==='not_configured'?fail(e.status,'not_configured'):e }
+    return r.blob() }
+  /* что включено на сервере (нейроголос и т. п.); без связи — повторяем каждые 20 секунд, пока не ответит */
+  let ttsOn=false; const loadStatus=()=>fetch(API+'/status',{cache:'no-store',credentials:'same-origin'}).then(r=>{ if(!r.ok) throw new Error('status '+r.status); return r.json() }).then(j=>{ ttsOn=!!j.tts; return j }).catch(()=>{ setTimeout(loadStatus,20000); return {} });
+  const status=loadStatus();
   const caps={db,user,sample};
   /* тот же вход, что у рантайма Claude; недоступные здесь возможности (assets, downloads) → null, и приложение берёт запасной путь */
   window.claude={__hosted:true,use:async name=>caps[name]||null};
@@ -114,7 +122,7 @@ const Hosted=(()=>{
       try{ renderNavAuth(); toast($t('host.session_ended')); Router.go('#/login?next='+encodeURIComponent(location.hash||'#/')) }catch(e){ ErrorLog.add('hosted',e,{warn:true}) } }) }
 
   return {
-    api:API, get ending(){ return ending },
+    api:API, get ending(){ return ending }, status, tts, get ttsOn(){ return ttsOn },
     signup:b=>call('POST','/auth/signup',b),
     login:b=>call('POST','/auth/login',b),
     logout:()=>call('POST','/auth/logout',{}),
@@ -266,7 +274,7 @@ const Store=(()=>{
 const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedPrompts:[],portfolio:[],practice:{},activity:{},projectsProgress:{},
     customCourses:[],customLessons:{},posts:[],lastLesson:null,theme:'dark',notifsRead:false,achievements:[],plan:null,tasks:{},textSize:1,labs:{},exams:{},review:{},enrolled:{},phases:{},qAns:{},setup:0,lastPhase:{}});
   const SLICES={
-    user:['name','avatar','theme','textSize','lang','noPhysics','sound','vOn','registered','createdAt'],
+    user:['name','avatar','theme','textSize','lang','noPhysics','sound','vOn','vVoice','registered','createdAt'],
     progress:['xp','done','quiz','qAns','activity','achievements','practice','labs','exams','review','projectsProgress','portfolio','phases','lastPhase','lastLesson','bestPrompt','tasks'],
     plan:['plan','program','memory','setup','enrolled','courseLang','adapt','sig','moods'],
     content:['notes','bookmarks','savedPrompts','customCourses','customLessons','posts','library','trash','liked'],
