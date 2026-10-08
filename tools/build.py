@@ -40,9 +40,20 @@ def script_index():
     wr(os.path.join(SRC, 'js', 'data', 'script-index.js'), js)
     return list(files.values())
 
+def voice_index():
+    """Озвучка уроков голосом курса (tools/voice/build_voice.py): data/voice/<id>.js — таблицы фраз (грузятся лениво),
+    media/voice/<id>.mp3 — звук (только в версии для сайта). Индекс id → файл таблицы пересоздаётся при сборке."""
+    base = os.path.join(SRC, 'js', 'data', 'voice'); files = {}
+    if os.path.isdir(base):
+        for f in sorted(os.listdir(base)):
+            if f.endswith('.js') and os.path.exists(os.path.join(SRC, 'media', 'voice', f[:-3] + '.mp3')): files[f[:-3]] = 'data/voice/' + f
+    wr(os.path.join(SRC, 'js', 'data', 'voice-index.js'), '/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   VOICE_FILES — уроки, озвученные голосом курса: id урока → таблица фраз (звук — media/voice/<id>.mp3, только в версии для сайта). */\n'
+       'const VOICE_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
+    return list(files.values())
+
 def build(quiet=False):
     man = json.load(open(os.path.join(SRC, 'manifest.json')))
-    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index()
+    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + voice_index()
     assets = man.get('inline_assets', [])
     lazy_map = {g: {'deps': v.get('deps', [])} for g, v in groups.items()}
     asset_html = '\n'.join('<script type="text/plain" id="%s">%s</script>' % (a['id'], rd(a['src'])) for a in assets)
@@ -59,7 +70,10 @@ def build(quiet=False):
         wr(os.path.join(web, 'js', 'groups', g + '.js'), bundle(v['files']) + extra + 'Lazy.mark(%s);\n' % json.dumps(g))
     for f in content:
         d = os.path.join(web, 'js', f); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy(os.path.join(SRC, 'js', f), d)
-    lazy_tag = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps(lazy_map)
+    # __MEDIA: звуковые файлы озвучки лежат рядом (media/) — только в многофайловой версии и на хостинге
+    lazy_tag = '<script>window.__LAZY=%s;window.__INLINE=false;window.__MEDIA=true</script>' % json.dumps(lazy_map)
+    media = os.path.join(SRC, 'media')
+    if os.path.isdir(media): shutil.copytree(media, os.path.join(web, 'media'))
     # стили встраиваются в index.html (минус один запрос до первой отрисовки), скрипты подсказываются заранее через preload
     html = (shell.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js">\n<link rel="preload" as="script" href="js/app.js">\n<style>\n%s</style>' % rd('styles.css'))
                  .replace('<!--SCRIPTS-->', lazy_tag + '\n<script src="js/data.js"></script>\n<script src="js/app.js"></script>')
@@ -75,7 +89,7 @@ def build(quiet=False):
         if g == 'studio' and assets:
             extra = 'document.body.insertAdjacentHTML("beforeend",%s);\n' % json.dumps(asset_html, ensure_ascii=False).replace('</', '<\\/')
         parts.append(sleep('groups/%s.js' % g, bundle(v['files']) + extra + 'Lazy.mark(%s);\n' % json.dumps(g)))
-    parts += [sleep(f, rd('js/' + f)) for f in content]
+    parts += [sleep(f, rd('js/' + f)) for f in content if not f.startswith('data/voice/')]  # озвучки в одном файле нет — таблицы фраз не нужны
     lazy1 = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps(lazy_map)
     html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % rd('styles.css'))
                   .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', ''))
@@ -89,7 +103,7 @@ def build_hosted(web, html):
     if not os.path.isdir(hosted): return
     site = os.path.join(hosted, 'site'); shutil.rmtree(site, ignore_errors=True); shutil.copytree(web, site)
     flag = '<script>window.AIA_HOSTED={api:"/api"}</script>\n'
-    assert '<script>window.__LAZY=' in html
+    assert '<script>window.__LAZY=' in html  # (вместе с сайтом копируются и media/ — звук озвучки)
     wr(os.path.join(site, 'index.html'), html.replace('<script>window.__LAZY=', flag + '<script>window.__LAZY=', 1))
     csp = re.search(r'const CSP_POLICY="([^"]+)"', rd('js/core/crypto.js')).group(1)
     csp = csp.replace("object-src 'none'", "object-src 'none'; frame-ancestors 'none'")

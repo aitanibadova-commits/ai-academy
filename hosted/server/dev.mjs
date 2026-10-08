@@ -27,7 +27,7 @@ if (process.env.DEV_FAKE_AI === '1') {
 }
 
 const { handle } = await import('./app.mjs');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const TYPES = { '.mp3': 'audio/mpeg', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -42,5 +42,10 @@ http.createServer(async (req, res) => {
   }
   let p = path.normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, ''); if (!p || p.endsWith('/')) p += 'index.html';
   const file = path.join(SITE, p); if (!file.startsWith(SITE)) { res.writeHead(403); res.end(); return; }
-  fs.readFile(file, (e, data) => { if (e) { res.writeHead(404); res.end('not found'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' }); res.end(data); });
+  fs.readFile(file, (e, data) => { if (e) { res.writeHead(404); res.end('not found'); return; }
+    const type = TYPES[path.extname(file)] || 'application/octet-stream', m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+    if (m) { // перемотка звука озвучки: отдаём кусок файла, как Netlify
+      const a = m[1] ? +m[1] : data.length - +m[2], b = m[1] && m[2] ? Math.min(+m[2], data.length - 1) : data.length - 1;
+      res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${b}/${data.length}`, 'content-length': b - a + 1 }); res.end(data.subarray(a, b + 1)); return; }
+    res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'cache-control': 'no-cache' }); res.end(data); });
 }).listen(PORT, () => console.log(`AI Academy: http://localhost:${PORT}`));
