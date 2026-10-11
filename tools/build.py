@@ -40,6 +40,17 @@ def script_index():
     wr(os.path.join(SRC, 'js', 'data', 'script-index.js'), js)
     return list(files.values())
 
+def ext_index():
+    """Продолжения видеоуроков (+5 минут): data/ext/<курс>/<модуль>-<номер>.js → data/ext-index.js (EXT_FILES: id → файл)."""
+    base = os.path.join(SRC, 'js', 'data', 'ext'); files = {}
+    if os.path.isdir(base):
+        for course in sorted(os.listdir(base)):
+            for f in sorted(os.listdir(os.path.join(base, course))):
+                if re.fullmatch(r'\d+-\d+\.js', f): files['%s-%s' % (course, f[:-3])] = 'data/ext/%s/%s' % (course, f)
+    wr(os.path.join(SRC, 'js', 'data', 'ext-index.js'), '/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   EXT_FILES — продолжения видеоуроков: id урока → файл, грузится лениво (Content.ensure("ext:"+id)). */\n'
+       'const EXT_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
+    return list(files.values())
+
 def voice_index():
     """Озвучка уроков голосом курса (tools/voice/build_voice.py): data/voice/<id>.js — таблицы фраз (грузятся лениво),
     media/voice/<id>.mp3 — звук (только в версии для сайта). Индекс id → файл таблицы пересоздаётся при сборке."""
@@ -53,7 +64,7 @@ def voice_index():
 
 def build(quiet=False):
     man = json.load(open(os.path.join(SRC, 'manifest.json')))
-    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + voice_index()
+    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + ext_index() + voice_index()
     assets = man.get('inline_assets', [])
     lazy_map = {g: {'deps': v.get('deps', [])} for g, v in groups.items()}
     asset_html = '\n'.join('<script type="text/plain" id="%s">%s</script>' % (a['id'], rd(a['src'])) for a in assets)

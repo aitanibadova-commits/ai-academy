@@ -2,8 +2,9 @@
 """Выгрузка текста озвучки всех уроков: {id урока: [[фразы слайда 1], [фразы слайда 2], ...]}.
 Текст берётся тем же кодом приложения, что и в плеере (Deck.build + splitSent), — поэтому фразы совпадают один в один.
 Запуск (после python3 tools/build.py):  python3 tools/voice/export_narration.py narration.json
-Дальше:  python3 tools/voice/build_voice.py <папка модели> narration.json
-Модель голоса (один раз): https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-dmitri-medium.tar.bz2
+Дальше:  python3 tools/voice/build_voice.py <папка модели> narration.json --asr <папка модели распознавания>
+Модель голоса (один раз): https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-denis-medium.tar.bz2
+Модель распознавания: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-small-zipformer-ru-2024-09-18.tar.bz2
 (распаковать; нужны pip-пакеты sherpa-onnx и numpy, а также ffmpeg)."""
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
@@ -14,7 +15,7 @@ async def main(out):
         b = await p.chromium.launch(); pg = await b.new_page()
         await pg.route('**/*', lambda r: r.abort() if r.request.url.startswith('http') else r.continue_())
         await pg.goto('file://' + os.path.join(ROOT, 'dist', 'web', 'index.html')); await pg.wait_for_timeout(1500)
-        data = await pg.evaluate("""(async()=>{ await Lazy.need('lesson'); await Content.ensureAll(); await Content.ensure(Object.keys(SCRIPT_FILES).map(id=>'script:'+id));
+        data = await pg.evaluate("""(async()=>{ await Lazy.need('lesson'); await Content.ensureAll(); await Content.ensure([...Object.keys(SCRIPT_FILES).map(id=>"script:"+id),...Object.keys(EXT_FILES).map(id=>"ext:"+id)]);
           const out={}; for(const id of Object.keys(LESSONS)){ const L=LESSONS[id]; if(lessonLang(L)!=='ru') continue; out[id]=Deck.build(L).map(s=>splitSent(s.say)) } return out })()""")
         await b.close()
     json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False)

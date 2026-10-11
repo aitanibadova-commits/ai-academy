@@ -411,7 +411,8 @@ I18N.add({
  "motio.until_the_end":["до конца урока", "until the end"],
  "motio.voice_label":["Голос", "Voice"],
  "motio.neuro_voice":["Нейроголос", "Neural voice"],
- "motio.course_voice":["Голос курса · Дмитрий","Course voice · Dmitry"]
+ "motio.course_voice":["Голос курса · Денис","Course voice · Denis"],
+ "motio.faq":["Вопросы и ответы","Q&A"]
 });
 /* ==== pages/lesson-base.js ==== */
 /* ---------- LESSON PLAYER ---------- */
@@ -754,7 +755,7 @@ const NeuroVoice={ cache:new Map(), off:false,
   failed(e){ if(e&&(e.code==='quota'||e.code==='not_configured')){ this.off=true; if(e.msg) toast(e.msg) } else ErrorLog.add('neuro-voice',e,{warn:true}) } };
 /* ==== core/voice-track.js ==== */
 /* =========================================================
-   VoiceTrack — озвучка урока голосом курса («Дмитрий»), записанная заранее (tools/voice/build_voice.py).
+   VoiceTrack — озвучка урока голосом курса («Денис»), записанная заранее (tools/voice/build_voice.py).
    На урок — один звуковой файл (media/voice/<id>.mp3) и таблица фраз: [слайд, фраза, начало, конец, хэш текста].
    Таблица лежит в data/voice/<id>.js и подгружается лениво; список озвученных уроков — VOICE_FILES (data/voice-index.js).
    Звуковые файлы есть только в версии для сайта (window.__MEDIA): в одном файле и в Claude озвучка — голосом браузера.
@@ -781,7 +782,7 @@ const VoiceTrack=(()=>{
 /* ==== ui/slides-player.js ==== */
 /* ---------- плеер видеоурока: моушн-сцены (ui/motion-deck.js) + озвучка ----------
    Озвучка включена по умолчанию (её можно выключить кнопкой «Голос» — выбор запоминается). Голоса по порядку:
-   голос курса «Дмитрий», записанный заранее (core/voice-track.js) → нейроголос сервера (если подключён) → голос браузера.
+   голос курса «Денис», записанный заранее (core/voice-track.js) → нейроголос сервера (если подключён) → голос браузера.
    Субтитр показывает фразу целиком и подсвечивает произносимое слово: по событиям голоса (onboundary),
    а если браузер их не присылает или голос выключен — по расчёту времени. Таймкод вверху — сколько осталось до конца. */
 function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Work.get(L.id); let i=Math.min(w.slide||0,S.length-1), si=0, playing=false, tok=0, timer=null, rate=Store.get().vRate||1, voiceOn=Store.get().vOn!==false, cc=true; const seen=new Set(w.seen||[]);
@@ -1320,4 +1321,22 @@ const MediaPipeline={
     const poster=by(/poster.*\.(jpe?g|png|webp)$/i); if(poster){ await MediaStore.putLocal(L.id,'poster',{blob:poster,name:poster.name,type:poster.type,size:poster.size}); rep.push($t('mediapipel.poster')) }
     if(!vid&&(chapters||transcript.length)){ await MediaStore.putLocal(L.id,'chapters',{blob:new Blob([JSON.stringify({chapters,transcript})],{type:'application/json'}),name:'chapters.json'}); rep.push($t('mediapipel.glavy_i_transkript')) }
     Deck.cache={}; return rep } };
+/* ==== ui/deck-ext.js ==== */
+/* =========================================================
+   Продолжение видеоурока (+5 минут): углубление, пошаговый разбор задачи и ответы на частые вопросы.
+   Текст — data/ext/<курс>/<модуль>-<номер>.js (Content.ext → EXTS[id]), грузится вместе с уроком (contentNeeds).
+   Слайды продолжения вставляются после основных разделов, перед разбором кейса; раскадровка pro-уроков со
+   сценарием озвучки (NARR) сначала собирается как раньше, а продолжение добавляется уже после — озвучка не сбивается.
+   ========================================================= */
+const _deckBuildExt=Deck.build.bind(Deck);
+Deck.build=function(L){ const S=_deckBuildExt(L); if(S.__ext) return S;
+  const E=lessonLang(L)==='ru'?EXTS[L.id]:null; if(!E) return S;
+  const add=[], pt=(chapter,title,p,extra)=>{ const sn=splitSent(p); add.push({kind:'point',chapter,title,body:sn[0],bullets:sn.slice(1,3),say:(extra||'')+p}) };
+  (E.s||[]).forEach(([h,p])=>pt(h,h,p));
+  if(E.walk){ const w=E.walk, ch=w.title; add.push({kind:'hook',chapter:ch,title:w.title,body:w.task,say:w.task});
+    const v={kind:'flow',title:w.title,steps:w.steps.map(x=>x[0])}; add.push({kind:'viz',chapter:ch,title:w.title,visual:v,say:vizSay(v)});
+    w.steps.forEach(([h,p],k)=>pt(ch,`${k+1}. ${h}`,p)) }
+  (E.faq||[]).forEach(([q,a])=>pt($t('motio.faq'),q,a,q+' '));
+  let at=S.findIndex(s=>s.kind==='case'); if(at<0) at=Math.max(1,S.length-1);
+  S.splice(at,0,...add); S.__ext=true; return S };
 Lazy.mark("lesson");

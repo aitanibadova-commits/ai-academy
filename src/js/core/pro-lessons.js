@@ -6,7 +6,7 @@ const isPro=L=>!!(L&&L.course==='ai-foundations'&&lessonMeta(L)?.pro);
 function proBlocks(L){ const P=proData(L); const B=[];
   B.push({type:'lead',text:P.lead});
   B.push({type:'videos',list:P.video||[],q:P.q||L.title});
-  P.s.forEach(([h,p])=>B.push({type:'section',h,p}));
+  P.s.forEach(([h,p])=>B.push({type:'section',h,p})); if(lessonLang(L)==='ru'&&EXTS[L.id]) extBlocks(EXTS[L.id]).forEach(b=>B.push(b));
   if(P.widget) B.push({type:'interactive',widget:P.widget});
   if(P.cs) B.push({type:'case',...P.cs});
   if(P.err) B.push({type:'mistakes',items:P.err});

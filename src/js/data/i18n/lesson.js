@@ -410,5 +410,6 @@ I18N.add({
  "motio.until_the_end":["до конца урока", "until the end"],
  "motio.voice_label":["Голос", "Voice"],
  "motio.neuro_voice":["Нейроголос", "Neural voice"],
- "motio.course_voice":["Голос курса · Дмитрий","Course voice · Dmitry"]
+ "motio.course_voice":["Голос курса · Денис","Course voice · Denis"],
+ "motio.faq":["Вопросы и ответы","Q&A"]
 });

@@ -15,6 +15,7 @@
   "data/community.js",
   "data/lesson-index.js",
   "data/script-index.js",
+  "data/ext-index.js",
   "data/voice-index.js",
   "core/lazy.js",
   "core/content.js",
@@ -135,7 +136,8 @@
     "core/narr-markup.js",
     "ui/robo-host.js",
     "core/voice.js",
-    "core/media-pipeline.js"
+    "core/media-pipeline.js",
+    "ui/deck-ext.js"
    ]
   },
   "account": {

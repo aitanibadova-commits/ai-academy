@@ -97,6 +97,8 @@ def word(tok):
     parts = re.split(r'([-/])', low)
     if len(parts) > 1 and all(p in WORDS or p in '-/' or p.isdigit() for p in parts):
         return ''.join(WORDS.get(p, ' слэш ' if p == '/' else p) for p in parts)
+    if len(parts) > 1:                                                 # «top-5», «api/tasks» — по частям
+        return ''.join(' слэш ' if p == '/' else '-' if p == '-' else (p if p.isdigit() else word(p)) for p in re.split(r'([-/])', tok) if p)
     if tok.isupper() and len(tok) <= 5: return spell(tok)            # аббревиатура — по буквам
     if re.fullmatch(r'[a-z]+[A-Z][A-Za-z]*', tok):                     # camelCase → слова
         return ' '.join(word(x) for x in re.findall(r'[A-Z]?[a-z]+|[A-Z]+(?![a-z])', tok))
@@ -109,9 +111,24 @@ SYM = [('→', ', затем '), ('←', ' '), ('≈', ' примерно '), ('
        ('“', ''), ('”', ''), ('`', ''), ('*', ''), ('_', ' '), ('#', ''), ('|', ', '), ('{', ''), ('}', ''), ('[', ''), (']', ''),
        ('<', ''), ('>', '')]
 
+def numbers(t):
+    """Числа — словами (так синтезатор не ошибается в разрядах): «2 300 $» → «две тысячи триста долларов», «3–7» → «от трёх до семи» не делаем —
+    падежи сложны; диапазон читается как «три — семь». Дроби: «0,5» → «ноль целых пять десятых»."""
+    try: from num2words import num2words
+    except ImportError: return t
+    t = re.sub(r'(?<=\d)[ \u00a0\u202f](?=\d{3}\b)', '', t)                     # «2 300» → «2300»
+    t = re.sub(r'(\d+)\s*\$', r'\1 долларов', t); t = re.sub(r'\$\s*(\d+)', r'\1 долларов', t)
+    t = re.sub(r'(\d+)\s*€', r'\1 евро', t); t = re.sub(r'(\d+)\s*₽', r'\1 рублей', t)
+    def conv(m):
+        x = m.group(0).replace(',', '.')
+        try: return num2words(float(x) if '.' in x else int(x), lang='ru')
+        except Exception: return m.group(0)
+    return re.sub(r'\d+(?:[.,]\d+)?', conv, t)
+
 def normalize(text):
     t = re.sub(r"[A-Za-z][A-Za-z0-9]*(?:[-/][A-Za-z0-9]+)*", lambda m: word(m.group(0)), text)
     for a, b in SYM: t = t.replace(a, b)
-    t = re.sub(r'(\d)\s*-\s*(\d)', r'\1 — \2', t)   # «2-3» → «2 — 3» (диапазон, а не минус)
+    t = re.sub(r'(\d)\s*[-–]\s*(\d)', r'\1 — \2', t)   # «2-3» → «2 — 3» (диапазон, а не минус)
+    t = numbers(t)
     t = re.sub(r'\s+', ' ', t).strip(); t = re.sub(r'\s+([,.;:!?])', r'\1', t); t = re.sub(r',\s*,', ',', t)
     return t

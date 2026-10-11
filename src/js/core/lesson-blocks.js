@@ -18,7 +18,7 @@ function lessonBlocks(L){
     `${$t('lessoblock.klyuchevaya_ideya_rezu')}`];
   /* есть сценарий урока (SCRIPTS) — теория из него: вступление, разделы, пример, ошибки; иначе — короткий шаблон */
   const SC=SCRIPTS[L.id];
-  if(SC){ B.push({type:'lead',text:SC.lead}); [...SC.s,...(SC.sx||[])].forEach(([h,p])=>B.push({type:'section',h,p})); if(SC.cs) B.push({type:'case',...SC.cs}); if(SC.err&&SC.err.length) B.push({type:'mistakes',items:SC.err}) }
+  if(SC){ B.push({type:'lead',text:SC.lead}); [...SC.s,...(SC.sx||[])].forEach(([h,p])=>B.push({type:'section',h,p})); const EX=EXTS[L.id]; if(EX) extBlocks(EX).forEach(b=>B.push(b)); if(SC.cs) B.push({type:'case',...SC.cs}); if(SC.err&&SC.err.length) B.push({type:'mistakes',items:SC.err}) }
   else B.push({type:'text',heading:L.title,paras});
   if(L.title==='Tokens') B.push({type:'interactive',widget:'tokens'});
   if(L.title==='Context Window') B.push({type:'interactive',widget:'context'});
@@ -32,4 +32,7 @@ function lessonBlocks(L){
   return B;
 }
 const BLOCK_TYPES=['text','video','image','interactive','quiz','code','prompt','simulator','ai-task','assignment','download','checklist'];
-
+/* продолжение урока (EXTS) в теории: разделы углубления, пошаговый разбор, вопросы и ответы — обычными разделами */
+function extBlocks(E){ const B=[]; (E.s||[]).forEach(([h,p])=>B.push({type:'section',h,p}));
+  if(E.walk){ B.push({type:'section',h:E.walk.title,p:E.walk.task}); E.walk.steps.forEach(([h,p],k)=>B.push({type:'section',h:`${k+1}. ${h}`,p})) }
+  (E.faq||[]).forEach(([q,a])=>B.push({type:'section',h:q,p:a})); return B }
