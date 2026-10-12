@@ -1,35 +1,36 @@
 #!/usr/bin/env python3
 """Озвучка видеоуроков своим голосом — без внешних сервисов и без интернета.
 Голос: Piper «ru_RU-denis-medium» — «Денис» (нейросеть VITS, датасет NabuCasa под лицензией CC0), синтез на этом компьютере
-через sherpa-onnx. На каждый урок — один звуковой файл и таблица фраз (какая фраза где начинается и кончается):
+(onnxruntime). Ударения ставит Silero Stress (MIT) — см. stress.py; espeak-ng сам ставит их часто «по-роботски». На каждый урок — один звуковой файл и таблица фраз (какая фраза где начинается и кончается):
   src/media/voice/<id урока>.mp3      — звук (MP3 CBR 32 кбит/с, моно, 22 кГц: играет в любом браузере)
   src/js/data/voice/<id урока>.js     — VoiceTrack.add(id, {file, dur, segs:[[слайд, фраза, начало, конец, хэш], ...]})
 Плеер урока проигрывает нужный кусок файла и подсвечивает слова; если текст фразы поменяли (хэш не совпал) —
 эту фразу читает голос браузера, пока урок не переозвучат.
 
-Чтобы голос не «заплетался»:
-  • ровная настройка модели (меньше случайности: noise_scale 0.35, noise_w 0.45), темп 0.8;
-  • длинные фразы режутся по знакам препинания на куски до 130 знаков с короткой паузой — длинный кусок модель
-    произносит хуже всего;
+Чтобы голос звучал по-человечески и не «заплетался»:
+  • ударения и омографы — Silero Stress, гласные пересчитываются под ударение (stress.py, таблица ru_vowels.json);
+  • умеренная живость модели (noise_scale 0.5, noise_w 0.7), темп чуть медленнее обычного (length_scale 1.15);
+  • длинные фразы режутся по знакам препинания на куски до 130 знаков с короткой паузой;
   • каждый кусок проверяется распознаванием речи (sherpa-onnx, офлайн-модель русского языка): если распознанный текст
     сильно расходится с написанным (доля ошибочных букв > 0.18), кусок синтезируется заново, до 4 попыток, берётся лучший.
-Глубина голоса: тон ниже на ~1 полутон (rubberband), мягкий подъём низов, приглушение резких «с» (de-esser), выравнивание громкости.
+Мягкость: естественный тон без сдвига, чуть теплее низ-середина, приглушены резкие верха и «с», лёгкий отзвук комнаты.
 
 Запуск:  python3 tools/voice/build_voice.py <папка модели голоса> <narration.json> [--asr <папка модели распознавания>] [id урока ...]
   narration.json — {id урока: [[фразы слайда 1], [фразы слайда 2], ...]} (tools/voice/export_narration.py).
-  Модели: vits-piper-ru_RU-denis-medium и sherpa-onnx-small-zipformer-ru-2024-09-18 (релизы github.com/k2-fsa/sherpa-onnx).
+  Нужно: pip install silero-stress piper-phonemize onnxruntime sherpa-onnx; модели: vits-piper-ru_RU-denis-medium и sherpa-onnx-small-zipformer-ru-2024-09-18 (релизы github.com/k2-fsa/sherpa-onnx).
   Уже озвученные уроки с тем же текстом и теми же настройками пропускаются."""
 import json, os, re, sys, subprocess
-import numpy as np, sherpa_onnx
-sys.path.insert(0, os.path.dirname(__file__)); from normalize import normalize
+import numpy as np, sherpa_onnx, onnxruntime as ort
+sys.path.insert(0, os.path.dirname(__file__)); from normalize import normalize; from stress import Stress
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MEDIA, DATA = os.path.join(ROOT, 'src', 'media', 'voice'), os.path.join(ROOT, 'src', 'js', 'data', 'voice')
-VOICE_ID = 'denis-2'                # меняется при смене голоса или настроек — тогда всё переозвучивается
-SPEED, NOISE, NOISE_W = 0.8, 0.35, 0.45
+VOICE_ID = 'denis-3'                # меняется при смене голоса или настроек — тогда всё переозвучивается
+LENGTH, NOISE, NOISE_W = 1.15, 0.5, 0.7     # темп (больше — медленнее), случайность тембра и ритма
 GAP_CHUNK, GAP_SENT, GAP_SLIDE = 0.12, 0.32, 0.55   # паузы: внутри фразы, между фразами, между слайдами (секунды)
 MAX_CHUNK, MAX_CER, TRIES = 130, 0.18, 4
-POST = 'rubberband=pitch=0.94:formant=shifted,bass=g=4:f=120:w=0.6,equalizer=f=3500:t=q:w=1.2:g=-2,deesser,loudnorm=I=-17:TP=-1.5:LRA=9'
+POST = ('highpass=f=70,equalizer=f=250:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.5:g=-2.5,deesser=i=0.6,treble=g=-3:f=7000,'
+        'aecho=0.85:0.5:28:0.10,loudnorm=I=-17:TP=-1.5:LRA=9')
 
 def fnv(s):  # тот же короткий хэш считает плеер (core/voice-track.js)
     h = 0x811c9dc5
@@ -71,9 +72,23 @@ class Judge:
 
 def main(model_dir, narration, only, asr_dir):
     name = os.path.basename(model_dir.rstrip('/')).replace('vits-piper-', '')
-    tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(vits=sherpa_onnx.OfflineTtsVitsModelConfig(
-        model=f'{model_dir}/{name}.onnx', tokens=f'{model_dir}/tokens.txt', data_dir=f'{model_dir}/espeak-ng-data',
-        noise_scale=NOISE, noise_scale_w=NOISE_W), num_threads=1)))
+    cfg = json.load(open(f'{model_dir}/{name}.onnx.json', encoding='utf-8')); idmap = cfg['phoneme_id_map']
+    so = ort.SessionOptions(); so.intra_op_num_threads = 1; so.inter_op_num_threads = 1
+    sess = ort.InferenceSession(f'{model_dir}/{name}.onnx', so, providers=['CPUExecutionProvider'])
+    stress = Stress(); cache = {}
+
+    def synth(text):
+        """Текст → звук: фонемы espeak с ударениями Silero (stress.py) → модель Piper напрямую."""
+        out = []
+        if text not in cache: cache.clear(); cache[text] = stress.phonemes(text)   # фонемы одни на все попытки
+        for ph in cache[text]:
+            ids = idmap['^'] + idmap['_']
+            for ch in ph:
+                if ch in idmap: ids += idmap[ch] + idmap['_']
+            ids += idmap['$']
+            out.append(sess.run(None, {'input': np.array([ids], dtype=np.int64), 'input_lengths': np.array([len(ids)], dtype=np.int64),
+                                       'scales': np.array([NOISE, LENGTH, NOISE_W], dtype=np.float32)})[0].squeeze())
+        return np.concatenate(out) if out else np.zeros(1, np.float32), cfg['audio']['sample_rate']
     judge = Judge(asr_dir) if asr_dir else None
     os.makedirs(MEDIA, exist_ok=True); os.makedirs(DATA, exist_ok=True)
     lessons = json.load(open(narration, encoding='utf-8'))
@@ -81,8 +96,7 @@ def main(model_dir, narration, only, asr_dir):
     def say(text):
         best = None
         for _ in range(TRIES if judge else 1):
-            a = tts.generate(text, sid=0, speed=SPEED); sr = a.sample_rate
-            x = np.asarray(a.samples, dtype=np.float32)
+            x, sr = synth(text); x = np.asarray(x, dtype=np.float32)
             nz = np.nonzero(np.abs(x) > 0.01)[0]                     # обрезаем тишину по краям — паузы ставим сами
             if len(nz): x = x[max(0, nz[0] - int(0.03 * sr)): nz[-1] + int(0.06 * sr)]
             c = judge.cer(text, x, sr) if judge else 0
