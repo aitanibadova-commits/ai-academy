@@ -41,7 +41,7 @@ const Router=(()=>{
     document.body.dataset.page=page;
     if(Pages[page].after&&matched) Pages[page].after(q,arg,arg2);
     SysBanner.mount(matched?page:'notfound');
-    Phys.scan(main); renderNavAuth(); Phys.scan($('#nav')); Ambient.set(page); setTimeout(()=>{ if(document.body.dataset.page===page) Nudge.check(page) },1500); /* подсказка только если человек всё ещё на этой странице */ $('#userMenu').hidden=true; const fab=$('#aiFab'); if(fab) fab.hidden=['signup','login','reset','onboarding'].includes(page);
+    Phys.scan(main); Smooth.reveal(main); renderNavAuth(); Phys.scan($('#nav')); Ambient.set(page); setTimeout(()=>{ if(document.body.dataset.page===page) Nudge.check(page) },1500); /* подсказка только если человек всё ещё на этой странице */ $('#userMenu').hidden=true; const fab=$('#aiFab'); if(fab) fab.hidden=['signup','login','reset','onboarding'].includes(page);
     // nav state
     const base='#/'+path.split('/')[1];
     $$('.nav-links a,.tabbar a').forEach(a=>a.getAttribute('href')===base||(base==='#/'&&a.getAttribute('href')==='#/')||(base==='#/course'&&a.getAttribute('href')==='#/courses')||(['#/progress','#/portfolio','#/my-courses','#/program','#/signals'].includes(base)&&a.getAttribute('href')==='#/dashboard')||(base==='#/lesson'&&a.getAttribute('href')==='#/courses')||(base==='#/model'&&a.getAttribute('href')==='#/models')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));

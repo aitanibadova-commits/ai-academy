@@ -25,7 +25,7 @@
 | `data/voice-index.js` | 1.2 | СГЕНЕРИРОВАНО tools/build.py — не править руками. VOICE_FILES — уроки, озвученные голосом курса: id урока → таблица фраз (звук — media/voice/<id>.mp3, только в версии для сайта). |
 | `core/lazy.js` | 2.4 | Lazy — подгрузка кода и контента по требованию. Что грузится сразу: каркас, данные каталога, ядро и лёгкие страницы (js/data.js + js/app.js). Что подгружается: группы страниц (плеер урока, кабинет, студия, админка, симул… |
 | `core/content.js` | 2.5 | Content — реестр контента уроков. Контент каждого урока лежит в своём файле data/lessons/<курс>/<модуль>-<номер>.js (оба языка вместе) и подгружается лениво. Файл урока вызывает Content.lesson(название, {ru, en, x, x_en,… |
-| `core/util.js` | 0.3 | CORE: utils · store · AI provider layer · router |
+| `core/util.js` | 0.5 | CORE: utils · store · AI provider layer · router |
 | `core/store.js` | 3.8 | Store: состояние приложения Одно состояние в памяти (Store.get / Store.set / Store.sub), а в localStorage оно лежит по частям — «слайсами»: aia:state:<uid>:user      имя, тема, язык, размер текста, звук и анимация aia:st… |
 | `core/ai.js` | 2.0 | AI provider abstraction interface AIProvider { id; label; complete({system, messages, onText, signal}) : Promise<string> } Подключение OpenAI / Anthropic API / Google / xAI / Mistral / Qwen = новый объект с тем же контра… |
 | `core/prompt-score.js` | 1.1 | Prompt scoring engine (эвристики, мгновенно, офлайн) |
@@ -47,6 +47,7 @@
 | `pages/review.js` | 1.4 | Review (интервальное повторение ошибок) |
 | `pages/exams.js` | 2.5 | Exams |
 | `ui/physics.js` | 2.3 | PHYSICS — пружинная физика (масса–пружина–демпфер) для «плавучего» 4D-интерфейса tilt: карточки наклоняются за курсором с инерцией и лёгким перелётом float: элементы дрейфуют и отталкиваются от курсора depth + jelly: сек… |
+| `ui/smooth.js` | 2.1 | SMOOTH — плавность для каждой кнопки и каждого объекта • нажатие: любая кнопка, чип, карточка, вариант ответа пружинит (сжатие → лёгкий перелёт → покой); • появление: карточки, панели и блоки страницы выплывают по очеред… |
 | `core/vault.js` | 3.4 | VAULT — хранилище пользователя. Облако (db, приватный раздел data/users/<id>/…) + локальный кэш. Документы: account · state · work_<урок> · chat_<ключ> · file_<id> Автосохранение с очередью и повтором при сбое сети. ЕДИН… |
 | `core/auth.js` | 6.1 | AUTH v4 — регистрация по email и паролю, как на крупных сайтах. • В среде Claude: аккаунт хранится в приватном облачном разделе пользователя (пароль — только PBKDF2-хэш с солью), данные доступны на любом устройстве. • Вн… |
 | `core/mentor.js` | 3.7 | AI-НАСТАВНИК: модель Claude (уровень default), контекст ученика, поиск по материалам курса (RAG), файлы пользователя, история в хранилище, Markdown-ответы, остановка генерации. Без доступа к модели — честный режим «поиск… |
@@ -87,10 +88,10 @@
 | `core/zip.js` | 1.6 | ZIP (store, без сжатия) для экспорта |
 | `core/storage-mgr.js` | 1.9 | StorageMgr |
 | `core/security-notices.js` | 0.6 | уведомления безопасности и адаптация по месту |
-| `core/router.js` | 3.4 | ROUTER (route-level rendering, page transitions) |
-| `core/actions.js` | 6.1 | GLOBAL ACTIONS (event delegation) |
+| `core/router.js` | 3.5 | ROUTER (route-level rendering, page transitions) |
+| `core/actions.js` | 6.3 | GLOBAL ACTIONS (event delegation) |
 | `ui/search.js` | 1.2 | Search UI |
-| `ui/hero3d.js` | 4.0 | HERO 3D — lazy Three.js, paused off-screen, reduced-motion aware Абстрактная интеллектуальная система: ядро с френелевым свечением, стеклянные оболочки, нейросеть узлов на орбитах, поле частиц. |
+| `ui/hero3d.js` | 4.1 | HERO 3D — lazy Three.js, paused off-screen, reduced-motion aware Абстрактная интеллектуальная система: ядро с френелевым свечением, стеклянные оболочки, нейросеть узлов на орбитах, поле частиц. |
 | `ui/nav-scroll.js` | 0.2 | navbar compaction on scroll |
 | `core/boot.js` | 1.3 | boot |
 | `pages/studio-route.js` | 0.3 | v8: маршрут студии, экспорт ZIP, ссылка в меню |
@@ -125,7 +126,7 @@
 | `ui/ts-note.js` | 1.4 | заметка к таймкоду / слайду / реплике |
 | `core/podcast-engine.js` | 4.6 | PodcastEngine: «Скептик» и «Практик», тихий режим по умолчанию |
 | `core/lesson-export.js` | 1.3 | экспорт урока: конспект .md и офлайн-версия .html |
-| `pages/lesson.js` | 14.7 | страница урока v7 |
+| `pages/lesson.js` | 14.6 | страница урока v7 |
 | `core/media-config.js` | 0.9 | v8 · ВИДЕОУРОКИ «ГОВОРЯЩИЙ РОБОТ С ЧЕЛОВЕЧЕСКИМ ГОЛОСОМ» Narr — живой сценарий по слайдам → SSML; RoboHost — фирменный робот-ведущий «Нова»; MEDIA_CONFIG — публичная конфигурация голоса и аватара (секретов в клиенте нет)… |
 | `core/narr-markup.js` | 1.6 | Narr: разметка сценария (*ударение*, // пауза, ~медленно~) → SSML и части для озвучки |
 | `ui/robo-host.js` | 1.2 | RoboHost: единый робот-ведущий платформы |

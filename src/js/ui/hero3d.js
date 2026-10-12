@@ -78,7 +78,7 @@ const Hero3D=(()=>{
   }
   return {
     energy(v){ E.t=Math.max(0,Math.min(1,v)) }, pulse(){ E.p=1 },
-    mount(el,opts){ E.t=0; E.v=0; if(!el||!webgl()) return; const go=()=>load().then(()=>{ if(document.body.contains(el)&&!state) state=build(el,opts) }).catch(e=>{ ErrorLog.add('hero3d',e instanceof Error?e:$t('hero3.three_js_ne'),{warn:true}) });
+    mount(el,opts){ E.t=0; E.v=0; if(!el||IS_M||!webgl()) return; const go=()=>load().then(()=>{ if(document.body.contains(el)&&!state) state=build(el,opts) }).catch(e=>{ ErrorLog.add('hero3d',e instanceof Error?e:$t('hero3.three_js_ne'),{warn:true}) });
       ('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,200) },
     unmount(){ if(state){ state.destroy(); state=null } }
   };

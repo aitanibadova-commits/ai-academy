@@ -1178,5 +1178,7 @@ I18N.add({
  "host.reset_no_key":["Нет ключа? Восстановить доступ без него нельзя — так устроена защита: даже владелец сайта не может открыть ваш аккаунт.", "No key? Access can’t be restored without it — that’s the protection: not even the site owner can open your account."],
  "host.diag_mode":["свой сервер (облачная синхронизация)", "own server (cloud sync)"],
  "host.headers_set":["На этом сервере заголовки безопасности уже настроены (файл netlify.toml). Для другого хостинга добавьте такие:", "Security headers are already set on this server (netlify.toml). For other hosting, add these:"],
- "host.tts_limit":["Дневной лимит нейроголоса исчерпан — урок озвучивает голос браузера. Лимит обновится завтра.", "Today’s neural-voice limit is used up — the browser voice reads the lesson. It resets tomorrow."]
+ "host.tts_limit":["Дневной лимит нейроголоса исчерпан — урок озвучивает голос браузера. Лимит обновится завтра.", "Today’s neural-voice limit is used up — the browser voice reads the lesson. It resets tomorrow."],
+"dev.to_m":["📱 Версия для телефона","📱 Phone version"],
+"dev.to_d":["💻 Версия для компьютера","💻 Desktop version"]
 });

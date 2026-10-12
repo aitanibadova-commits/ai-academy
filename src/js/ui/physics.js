@@ -7,7 +7,7 @@
    ========================================================= */
 const Phys=(()=>{
   class Spr{ constructor(k=170,c=15,x=0){ this.k=k; this.c=c; this.x=x; this.v=0; this.t=x } step(dt){ const a=-this.k*(this.x-this.t)-this.c*this.v; this.v+=a*dt; this.x+=this.v*dt } get rest(){ return Math.abs(this.x-this.t)<.0008&&Math.abs(this.v)<.002 } snap(){ this.x=this.t; this.v=0 } }
-  const on=()=>!REDUCED&&!Store.get().noPhysics; const fine=matchMedia('(hover: hover)').matches;
+  const on=()=>!REDUCED&&!IS_M&&!Store.get().noPhysics; const fine=matchMedia('(hover: hover)').matches;
   let bodies=new Set(), raf=0, last=0, scrollV=0, lastY=scrollY, lastT=performance.now(), mouse={x:-1e4,y:-1e4};
   const loop=ts=>{ const dt=Math.min(.034,Math.max(.001,(ts-last)/1000)); last=ts; let alive=false;
     bodies.forEach(b=>{ if(!b.el.isConnected){ bodies.delete(b); return } if(b.update(dt,ts/1000)) alive=true });
@@ -44,7 +44,7 @@ const Phys=(()=>{
       if(fine){ $$('[data-tilt]',root).forEach(el=>{ if(!el._ph){ el._ph=1; tilt(el) } }); $$('.magnetic',root).forEach(magnetic) }
       $$('[data-float]',root).forEach(el=>{ if(!el._ph){ el._ph=1; float(el) } });
       $$('[data-s3d]',root).forEach(el=>{ if(!el._ph){ el._ph=1; depth(el) } }); kick() },
-    pop(el){ if(!on()||!el||!el.animate) return; el.animate([{transform:'scale(.96)'},{transform:'scale(1.015)'},{transform:'scale(.998)'},{transform:'scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'}) },
+    pop(el){ if(REDUCED||Store.get().noPhysics||!el||!el.animate) return; el.animate([{transform:'scale(.96)'},{transform:'scale(1.015)'},{transform:'scale(.998)'},{transform:'scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'}) },
     get scrollV(){ return scrollV }
   };
 })();

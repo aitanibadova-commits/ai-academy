@@ -266,6 +266,8 @@ function contentNeeds(page,arg,arg2){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* версия для телефона (m.html или автоопределение в однофайловой версии): без тяжёлых эффектов — WebGL, размытия, покадровой физики */
+const IS_M=document.documentElement.dataset.dev==='m';
 const today=()=>new Date().toISOString().slice(0,10);
 /* ==== core/store.js ==== */
 /* ---------- Store: состояние приложения ----------
@@ -707,7 +709,7 @@ function scoreView(r,compact){
 function footer(){ return `<footer><div class="wrap grid g4"><div><div class="brand"><span class="brand-mark"></span>AI Academy</div><p class="muted small" style="margin-top:12px;max-width:30ch">${$t('home.obrazovatelnaya_sistem')}</p></div>
   <div class="small stack"><b>${$t('home.obuchenie')}</b><a class="muted" href="#/courses">${$t('home.kursy')}</a><a class="muted" href="#/practice">${$t('home.trenazhery')}</a><a class="muted" href="#/simulator">AI Simulator</a><a class="muted" href="#/projects">${$t('home.proekty')}</a></div>
   <div class="small stack"><b>${$t('home.resursy')}</b><a class="muted" href="#/models">AI Models</a><a class="muted" href="#/tools">AI Tools</a><a class="muted" href="#/prompts">Prompt Library</a><a class="muted" href="#/community">Community</a></div>
-  <div class="small stack"><b>${$t('home.akkaunt')}</b><a class="muted" href="#/dashboard">My AI Journey</a><a class="muted" href="#/admin">Admin CMS</a><button class="muted" data-act="theme" style="text-align:left">${$t('home.smenit_temu')}</button></div></div></footer>` }
+  <div class="small stack"><b>${$t('home.akkaunt')}</b><a class="muted" href="#/dashboard">My AI Journey</a><a class="muted" href="#/admin">Admin CMS</a><button class="muted" data-act="theme" style="text-align:left">${$t('home.smenit_temu')}</button><button class="muted" data-act="device" style="text-align:left">${$t(IS_M?'dev.to_d':'dev.to_m')}</button></div></div></footer>` }
 /* ==== pages/catalog.js ==== */
 /* ---------- CATALOG ---------- */
 Pages.courses=(q)=>{
@@ -1002,7 +1004,7 @@ function courseCert(c){ if(c.slug!=='ai-foundations') return {ok:courseProgress(
    ========================================================= */
 const Phys=(()=>{
   class Spr{ constructor(k=170,c=15,x=0){ this.k=k; this.c=c; this.x=x; this.v=0; this.t=x } step(dt){ const a=-this.k*(this.x-this.t)-this.c*this.v; this.v+=a*dt; this.x+=this.v*dt } get rest(){ return Math.abs(this.x-this.t)<.0008&&Math.abs(this.v)<.002 } snap(){ this.x=this.t; this.v=0 } }
-  const on=()=>!REDUCED&&!Store.get().noPhysics; const fine=matchMedia('(hover: hover)').matches;
+  const on=()=>!REDUCED&&!IS_M&&!Store.get().noPhysics; const fine=matchMedia('(hover: hover)').matches;
   let bodies=new Set(), raf=0, last=0, scrollV=0, lastY=scrollY, lastT=performance.now(), mouse={x:-1e4,y:-1e4};
   const loop=ts=>{ const dt=Math.min(.034,Math.max(.001,(ts-last)/1000)); last=ts; let alive=false;
     bodies.forEach(b=>{ if(!b.el.isConnected){ bodies.delete(b); return } if(b.update(dt,ts/1000)) alive=true });
@@ -1039,9 +1041,49 @@ const Phys=(()=>{
       if(fine){ $$('[data-tilt]',root).forEach(el=>{ if(!el._ph){ el._ph=1; tilt(el) } }); $$('.magnetic',root).forEach(magnetic) }
       $$('[data-float]',root).forEach(el=>{ if(!el._ph){ el._ph=1; float(el) } });
       $$('[data-s3d]',root).forEach(el=>{ if(!el._ph){ el._ph=1; depth(el) } }); kick() },
-    pop(el){ if(!on()||!el||!el.animate) return; el.animate([{transform:'scale(.96)'},{transform:'scale(1.015)'},{transform:'scale(.998)'},{transform:'scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'}) },
+    pop(el){ if(REDUCED||Store.get().noPhysics||!el||!el.animate) return; el.animate([{transform:'scale(.96)'},{transform:'scale(1.015)'},{transform:'scale(.998)'},{transform:'scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'}) },
     get scrollV(){ return scrollV }
   };
+})();
+/* ==== ui/smooth.js ==== */
+/* =========================================================
+   SMOOTH — плавность для каждой кнопки и каждого объекта
+   • нажатие: любая кнопка, чип, карточка, вариант ответа пружинит (сжатие → лёгкий перелёт → покой);
+   • появление: карточки, панели и блоки страницы выплывают по очереди при открытии страницы и при прокрутке;
+   • на ноутбуке ещё и наведение: кнопки и карточки мягко приподнимаются, кнопки «притягиваются» к курсору (ui/physics.js);
+   • на телефоне — только дешёвые анимации (без покадровых расчётов), чтобы прокрутка оставалась плавной.
+   Пружины — через отдельные CSS-свойства scale/translate: они складываются с transform, который уже есть у элементов.
+   Учитывает «уменьшить движение» в системе и выключатель физики в настройках.
+   ========================================================= */
+const Smooth=(()=>{
+  const ok=typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('scale','1')&&!!document.documentElement.animate;
+  const off=()=>!ok||REDUCED||Store.get().noPhysics;
+  const PRESS='button,.btn,.chip,a.card,.ccard,.tile,.quiz-opt,[role=button],[role=tab],.tabbar a,.nav-links a,.a-nav a,.cat-row,summary,label.btn,.lang-btn,.search-trigger,.sl-dot';
+  const REVEAL=':is(.panel,.card,.ccard,.tile,.cat-row,.stat,.blk,.phase-card,.callout,.faq details,.kpi,.course-card,.lesson-row,.pcard,.qa,.ach,.mod)';
+  const SKIP='.deck,.modal,.drawer,#nav,.tabbar,.toast,[data-s3d],.hero-reveal,#tour,.umenu';
+  /* ---------- пружинное нажатие ---------- */
+  document.addEventListener('pointerdown',e=>{ if(off()||e.button>0) return; const el=e.target.closest(PRESS); if(!el||el.disabled||el.closest('.deck .mo-scene')) return;
+    const r=el.getBoundingClientRect(); const big=r.width*r.height>60000; const s=big?.985:r.width<60?.9:.95;   /* крупные карточки сжимаются едва заметно */
+    el.__sp&&el.__sp.cancel(); el.__sp=el.animate([{scale:'1'},{scale:String(s)}],{duration:110,easing:'cubic-bezier(.3,0,.3,1)',fill:'forwards'});
+    const up=()=>{ removeEventListener('pointerup',up,true); removeEventListener('pointercancel',up,true);
+      const k=el.__sp; el.__sp=null; el.animate([{scale:String(s)},{scale:String(2-s*.97)},{scale:'.997'},{scale:'1'}],{duration:big?560:480,easing:'cubic-bezier(.2,.8,.2,1)'}); k&&k.cancel() };
+    addEventListener('pointerup',up,true); addEventListener('pointercancel',up,true) },{passive:true,capture:true});
+  /* клавиатура: Enter/Пробел на кнопке — тот же мягкий отклик */
+  document.addEventListener('keydown',e=>{ if(off()||(e.key!=='Enter'&&e.key!==' ')) return; const el=e.target.closest&&e.target.closest(PRESS); if(!el) return;
+    el.animate([{scale:'1'},{scale:'.96'},{scale:'1.02'},{scale:'1'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}) });
+  /* ---------- появление при открытии страницы и при прокрутке ---------- */
+  let io=null;
+  const show=el=>{ el.classList.add('sm-on'); setTimeout(()=>{ el.classList.remove('sm-rv','sm-on'); el.style.transitionDelay='' },1200) };
+  function reveal(root){ if(off()||!root||!('IntersectionObserver' in window)) return;
+    io=io||new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ io.unobserve(en.target); show(en.target) } }),{rootMargin:'0px 0px -6% 0px',threshold:.01});
+    const list=$$(REVEAL,root).filter(el=>!el.closest(SKIP)&&!el.parentElement.closest(REVEAL+'.sm-rv')).slice(0,IS_M?60:140);
+    const vh=innerHeight; let n=0;
+    list.forEach(el=>{ const r=el.getBoundingClientRect(); if(!r.width&&!r.height) return; el.classList.add('sm-rv');
+      if(r.top<vh){ el.style.transitionDelay=Math.min(n++*(IS_M?35:45),IS_M?280:420)+'ms'; requestAnimationFrame(()=>requestAnimationFrame(()=>show(el))) }
+      else io.observe(el) });
+    /* страховка: что бы ни случилось с наблюдателем, через 2,5 с всё видно */
+    setTimeout(()=>list.forEach(el=>{ if(el.classList.contains('sm-rv')&&!el.classList.contains('sm-on')&&el.getBoundingClientRect().top<innerHeight*1.5) show(el) }),2500) }
+  return {reveal,get on(){ return !off() }};
 })();
 /* ==== core/vault.js ==== */
 /* =========================================================
@@ -2162,7 +2204,7 @@ const Router=(()=>{
     document.body.dataset.page=page;
     if(Pages[page].after&&matched) Pages[page].after(q,arg,arg2);
     SysBanner.mount(matched?page:'notfound');
-    Phys.scan(main); renderNavAuth(); Phys.scan($('#nav')); Ambient.set(page); setTimeout(()=>{ if(document.body.dataset.page===page) Nudge.check(page) },1500); /* подсказка только если человек всё ещё на этой странице */ $('#userMenu').hidden=true; const fab=$('#aiFab'); if(fab) fab.hidden=['signup','login','reset','onboarding'].includes(page);
+    Phys.scan(main); Smooth.reveal(main); renderNavAuth(); Phys.scan($('#nav')); Ambient.set(page); setTimeout(()=>{ if(document.body.dataset.page===page) Nudge.check(page) },1500); /* подсказка только если человек всё ещё на этой странице */ $('#userMenu').hidden=true; const fab=$('#aiFab'); if(fab) fab.hidden=['signup','login','reset','onboarding'].includes(page);
     // nav state
     const base='#/'+path.split('/')[1];
     $$('.nav-links a,.tabbar a').forEach(a=>a.getAttribute('href')===base||(base==='#/'&&a.getAttribute('href')==='#/')||(base==='#/course'&&a.getAttribute('href')==='#/courses')||(['#/progress','#/portfolio','#/my-courses','#/program','#/signals'].includes(base)&&a.getAttribute('href')==='#/dashboard')||(base==='#/lesson'&&a.getAttribute('href')==='#/courses')||(base==='#/model'&&a.getAttribute('href')==='#/models')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -2190,8 +2232,10 @@ const Actions={
   close:()=>closeAll(),
   /* «Как это работает?» — подсказки по текущей странице (туры грузятся лениво) */
   howTo:()=>Lazy.need('tours').then(()=>pageTour(true)),
-  drawer:()=>{ const ae=document.activeElement; if(ae&&ae!==document.body) modalReturn=ae; $('#drawerNav').innerHTML=(Auth.user?`<a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a>`:`<a href="#/signup">${$t('navauth.registraciya')}</a><a href="#/login">${$t('navauth.voyti')}</a>`)+$$('.nav-links a').map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')+`<a href="#/simulator">AI Simulator</a><a href="#/admin">Admin CMS</a>`+(Auth.user?`<button data-act="logout" style="color:var(--err);text-align:left;padding:9px 12px">${$t('actio.vyyti')}</button>`:''); $('#drawer').classList.add('open'); $('#scrim').classList.add('open') },
+  drawer:()=>{ const ae=document.activeElement; if(ae&&ae!==document.body) modalReturn=ae; $('#drawerNav').innerHTML=(Auth.user?`<a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a>`:`<a href="#/signup">${$t('navauth.registraciya')}</a><a href="#/login">${$t('navauth.voyti')}</a>`)+$$('.nav-links a').map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')+`<a href="#/simulator">AI Simulator</a><a href="#/admin">Admin CMS</a><button data-act="device" class="dev-switch" style="text-align:left;padding:9px 12px">${$t(IS_M?'dev.to_d':'dev.to_m')}</button>`+(Auth.user?`<button data-act="logout" style="color:var(--err);text-align:left;padding:9px 12px">${$t('actio.vyyti')}</button>`:''); $('#drawer').classList.add('open'); $('#scrim').classList.add('open') },
   notifs:()=>{ const list=notifications(); Store.set({notifsSeen:today()+':'+list.length}); $('#notifDot').hidden=true; openModal(`<h2 class="h3" style="margin-bottom:12px">${$t('actio.uvedomleniya')}</h2>${list.length?list.map(([i,t,sub,h])=>`<a class="sr-item" href="${h}"><span class="sr-ico">${i}</span><span><b class="small" style="font-weight:600">${esc(t)}</b><span class="xs muted" style="display:block">${esc(sub)}</span></span></a>`).join(''):`<p class="small muted">${Auth.user?$t('actio.novyh_uvedomleniy_net'):$t('actio.voydite_chtoby_polucha')}</p>`}`,$t('actio.uvedomleniya')) },
+  /* переключение версии сайта: телефон ↔ компьютер (выбор запоминается) */
+  device:()=>{ const to=IS_M?'d':'m'; try{ localStorage.setItem('aia:dev',to) }catch(e){} if(window.__SPLIT) location.href=(to==='m'?'m.html':'index.html')+location.hash; else location.reload() },
   theme:()=>{ const t=Store.get().theme==='light'?'dark':'light'; Store.set({theme:t}); document.documentElement.dataset.theme=t },
   toggleFilters:()=>$('#filters').classList.toggle('open'),
   /* боковые панели урока на телефоне — нижний лист с кнопкой «✕»; фокус внутри, после закрытия возвращается */
@@ -2221,7 +2265,7 @@ const Actions={
     if(!window.claude||window.claude.__hosted){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:'application/json'})); a.download='ai-academy-data.json'; a.click(); return } copyText(data) },
   resetProgress:async()=>{ if(await Dialog.confirm({title:$t('actio.sbrosit_progress'),text:$t('actio.budut_udaleny_proydenn'),ok:$t('actio.sbrosit_progress_2'),danger:true})) Store.reset() },
   showCert:(el)=>{ courseDone(courseBy(el.dataset.c)) },
-  userMenu:()=>{ const m=$('#userMenu'); if(!m.hidden){ m.hidden=true; return } const u=Auth.user; m.innerHTML=`<div style="padding:10px 12px 8px"><b class="small" style="display:block">${esc(Store.get().name||u.name)}</b><span class="xs muted">${esc(u.email||'')}</span></div><div class="hr" style="margin:4px 0"></div><a href="#/dashboard">My AI Journey</a><a href="#/account">${$t('route.lichnyy_kabinet')}</a><a href="#/my-courses">${$t('journ.moi_kursy')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a><a href="#/account?tab=memory">${$t('journ.chto_ai_znaet')}</a><a href="#/account?tab=files">${$t('journ.moi_fayly')}</a><a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/dashboard">My AI Journey</a><a href="#/review">${$t('revie.povtorenie')}${reviewDue().length?' · '+reviewDue().length:''}</a><button data-act="theme">${$t('home.smenit_temu')}</button><div class="hr" style="margin:4px 0"></div><button data-act="logout" style="color:var(--err)">${$t('actio.vyyti')}</button>`; m.hidden=false },
+  userMenu:()=>{ const m=$('#userMenu'); if(!m.hidden){ m.hidden=true; return } const u=Auth.user; m.innerHTML=`<div style="padding:10px 12px 8px"><b class="small" style="display:block">${esc(Store.get().name||u.name)}</b><span class="xs muted">${esc(u.email||'')}</span></div><div class="hr" style="margin:4px 0"></div><a href="#/dashboard">My AI Journey</a><a href="#/account">${$t('route.lichnyy_kabinet')}</a><a href="#/my-courses">${$t('journ.moi_kursy')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a><a href="#/account?tab=memory">${$t('journ.chto_ai_znaet')}</a><a href="#/account?tab=files">${$t('journ.moi_fayly')}</a><a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/dashboard">My AI Journey</a><a href="#/review">${$t('revie.povtorenie')}${reviewDue().length?' · '+reviewDue().length:''}</a><button data-act="theme">${$t('home.smenit_temu')}</button><button data-act="device">${$t(IS_M?'dev.to_d':'dev.to_m')}</button><div class="hr" style="margin:4px 0"></div><button data-act="logout" style="color:var(--err)">${$t('actio.vyyti')}</button>`; m.hidden=false },
   logout:async()=>{ await Auth.logout(); $('#userMenu').hidden=true; renderNavAuth(); document.documentElement.dataset.theme='dark'; toast($t('actio.vy_vyshli_iz')); Router.go('#/') },
   pwToggle:(el)=>{ const i=el.previousElementSibling; const show=i.type==='password'; i.type=show?'text':'password'; el.textContent=show?$t('actio.skryt'):$t('actio.pokazat'); el.setAttribute('aria-label',show?$t('actio.skryt_parol'):$t('actio.pokazat_parol')) },
   pace:(el)=>{ const p=Store.get().plan; savePlan(buildPlan(p.answers,el.dataset.pace)); Router.render.keepScroll=true; Router.render(); toast($t('actio.plan_pereschitan')) },
@@ -2362,7 +2406,7 @@ const Hero3D=(()=>{
   }
   return {
     energy(v){ E.t=Math.max(0,Math.min(1,v)) }, pulse(){ E.p=1 },
-    mount(el,opts){ E.t=0; E.v=0; if(!el||!webgl()) return; const go=()=>load().then(()=>{ if(document.body.contains(el)&&!state) state=build(el,opts) }).catch(e=>{ ErrorLog.add('hero3d',e instanceof Error?e:$t('hero3.three_js_ne'),{warn:true}) });
+    mount(el,opts){ E.t=0; E.v=0; if(!el||IS_M||!webgl()) return; const go=()=>load().then(()=>{ if(document.body.contains(el)&&!state) state=build(el,opts) }).catch(e=>{ ErrorLog.add('hero3d',e instanceof Error?e:$t('hero3.three_js_ne'),{warn:true}) });
       ('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,200) },
     unmount(){ if(state){ state.destroy(); state=null } }
   };

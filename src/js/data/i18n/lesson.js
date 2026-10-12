@@ -310,6 +310,7 @@ I18N.add({
  "lesso.offline_lesson_html_2":["Урок офлайн (.html)","Offline lesson (.html)"],
  "lesso.lesson_saved_come":["Урок сохранён. Вернётесь — продолжим отсюда.","Lesson saved. Come back any time — we’ll resume right here."],
  "lesso.video":["Видео","Video"],
+ "lesso.video_lesson":["Видеоурок","Video lesson"],
  "lesso.slides_transcript":["Слайды + транскрипт","Slides + transcript"],
  "lesso.two_voice_podcast":["Подкаст на два голоса","Two-voice podcast"],
  "lesso.video_in_production":["Видео готовится","Video in production"],

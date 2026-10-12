@@ -19,6 +19,7 @@ import json, os, re, shutil, gzip
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, DIST = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'dist')
 rd = lambda p: open(os.path.join(SRC, p), encoding='utf-8').read()
+def rd_path(p): return open(p, encoding='utf-8').read()
 def esc_inline(js): return re.sub(r'</(script)', r'<\\/\1', js, flags=re.I)
 def wr(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w', encoding='utf-8').write(text)
@@ -62,6 +63,15 @@ def voice_index():
        'const VOICE_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
     return list(files.values())
 
+# Две версии сайта: index.html — для компьютера, m.html — для телефона (тот же код, но без тяжёлых эффектов, см. IS_M).
+# Телефон, открывший index.html, сразу переходит на m.html; выбор можно поменять в меню («Версия для …») — он запоминается.
+_DETECT = ("var P;try{P=localStorage.getItem('aia:dev')}catch(e){}"
+           "var ph=/Android.+Mobile|iPhone|iPod|Windows Phone|Mobi/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600);"
+           "var dev=P||(ph?'m':'d');")
+DEV_LAPTOP = "<script>(function(){%sif(dev==='m'){location.replace('m.html'+location.search+location.hash);return}document.documentElement.dataset.dev='d';window.__SPLIT=true})()</script>" % _DETECT
+DEV_PHONE = "<script>document.documentElement.dataset.dev='m';window.__SPLIT=true</script>"
+DEV_SINGLE = "<script>(function(){%sdocument.documentElement.dataset.dev=dev})()</script>" % _DETECT
+
 def build(quiet=False):
     man = json.load(open(os.path.join(SRC, 'manifest.json')))
     shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + ext_index() + voice_index()
@@ -89,6 +99,8 @@ def build(quiet=False):
     html = (shell.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js">\n<link rel="preload" as="script" href="js/app.js">\n<style>\n%s</style>' % rd('styles.css'))
                  .replace('<!--SCRIPTS-->', lazy_tag + '\n<script src="js/data.js"></script>\n<script src="js/app.js"></script>')
                  .replace('<!--ASSETS-->', ''))
+    wr(os.path.join(web, 'm.html'), html.replace('<!--DEVICE-->', DEV_PHONE))
+    html = html.replace('<!--DEVICE-->', DEV_LAPTOP)
     wr(os.path.join(web, 'index.html'), html)
     # ---------- один файл ----------
     # Всё внутри, но с ленивой загрузкой: ядро (data.js + app.js) выполняется сразу, а код групп и контент уроков
@@ -103,7 +115,7 @@ def build(quiet=False):
     parts += [sleep(f, rd('js/' + f)) for f in content if not f.startswith('data/voice/')]  # озвучки в одном файле нет — таблицы фраз не нужны
     lazy1 = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps(lazy_map)
     html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % rd('styles.css'))
-                  .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', ''))
+                  .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', '').replace('<!--DEVICE-->', DEV_SINGLE))
     wr(os.path.join(DIST, 'ai-academy.html'), html1)
     build_hosted(web, html)
     if not quiet: report(web, html1)
@@ -116,6 +128,8 @@ def build_hosted(web, html):
     flag = '<script>window.AIA_HOSTED={api:"/api"}</script>\n'
     assert '<script>window.__LAZY=' in html  # (вместе с сайтом копируются и media/ — звук озвучки)
     wr(os.path.join(site, 'index.html'), html.replace('<script>window.__LAZY=', flag + '<script>window.__LAZY=', 1))
+    mh = rd_path(os.path.join(web, 'm.html')); assert '<script>window.__LAZY=' in mh
+    wr(os.path.join(site, 'm.html'), mh.replace('<script>window.__LAZY=', flag + '<script>window.__LAZY=', 1))
     csp = re.search(r'const CSP_POLICY="([^"]+)"', rd('js/core/crypto.js')).group(1)
     csp = csp.replace("object-src 'none'", "object-src 'none'; frame-ancestors 'none'")
     wr(os.path.join(hosted, 'netlify.toml'), NETLIFY_TOML % {'csp': csp})

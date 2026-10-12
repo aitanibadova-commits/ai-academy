@@ -311,6 +311,7 @@ I18N.add({
  "lesso.offline_lesson_html_2":["Урок офлайн (.html)","Offline lesson (.html)"],
  "lesso.lesson_saved_come":["Урок сохранён. Вернётесь — продолжим отсюда.","Lesson saved. Come back any time — we’ll resume right here."],
  "lesso.video":["Видео","Video"],
+ "lesso.video_lesson":["Видеоурок","Video lesson"],
  "lesso.slides_transcript":["Слайды + транскрипт","Slides + transcript"],
  "lesso.two_voice_podcast":["Подкаст на два голоса","Two-voice podcast"],
  "lesso.video_in_production":["Видео готовится","Video in production"],
@@ -1129,9 +1130,9 @@ function l7Download(L,kind){ const nm=fileSlug(lTitle(L)); if(kind==='md') saveF
 
 /* видеоэтап: настоящий плеер, если запись есть; иначе честная заглушка + «слайды + транскрипт» */
 async function mountVideoPhase(L){ const src=await MediaStore.video(L); const top=$('#mediaTop'), tabsEl=$('#mediaTabs'), host=$('#mediaHost'); if(!host) return;
-  const hasPod=!LX.keys.includes('podcast')&&!LessonMode.simple(); const tabs=[...(src?[['video',$t('lesso.video')]]:[]),['slides',$t('lesso.slides_transcript')],...(hasPod?[['podcast',$t('lesso.two_voice_podcast')]]:[])];
-  if(!src) top.innerHTML=`<div class="vp-ph panel"><div class="vp-ph-poster" style="background-image:url(&quot;${posterSvg(L)}&quot;)"><span class="badge warn">${$t('lesso.video_in_production')}</span></div><div class="vp-ph-body"><b>${$t('lesso.the_recording_for')}</b><p class="small t2">${$t('lesso.meanwhile_the_lesson')}</p>
-    <div class="row" style="margin-top:10px"><button class="btn sm" id="vNotify">${Store.get().sig?.notifyVideo?.includes(L.id)?'✓ '+$t('lesso.we_ll_notify'):'🔔 '+$t('lesso.notify_me_when')}</button><label class="btn sm ghost" style="cursor:pointer">⤒ ${$t('lesso.upload_a_video')}<input type="file" hidden accept="video/mp4,video/webm" id="vUp"></label><a class="btn sm ghost" href="#/studio">${$t('lesso.for_authors_studio')} →</a></div></div></div>`;
+  const hasPod=!LX.keys.includes('podcast')&&!LessonMode.simple(); const tabs=[...(src?[['video',$t('lesso.video')]]:[]),['slides',src?$t('lesso.slides_transcript'):$t('lesso.video_lesson')],...(hasPod?[['podcast',$t('lesso.two_voice_podcast')]]:[])];
+  /* записанного видео нет — видеоурок это моушн-сцены с озвучкой (вкладка «Видеоурок»); загрузка своей записи — маленькой кнопкой для авторов */
+  if(!src) top.innerHTML=`<div class="vp-mini row"><label class="btn sm ghost" style="cursor:pointer" title="${$t('lesso.for_authors_studio')}">⤒ ${$t('lesso.upload_a_video')}<input type="file" hidden accept="video/mp4,video/webm" id="vUp"></label></div>`;
   const pos=Work.get(L.id).pos||{}; let tab=window.__l7tab||pos.mtab; window.__l7tab=null; if(!tabs.some(t=>t[0]===tab)) tab=src?'video':'slides';
   const mount=t=>{ host.__stop&&host.__stop(); MediaCtl.clear(); tab=t; tabsEl.innerHTML=tabs.map(([k,l])=>`<button class="chip" role="tab" data-mt="${k}" aria-pressed="${k===t}">${l}</button>`).join(''); $$('[data-mt]',tabsEl).forEach(b=>b.onclick=()=>mount(b.dataset.mt)); Keeper.pos(L.id,{mtab:t});
     if(t==='video') mountVideo(host,L,src,()=>{ toast($t('lesso.this_recording_can')); tabs.splice(0,1); mount('slides') });
