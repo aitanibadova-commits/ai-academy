@@ -95,7 +95,7 @@ async def main():
         await ev("document.querySelector('[data-mt=podcast]').click()"); await pg.wait_for_timeout(600); print('generic pod lines', await ev("document.querySelectorAll('.pod2 .pod-line').length"))
         # upload video to lesson 1-2
         await ev("location.hash='#/lesson/ai-foundations-1-2?p=video'"); await pg.wait_for_timeout(1500); await pg.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
-        await pg.set_input_files('#vUp', S+'/test.webm'); await pg.wait_for_timeout(2500)
+        await pg.evaluate("document.body.insertAdjacentHTML('beforeend','<input type=file id=tUp hidden>')"); await pg.set_input_files('#tUp', S+'/test.webm'); await pg.evaluate("MediaStore.upload(LESSONS['ai-foundations-1-2'],'video',document.querySelector('#tUp').files[0]).then(()=>{ window.__l7tab='video'; l7Show(LX.ph) })"); await pg.wait_for_timeout(2500)
         print('video tabs after upload', await ev("[...document.querySelectorAll('[data-mt]')].map(b=>b.textContent).join('|')"), 'video el', await ev("!!document.querySelector('.vp video')"))
         await pg.wait_for_timeout(800)
         await ev("document.querySelector('.vp video').currentTime=8"); await pg.click('[data-v=play]'); await pg.wait_for_timeout(1500); await pg.click('[data-v=play]'); await pg.wait_for_timeout(500)

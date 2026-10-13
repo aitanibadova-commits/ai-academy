@@ -788,17 +788,19 @@ const VoiceTrack=(()=>{
    а если браузер их не присылает или голос выключен — по расчёту времени. Таймкод вверху — сколько осталось до конца. */
 function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Work.get(L.id); let i=Math.min(w.slide||0,S.length-1), si=0, playing=false, tok=0, timer=null, rate=Store.get().vRate||1, voiceOn=Store.get().vOn!==false, cc=true; const seen=new Set(w.seen||[]);
   const sents=k=>splitSent(S[k].say); const chapters=[]; S.forEach((s,k)=>{ if(!chapters.length||chapters[chapters.length-1].t!==s.chapter) chapters.push({t:s.chapter,k}) });
-  host.innerHTML=`<div class="deck mo" tabindex="0" aria-label="${$t('slideplaye.slide_video_lesson')}">${MotionDeck.chrome()}<div class="dk-stage" data-d="stage"></div><div class="sl-cc" data-d="cc" aria-live="polite"></div>
-    <button class="sl-big" data-d="big" aria-label="${$t('slideplaye.play')}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
+  host.innerHTML=`<div class="dk-wrap"><div class="deck mo" tabindex="0" aria-label="${$t('slideplaye.slide_video_lesson')}">${MotionDeck.chrome()}<div class="dk-stage" data-d="stage"></div><div class="sl-cc" data-d="cc" aria-live="polite"></div>
+    <button class="sl-big" data-d="big" aria-label="${$t('slideplaye.play')}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="dk-fs" data-d="fs2" aria-label="${$t('slideplaye.fullscreen_f')}" title="${$t('slideplaye.fullscreen_f')}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     <div class="mctrl"><button class="btn sm icon" data-d="prev" aria-label="${$t('slideplaye.previous_slide')}">‹</button><button class="btn sm primary" data-d="play" style="min-width:108px">${T(lg,'watch')}</button><button class="btn sm icon" data-d="next" aria-label="${$t('slideplaye.next_slide')}">›</button>
       <span class="xs muted mono" data-d="count"></span><div class="dk-prog" data-d="prog">${chapters.map((ch,j)=>{ const end=(chapters[j+1]?.k??S.length); return `<div class="dk-seg" style="flex:${end-ch.k}" title="${esc(ch.t)}">${S.slice(ch.k,end).map((_,m)=>`<button data-go-s="${ch.k+m}" aria-label="${$t('slideplaye.slide')} ${ch.k+m+1}"><i></i></button>`).join('')}</div>` }).join('')}</div>
       <select class="select sm" data-d="rate" aria-label="${$t('slideplaye.speed')}">${[.75,1,1.25,1.5,2].map(r=>`<option value="${r}" ${r==rate?'selected':''}>${r}×</option>`).join('')}</select>
-      <button class="btn sm ghost" data-d="voice" aria-pressed="${voiceOn}" title="${$t('slideplaye.browser_voice_narratio')}">${voiceOn?'🔊':'🔇'} ${$t('slideplaye.voice')}</button><button class="btn sm ghost" data-d="ccb" aria-pressed="true">CC</button><button class="btn sm ghost icon" data-d="fs" title="${$t('slideplaye.fullscreen_f')}">⤢</button></div>
+      <button class="btn sm ghost" data-d="voice" aria-pressed="${voiceOn}" title="${$t('slideplaye.browser_voice_narratio')}">${voiceOn?'🔊':'🔇'} ${$t('slideplaye.voice')}</button><button class="btn sm ghost" data-d="ccb" aria-pressed="true">CC</button><button class="btn sm ghost icon" data-d="fs" title="${$t('slideplaye.fullscreen_f')}">⤢</button></div></div>
     <div class="mtools"><label class="xs muted mo-vlabel">${$t('motio.voice_label')} <select class="select sm" data-d="vsel" aria-label="${$t('motio.voice_label')}"></select></label><button class="btn sm" data-d="note">✎ ${$t('slideplaye.note_on_this')} <span data-d="nlabel"></span></button><span class="xs muted">${$t('slideplaye.silent_mode_slides')}</span></div>
     <div class="media-side"><div class="ms-head"><b class="small">${$t('slideplaye.chapters')}</b></div><div class="chips ms-chaps">${chapters.map(ch=>`<button class="chip" data-ch="${ch.k}">${esc(ch.t)}</button>`).join('')}</div>
       <div class="ms-head" style="margin-top:14px"><b class="small">${$t('slideplaye.transcript')}</b><input class="input sm" data-d="find" placeholder="${$t('slideplaye.search_transcript')}" aria-label="${$t('slideplaye.search_transcript_2')}"></div>
       <div class="tr" data-d="tr">${S.map((s,k)=>`<div class="tr-slide" data-trs="${k}"><span class="tr-n">${String(k+1).padStart(2,'0')} · ${esc(s.title)}</span>${sents(k).map((t,j)=>`<button class="tr-line" data-sl="${k}" data-si="${j}">${esc(t)}</button>`).join('')}</div>`).join('')}</div></div>`;
-  const q=s=>host.querySelector(`[data-d="${s}"]`); const stage=q('stage'); const deckEl=$('.deck',host);
+  const wrapEl=host.querySelector('.dk-wrap'); /* плеер может временно жить в <body> (полный экран на iPhone) — ищем и там */
+  const q=s=>host.querySelector(`[data-d="${s}"]`)||wrapEl.querySelector(`[data-d="${s}"]`); const stage=q('stage'); const deckEl=$('.deck',wrapEl);
   /* расчёт длительности фраз — для таймкода «до конца» и подсветки слов без событий голоса */
   const est=t=>voiceOn?Math.max(900,t.length*66)/rate:Math.max(1800,t.length*62)/rate;
   /* у голоса курса длительность каждой фразы известна точно */
@@ -809,8 +811,8 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
   const markTr=()=>{ $$('.tr-line',host).forEach(b=>b.classList.toggle('cur',+b.dataset.sl===i&&+b.dataset.si===si)); const c=$('.tr-line.cur',host)||$(`[data-trs="${i}"]`,host); const box=q('tr'); if(c&&box) box.scrollTo({top:c.offsetTop-box.offsetTop-60,behavior:REDUCED?'auto':'smooth'}) };
   const draw=(dir=1)=>{ const s=S[i]; seen.add(i); Keeper.save(L.id,{slide:i,seen:[...seen],sent:si}); if(seen.size/S.length>=.8) setPhase(L.id,'video');
     stage.innerHTML=Deck.card(s,i,S.length); stage.firstElementChild.style.setProperty('--dir',dir); const g=MotionDeck.glow(i); deckEl.style.setProperty('--gx',g.x+'%'); deckEl.style.setProperty('--gy',g.y+'%'); q('count').textContent=`${i+1}/${S.length}`; q('nlabel').textContent=`· ${i+1}`;
-    $$('[data-go-s]',host).forEach((b,k)=>{ b.className=k<i?'done':k===i?'cur':''; $('i',b).style.width=k<i?'100%':'0' }); $$('[data-ch]',host).forEach(b=>b.setAttribute('aria-pressed',String(S[+b.dataset.ch].chapter===S[i].chapter))); reveal(); if(typeof ui==='function') ui() };
-  const reveal=()=>{ q('cc').innerHTML=cc&&playing?MotionDeck.caption(sents(i)[si]||''):''; if(!playing) tc(); q('cc').hidden=!cc||!playing; const cur=$('[data-go-s].cur i',host); if(cur) cur.style.width=(playing?Math.round((si+1)/sents(i).length*100):0)+'%'; markTr() };
+    $$('[data-go-s]',wrapEl).forEach((b,k)=>{ b.className=k<i?'done':k===i?'cur':''; $('i',b).style.width=k<i?'100%':'0' }); $$('[data-ch]',host).forEach(b=>b.setAttribute('aria-pressed',String(S[+b.dataset.ch].chapter===S[i].chapter))); reveal(); if(typeof ui==='function') ui() };
+  const reveal=()=>{ q('cc').innerHTML=cc&&playing?MotionDeck.caption(sents(i)[si]||''):''; if(!playing) tc(); q('cc').hidden=!cc||!playing; const cur=$('[data-go-s].cur i',wrapEl); if(cur) cur.style.width=(playing?Math.round((si+1)/sents(i).length*100):0)+'%'; markTr() };
   const stop=()=>{ tok++; clearTimeout(timer); if(au){ au.onended=au.onerror=null; au.pause() } if(cau) cau.pause(); cancelAnimationFrame(craf); clearInterval(wordTimer); cancelAnimationFrame(raf); try{ speechSynthesis.cancel() }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } };
   /* нейроголос сервера (если включён на сайте и выбран) — один <audio> на плеер; следующая фраза загружается заранее */
   let au=null, cau=null, cseg=null, craf=0; const course=()=>voiceOn&&VoiceTrack.chosen(lg,L.id); const neuro=()=>voiceOn&&!course()&&NeuroVoice.chosen(lg);
@@ -842,7 +844,7 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
   const play=()=>{ if(playing){ playing=false; stop(); ui(); reveal(); return } if(i===S.length-1&&si>=sents(i).length){ i=0; si=0; draw() } playing=true; ui(); step(); MediaHint.show('tr',$t('slideplaye.click_any_transcript'),q('tr')) };
   const goto=(k,sj=0)=>{ stop(); const dir=k>=i?1:-1; i=Math.max(0,Math.min(S.length-1,k)); si=sj; draw(dir); if(playing) step() };
   q('play').onclick=play; q('big').onclick=play; q('prev').onclick=()=>goto(i-1); q('next').onclick=()=>goto(i+1);
-  $$('[data-go-s]',host).forEach(b=>b.onclick=()=>goto(+b.dataset.goS)); $$('[data-ch]',host).forEach(b=>b.onclick=()=>goto(+b.dataset.ch));
+  $$('[data-go-s]',wrapEl).forEach(b=>b.onclick=()=>goto(+b.dataset.goS)); $$('[data-ch]',host).forEach(b=>b.onclick=()=>goto(+b.dataset.ch));
   $$('.tr-line',host).forEach(b=>b.onclick=()=>{ if(String(getSelection()).length>2) return; goto(+b.dataset.sl,+b.dataset.si) });
   q('rate').onchange=e=>{ rate=+e.target.value; Store.set({vRate:rate}); if(playing){ stop(); step() } };
   q('voice').onclick=()=>{ voiceOn=!voiceOn; Store.set({vOn:voiceOn}); q('voice').innerHTML=`${voiceOn?'🔊':'🔇'} ${$t('slideplaye.voice')}`; q('voice').setAttribute('aria-pressed',voiceOn); if(voiceOn&&!Voice.pick(lg)) toast(T(lg,'noVoice')); if(playing){ stop(); step() } };
@@ -852,13 +854,26 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
   fillVoices(); try{ speechSynthesis.addEventListener('voiceschanged',fillVoices); Router.onLeave(()=>speechSynthesis.removeEventListener('voiceschanged',fillVoices)) }catch(e){ /* в браузере нет синтеза речи — список голосов скрыт */ }
   q('vsel').onchange=e=>{ Store.set(st=>({vVoice:{...(st.vVoice||{}),[lg]:e.target.value}})); Voice.pick(lg); if(!voiceOn){ voiceOn=true; Store.set({vOn:true}); q('voice').innerHTML=`🔊 ${$t('slideplaye.voice')}`; q('voice').setAttribute('aria-pressed',true) } if(playing){ stop(); step() } };
   q('ccb').onclick=()=>{ cc=!cc; q('ccb').setAttribute('aria-pressed',cc); reveal() };
-  const fs=()=>{ const el=$('.deck',host); try{ document.fullscreenElement?document.exitFullscreen():el.requestFullscreen() }catch(e){ toast($t('slideplaye.fullscreen_is_unavaila')) } }; q('fs').onclick=fs;
+  /* полный экран: видео + панель управления; на телефоне — ещё и поворот в альбомную ориентацию.
+     Где браузер не умеет полноэкранный режим для страницы (iPhone) — растягиваем плеер на всё окно. */
+  const wrap=wrapEl; const isFs=()=>document.fullscreenElement===wrap||wrap.classList.contains('dk-max');
+  /* «растянуть на всё окно»: плеер переносится в <body>, иначе анимации страницы (transform у предков) мешают position:fixed */
+  let ph=null; const maxOn=()=>{ if(wrap.classList.contains('dk-max')) return; ph=document.createComment('deck'); wrap.before(ph); document.body.appendChild(wrap); wrap.classList.add('dk-max') };
+  const maxOff=()=>{ if(!wrap.classList.contains('dk-max')) return; wrap.classList.remove('dk-max'); if(ph&&ph.isConnected){ ph.replaceWith(wrap) } else wrap.remove(); ph=null };
+  const fsSync=()=>{ const on=isFs(); wrap.classList.toggle('is-fs',on); document.documentElement.classList.toggle('dk-lock',wrap.classList.contains('dk-max')); $$('[data-d=fs],[data-d=fs2]',wrapEl).forEach(b=>b.setAttribute('aria-pressed',on)) };
+  const fs=()=>{ if(isFs()){ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); maxOff(); fsSync(); return }
+    const req=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
+    if(req){ Promise.resolve(req.call(wrap,{navigationUI:'hide'})).then(()=>{ fsSync(); if(IS_M&&screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{}) }).catch(()=>{ maxOn(); fsSync() }) }
+    else { maxOn(); fsSync() } };
+  q('fs').onclick=fs; q('fs2').onclick=e=>{ e.stopPropagation(); fs() };
+  document.addEventListener('fullscreenchange',fsSync); $('.deck',wrapEl).addEventListener('dblclick',e=>{ if(!e.target.closest('button')) fs() });
+  wrap.addEventListener('keydown',e=>{ if(e.key==='Escape'&&wrap.classList.contains('dk-max')){ maxOff(); fsSync() } else if((e.key==='f'||e.key==='а')&&!e.target.closest('input,textarea,select')) fs() });
   q('note').onclick=()=>noteDialog(L,'slides',i,`${$t('slideplaye.slide_2')} ${i+1}`,S[i].title);
   q('find').oninput=e=>{ const v=e.target.value.trim().toLowerCase(); $$('.tr-line',host).forEach(b=>{ const hit=v&&b.textContent.toLowerCase().includes(v); b.classList.toggle('hit',hit); b.hidden=!!v&&!hit }); $$('.tr-slide',host).forEach(d=>d.hidden=!!v&&!$$('.tr-line',d).some(b=>!b.hidden)) };
   bindSelBar(q('tr'),L,()=>({src:'slides',t:i,label:`${$t('slideplaye.slide_2')} ${i+1}`}));
   const ctl={ toggle:play, skip:d=>goto(i+(d>0?1:-1)), fs, mute:()=>q('voice').click() }; MediaCtl.set(ctl);
   document.addEventListener('visibilitychange',function vis(){ if(document.hidden&&playing){ playing=false; stop(); ui() } if(!document.body.contains(host)) document.removeEventListener('visibilitychange',vis) });
-  Router.onLeave(()=>{ stop(); MediaCtl.clear(ctl) }); host.__stop=()=>{ playing=false; stop(); ui() };
+  Router.onLeave(()=>{ stop(); MediaCtl.clear(ctl); document.removeEventListener('fullscreenchange',fsSync); document.documentElement.classList.remove('dk-lock'); maxOff(); if(document.fullscreenElement===wrap) document.exitFullscreen().catch(()=>{}) }); host.__stop=()=>{ playing=false; stop(); ui() };
   if(window.__l7seek!=null&&/^\d+$/.test(String(window.__l7seek))){ i=Math.min(+window.__l7seek,S.length-1); window.__l7seek=null } si=Math.min(w.sent&&i===(w.slide||0)?w.sent:0,sents(i).length-1); draw(); ui() }
 /* ==== ui/video-player.js ==== */
 /* ---------- собственный видеоплеер ---------- */
@@ -1131,16 +1146,14 @@ function l7Download(L,kind){ const nm=fileSlug(lTitle(L)); if(kind==='md') saveF
 /* видеоэтап: настоящий плеер, если запись есть; иначе честная заглушка + «слайды + транскрипт» */
 async function mountVideoPhase(L){ const src=await MediaStore.video(L); const top=$('#mediaTop'), tabsEl=$('#mediaTabs'), host=$('#mediaHost'); if(!host) return;
   const hasPod=!LX.keys.includes('podcast')&&!LessonMode.simple(); const tabs=[...(src?[['video',$t('lesso.video')]]:[]),['slides',src?$t('lesso.slides_transcript'):$t('lesso.video_lesson')],...(hasPod?[['podcast',$t('lesso.two_voice_podcast')]]:[])];
-  /* записанного видео нет — видеоурок это моушн-сцены с озвучкой (вкладка «Видеоурок»); загрузка своей записи — маленькой кнопкой для авторов */
-  if(!src) top.innerHTML=`<div class="vp-mini row"><label class="btn sm ghost" style="cursor:pointer" title="${$t('lesso.for_authors_studio')}">⤒ ${$t('lesso.upload_a_video')}<input type="file" hidden accept="video/mp4,video/webm" id="vUp"></label></div>`;
+  /* записанного видео нет — видеоурок это моушн-сцены с озвучкой (вкладка «Видеоурок»); всё смотрится прямо на сайте */
+  if(!src) top.innerHTML='';
   const pos=Work.get(L.id).pos||{}; let tab=window.__l7tab||pos.mtab; window.__l7tab=null; if(!tabs.some(t=>t[0]===tab)) tab=src?'video':'slides';
   const mount=t=>{ host.__stop&&host.__stop(); MediaCtl.clear(); tab=t; tabsEl.innerHTML=tabs.map(([k,l])=>`<button class="chip" role="tab" data-mt="${k}" aria-pressed="${k===t}">${l}</button>`).join(''); $$('[data-mt]',tabsEl).forEach(b=>b.onclick=()=>mount(b.dataset.mt)); Keeper.pos(L.id,{mtab:t});
     if(t==='video') mountVideo(host,L,src,()=>{ toast($t('lesso.this_recording_can')); tabs.splice(0,1); mount('slides') });
     else if(t==='podcast') mountPodcast7(host,L); else mountDeck(host,L) };
   mount(tab);
-  const nb=$('#vNotify'); nb&&(nb.onclick=()=>{ const s=Store.get(); const list=[...new Set([...(s.sig?.notifyVideo||[]),L.id])]; Store.set({sig:{...(s.sig||{}),notifyVideo:list}}); Signals.log('notify_video',{lid:L.id}); nb.textContent='✓ '+$t('lesso.we_ll_notify'); toast($t('lesso.as_soon_as')) });
-  const up=$('#vUp'); up&&(up.onchange=async()=>{ const f=up.files[0]; if(!f) return; if(!/^video\//.test(f.type)){ toast($t('lesso.please_choose_an')); return } top.innerHTML=`<div class="skeleton" style="height:120px"></div><p class="xs muted" style="margin-top:6px">${$t('lesso.uploading')}</p>`; const r=await MediaStore.upload(L,'video',f);
-    toast(r.where==='cloud'?$t('lesso.video_published_to'):r.where==='local'?$t('lesso.video_saved_on'):$t('lesso.video_attached_until')); window.__l7tab='video'; l7Show(LX.ph) }) }
+ }
 
 /* микро-проверки внутри теории */
 function microHtml(L,m,mi){ const [q,opts,a,ex]=m; const lg=lessonLang(L); const ans=(Work.get(L.id).micro||{})[mi];

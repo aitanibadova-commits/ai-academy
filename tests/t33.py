@@ -25,7 +25,7 @@ async def main():
         print('after reload', await q.evaluate("location.hash"), await q.evaluate("Auth.user&&Auth.user.provider"))
         print('docs', sorted(json.loads(await q.evaluate("localStorage.getItem('mockdb')")).keys()))
         await q.evaluate("enroll('ai-foundations'); Store.set({lessonMode:'advanced',tourDone:1}); location.hash='#/lesson/ai-foundations-1-1?p=video'"); await q.wait_for_timeout(1800); await q.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)
-        await q.set_input_files('#vUp','/tmp/aia/test.webm'); await q.wait_for_timeout(3000)
+        await q.evaluate("document.body.insertAdjacentHTML('beforeend','<input type=file id=tUp hidden>')"); await q.set_input_files('#tUp', '/tmp/aia/test.webm'); await q.evaluate("MediaStore.upload(LESSONS['ai-foundations-1-1'],'video',document.querySelector('#tUp').files[0]).then(()=>{ window.__l7tab='video'; l7Show(LX.ph) })"); await q.wait_for_timeout(3000)
         print('shared doc', json.loads(await q.evaluate("localStorage.getItem('mockdb')")).get('media/ai-foundations-1-1'))
         print('tabs', await q.evaluate("[...document.querySelectorAll('[data-mt]')].map(b=>b.textContent+':'+b.getAttribute('aria-pressed')).join('|')"), 'deck', await q.evaluate("!!document.querySelector('.deck')"))
         await q.evaluate("document.querySelector('[data-l7dl]')||0"); await q.evaluate("location.hash='#/lesson/ai-foundations-1-1?p=summary'"); await q.wait_for_timeout(1200); await q.wait_for_function("document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')&&!document.querySelector('#main [aria-busy=true]')",timeout=30000)

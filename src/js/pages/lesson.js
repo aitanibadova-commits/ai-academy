@@ -135,16 +135,14 @@ function l7Download(L,kind){ const nm=fileSlug(lTitle(L)); if(kind==='md') saveF
 /* видеоэтап: настоящий плеер, если запись есть; иначе честная заглушка + «слайды + транскрипт» */
 async function mountVideoPhase(L){ const src=await MediaStore.video(L); const top=$('#mediaTop'), tabsEl=$('#mediaTabs'), host=$('#mediaHost'); if(!host) return;
   const hasPod=!LX.keys.includes('podcast')&&!LessonMode.simple(); const tabs=[...(src?[['video',$t('lesso.video')]]:[]),['slides',src?$t('lesso.slides_transcript'):$t('lesso.video_lesson')],...(hasPod?[['podcast',$t('lesso.two_voice_podcast')]]:[])];
-  /* записанного видео нет — видеоурок это моушн-сцены с озвучкой (вкладка «Видеоурок»); загрузка своей записи — маленькой кнопкой для авторов */
-  if(!src) top.innerHTML=`<div class="vp-mini row"><label class="btn sm ghost" style="cursor:pointer" title="${$t('lesso.for_authors_studio')}">⤒ ${$t('lesso.upload_a_video')}<input type="file" hidden accept="video/mp4,video/webm" id="vUp"></label></div>`;
+  /* записанного видео нет — видеоурок это моушн-сцены с озвучкой (вкладка «Видеоурок»); всё смотрится прямо на сайте */
+  if(!src) top.innerHTML='';
   const pos=Work.get(L.id).pos||{}; let tab=window.__l7tab||pos.mtab; window.__l7tab=null; if(!tabs.some(t=>t[0]===tab)) tab=src?'video':'slides';
   const mount=t=>{ host.__stop&&host.__stop(); MediaCtl.clear(); tab=t; tabsEl.innerHTML=tabs.map(([k,l])=>`<button class="chip" role="tab" data-mt="${k}" aria-pressed="${k===t}">${l}</button>`).join(''); $$('[data-mt]',tabsEl).forEach(b=>b.onclick=()=>mount(b.dataset.mt)); Keeper.pos(L.id,{mtab:t});
     if(t==='video') mountVideo(host,L,src,()=>{ toast($t('lesso.this_recording_can')); tabs.splice(0,1); mount('slides') });
     else if(t==='podcast') mountPodcast7(host,L); else mountDeck(host,L) };
   mount(tab);
-  const nb=$('#vNotify'); nb&&(nb.onclick=()=>{ const s=Store.get(); const list=[...new Set([...(s.sig?.notifyVideo||[]),L.id])]; Store.set({sig:{...(s.sig||{}),notifyVideo:list}}); Signals.log('notify_video',{lid:L.id}); nb.textContent='✓ '+$t('lesso.we_ll_notify'); toast($t('lesso.as_soon_as')) });
-  const up=$('#vUp'); up&&(up.onchange=async()=>{ const f=up.files[0]; if(!f) return; if(!/^video\//.test(f.type)){ toast($t('lesso.please_choose_an')); return } top.innerHTML=`<div class="skeleton" style="height:120px"></div><p class="xs muted" style="margin-top:6px">${$t('lesso.uploading')}</p>`; const r=await MediaStore.upload(L,'video',f);
-    toast(r.where==='cloud'?$t('lesso.video_published_to'):r.where==='local'?$t('lesso.video_saved_on'):$t('lesso.video_attached_until')); window.__l7tab='video'; l7Show(LX.ph) }) }
+ }
 
 /* микро-проверки внутри теории */
 function microHtml(L,m,mi){ const [q,opts,a,ex]=m; const lg=lessonLang(L); const ans=(Work.get(L.id).micro||{})[mi];

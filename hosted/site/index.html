@@ -1373,9 +1373,25 @@ img{transition:opacity .5s var(--ease)}
 :root[data-dev="m"] .sm-rv{translate:0 14px;transition:opacity .45s var(--ease),translate .55s cubic-bezier(.16,1,.3,1)!important}
 .dev-switch{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:8px 2px;transition:color var(--d2)}
 .dev-switch:hover{color:var(--text)}
-.vp-mini{justify-content:flex-end;margin-bottom:8px}
-.vp-mini .btn{opacity:.7}
-.vp-mini .btn:hover{opacity:1}
+
+/* ---------- видеоурок: кнопка «на весь экран» и полноэкранный режим ---------- */
+.dk-wrap{position:relative;--ar:1.7778}
+@media (max-width:720px){.dk-wrap{--ar:.75}}
+.dk-fs{position:absolute;right:12px;bottom:12px;z-index:7;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(8,8,16,.5);border:1px solid rgba(255,255,255,.18);opacity:.72;transition:opacity var(--d2),background var(--d2),translate .45s var(--ease-spring)}
+.dk-fs:hover,.dk-fs:focus-visible{opacity:1;background:rgba(124,92,255,.75)}
+.dk-fs[aria-pressed="true"] svg{transform:rotate(180deg)}
+.dk-fs svg{transition:transform .5s var(--ease-spring)}
+.deck.mo .sl-cc{right:calc(6.5cqw + 40px)}
+.dk-wrap.is-fs{background:#04050a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;animation:dkFsIn .35s var(--ease)}
+.dk-wrap.is-fs .deck{width:min(100vw,calc((100dvh - 64px) * var(--ar)));max-width:100vw;border-radius:0;border:0;flex:none}
+.dk-wrap.is-fs .mctrl{width:min(100vw,1100px);margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));justify-content:center;flex:none}
+.dk-wrap.dk-max{position:fixed;inset:0;z-index:2000}
+html.dk-lock,html.dk-lock body{overflow:hidden}
+@keyframes dkFsIn{from{opacity:.4}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dk-wrap.is-fs{animation:none}}
+@media (max-width:720px){.dk-fs{top:13cqw;bottom:auto;right:3.4cqw;width:32px;height:32px}.deck.mo .sl-cc{right:6.5cqw}}
+.dk-wrap.is-fs{justify-content:safe center;overflow-y:auto}
+@media (max-width:720px){.dk-wrap.is-fs .deck{width:min(100vw,calc((100dvh - 150px) * var(--ar)))}}
 </style>
 </head>
 <body>
