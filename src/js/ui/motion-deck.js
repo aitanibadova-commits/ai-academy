@@ -66,7 +66,9 @@ const MotionDeck=(()=>{
     <div class="mo-wave" aria-hidden="true">${'<i></i>'.repeat(14)}</div>`;
 
   /* субтитр: слова с позициями символов — для подсветки по событиям голоса (onboundary) или по расчёту времени */
-  function caption(text){ let pos=0; return String(text||'').split(/(\s+)/).map(w=>{ const at=pos; pos+=w.length; return /^\s+$/.test(w)||!w?w:`<span class="cw" data-c="${at}">${esc(w)}</span>` }).join('') }
+  /* только для показа: «null..», «?.» → одна точка (сам текст озвучки и его хэш не меняются) */
+  function tidy(t){ return String(t||'').replace(/(^|[^.])\.\.(?!\.)/g,'$1.').replace(/([!?…:])\./g,'$1') }
+  function caption(text){ let pos=0; return tidy(text).split(/(\s+)/).map(w=>{ const at=pos; pos+=w.length; return /^\s+$/.test(w)||!w?w:`<span class="cw" data-c="${at}">${esc(w)}</span>` }).join('') }
   function mark(el,ci){ if(!el) return; let cur=null; el.querySelectorAll('.cw').forEach(w=>{ const c=+w.dataset.c; if(c<=ci) cur=w; w.classList.toggle('past',c<ci) }); el.querySelectorAll('.cw.on').forEach(w=>w!==cur&&w.classList.remove('on')); if(cur){ cur.classList.add('on'); cur.classList.remove('past') } }
   /* положение свечения меняется от сцены к сцене — фон «живёт», как в ролике */
   const glow=i=>{ const r=x=>((Math.sin(i*12.9898+x)*43758.5453)%1+1)%1; return {x:Math.round(15+r(1)*70),y:Math.round(15+r(2)*60)} };

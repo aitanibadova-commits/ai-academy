@@ -49,7 +49,9 @@ function l7Update(){ if(!LX||!$('#l7Path')) return; const {L,keys,ph,sub}=LX; co
   const doneN=keys.filter(k=>m[k]).length; $('#l7Bar').style.width=Math.round(doneN/keys.length*100)+'%';
   const g=LX.inter?null:gate7(L,key); const nx=$('#phNext'); const nxL=nextLessonOf(L); const done=!!Store.get().done[L.id];
   let label; if(LX.inter) label=`${$t('lesso.next')}: ${phName(L,nk)} →`; else if(st&&sub<st.length-1) label=`${$t('lesso.next_2')}: ${st[sub+1].h.length>34?st[sub+1].h.slice(0,32)+'…':st[sub+1].h} →`; else if(key==='summary') label=done?(nxL?T(lg,'nextBtn')+' →':T(lg,'toCourse')):T(lg,'completeBtn')+' ✓'; else label=`${$t('lesso.finish_step')} →`;
-  nx.textContent=label; nx.disabled=!!g; nx.title=g||''; $('#phPrev').disabled=ph===0&&!LX.inter&&!(st&&sub>0);
+  /* на узком экране — короткая подпись («Далее →»), полная остаётся во всплывающей подсказке */
+  const shortL=innerWidth<=760&&/^(Далее|Дальше|Next)[:\s]/.test(label)?label.split(':')[0]+' →':label;
+  nx.textContent=shortL; nx.setAttribute('aria-label',label); nx.disabled=!!g; nx.title=g||(shortL!==label?label:''); $('#phPrev').disabled=ph===0&&!LX.inter&&!(st&&sub>0);
   $('#lessonStatus').textContent=g?g:`${$t('lesso.step')} ${ph+1} ${$t('lesso.of')} ${keys.length} · ${phName(L,key)}${nk?` · ${$t('lesso.next_3')}: ${phName(L,nk)}`:''}` }
 function updPhaseNav(){ l7Update() }
 

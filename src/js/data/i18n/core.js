@@ -1180,5 +1180,9 @@ I18N.add({
  "host.headers_set":["На этом сервере заголовки безопасности уже настроены (файл netlify.toml). Для другого хостинга добавьте такие:", "Security headers are already set on this server (netlify.toml). For other hosting, add these:"],
  "host.tts_limit":["Дневной лимит нейроголоса исчерпан — урок озвучивает голос браузера. Лимит обновится завтра.", "Today’s neural-voice limit is used up — the browser voice reads the lesson. It resets tomorrow."],
 "dev.to_m":["📱 Версия для телефона","📱 Phone version"],
-"dev.to_d":["💻 Версия для компьютера","💻 Desktop version"]
+"dev.to_d":["💻 Версия для компьютера","💻 Desktop version"],
+"ui.copy":["Копировать","Copy"],"ui.save":["Сохранить","Save"],"ui.saved":["Сохранено","Saved"],"ui.customize":["Настроить","Customize"],"ui.try_ai":["Попробовать с AI","Try with AI"],
+"nav.courses":["Курсы","Courses"],"nav.models":["AI-модели","AI Models"],"nav.skills":["Навыки","Skills"],"nav.practice":["Практика","Practice"],"nav.projects":["Проекты","Projects"],"nav.prompts":["Промпты","Prompt Library"],"nav.tools":["AI-инструменты","AI Tools"],"nav.community":["Сообщество","Community"],
+"enrol.get_cert":["Получить сертификат","Get the certificate"],"enrol.cert_left":["До сертификата осталось шагов","Steps left to the certificate"],
+"commu.example":["пример","example"],"commu.example_hint":["Демонстрационная запись — показывает, как будет выглядеть лента. Настоящие посты учеников появятся после публикации сайта.","A demo post showing how the feed will look. Real student posts will appear once the site is live."]
 });

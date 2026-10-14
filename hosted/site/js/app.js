@@ -709,7 +709,7 @@ function scoreView(r,compact){
 function footer(){ return `<footer><div class="wrap grid g4"><div><div class="brand"><span class="brand-mark"></span>AI Academy</div><p class="muted small" style="margin-top:12px;max-width:30ch">${$t('home.obrazovatelnaya_sistem')}</p></div>
   <div class="small stack"><b>${$t('home.obuchenie')}</b><a class="muted" href="#/courses">${$t('home.kursy')}</a><a class="muted" href="#/practice">${$t('home.trenazhery')}</a><a class="muted" href="#/simulator">AI Simulator</a><a class="muted" href="#/projects">${$t('home.proekty')}</a></div>
   <div class="small stack"><b>${$t('home.resursy')}</b><a class="muted" href="#/models">AI Models</a><a class="muted" href="#/tools">AI Tools</a><a class="muted" href="#/prompts">Prompt Library</a><a class="muted" href="#/community">Community</a></div>
-  <div class="small stack"><b>${$t('home.akkaunt')}</b><a class="muted" href="#/dashboard">My AI Journey</a><a class="muted" href="#/admin">Admin CMS</a><button class="muted" data-act="theme" style="text-align:left">${$t('home.smenit_temu')}</button><button class="muted" data-act="device" style="text-align:left">${$t(IS_M?'dev.to_d':'dev.to_m')}</button></div></div></footer>` }
+  <div class="small stack"><b>${$t('home.akkaunt')}</b><a class="muted" href="#/dashboard">My AI Journey</a><button class="muted" data-act="theme" style="text-align:left">${$t('home.smenit_temu')}</button><button class="muted" data-act="device" style="text-align:left">${$t(IS_M?'dev.to_d':'dev.to_m')}</button></div></div></footer>` }
 /* ==== pages/catalog.js ==== */
 /* ---------- CATALOG ---------- */
 Pages.courses=(q)=>{
@@ -768,7 +768,7 @@ Pages.course=(q,slug,sub)=>{
       <div class="row" style="margin-top:22px">${enrollCta(c,next,p)}<a href="#/simulator" class="btn lg">${$t('cours.otkryt_simulyator')}</a></div>
     </div>
     <div class="panel pad">
-      <div class="row" style="gap:12px;margin-bottom:16px"><span class="avatar" aria-hidden="true">${esc(c.instructor[0])}</span><div><div class="small">${esc(c.instructor)}</div><div class="xs muted">${$t('cours.avtor_kursa')}</div></div></div>
+      <div class="row" style="gap:12px;margin-bottom:16px">${c.instructor==='Команда AI Academy'?'<span class="brand-mark" style="width:34px;height:34px" aria-hidden="true"></span>':`<span class="avatar" aria-hidden="true">${esc(c.instructor[0])}</span>`}<div><div class="small">${esc(c.instructor)}</div><div class="xs muted">${$t('cours.avtor_kursa')}</div></div></div>
       <div class="row between small" style="margin-bottom:8px"><span class="muted">${$t('cours.vash_progress')}</span><b>${p}%</b></div>${UI.bar(p)}
       <div class="hr" style="margin:18px 0"></div>
       <div class="xs muted" style="margin-bottom:8px">${$t('cours.navyki')}</div><div class="chips">${c.skills.map(s=>`<span class="badge">${s}</span>`).join('')}</div>
@@ -881,7 +881,7 @@ const itemHref=it=>it.t==='lesson'?`#/lesson/${it.id}`:it.t==='practice'?`#/prac
 const fmtDate=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 /* ==== ui/nav-auth.js ==== */
 /* ---------- Nav auth area ---------- */
-function renderNavAuth(){ const u=Auth.user; const box=$('#navAuth'); if(!box) return; const lb=$('#langBtn'); if(lb) lb.textContent=prefLang().toUpperCase();
+function renderNavAuth(){ const u=Auth.user; const box=$('#navAuth'); if(!box) return; $$('#nav [data-nav]').forEach(a=>{ const t=$t('nav.'+a.dataset.nav); if(a.textContent!==t) a.textContent=t }); const lb=$('#langBtn'); if(lb) lb.textContent=prefLang().toUpperCase();
   const st={saved:['ok',$t('navauth.sohraneno_v_oblake')],saving:['warn',$t('navauth.sohranyaem')],offline:['err',$t('navauth.net_svyazi_povtorim')],local:['muted',$t('navauth.dannye_na_etom')]}[Vault.status]||['muted',''];
   box.innerHTML=u?`<span class="sync-dot ${st[0]}" title="${st[1]}" aria-label="${st[1]}"></span><button class="avatar" data-act="userMenu" aria-label="${$t('navauth.menyu_profilya')}" aria-haspopup="true" style="overflow:hidden;padding:0">${u.avatar?`<img src="${esc(u.avatar)}" alt="" width="34" height="34" style="object-fit:cover">`:esc((Store.get().name||u.name||'?')[0].toUpperCase())}</button><a href="${Store.get().plan?'#/plan':'#/onboarding'}" class="btn primary start magnetic" style="height:38px">${Store.get().plan?$t('navauth.moy_plan'):$t('navauth.sobrat_plan')}</a>`
     :`<a href="#/login" class="btn ghost" style="height:38px">${$t('navauth.voyti')}</a><a href="#/signup" class="btn primary start magnetic" style="height:38px">${$t('navauth.registraciya')}</a>`;
@@ -1411,6 +1411,9 @@ function initAssistant(){ if($('#aiFab')) return; document.body.insertAdjacentHT
 /* ---------- Запись на курс ---------- */
 function enrollCta(c,next,p){ if(!Auth.user) return `<a href="#/signup?next=${encodeURIComponent('#/course/'+c.slug+'?enroll=1')}" class="btn primary lg magnetic">${$t('enrol.zaregistrirovatsya_i_p')}</a>`;
   if(!isEnrolled(c.slug)) return `<button class="btn primary lg magnetic" data-act="enroll" data-c="${c.slug}">${$t('enrol.poluchit_kurs_besplatn')}</button>`;
+  /* курс пройден: вместо «Продолжить обучение» — сертификат (или что осталось до него) */
+  if(p===100&&typeof courseCert==='function'){ const cc=courseCert(c); if(cc.ok) return `<button class="btn primary lg magnetic" data-act="showCert" data-c="${c.slug}">🎓 ${$t('enrol.get_cert')}</button>`;
+    return `<button class="btn primary lg magnetic" data-act="showCert" data-c="${c.slug}">${$t('enrol.cert_left')}: ${cc.missing.length}</button>` }
   return `<a href="#/lesson/${next.id}" class="btn primary lg magnetic">${p?$t('home.prodolzhit_obuchenie'):$t('enrol.nachat_pervyy_urok')}</a>` }
 function enroll(slug){ if(isEnrolled(slug)) return; Store.set(s=>({enrolled:{...(s.enrolled||{}),[slug]:today()},courseLang:{...(s.courseLang||{}),[slug]:courseLang(slug)}})); addXP(10,$t('enrol.zapis_na_kurs')) }
 /* ==== core/automation.js ==== */
@@ -1723,7 +1726,7 @@ const Nudge={ check(page){ if(!Auth.user||['signup','login','reset','onboarding'
     if(Date.now()-(s.nudgeAt||0)<180000||$('#nudge')) return; const g=s.sig||{}; const h=new Date().getHours(); const seen=s.nudgeSeen||{}; const key=id=>id+':'+today(); let n=null;
     const cand=[
       [(g.gapDays||0)>=3&&!seen[key('back')],'back',$t('chapt.s_vozvrascheniem'),`${$t('chapt.vas_ne_bylo')} ${g.gapDays} ${$t('chapt.dn_nachnem_s')}`,$t('chapt.povtorit'),'#/review','return'],
-      [(h>=23||h<5)&&page==='lesson'&&!seen[key('late')],'late',$t('chapt.uzhe_pozdno'),`${$t('chapt.mozg_luchshe_zakreplya')}${s.plan?.answers?.when?`, ${s.plan.answers.when.toLowerCase()}`:''}.`,$t('chapt.ponyatno'),null],
+      [(h>=23||h<5)&&page==='lesson'&&!seen[key('late')]&&Object.keys(s.done||{}).length>0,'late',$t('chapt.uzhe_pozdno'),`${$t('chapt.mozg_luchshe_zakreplya')}${s.plan?.answers?.when?`, ${s.plan.answers.when.toLowerCase()}`:''}.`,$t('chapt.ponyatno'),null],
       [(g.skipPractice||0)>=2&&page==='lesson'&&!seen[key('practice')],'practice',$t('chapt.praktika_glavnoe'),$t('chapt.vy_propustili_trenazhe'),$t('chapt.otkryt_trenazher'),'practice'],
       [page==='lesson'&&(window.__lesson&&(Store.get().qAns||{})&&Object.keys(Store.get().review||{}).filter(k=>k.startsWith(window.__lesson.id)).length>=2)&&!seen[key('wrong')],'wrong',$t('chapt.sprosite_nastavnika'),$t('chapt.v_etom_uroke'),$t('chapt.sprosit'),'tutor'],
       [window.__sessionStart&&Date.now()-window.__sessionStart>50*60000&&!seen[key('break')],'break',$t('chapt.vremya_pauzy'),$t('chapt.vy_uchites_pochti'),$t('chapt.horosho'),null],
@@ -2232,7 +2235,7 @@ const Actions={
   close:()=>closeAll(),
   /* «Как это работает?» — подсказки по текущей странице (туры грузятся лениво) */
   howTo:()=>Lazy.need('tours').then(()=>pageTour(true)),
-  drawer:()=>{ const ae=document.activeElement; if(ae&&ae!==document.body) modalReturn=ae; $('#drawerNav').innerHTML=(Auth.user?`<a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a>`:`<a href="#/signup">${$t('navauth.registraciya')}</a><a href="#/login">${$t('navauth.voyti')}</a>`)+$$('.nav-links a').map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')+`<a href="#/simulator">AI Simulator</a><a href="#/admin">Admin CMS</a><button data-act="device" class="dev-switch" style="text-align:left;padding:9px 12px">${$t(IS_M?'dev.to_d':'dev.to_m')}</button>`+(Auth.user?`<button data-act="logout" style="color:var(--err);text-align:left;padding:9px 12px">${$t('actio.vyyti')}</button>`:''); $('#drawer').classList.add('open'); $('#scrim').classList.add('open') },
+  drawer:()=>{ const ae=document.activeElement; if(ae&&ae!==document.body) modalReturn=ae; $('#drawerNav').innerHTML=(Auth.user?`<a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a>`:`<a href="#/signup">${$t('navauth.registraciya')}</a><a href="#/login">${$t('navauth.voyti')}</a>`)+$$('.nav-links a').map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')+`<a href="#/simulator">AI Simulator</a><button data-act="device" class="dev-switch" style="text-align:left;padding:9px 12px">${$t(IS_M?'dev.to_d':'dev.to_m')}</button>`+(Auth.user?`<button data-act="logout" style="color:var(--err);text-align:left;padding:9px 12px">${$t('actio.vyyti')}</button>`:''); $('#drawer').classList.add('open'); $('#scrim').classList.add('open') },
   notifs:()=>{ const list=notifications(); Store.set({notifsSeen:today()+':'+list.length}); $('#notifDot').hidden=true; openModal(`<h2 class="h3" style="margin-bottom:12px">${$t('actio.uvedomleniya')}</h2>${list.length?list.map(([i,t,sub,h])=>`<a class="sr-item" href="${h}"><span class="sr-ico">${i}</span><span><b class="small" style="font-weight:600">${esc(t)}</b><span class="xs muted" style="display:block">${esc(sub)}</span></span></a>`).join(''):`<p class="small muted">${Auth.user?$t('actio.novyh_uvedomleniy_net'):$t('actio.voydite_chtoby_polucha')}</p>`}`,$t('actio.uvedomleniya')) },
   /* переключение версии сайта: телефон ↔ компьютер (выбор запоминается) */
   device:()=>{ const to=IS_M?'d':'m'; try{ localStorage.setItem('aia:dev',to) }catch(e){} if(window.__SPLIT) location.href=(to==='m'?'m.html':'index.html')+location.hash; else location.reload() },
@@ -2273,7 +2276,7 @@ const Actions={
   textSize:(el)=>{ const v=Math.max(.9,Math.min(1.25,(Store.get().textSize||1)+(+el.dataset.d)*.07)); Store.set({textSize:v}); $('.content').style.setProperty('--rs',v) },
   focus:(el)=>{ const pl=$('.player'); if(!pl) return; const on=pl.classList.toggle('focus'); el&&el.setAttribute('aria-pressed',on); if(on) Signals.log('focus'); toast(on?$t('actio.rezhim_fokusa_f'):$t('actio.rezhim_fokusa_vyklyuch')) },
   dl:(el)=>toast(`${$t('actio.fayl_2')}${el.dataset.name}${$t('actio.budet_dostupen_posle')}`),
-  savePrompt:(el)=>{ const id=el.dataset.id; const had=Store.get().savedPrompts.includes(id); Store.set(s=>({savedPrompts:had?s.savedPrompts.filter(x=>x!==id):[...s.savedPrompts,id]})); el.setAttribute('aria-pressed',!had); el.textContent=had?'☆ Save':'★ Saved'; if(!had){toast($t('actio.prompt_sohranen'));checkAchievements()} },
+  savePrompt:(el)=>{ const id=el.dataset.id; const had=Store.get().savedPrompts.includes(id); Store.set(s=>({savedPrompts:had?s.savedPrompts.filter(x=>x!==id):[...s.savedPrompts,id]})); el.setAttribute('aria-pressed',!had); el.textContent=had?'☆ '+$t('ui.save'):'★ '+$t('ui.saved'); if(!had){toast($t('actio.prompt_sohranen'));checkAchievements()} },
   customize:(el)=>Lazy.need('pages').then(()=>customizePrompt(el.dataset.id)),
   tool:(el)=>Lazy.need('pages').then(()=>showTool(el.dataset.slug)),
   projStep:(el)=>{ const id=el.dataset.id; const p=PROJECTS.find(x=>x.id===id); const cur=Store.get().projectsProgress[id]||{step:0,notes:{}}; const v=$('#projIn').value.trim(); if(!v){toast($t('actio.opishite_rezultat_etap'));return}

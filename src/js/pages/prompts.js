@@ -2,7 +2,7 @@
 function promptCard(p){ const saved=Store.get().savedPrompts.includes(p.id);
   return `<article class="tile pcard"><div class="row between"><span class="xs muted">${p.cat} · ${p.model}</span><span class="xs muted">${p.uses} ${$t('promp.ispolzovaniy')}</span></div><b>${esc(p.title)}</b><p class="small t2">${esc(p.task)}</p><pre>${esc(p.text)}</pre>
   <div class="xs muted">${$t('promp.peremennye')} ${p.vars.map(v=>`<span class="var">{{${v}}}</span>`).join(' ')}</div>
-  <div class="row" style="gap:6px;margin-top:4px"><button class="btn sm" data-copy="${esc(p.text)}">Copy</button><button class="btn sm ghost" data-act="savePrompt" data-id="${p.id}" aria-pressed="${saved}">${saved?'★ Saved':'☆ Save'}</button><button class="btn sm ghost" data-act="customize" data-id="${p.id}">Customize</button><a class="btn sm ghost" href="#/simulator?p=${encodeURIComponent(p.text)}">Try with AI</a></div></article>` }
+  <div class="row" style="gap:6px;margin-top:4px"><button class="btn sm" data-copy="${esc(p.text)}">${$t('ui.copy')}</button><button class="btn sm ghost" data-act="savePrompt" data-id="${p.id}" aria-pressed="${saved}">${saved?'★ '+$t('ui.saved'):'☆ '+$t('ui.save')}</button><button class="btn sm ghost" data-act="customize" data-id="${p.id}">${$t('ui.customize')}</button><a class="btn sm ghost" href="#/simulator?p=${encodeURIComponent(p.text)}">${$t('ui.try_ai')}</a></div></article>` }
 Pages.prompts=(q)=>{
   const cat=q.get('cat')||''; const s=(q.get('q')||'').toLowerCase(); const mine=q.get('saved')==='1';
   const list=PROMPTS.filter(p=>(!cat||p.cat===cat)&&(!s||(p.title+p.task).toLowerCase().includes(s))&&(!mine||Store.get().savedPrompts.includes(p.id)));
@@ -14,7 +14,7 @@ Pages.prompts=(q)=>{
 };
 Pages.prompts.after=()=>{ const i=$('#pSearch'); i.addEventListener('keydown',e=>{ if(e.key==='Enter') Router.go('#/prompts?q='+encodeURIComponent(i.value),true) }) };
 function customizePrompt(id){ const p=PROMPTS.find(x=>x.id===id);
-  openModal(`<h2 class="h3">Customize: ${esc(p.title)}</h2><p class="small muted" style="margin:6px 0 16px">${$t('promp.zapolnite_peremennye_p')}</p>${p.vars.map(v=>`<label class="label" for="v-${v}">${v}</label><input class="input" id="v-${v}" data-var="${v}" value="${esc(p.example[v]||'')}" style="margin-bottom:10px">`).join('')}
+  openModal(`<h2 class="h3">${$t('ui.customize')}: ${esc(p.title)}</h2><p class="small muted" style="margin:6px 0 16px">${$t('promp.zapolnite_peremennye_p')}</p>${p.vars.map(v=>`<label class="label" for="v-${v}">${v}</label><input class="input" id="v-${v}" data-var="${v}" value="${esc(p.example[v]||'')}" style="margin-bottom:10px">`).join('')}
   <pre id="custOut" style="font-family:var(--f-code);font-size:12.5px;white-space:pre-wrap;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px"></pre>
   <div class="small t2" style="margin-top:8px"><b>${$t('promp.ozhidaemyy_rezultat')}</b> ${esc(p.result)}</div>
   <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" data-act="close">${$t('tools.zakryt')}</button><button class="btn" id="custCopy">${$t('promp.kopirovat')}</button><button class="btn primary" id="custTry">Try with AI</button></div>`,$t('promp.nastroyka_prompta'));

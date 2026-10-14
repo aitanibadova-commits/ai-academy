@@ -15,7 +15,7 @@ Pages.course=(q,slug,sub)=>{
       <div class="row" style="margin-top:22px">${enrollCta(c,next,p)}<a href="#/simulator" class="btn lg">${$t('cours.otkryt_simulyator')}</a></div>
     </div>
     <div class="panel pad">
-      <div class="row" style="gap:12px;margin-bottom:16px"><span class="avatar" aria-hidden="true">${esc(c.instructor[0])}</span><div><div class="small">${esc(c.instructor)}</div><div class="xs muted">${$t('cours.avtor_kursa')}</div></div></div>
+      <div class="row" style="gap:12px;margin-bottom:16px">${c.instructor==='Команда AI Academy'?'<span class="brand-mark" style="width:34px;height:34px" aria-hidden="true"></span>':`<span class="avatar" aria-hidden="true">${esc(c.instructor[0])}</span>`}<div><div class="small">${esc(c.instructor)}</div><div class="xs muted">${$t('cours.avtor_kursa')}</div></div></div>
       <div class="row between small" style="margin-bottom:8px"><span class="muted">${$t('cours.vash_progress')}</span><b>${p}%</b></div>${UI.bar(p)}
       <div class="hr" style="margin:18px 0"></div>
       <div class="xs muted" style="margin-bottom:8px">${$t('cours.navyki')}</div><div class="chips">${c.skills.map(s=>`<span class="badge">${s}</span>`).join('')}</div>

@@ -1374,3 +1374,24 @@ html.dk-lock,html.dk-lock body{overflow:hidden}
 @media (max-width:720px){.dk-fs{top:13cqw;bottom:auto;right:3.4cqw;width:32px;height:32px}.deck.mo .sl-cc{right:6.5cqw}}
 .dk-wrap.is-fs{justify-content:safe center;overflow-y:auto}
 @media (max-width:720px){.dk-wrap.is-fs .deck{width:min(100vw,calc((100dvh - 150px) * var(--ar)))}}
+
+/* ---------- урок на телефоне: одна нижняя панель вместо двух ---------- */
+@media (max-width:760px){
+  body[data-page="lesson"] .tabbar{display:none}
+  body[data-page="lesson"] .p-bottom{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+}
+/* телефон: одно уведомление за раз (самое свежее), чтобы они не закрывали экран */
+:root[data-dev="m"] .toast-item:not(:last-child){display:none}
+/* случайная горизонтальная прокрутка во время переходов между страницами */
+html,body{overflow-x:clip}
+
+/* ---------- телефон: зоны нажатия не меньше ~36–40 px ---------- */
+:root[data-dev="m"] .crumbs a{display:inline-flex;align-items:center;min-height:36px;padding:0 2px}
+:root[data-dev="m"] .lang-pill,:root[data-dev="m"] .lang-btn{min-height:34px;min-width:38px}
+:root[data-dev="m"] footer a,:root[data-dev="m"] footer button{display:flex;align-items:center;min-height:40px}
+:root[data-dev="m"] a.badge{min-height:32px;display:inline-flex;align-items:center}
+:root[data-dev="m"] label.check{min-height:40px;display:flex;align-items:center;gap:10px}
+:root[data-dev="m"] label.check input[type=checkbox],:root[data-dev="m"] input[type=checkbox]{width:22px;height:22px;flex:none}
+:root[data-dev="m"] #main a[target=_blank]:not(.btn){display:inline-flex;align-items:center;min-height:36px}
+/* телефон: лента этапов не закрепляется (этап и так виден в нижней панели) — больше места для текста и видео */
+:root[data-dev="m"] .phases{position:static}

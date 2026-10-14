@@ -1197,7 +1197,11 @@ I18N.add({
  "host.headers_set":["На этом сервере заголовки безопасности уже настроены (файл netlify.toml). Для другого хостинга добавьте такие:", "Security headers are already set on this server (netlify.toml). For other hosting, add these:"],
  "host.tts_limit":["Дневной лимит нейроголоса исчерпан — урок озвучивает голос браузера. Лимит обновится завтра.", "Today’s neural-voice limit is used up — the browser voice reads the lesson. It resets tomorrow."],
 "dev.to_m":["📱 Версия для телефона","📱 Phone version"],
-"dev.to_d":["💻 Версия для компьютера","💻 Desktop version"]
+"dev.to_d":["💻 Версия для компьютера","💻 Desktop version"],
+"ui.copy":["Копировать","Copy"],"ui.save":["Сохранить","Save"],"ui.saved":["Сохранено","Saved"],"ui.customize":["Настроить","Customize"],"ui.try_ai":["Попробовать с AI","Try with AI"],
+"nav.courses":["Курсы","Courses"],"nav.models":["AI-модели","AI Models"],"nav.skills":["Навыки","Skills"],"nav.practice":["Практика","Practice"],"nav.projects":["Проекты","Projects"],"nav.prompts":["Промпты","Prompt Library"],"nav.tools":["AI-инструменты","AI Tools"],"nav.community":["Сообщество","Community"],
+"enrol.get_cert":["Получить сертификат","Get the certificate"],"enrol.cert_left":["До сертификата осталось шагов","Steps left to the certificate"],
+"commu.example":["пример","example"],"commu.example_hint":["Демонстрационная запись — показывает, как будет выглядеть лента. Настоящие посты учеников появятся после публикации сайта.","A demo post showing how the feed will look. Real student posts will appear once the site is live."]
 });
 /* ==== core/palette.js ==== */
 "use strict";
@@ -1235,66 +1239,66 @@ const LEVEL_RU={Beginner:'С нуля',Intermediate:'Средний',Advanced:'�
 
 /* course: [slug,title,cat,level,hours,models[],skills[],instructor,desc, modules "Title|l1;l2;l3" ] */
 const COURSE_DEF=[
- ['ai-foundations','AI Pro: системная работа с LLM','work','Beginner',26,['Claude','ChatGPT','Gemini'],['Prompt Engineering','AI Research','AI Automation'],'Анна Лебедева','Профессиональный курс: как устроены модели, промпт-инжиниринг уровня ТЗ, работа с документами и данными, безопасность, оценка качества и автоматизация. 21 урок, лабораторные с рубриками, экзамены по модулям и итоговый проект.',[
+ ['ai-foundations','AI Pro: системная работа с LLM','work','Beginner',26,['Claude','ChatGPT','Gemini'],['Prompt Engineering','AI Research','AI Automation'],'Команда AI Academy','Профессиональный курс: как устроены модели, промпт-инжиниринг уровня ТЗ, работа с документами и данными, безопасность, оценка качества и автоматизация. 21 урок, лабораторные с рубриками, экзамены по модулям и итоговый проект.',[
   'Как устроены LLM|Как LLM генерирует текст;Обучение моделей и что оно значит для вас;Контекстное окно и внимание;Токены, стоимость и скорость;Где модели ошибаются',
   'Промпт-инжиниринг|Анатомия сильного промпта;Few-shot и эталоны качества;Рассуждение и декомпозиция задач;Структурированный вывод;Цепочки промптов и итерации',
   'Документы и данные|Длинные документы;Извлечение данных в схему;Таблицы и расчёты;Факты, источники и RAG',
   'Инструменты и риски|Выбор модели под задачу;Экономика: подписки и API;Безопасность и prompt injection',
   'Системы и автоматизация|Системные промпты и персональные ассистенты;Оценка качества: evals;От промпта к workflow и агентам',
   'Итоговый проект|Capstone: AI-система для вашей работы']],
- ['prompt-engineering','Prompt Engineering Pro','work','Intermediate',12,['Claude','ChatGPT','Gemini'],['Prompt Engineering'],'Илья Орлов','Системный подход к промптам: структура, контекст, примеры, форматы вывода и оценка качества ответов.',[
+ ['prompt-engineering','Prompt Engineering Pro','work','Intermediate',12,['Claude','ChatGPT','Gemini'],['Prompt Engineering'],'Команда AI Academy','Системный подход к промптам: структура, контекст, примеры, форматы вывода и оценка качества ответов.',[
   'Анатомия промпта|Роль, задача, контекст;Ограничения и критерии качества;Формат вывода',
   'Техники|Few-shot примеры;Пошаговое рассуждение;Цепочки промптов',
   'Структурированные данные|JSON и таблицы на выходе;XML-теги для разметки контекста;Шаблоны с переменными',
   'Оценка и итерации|Как оценивать ответ модели;A/B-тест промптов;Библиотека рабочих промптов',
   'Системные промпты|Проектирование системного промпта;Персоны и тон;Защита от prompt injection',
   'Финальный проект|Промпт-система для отдела;Документация промптов;Защита проекта']],
- ['ai-marketing','AI для маркетинга: от ресёрча до кампании','marketing','Intermediate',16,['ChatGPT','Claude','Midjourney','Perplexity'],['AI Research','Prompt Engineering'],'Мария Ким','Исследование аудитории, позиционирование, контент-план, креативы и аналитика кампаний с AI на каждом шаге.',[
+ ['ai-marketing','AI для маркетинга: от ресёрча до кампании','marketing','Intermediate',16,['ChatGPT','Claude','Midjourney','Perplexity'],['AI Research','Prompt Engineering'],'Команда AI Academy','Исследование аудитории, позиционирование, контент-план, креативы и аналитика кампаний с AI на каждом шаге.',[
   'Исследование рынка|Портрет аудитории с AI;Анализ конкурентов;Поиск инсайтов в отзывах',
   'Позиционирование|УТП и месседжинг;Tone of voice бренда;Тестирование гипотез',
   'Контент и SEO|Контент-план на квартал;SEO-структура статьи;Рерайт без потери смысла',
   'Креативы|Визуалы для рекламы;Тексты объявлений;Видео-креативы',
   'Аналитика кампаний|Разбор метрик с AI;Отчёт для руководителя;Оптимизация бюджета',
   'Проект|Маркетинговая кампания под ключ;Презентация стратегии;Разбор результатов']],
- ['ai-business','AI для бизнеса и операций','business','Intermediate',15,['Claude','ChatGPT','n8n'],['AI Automation','AI Research'],'Дмитрий Соколов','Как встроить AI в процессы компании: продажи, поддержка, финансы, операционка — с расчётом эффекта.',[
+ ['ai-business','AI для бизнеса и операций','business','Intermediate',15,['Claude','ChatGPT','n8n'],['AI Automation','AI Research'],'Команда AI Academy','Как встроить AI в процессы компании: продажи, поддержка, финансы, операционка — с расчётом эффекта.',[
   'Карта процессов|Где AI даёт эффект;Оценка ROI автоматизации;Риски и контроль качества',
   'Продажи и CRM|Квалификация лидов;Персонализированные письма;Разбор звонков',
   'Поддержка клиентов|База знаний для AI;Черновики ответов;Эскалация и контроль',
   'Финансы и отчётность|Анализ P&L;Финансовые модели с AI;Управленческие отчёты',
   'Операции|Регламенты и SOP;Автоматизация согласований;Проект: автоматизированный workflow']],
- ['ai-design','AI для дизайна','design','Intermediate',13,['Midjourney','Flux','Runway'],['AI Research','AI Product Development'],'Вера Ньютон','Генерация изображений, мудборды, UI-концепты, брендинг и видео — как часть профессионального процесса дизайнера.',[
+ ['ai-design','AI для дизайна','design','Intermediate',13,['Midjourney','Flux','Runway'],['AI Research','AI Product Development'],'Команда AI Academy','Генерация изображений, мудборды, UI-концепты, брендинг и видео — как часть профессионального процесса дизайнера.',[
   'Генерация изображений|Язык визуальных промптов;Стиль, свет, композиция;Консистентность серии',
   'UI/UX с AI|Исследование пользователей;Wireframes из текста;UX-тексты',
   'Брендинг|Нейминг;Логотип и айдентика;Брендбук',
   'Видео и motion|Видео из изображения;Сторибординг;Монтаж с AI',
   'Проект|Brand identity с нуля;Презентация клиенту;Портфолио-кейс']],
- ['vibe-coding','Vibe coding: разработка с AI','dev','Beginner',18,['Cursor','Claude Code','Lovable','Replit'],['AI Product Development','AI Automation'],'Артём Грин','Создавайте работающие приложения, описывая их словами. Без магии: как ставить задачи, проверять код и деплоить.',[
+ ['vibe-coding','Vibe coding: разработка с AI','dev','Beginner',18,['Cursor','Claude Code','Lovable','Replit'],['AI Product Development','AI Automation'],'Команда AI Academy','Создавайте работающие приложения, описывая их словами. Без магии: как ставить задачи, проверять код и деплоить.',[
   'Мышление разработчика|Как AI пишет код;Постановка задачи для кода;Чтение и проверка кода',
   'Первое приложение|Лендинг за вечер;Формы и данные;Деплой',
   'Frontend|Компоненты и состояние;Стили и адаптив;Доступность',
   'Backend и данные|API и базы данных;Авторизация;Интеграция AI API',
   'Качество|Дебаг с AI;Code review;Тесты',
   'Проект|AI-powered web application;Публикация;Итерации по фидбэку']],
- ['ai-analytics','AI-аналитика: Excel, SQL, Python','analytics','Intermediate',16,['ChatGPT','Claude','Gemini'],['AI Research','AI Automation'],'Олег Ветров','От формул и сводных таблиц до SQL и Python — аналитика, где AI пишет код, а вы задаёте правильные вопросы.',[
+ ['ai-analytics','AI-аналитика: Excel, SQL, Python','analytics','Intermediate',16,['ChatGPT','Claude','Gemini'],['AI Research','AI Automation'],'Команда AI Academy','От формул и сводных таблиц до SQL и Python — аналитика, где AI пишет код, а вы задаёте правильные вопросы.',[
   'Таблицы|Формулы с AI;Чистка данных;Сводные таблицы',
   'SQL|Запросы из текста;Джойны и агрегаты;Проверка запросов',
   'Python для аналитика|pandas с AI;Визуализация;Автоматизация отчётов',
   'Дашборды|Метрики и KPI;Дашборд за час;Сторителлинг данными',
   'Проект|Аналитическое исследование;Выводы и рекомендации;Защита']],
- ['ai-content','AI-контент: текст, видео, голос','content','Beginner',12,['ChatGPT','ElevenLabs','Kling','Runway'],['Prompt Engineering','AI Automation'],'Лиза Мартин','Контент-система, которая работает каждую неделю: сценарии, тексты, визуалы, озвучка, видео и публикация.',[
+ ['ai-content','AI-контент: текст, видео, голос','content','Beginner',12,['ChatGPT','ElevenLabs','Kling','Runway'],['Prompt Engineering','AI Automation'],'Команда AI Academy','Контент-система, которая работает каждую неделю: сценарии, тексты, визуалы, озвучка, видео и публикация.',[
   'Контент-стратегия|Рубрикатор;Контент-план;Голос автора',
   'Тексты|Посты и статьи;Сценарии;Редактура',
   'Визуал и видео|Обложки;Короткие видео;Аватары',
   'Голос и музыка|Озвучка;Подкасты;Фоновая музыка',
   'Проект|Контент-система на месяц;Автопубликация;Аналитика контента']],
- ['ai-agents','AI-агенты и автоматизация','business','Advanced',20,['Claude','ChatGPT','n8n','Make'],['AI Automation','AI Agents'],'Никита Жуков','Агенты, которые выполняют работу: инструменты, память, оркестрация, оценка и безопасность в продакшене.',[
+ ['ai-agents','AI-агенты и автоматизация','business','Advanced',20,['Claude','ChatGPT','n8n','Make'],['AI Automation','AI Agents'],'Команда AI Academy','Агенты, которые выполняют работу: инструменты, память, оркестрация, оценка и безопасность в продакшене.',[
   'Что такое агент|Агент vs чат-бот;Инструменты и tool use;Когда агент не нужен',
   'No-code автоматизация|Сценарии в n8n;Триггеры и вебхуки;Обработка ошибок',
   'Агенты на API|Tool use через API;Память и контекст;MCP-серверы',
   'Мультиагентные системы|Оркестратор и исполнители;Оценка агентов;Стоимость и лимиты',
   'Безопасность|Права доступа;Prompt injection;Human-in-the-loop',
   'Проект|Агент для бизнес-процесса;Мониторинг;Масштабирование']],
- ['claude-mastery','Claude: полный курс','work','Beginner',11,['Claude','Claude Code'],['Prompt Engineering','AI Agents'],'Анна Лебедева','Всё о работе с Claude: чат, проекты, артефакты, работа с файлами, Claude Code и API. Курс обновляется вместе с моделями.',[
+ ['claude-mastery','Claude: полный курс','work','Beginner',11,['Claude','Claude Code'],['Prompt Engineering','AI Agents'],'Команда AI Academy','Всё о работе с Claude: чат, проекты, артефакты, работа с файлами, Claude Code и API. Курс обновляется вместе с моделями.',[
   'Знакомство|Модели Claude и их различия;Интерфейс и настройки;Проекты и знания',
   'Работа с документами|Длинные документы;Сравнение и анализ;Артефакты',
   'Claude для разработки|Claude Code в терминале;Работа с репозиторием;Code review',
@@ -1904,7 +1908,8 @@ const EXT_FILES={
 };
 /* ==== data/voice-index.js ==== */
 /* СГЕНЕРИРОВАНО tools/build.py — не править руками.
-   VOICE_FILES — уроки, озвученные голосом курса: id урока → таблица фраз (звук — media/voice/<id>.mp3, только в версии для сайта). */
+   VOICE_FILES — уроки, озвученные голосом курса: id урока → таблица фраз (звук — media/voice/<id>.mp3, только в версии для сайта).
+   VOICE_MIN — длительность видеоурока в минутах (по записи). */
 const VOICE_FILES={
 "ai-agents-1-1": "data/voice/ai-agents-1-1.js",
 "ai-agents-1-2": "data/voice/ai-agents-1-2.js",
@@ -2075,6 +2080,7 @@ const VOICE_FILES={
 "vibe-coding-6-2": "data/voice/vibe-coding-6-2.js",
 "vibe-coding-6-3": "data/voice/vibe-coding-6-3.js"
 };
+const VOICE_MIN={"ai-agents-1-1":15,"ai-agents-1-2":15,"ai-agents-1-3":15,"ai-agents-2-1":15,"ai-agents-2-2":15,"ai-agents-2-3":15,"ai-agents-3-1":15,"ai-agents-3-2":15,"ai-agents-3-3":15,"ai-agents-4-1":15,"ai-agents-4-2":13,"ai-agents-4-3":14,"ai-agents-5-1":14,"ai-agents-5-2":14,"ai-agents-5-3":14,"ai-agents-6-1":14,"ai-agents-6-2":14,"ai-agents-6-3":14,"ai-analytics-1-1":15,"ai-analytics-1-2":14,"ai-analytics-1-3":14,"ai-analytics-2-1":14,"ai-analytics-2-2":15,"ai-analytics-2-3":15,"ai-analytics-3-1":14,"ai-analytics-3-2":14,"ai-analytics-3-3":14,"ai-analytics-4-1":15,"ai-analytics-4-2":15,"ai-analytics-4-3":14,"ai-analytics-5-1":16,"ai-analytics-5-2":15,"ai-analytics-5-3":15,"ai-business-1-1":16,"ai-business-1-2":15,"ai-business-1-3":15,"ai-business-2-1":15,"ai-business-2-2":14,"ai-business-2-3":14,"ai-business-3-1":14,"ai-business-3-2":14,"ai-business-3-3":14,"ai-business-4-1":15,"ai-business-4-2":15,"ai-business-4-3":14,"ai-business-5-1":15,"ai-business-5-2":15,"ai-business-5-3":15,"ai-content-1-1":13,"ai-content-1-2":14,"ai-content-1-3":13,"ai-content-2-1":13,"ai-content-2-2":13,"ai-content-2-3":13,"ai-content-3-1":13,"ai-content-3-2":13,"ai-content-3-3":14,"ai-content-4-1":16,"ai-content-4-2":15,"ai-content-4-3":15,"ai-content-5-1":15,"ai-content-5-2":15,"ai-content-5-3":15,"ai-design-1-1":15,"ai-design-1-2":15,"ai-design-1-3":14,"ai-design-2-1":14,"ai-design-2-2":15,"ai-design-2-3":15,"ai-design-3-1":14,"ai-design-3-2":15,"ai-design-3-3":15,"ai-design-4-1":17,"ai-design-4-2":15,"ai-design-4-3":16,"ai-design-5-1":16,"ai-design-5-2":15,"ai-design-5-3":15,"ai-foundations-1-1":15,"ai-foundations-1-2":15,"ai-foundations-1-3":15,"ai-foundations-1-4":15,"ai-foundations-1-5":15,"ai-foundations-2-1":14,"ai-foundations-2-2":14,"ai-foundations-2-3":14,"ai-foundations-2-4":14,"ai-foundations-2-5":14,"ai-foundations-3-1":14,"ai-foundations-3-2":15,"ai-foundations-3-3":15,"ai-foundations-3-4":15,"ai-foundations-4-1":14,"ai-foundations-4-2":15,"ai-foundations-4-3":15,"ai-foundations-5-1":15,"ai-foundations-5-2":15,"ai-foundations-5-3":15,"ai-foundations-6-1":15,"ai-marketing-1-1":15,"ai-marketing-1-2":14,"ai-marketing-1-3":14,"ai-marketing-2-1":14,"ai-marketing-2-2":13,"ai-marketing-2-3":14,"ai-marketing-3-1":14,"ai-marketing-3-2":14,"ai-marketing-3-3":14,"ai-marketing-4-1":16,"ai-marketing-4-2":15,"ai-marketing-4-3":15,"ai-marketing-5-1":16,"ai-marketing-5-2":15,"ai-marketing-5-3":15,"ai-marketing-6-1":15,"ai-marketing-6-2":14,"ai-marketing-6-3":15,"claude-mastery-1-1":15,"claude-mastery-1-2":15,"claude-mastery-1-3":15,"claude-mastery-2-1":15,"claude-mastery-2-2":15,"claude-mastery-2-3":15,"claude-mastery-3-1":15,"claude-mastery-3-2":15,"claude-mastery-3-3":15,"claude-mastery-4-1":15,"claude-mastery-4-2":14,"claude-mastery-4-3":15,"claude-mastery-5-1":15,"claude-mastery-5-2":15,"claude-mastery-5-3":15,"prompt-engineering-1-1":12,"prompt-engineering-1-2":14,"prompt-engineering-1-3":14,"prompt-engineering-2-1":14,"prompt-engineering-2-2":14,"prompt-engineering-2-3":14,"prompt-engineering-3-1":14,"prompt-engineering-3-2":14,"prompt-engineering-3-3":14,"prompt-engineering-4-1":14,"prompt-engineering-4-2":13,"prompt-engineering-4-3":13,"prompt-engineering-5-1":14,"prompt-engineering-5-2":14,"prompt-engineering-5-3":14,"prompt-engineering-6-1":14,"prompt-engineering-6-2":14,"prompt-engineering-6-3":14,"vibe-coding-1-1":14,"vibe-coding-1-2":14,"vibe-coding-1-3":13,"vibe-coding-2-1":14,"vibe-coding-2-2":14,"vibe-coding-2-3":14,"vibe-coding-3-1":14,"vibe-coding-3-2":14,"vibe-coding-3-3":14,"vibe-coding-4-1":15,"vibe-coding-4-2":15,"vibe-coding-4-3":14,"vibe-coding-5-1":14,"vibe-coding-5-2":14,"vibe-coding-5-3":15,"vibe-coding-6-1":15,"vibe-coding-6-2":14,"vibe-coding-6-3":15};
 /* ==== data/onboarding.js ==== */
 /* Онбординг: цели, роли, результаты, время и вопросы анкеты + как ответы влияют на подбор курсов (баллы курсов) */
 const GOALS=[

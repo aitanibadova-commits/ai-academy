@@ -15,7 +15,7 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
     <div class="mtools"><label class="xs muted mo-vlabel">${$t('motio.voice_label')} <select class="select sm" data-d="vsel" aria-label="${$t('motio.voice_label')}"></select></label><button class="btn sm" data-d="note">✎ ${$t('slideplaye.note_on_this')} <span data-d="nlabel"></span></button><span class="xs muted">${$t('slideplaye.silent_mode_slides')}</span></div>
     <div class="media-side"><div class="ms-head"><b class="small">${$t('slideplaye.chapters')}</b></div><div class="chips ms-chaps">${chapters.map(ch=>`<button class="chip" data-ch="${ch.k}">${esc(ch.t)}</button>`).join('')}</div>
       <div class="ms-head" style="margin-top:14px"><b class="small">${$t('slideplaye.transcript')}</b><input class="input sm" data-d="find" placeholder="${$t('slideplaye.search_transcript')}" aria-label="${$t('slideplaye.search_transcript_2')}"></div>
-      <div class="tr" data-d="tr">${S.map((s,k)=>`<div class="tr-slide" data-trs="${k}"><span class="tr-n">${String(k+1).padStart(2,'0')} · ${esc(s.title)}</span>${sents(k).map((t,j)=>`<button class="tr-line" data-sl="${k}" data-si="${j}">${esc(t)}</button>`).join('')}</div>`).join('')}</div></div>`;
+      <div class="tr" data-d="tr">${S.map((s,k)=>`<div class="tr-slide" data-trs="${k}"><span class="tr-n">${String(k+1).padStart(2,'0')} · ${esc(s.title)}</span>${sents(k).map((t,j)=>`<button class="tr-line" data-sl="${k}" data-si="${j}">${esc(String(t).replace(/(^|[^.])\.\.(?!\.)/g,'$1.').replace(/([!?…:])\./g,'$1'))}</button>`).join('')}</div>`).join('')}</div></div>`;
   const wrapEl=host.querySelector('.dk-wrap'); /* плеер может временно жить в <body> (полный экран на iPhone) — ищем и там */
   const q=s=>host.querySelector(`[data-d="${s}"]`)||wrapEl.querySelector(`[data-d="${s}"]`); const stage=q('stage'); const deckEl=$('.deck',wrapEl);
   /* расчёт длительности фраз — для таймкода «до конца» и подсветки слов без событий голоса */
@@ -60,7 +60,11 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
   function ui(){ deckEl.classList.toggle('playing',playing); q('play').textContent=playing?T(lg,'pause'):T(lg,'watch'); q('big').hidden=playing||seen.size>1||i>0 }
   const play=()=>{ if(playing){ playing=false; stop(); ui(); reveal(); return } if(i===S.length-1&&si>=sents(i).length){ i=0; si=0; draw() } playing=true; ui(); step(); MediaHint.show('tr',$t('slideplaye.click_any_transcript'),q('tr')) };
   const goto=(k,sj=0)=>{ stop(); const dir=k>=i?1:-1; i=Math.max(0,Math.min(S.length-1,k)); si=sj; draw(dir); if(playing) step() };
-  q('play').onclick=play; q('big').onclick=play; q('prev').onclick=()=>goto(i-1); q('next').onclick=()=>goto(i+1);
+  /* при запуске видео целиком в кадре: не уходит под закреплённую шапку и панель этапов */
+  const inView=()=>{ if(wrapEl.classList.contains('is-fs')) return; const d=$('.deck',wrapEl).getBoundingClientRect(); let top=0; $$('#nav,.phases').forEach(e=>{ const r=e.getBoundingClientRect(); if(r.height&&getComputedStyle(e).position.match(/fixed|sticky/)&&r.top<innerHeight*.35&&r.bottom>top) top=r.bottom });
+    if(d.top<top+8||d.bottom>innerHeight-70) scrollBy({top:d.top-top-12,behavior:REDUCED?'auto':'smooth'}) };
+  const playV=()=>{ const was=playing; play(); if(!was) inView() };
+  q('play').onclick=playV; q('big').onclick=playV; q('prev').onclick=()=>goto(i-1); q('next').onclick=()=>goto(i+1);
   $$('[data-go-s]',wrapEl).forEach(b=>b.onclick=()=>goto(+b.dataset.goS)); $$('[data-ch]',host).forEach(b=>b.onclick=()=>goto(+b.dataset.ch));
   $$('.tr-line',host).forEach(b=>b.onclick=()=>{ if(String(getSelection()).length>2) return; goto(+b.dataset.sl,+b.dataset.si) });
   q('rate').onchange=e=>{ rate=+e.target.value; Store.set({vRate:rate}); if(playing){ stop(); step() } };

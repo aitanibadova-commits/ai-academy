@@ -59,8 +59,13 @@ def voice_index():
     if os.path.isdir(base):
         for f in sorted(os.listdir(base)):
             if f.endswith('.js') and os.path.exists(os.path.join(SRC, 'media', 'voice', f[:-3] + '.mp3')): files[f[:-3]] = 'data/voice/' + f
-    wr(os.path.join(SRC, 'js', 'data', 'voice-index.js'), '/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   VOICE_FILES — уроки, озвученные голосом курса: id урока → таблица фраз (звук — media/voice/<id>.mp3, только в версии для сайта). */\n'
-       'const VOICE_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
+    mins = {}   # настоящая длина видеоурока (минуты) — по записанной озвучке; нужна, чтобы время этапов не расходилось с таймером видео
+    if os.path.isdir(base):
+        for f in sorted(os.listdir(base)):
+            m = re.search(r'"dur":([\d.]+)', open(os.path.join(base, f), encoding='utf-8').read()) if f.endswith('.js') else None
+            if m: mins[f[:-3]] = max(1, round(float(m.group(1)) / 60))
+    wr(os.path.join(SRC, 'js', 'data', 'voice-index.js'), '/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   VOICE_FILES — уроки, озвученные голосом курса: id урока → таблица фраз (звук — media/voice/<id>.mp3, только в версии для сайта).\n   VOICE_MIN — длительность видеоурока в минутах (по записи). */\n'
+       'const VOICE_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\nconst VOICE_MIN=' + json.dumps(mins, separators=(',', ':')) + ';\n')
     return list(files.values())
 
 # Две версии сайта: index.html — для компьютера, m.html — для телефона (тот же код, но без тяжёлых эффектов, см. IS_M).

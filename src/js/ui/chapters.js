@@ -42,7 +42,7 @@ const Nudge={ check(page){ if(!Auth.user||['signup','login','reset','onboarding'
     if(Date.now()-(s.nudgeAt||0)<180000||$('#nudge')) return; const g=s.sig||{}; const h=new Date().getHours(); const seen=s.nudgeSeen||{}; const key=id=>id+':'+today(); let n=null;
     const cand=[
       [(g.gapDays||0)>=3&&!seen[key('back')],'back',$t('chapt.s_vozvrascheniem'),`${$t('chapt.vas_ne_bylo')} ${g.gapDays} ${$t('chapt.dn_nachnem_s')}`,$t('chapt.povtorit'),'#/review','return'],
-      [(h>=23||h<5)&&page==='lesson'&&!seen[key('late')],'late',$t('chapt.uzhe_pozdno'),`${$t('chapt.mozg_luchshe_zakreplya')}${s.plan?.answers?.when?`, ${s.plan.answers.when.toLowerCase()}`:''}.`,$t('chapt.ponyatno'),null],
+      [(h>=23||h<5)&&page==='lesson'&&!seen[key('late')]&&Object.keys(s.done||{}).length>0,'late',$t('chapt.uzhe_pozdno'),`${$t('chapt.mozg_luchshe_zakreplya')}${s.plan?.answers?.when?`, ${s.plan.answers.when.toLowerCase()}`:''}.`,$t('chapt.ponyatno'),null],
       [(g.skipPractice||0)>=2&&page==='lesson'&&!seen[key('practice')],'practice',$t('chapt.praktika_glavnoe'),$t('chapt.vy_propustili_trenazhe'),$t('chapt.otkryt_trenazher'),'practice'],
       [page==='lesson'&&(window.__lesson&&(Store.get().qAns||{})&&Object.keys(Store.get().review||{}).filter(k=>k.startsWith(window.__lesson.id)).length>=2)&&!seen[key('wrong')],'wrong',$t('chapt.sprosite_nastavnika'),$t('chapt.v_etom_uroke'),$t('chapt.sprosit'),'tutor'],
       [window.__sessionStart&&Date.now()-window.__sessionStart>50*60000&&!seen[key('break')],'break',$t('chapt.vremya_pauzy'),$t('chapt.vy_uchites_pochti'),$t('chapt.horosho'),null],

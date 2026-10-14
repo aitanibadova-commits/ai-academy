@@ -32,7 +32,10 @@ function subByRef(L,ref){ const st=theorySteps(L); if(/^\d+$/.test(ref)) return 
 function phaseRaw(L){ const X=proX(L), P=isPro(L)?proData(L):null; const pod=podTimeline(podLines(L)); return {intro:3,video:Math.max(3,Math.round(Deck.build(L).length*.45)),theory:P?(P.s.length+(X?2:0))*2.2+(P.cs?2:0)+3:6,deep:X?5:3,podcast:Math.max(3,Math.round(pod[pod.length-1]/60)),check:Math.max(2,Math.round(quizStats(L).n*.9)),practice:7,lab:P?.lab?.capstone?50:12,summary:3} }
 function phaseWeights(L){ const X=proX(L), P=isPro(L)?proData(L):null; const ks=PHASES_FOR(L);
   const raw=phaseRaw(L);
-  const sum=ks.reduce((a,k)=>a+(raw[k]||4),0), f=L.mins/sum; return Object.fromEntries(ks.map(k=>[k,Math.max(1,Math.round((raw[k]||4)*f))])) }
+  /* видеоурок — реальной длины (по записанной озвучке), остальное время урока делят прочие этапы пропорционально */
+  const vid=ks.includes('video')&&typeof VOICE_MIN!=='undefined'&&VOICE_MIN[L.id]?VOICE_MIN[L.id]:0;
+  const rest=ks.filter(k=>!(vid&&k==='video')); const sum=rest.reduce((a,k)=>a+(raw[k]||4),0), f=Math.max(.3,(L.mins-vid)/sum);
+  return Object.fromEntries(ks.map(k=>[k,vid&&k==='video'?vid:Math.max(1,Math.round((raw[k]||4)*f))])) }
 
 function phaseTakeaways(L,k){ const X=proX(L), P=isPro(L)?proData(L):null; const first=t=>splitSent(t)[0]||t;
   if(!P) return [$t('lessophase.step_done_everything')];
