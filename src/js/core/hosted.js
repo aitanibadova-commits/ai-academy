@@ -49,7 +49,7 @@ const Hosted=(()=>{
     catch(e){ throw e.code==='user_limit'||e.code==='site_limit'?fail(e.status,'quota',{msg:$t('host.tts_limit')}):e.code==='not_configured'?fail(e.status,'not_configured'):e }
     return r.blob() }
   /* что включено на сервере (нейроголос и т. п.); без связи — повторяем каждые 20 секунд, пока не ответит */
-  let ttsOn=false; const loadStatus=()=>fetch(API+'/status',{cache:'no-store',credentials:'same-origin'}).then(r=>{ if(!r.ok) throw new Error('status '+r.status); return r.json() }).then(j=>{ ttsOn=!!j.tts; return j }).catch(()=>{ setTimeout(loadStatus,20000); return {} });
+  let ttsOn=false, mailOn=false; const loadStatus=()=>fetch(API+'/status',{cache:'no-store',credentials:'same-origin'}).then(r=>{ if(!r.ok) throw new Error('status '+r.status); return r.json() }).then(j=>{ ttsOn=!!j.tts; mailOn=!!j.mail; return j }).catch(()=>{ setTimeout(loadStatus,20000); return {} });
   const status=loadStatus();
   const caps={db,user,sample};
   /* тот же вход, что у рантайма Claude; недоступные здесь возможности (assets, downloads) → null, и приложение берёт запасной путь */
@@ -61,11 +61,16 @@ const Hosted=(()=>{
       try{ renderNavAuth(); toast($t('host.session_ended')); Router.go('#/login?next='+encodeURIComponent(location.hash||'#/')) }catch(e){ ErrorLog.add('hosted',e,{warn:true}) } }) }
 
   return {
-    api:API, get ending(){ return ending }, status, tts, get ttsOn(){ return ttsOn },
+    api:API, get ending(){ return ending }, status, tts, get ttsOn(){ return ttsOn }, get mailOn(){ return mailOn },
     signup:b=>call('POST','/auth/signup',b),
     login:b=>call('POST','/auth/login',b),
     logout:()=>call('POST','/auth/logout',{}),
     reset:b=>call('POST','/auth/reset',b),
+    /* письма (если на сервере подключён Resend): ссылка для сброса пароля и подтверждение почты */
+    forgot:email=>call('POST','/auth/forgot',{email}),
+    resetLink:b=>call('POST','/auth/reset-link',b),
+    verify:t=>call('POST','/auth/verify',{t}),
+    verifyResend:()=>call('POST','/auth/verify/resend',{}),
     password:(old,password)=>call('POST','/auth/password',{old,password}),
     endOthers:()=>call('POST','/auth/sessions/end-others',{}),
     remove:()=>call('DELETE','/auth/account') };

@@ -6,7 +6,7 @@ const ROUTES=[
   [/^\/simulator$/,'simulator'],[/^\/practice(?:\/(\w+))?$/,'practice'],[/^\/dashboard$/,'dashboard'],[/^\/profile$/,'dashboard'],
   [/^\/models$/,'models'],[/^\/model\/([\w-]+)$/,'model'],[/^\/tools$/,'tools'],[/^\/prompts$/,'prompts'],
   [/^\/projects(?:\/(\w+))?$/,'projects'],[/^\/community$/,'community'],[/^\/admin(?:\/(\w+))?$/,'admin'],
-  [/^\/signup$/,'signup'],[/^\/login$/,'login'],[/^\/onboarding$/,'onboarding'],[/^\/plan$/,'plan'],[/^\/account$/,'account'],[/^\/mentor$/,'mentor'],[/^\/signals$/,'signals'],[/^\/progress$/,'progress'],[/^\/portfolio$/,'portfolio'],[/^\/my-courses$/,'mycourses'],[/^\/program$/,'program'],[/^\/reset$/,'reset'],[/^\/review$/,'review'],[/^\/exam\/(\w+)$/,'exam']
+  [/^\/signup$/,'signup'],[/^\/login$/,'login'],[/^\/onboarding$/,'onboarding'],[/^\/plan$/,'plan'],[/^\/account$/,'account'],[/^\/mentor$/,'mentor'],[/^\/signals$/,'signals'],[/^\/progress$/,'progress'],[/^\/portfolio$/,'portfolio'],[/^\/my-courses$/,'mycourses'],[/^\/program$/,'program'],[/^\/reset$/,'reset'],[/^\/verify$/,'verify'],[/^\/review$/,'review'],[/^\/exam\/(\w+)$/,'exam']
 ];
 const Router=(()=>{
   let leave=[];

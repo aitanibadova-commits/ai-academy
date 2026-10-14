@@ -31,8 +31,22 @@ Pages.login=(q)=>{ if(!Auth.isReady) return authShell('<div class="skeleton" sty
     <label class="check"><input type="checkbox" id="fRemember" checked> <span class="small t2">${$t('auth.zapomnit_menya')}</span></label>
     <button class="btn primary lg" style="width:100%;margin-top:10px" type="submit" id="authBtn">${$t('auth.voyti')}</button>
   </form>${storeNote()}`) };
-Pages.reset=()=>{ if(!Auth.isReady) return authShell('<div class="skeleton" style="height:240px"></div>');
-  /* свой хостинг: писем нет — личность подтверждает ключ восстановления, который выдаётся при регистрации */
+Pages.reset=(q)=>{ if(!Auth.isReady) return authShell('<div class="skeleton" style="height:240px"></div>');
+  const t=q&&q.get&&q.get('t'), mode=q&&q.get&&q.get('mode');
+  const pwFields=`<label class="label" for="fPw">${$t('auth.novyy_parol')}</label><div class="pw"><input class="input" id="fPw" type="password" autocomplete="new-password" required><button type="button" class="btn sm ghost" data-act="pwToggle" aria-label="${$t('auth.pokazat_parol')}">${$t('auth.pokazat')}</button></div>
+    <div class="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>${pwRules}
+    <label class="label" for="fPw2">${$t('auth.povtorite_parol')}</label><input class="input" id="fPw2" type="password" autocomplete="new-password" required><p class="field-err" id="e-reset"></p>`;
+  /* свой хостинг + письма: новый пароль по ссылке из письма */
+  if(Auth.hosted&&t) return authShell(`<h1 class="h2">${$t('mail.new_pw_title')}</h1><p class="small t2" style="margin:8px 0 14px">${$t('mail.enc_warn')}</p>
+  <form id="linkForm" novalidate><label class="label" for="rKey">${$t('mail.key_optional')}</label><input class="input" id="rKey" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX">
+    ${pwFields}<button class="btn primary lg" style="width:100%;margin-top:10px" type="submit">${$t('auth.sohranit_i_voyti')}</button></form>
+  <div class="row" style="margin-top:12px"><a class="btn ghost sm" href="#/login">${$t('auth.ko_vhodu')}</a></div>`);
+  /* свой хостинг + письма: «Забыли пароль?» — ссылка на почту */
+  if(Auth.hosted&&Auth.mailOn()&&mode!=='key') return authShell(`<h1 class="h2">${$t('auth.vosstanovlenie_parolya')}</h1><p class="small t2" style="margin:8px 0 18px">${$t('mail.forgot_intro')}</p>
+  <form id="forgotForm" novalidate><label class="label" for="rEmail">Email</label><input class="input" id="rEmail" type="email" autocomplete="email" inputmode="email" required><p class="field-err" id="e-remail"></p>
+    <button class="btn primary lg" style="width:100%;margin-top:10px" type="submit" id="forgotBtn">${$t('mail.send_link')}</button><p class="small" id="forgotOk" role="status" style="margin-top:12px"></p></form>
+  <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><a class="btn ghost sm" href="#/reset?mode=key">${$t('mail.have_key')}</a><a class="btn ghost sm" href="#/login">${$t('auth.ko_vhodu')}</a></div>`);
+  /* свой хостинг без писем (или выбран ключ): личность подтверждает ключ восстановления, который выдаётся при регистрации */
   if(Auth.hosted) return authShell(`<h1 class="h2">${$t('auth.vosstanovlenie_parolya')}</h1><p class="small t2" style="margin:8px 0 18px">${$t('host.reset_intro')}</p>
   <form id="resetForm" novalidate>${$t('auth.label_class_label')}
     <label class="label" for="rKey">${$t('host.recovery_key')}</label><input class="input" id="rKey" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" required><p class="field-err" id="e-rkey"></p>
@@ -40,7 +54,7 @@ Pages.reset=()=>{ if(!Auth.isReady) return authShell('<div class="skeleton" styl
     <div class="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>${pwRules}
     <label class="label" for="fPw2">${$t('auth.povtorite_parol')}</label><input class="input" id="fPw2" type="password" autocomplete="new-password" required><p class="field-err" id="e-reset"></p>
     <button class="btn primary lg" style="width:100%;margin-top:10px" type="submit">${$t('auth.sohranit_i_voyti')}</button></form>
-  <p class="xs muted" style="margin-top:14px">${$t('host.reset_no_key')}</p><div class="row" style="margin-top:10px"><a class="btn ghost sm" href="#/login">${$t('auth.ko_vhodu')}</a></div>`);
+  <p class="xs muted" style="margin-top:14px">${Auth.mailOn()?$t('mail.no_key_mail'):$t('host.reset_no_key')}</p><div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">${Auth.mailOn()?`<a class="btn ghost sm" href="#/reset">${$t('mail.use_email')}</a>`:''}<a class="btn ghost sm" href="#/login">${$t('auth.ko_vhodu')}</a></div>`);
   if(!Auth.canReset()) return authShell(`<h1 class="h2">${$t('auth.vosstanovlenie_parolya')}</h1><p class="t2" style="margin:10px 0">${Auth.platform?$t('auth.dlya_etogo_vhoda'):$t('auth.v_etoy_kopii')}</p><div class="row" style="margin-top:14px"><a class="btn primary" href="#/signup">${$t('auth.zaregistrirovatsya')}</a><a class="btn ghost" href="#/login">${$t('auth.ko_vhodu')}</a></div>`);
   const acc=Auth.platform.account; return authShell(`<h1 class="h2">${acc?$t('auth.novyy_parol'):$t('auth.zadayte_parol')}</h1>
   <div class="sso-card"><img src="${esc(Auth.platform.me.avatarUrl)}" alt="" width="40" height="40" style="border-radius:50%"><div><b class="small" style="display:block">${esc(acc?.email||Auth.platform.legacy?.name||$t('auth.vash_akkaunt'))}</b><span class="xs muted">${$t('auth.lichnost_podtverzhdena')}</span></div></div>
@@ -58,6 +72,19 @@ function authAfter(mode,q){ if(!Auth.isReady) return; Hero3D.mount($('#stage3d')
   const f=$('#authForm'); const rf=$('#resetForm');
   const done=()=>{ Hero3D.pulse(); renderNavAuth(); Signals.log('visit'); Transit.wave=true; toast(`${$t('auth.dobro_pozhalovat')} ${Store.get().name}!`); const next=q.get('next');
     setTimeout(()=>Router.go(Store.get().plan?(next||'#/dashboard'):'#/onboarding'+(next?'?next='+encodeURIComponent(next):'')),REDUCED?0:450) };
+  /* письма: «Забыли пароль?» и новый пароль по ссылке */
+  const ff=$('#forgotForm'); if(ff){ ff.addEventListener('submit',async e=>{ e.preventDefault(); const em=$('#rEmail').value.trim(), ok=$('#forgotOk'); $('#e-remail').textContent=''; ok.textContent='';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ $('#e-remail').textContent=$t('auth.vvedite_email'); return }
+      const btn=$('#forgotBtn'); btn.disabled=true;
+      try{ await Auth.forgot(em); ok.textContent=$t('mail.sent'); ok.style.color='var(--ok)' }
+      catch(x){ ok.textContent=x.code==='too_many'?$t('mail.too_many'):(hostedErrMsg(x)); ok.style.color='var(--err)' }
+      setTimeout(()=>{ btn.disabled=false },15000) }); return }
+  const lf=$('#linkForm'); if(lf){ lf.addEventListener('submit',async e=>{ e.preventDefault(); const p1=$('#fPw').value,p2=$('#fPw2').value, er=$('#e-reset'); er.textContent='';
+      if(!pwStrength(p1).ok){ er.textContent=$t('auth.parol_slishkom_prostoy'); return } if(p1!==p2){ er.textContent=$t('auth.paroli_ne_sovpadayut'); return }
+      if(lf.__busy) return; lf.__busy=true; if(typeof Sec!=='undefined') Sec.resetRecovery=($('#rKey').value||'').trim()||null;
+      try{ await Auth.resetByLink(q.get('t'),p1); history.replaceState(null,'',location.pathname+location.search+'#/reset'); toast($t('auth.parol_sohranen')); done() }catch(x){ er.textContent=x.msg||$t('auth.ne_udalos_sohranit'); lf.__busy=false } }); return }
+  /* статус сервера (подключены ли письма) приходит чуть позже первой отрисовки — перерисуем страницу, если письма есть */
+  if(mode==='reset'&&Auth.hosted&&!Auth.mailOn()&&!q.get('mode')&&typeof Hosted!=='undefined'&&Hosted&&Hosted.status) Hosted.status.then(()=>{ if(Auth.mailOn()&&document.body.dataset.page==='reset') Router.render() });
   if(rf){ rf.addEventListener('submit',async e=>{ e.preventDefault(); const p1=$('#fPw').value,p2=$('#fPw2').value, er=$('#e-reset'); er.textContent='';
     if($('#e-remail')) $('#e-remail').textContent=''; if($('#e-rkey')) $('#e-rkey').textContent='';
     if($('#rEmail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#rEmail').value)){ $('#e-remail').textContent=$t('auth.vvedite_email'); return }
@@ -81,4 +108,13 @@ function authAfter(mode,q){ if(!Auth.isReady) return; Hero3D.mount($('#stage3d')
     catch(x){ unbusy(); if(x&&x.need2fa&&!$('#fTotp')){ const pw=$('#e-password')||f.querySelector('[name=password]'); pw.insertAdjacentHTML('afterend',`<div class="totp-box"><label class="label" for="fTotp">${$t('auth.kod_dvuhfaktornoy_zasc')}</label><input class="input" id="fTotp" name="totp" inputmode="numeric" autocomplete="one-time-code" maxlength="11" placeholder="${$t('auth.6_cifr_iz')}"><p class="field-err" id="e-totp"></p></div>`); setTimeout(()=>$('#fTotp').focus(),30) }
       err(x.field||'email',x.msg||$t('auth.ne_poluchilos_poprobuy')); b.disabled=false; b.textContent=mode==='signup'?$t('auth.sozdat_akkaunt'):$t('auth.voyti') } });
   setTimeout(()=>{ const i=f.querySelector('input:not([value]),input[value=""]')||f.querySelector('input'); i&&i.focus() },60) }
+function hostedErrMsg(e){ return e&&e.code==='offline'?$t('host.offline'):e&&e.code==='mail_off'?$t('mail.off'):$t('host.server_error') }
+/* подтверждение почты по ссылке из письма */
+Pages.verify=()=>authShell(`<div id="verifyBox" role="status"><h1 class="h2">${$t('mail.verify_wait')}</h1><div class="skeleton" style="height:60px;margin-top:14px"></div></div>`);
+Pages.verify.after=async q=>{ const box=$('#verifyBox'); if(!box) return; const t=q.get('t');
+  const home=Auth.user?`<a class="btn primary" href="#/dashboard">${$t('mail.to_cabinet')}</a>`:`<a class="btn primary" href="#/login">${$t('auth.ko_vhodu')}</a>`;
+  try{ if(!Auth.hosted||!t) throw {code:'bad_token'}; const r=await Auth.verifyEmail(t); history.replaceState(null,'',location.pathname+location.search+'#/verify');
+    box.innerHTML=`<div class="medal3d" style="margin:0 0 12px"></div><h1 class="h2">✓ ${$t('mail.verified')}</h1><p class="t2" style="margin:10px 0 18px">${$t('mail.verified_text')} <b>${esc(r.email||'')}</b>.</p><div class="row">${home}</div>`; Effects.play('success',box) }
+  catch(x){ box.innerHTML=`<h1 class="h2">${$t('mail.verify_fail')}</h1><p class="t2" style="margin:10px 0 18px">${$t('mail.verify_fail_text')}</p><div class="row" style="gap:8px">${Auth.user?`<button class="btn primary" id="vResend">${$t('mail.resend')}</button>`:''}${home}</div>`;
+    const rb=$('#vResend'); rb&&(rb.onclick=async()=>{ rb.disabled=true; try{ await Auth.resendVerify(); toast($t('mail.resent')) }catch(e){ toast(e.code==='too_many'?$t('mail.too_many'):hostedErrMsg(e)) } }) } };
 Pages.signup.after=q=>authAfter('signup',q); Pages.login.after=q=>authAfter('login',q); Pages.reset.after=q=>authAfter('reset',q);

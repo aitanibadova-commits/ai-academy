@@ -54,7 +54,7 @@ function groupNeeds(page,arg,q){
     case 'practice': return ['practice'];
     case 'onboarding': return ['onboarding'];
     case 'mentor': case 'program': case 'signals': return ['methodologist'];
-    case 'signup': case 'login': case 'reset': return ['auth'];
+    case 'signup': case 'login': case 'reset': case 'verify': return ['auth'];
     case 'models': case 'model': case 'tools': case 'prompts': case 'projects': case 'community': case 'progress': case 'portfolio': case 'mycourses': case 'plan': return ['pages'];
     default: return null;
   }

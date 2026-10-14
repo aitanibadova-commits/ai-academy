@@ -1,16 +1,18 @@
-// Вход на своём хостинге: регистрация, вход (с двухфакторной защитой), выход, сброс пароля по ключу восстановления,
+// Вход на своём хостинге: регистрация, вход (с двухфакторной защитой), выход, сброс пароля по ключу восстановления
+// или по ссылке из письма, подтверждение почты,
 // смена пароля, завершение других сеансов, удаление аккаунта.
 // Пароль на сервере хранится только как хэш scrypt; сеанс — случайный токен в HttpOnly-cookie (сервер хранит его хэш).
 import crypto from 'node:crypto';
 import * as S from './store.mjs';
 import { json, err, sha256, token, now, cookies, sessionCookie, SESSION_COOKIE, clientIp, normEmail, validEmail, readJson } from './util.mjs';
 import { verifyTotp, verifyBackup } from './totp.mjs';
+import { mailEnabled, siteUrl, sendMail, letter } from './mail.mjs';
 
 const SESSION_DAYS = 30;
 const scrypt = (pw, salt) => new Promise((res, rej) => crypto.scrypt(String(pw), Buffer.from(salt, 'base64'), 64, { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }, (e, k) => e ? rej(e) : res(k)));
 async function hashPw(pw) { const salt = crypto.randomBytes(16).toString('base64'); return { salt, hash: (await scrypt(pw, salt)).toString('base64') }; }
 async function checkPw(pw, u) { const k = await scrypt(pw, u.salt); const h = Buffer.from(u.hash, 'base64'); return h.length === k.length && crypto.timingSafeEqual(h, k); }
-const publicUser = u => ({ id: u.id, name: u.name || '', email: u.email, avatarUrl: '', color: '#7a6cf0' });
+const publicUser = u => ({ id: u.id, name: u.name || '', email: u.email, avatarUrl: '', color: '#7a6cf0', verified: !!u.verified });
 const strongEnough = pw => typeof pw === 'string' && pw.length >= 8 && pw.length <= 200;
 
 /* ---------- счётчики попыток: защита от подбора пароля ---------- */
@@ -33,6 +35,7 @@ async function createSession(user, remember, req) {
    закрытый сеанс перестаёт действовать не позже чем через 10 секунд. */
 const SESS_TTL = 10e3, sessCache = new Map();
 const forget = h => sessCache.delete(h);
+const forgetUser = uid => { for (const [h, v] of sessCache) if (v.user && v.user.id === uid) sessCache.delete(h); };
 export async function currentUser(req) {
   const t = cookies(req)[SESSION_COOKIE]; if (!t || t.length > 200) return null;
   const h = sha256(t); const c = sessCache.get(h);
@@ -63,7 +66,30 @@ async function recoveryOk(enc, code) {
   } catch { return false; }
 }
 
-export async function handleAuth(req, sub) {
+/* ---------- письма: подтверждение почты и сброс пароля по ссылке ----------
+   В письме — одноразовый случайный токен (32 байта); на сервере хранится только его хэш и срок действия.
+   Токен стоит после «#» в ссылке: эта часть адреса не уходит на сервер и не попадает в журналы и заголовок Referer. */
+const VERIFY_TTL = 72 * 36e5, RESET_TTL = 30 * 6e4;
+async function sendVerify(user, req, ctx) {
+  const base = siteUrl(req, ctx); if (!mailEnabled() || !base) return 'off';
+  const old = await S.get('evu/' + user.id); if (old) await S.del('ev/' + old);
+  const t = token(); const h = sha256(t); await S.set('ev/' + h, { uid: user.id, email: user.email, exp: now() + VERIFY_TTL }); await S.set('evu/' + user.id, h);
+  const link = `${base}/#/verify?t=${t}`;
+  const m = letter({ title: 'Подтвердите почту', lines: [`Здравствуйте${user.name ? ', ' + user.name : ''}!`, 'Вы зарегистрировались в AI Academy. Нажмите кнопку, чтобы подтвердить, что это ваш адрес — так вы сможете восстановить доступ, если забудете пароль.', 'Ссылка действует 3 дня.'],
+    button: 'Подтвердить почту', link, foot: 'Если вы не регистрировались в AI Academy, просто удалите это письмо — без подтверждения на ваш адрес ничего не придёт.' });
+  const r = await sendMail({ to: user.email, subject: 'Подтвердите почту — AI Academy', ...m, tag: 'verify' }); return r.ok ? 'sent' : 'failed';
+}
+async function sendReset(user, req, ctx) {
+  const base = siteUrl(req, ctx); if (!base) return;
+  const old = await S.get('pru/' + user.id); if (old) await S.del('pr/' + old);   /* действует только последняя ссылка */
+  const t = token(); const h = sha256(t); await S.set('pr/' + h, { uid: user.id, exp: now() + RESET_TTL }); await S.set('pru/' + user.id, h);
+  const link = `${base}/#/reset?t=${t}`;
+  const m = letter({ title: 'Сброс пароля', lines: ['Кто-то (надеемся, вы) попросил сбросить пароль в AI Academy.', 'Нажмите кнопку и задайте новый пароль. Ссылка действует 30 минут и срабатывает один раз.'],
+    button: 'Задать новый пароль', link, foot: 'Если вы не просили сброс — ничего не делайте: пароль не изменится. Никому не пересылайте это письмо.' });
+  await sendMail({ to: user.email, subject: 'Сброс пароля — AI Academy', ...m, tag: 'reset' });
+}
+
+export async function handleAuth(req, sub, ctx) {
   const ip = clientIp(req);
   if (sub === 'me' && req.method === 'GET') { const c = await currentUser(req); return json({ user: c ? publicUser(c.user) : null }); }
 
@@ -75,7 +101,9 @@ export async function handleAuth(req, sub) {
     const id = 'h_' + token(9).replace(/[^A-Za-z0-9]/g, '').slice(0, 12);
     const user = { id, email, name: String(b.name || '').slice(0, 80), created: now(), ...(await hashPw(b.password)) };
     await S.set('u/' + id, user); await S.set(ek, { id });
-    return json({ user: publicUser(user) }, 200, { 'set-cookie': await createSession(user, !!b.remember, req) });
+    const cookie = await createSession(user, !!b.remember, req);
+    const verify = await sendVerify(user, req, ctx);   /* письмо не отправилось — регистрация всё равно состоялась, письмо можно запросить снова */
+    return json({ user: publicUser(user), verify }, 200, { 'set-cookie': cookie });
   }
 
   if (sub === 'login' && req.method === 'POST') {
@@ -106,6 +134,38 @@ export async function handleAuth(req, sub) {
     return json({ ok: true }, 200, { 'set-cookie': sessionCookie('', 0) });
   }
 
+  /* подтверждение почты по ссылке из письма (вход не нужен — ссылку могут открыть на другом устройстве) */
+  if (sub === 'verify' && req.method === 'POST') {
+    if (await hit('verify-ip:' + ip, 60, 36e5)) return err(429, 'too_many');
+    const b = (await readJson(req, 4096)) || {}; const t = String(b.t || ''); if (!t || t.length > 100) return err(400, 'bad_token');
+    const h = sha256(t); const v = await S.get('ev/' + h); if (!v || v.exp < now()) return err(400, 'bad_token');
+    const user = await S.get('u/' + v.uid); if (!user || user.email !== v.email) { await S.del('ev/' + h); return err(400, 'bad_token'); }
+    user.verified = true; user.verifiedAt = now(); await S.set('u/' + user.id, user); await S.del('ev/' + h); await S.del('evu/' + user.id);
+    forgetUser(user.id); return json({ ok: true, email: user.email });
+  }
+  /* «Забыли пароль?»: ответ всегда одинаковый — по нему нельзя узнать, есть ли такой адрес на сайте */
+  if (sub === 'forgot' && req.method === 'POST') {
+    if (!mailEnabled()) return err(400, 'mail_off');
+    const b = (await readJson(req, 4096)) || {}; const email = normEmail(b.email); if (!validEmail(email)) return err(400, 'bad_email');
+    if (await hit('forgot-ip:' + ip, 20, 36e5)) return err(429, 'too_many');
+    if (!(await hit('forgot:' + email, 3, 36e5))) {   /* не больше 3 писем в час на один адрес */
+      const idx = await S.get('e/' + sha256(email)); const user = idx && await S.get('u/' + idx.id);
+      if (user) await sendReset(user, req, ctx);
+    }
+    return json({ ok: true });
+  }
+  /* новый пароль по ссылке из письма */
+  if (sub === 'reset-link' && req.method === 'POST') {
+    if (await hit('reset-link-ip:' + ip, 30, 36e5)) return err(429, 'too_many');
+    const b = (await readJson(req, 8192)) || {}; const t = String(b.t || ''); if (!t || t.length > 100) return err(400, 'bad_token');
+    if (!strongEnough(b.password)) return err(400, 'weak_password');
+    const h = sha256(t); const r = await S.get('pr/' + h); if (!r || r.exp < now()) return err(400, 'bad_token');
+    const user = await S.get('u/' + r.uid); await S.del('pr/' + h); await S.del('pru/' + r.uid); if (!user) return err(400, 'bad_token');
+    Object.assign(user, await hashPw(b.password)); user.verified = true;   /* ссылку открыли из этого ящика — адрес подтверждён */
+    await S.set('u/' + user.id, user); await dropSessions(user.id); await clearHits('login:' + user.email);
+    return json({ user: publicUser(user) }, 200, { 'set-cookie': await createSession(user, true, req) });
+  }
+
   if (sub === 'reset' && req.method === 'POST') {
     const b = (await readJson(req, 8192)) || {}; const email = normEmail(b.email);
     if (await hit('reset:' + email, 6, 36e5) || await hit('reset-ip:' + ip, 30, 36e5)) return err(429, 'too_many');
@@ -127,11 +187,17 @@ export async function handleAuth(req, sub) {
     Object.assign(c.user, await hashPw(b.password)); await S.set('u/' + c.user.id, c.user); await dropSessions(c.user.id, c.sessionHash); forget(c.sessionHash);
     return json({ ok: true });
   }
+  if (sub === 'verify/resend' && req.method === 'POST') {
+    if (c.user.verified) return json({ ok: true, verified: true });
+    if (await hit('verify-resend:' + c.user.id, 3, 36e5)) return err(429, 'too_many');
+    const r = await sendVerify(c.user, req, ctx); return r === 'sent' ? json({ ok: true }) : err(400, r === 'off' ? 'mail_off' : 'send_failed');
+  }
   if (sub === 'sessions/end-others' && req.method === 'POST') { await dropSessions(c.user.id, c.sessionHash); return json({ ok: true }); }
   if (sub === 'account' && req.method === 'DELETE') {
     const id = c.user.id; const keys = await S.list(`d/data/users/${id}/`);
     await Promise.all(keys.map(k => S.del(k))); await dropSessions(id); await S.del('us/' + id);
     await S.del('e/' + sha256(c.user.email)); await S.del('u/' + id);
+    for (const k of ['evu/', 'pru/']) { const h = await S.get(k + id); if (h) { await S.del((k === 'evu/' ? 'ev/' : 'pr/') + h); await S.del(k + id); } }
     return json({ ok: true }, 200, { 'set-cookie': sessionCookie('', 0) });
   }
   return err(400, 'not_found');

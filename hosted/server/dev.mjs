@@ -31,6 +31,9 @@ const TYPES = { '.mp3': 'audio/mpeg', '.html': 'text/html; charset=utf-8', '.js'
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+  /* только локально (этот файл на Netlify не публикуется): письма, «отправленные» в режиме MAIL_SINK=1, — для автотестов */
+  if (url.pathname === '/dev/outbox' && process.env.MAIL_SINK === '1') { const S = await import('./store.mjs'); const m = await S.get('outbox/' + (url.searchParams.get('to') || '').toLowerCase());
+    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(m || null)); return; }
   if (url.pathname.startsWith('/api/')) {
     const chunks = []; for await (const c of req) chunks.push(c);
     const ctl = new AbortController(); res.on('close', () => { if (!res.writableEnded) ctl.abort(); });

@@ -76,7 +76,7 @@ const Auth=(()=>{
     if(cur) Signals.log('visit'); api.finish(); renderNavAuth(); Router.render.keepScroll=true; Router.render() };
 
   api.register=async({name,email,password,remember})=>{ email=email.trim().toLowerCase(); name=name.trim();
-    if(HOSTED&&!platform){ let r; try{ r=await Hosted.signup({name,email,password,remember:!!remember}) }catch(e){ throw hostedErr(e) } await hostedAttach(r.user) }
+    if(HOSTED&&!platform){ let r; try{ r=await Hosted.signup({name,email,password,remember:!!remember}) }catch(e){ throw hostedErr(e) } await hostedAttach(r.user); if(r.verify==='sent') setTimeout(()=>toast(`${$t('mail.check_inbox')} ${email}`),1600) }
     if(platform){ if(platform.account) throw {field:'email',msg:`${$t('auth.na_etom_vhode')} ${platform.account.email}${$t('auth.voydite_v_nego')}`};
       let acc={name,email,pw:await makePw(password),created:today()}; platform.account=acc;
       try{ await platform.db.doc(`data/users/${platform.id}/account`).set(acc) }catch(e){ platform.account=null; throw {field:'email',msg:$t('auth.ne_udalos_sohranit')} }
@@ -116,9 +116,11 @@ const Auth=(()=>{
     if(typeof Sec!=='undefined'){ if(r.backupUsed) Sec.pendLog.push(['backup_code_used',{}]); acc=await Sec.onPassword(acc,password,cloudSave,{verified:true}) } else acc=await cloudSave(acc);
     writeSess({mode:'cloud',uid:platform.id},remember); await startCloud(acc); return cur }
   /* сброс на своём хостинге: личность подтверждает ключ восстановления (сервер проверяет его, разворачивая ключ данных) */
-  async function hostedReset(newPw,email){ const code=typeof Sec!=='undefined'?Sec.resetRecovery:null; if(!code) throw {msg:$t('host.need_recovery')};
-    let r; try{ r=await Hosted.reset({email:(email||'').trim().toLowerCase(),code,password:newPw}) }
-    catch(e){ if(typeof Sec!=='undefined') Sec.resetRecovery=null; if(e.code==='bad_recovery') throw {msg:$t('host.bad_recovery')}; throw {msg:hostedErr(e).msg} }
+  async function hostedReset(newPw,email,link){ const code=typeof Sec!=='undefined'?Sec.resetRecovery:null; if(!code&&!link) throw {msg:$t('host.need_recovery')};
+    let r; try{ r=link?await Hosted.resetLink({t:link,password:newPw}):await Hosted.reset({email:(email||'').trim().toLowerCase(),code,password:newPw}) }
+    catch(e){ if(typeof Sec!=='undefined') Sec.resetRecovery=null; if(e.code==='bad_recovery') throw {msg:$t('host.bad_recovery')}; if(e.code==='bad_token') throw {msg:$t('mail.link_bad')}; throw {msg:hostedErr(e).msg} }
+    /* по ссылке из письма ключ восстановления необязателен: если его ввели — заметки, чаты и файлы расшифруются новым паролем;
+       если нет — Sec.onReset создаст новый ключ шифрования (старые зашифрованные данные прочитать будет нельзя, прогресс и курсы сохранятся) */
     const {acc:a0}=await hostedAttach(r.user); if(!a0){ if(typeof Sec!=='undefined') Sec.resetRecovery=null; throw {msg:$t('host.server_error')} }
     let acc={...a0,pw:await makePw(newPw)}; if(typeof Sec!=='undefined') acc=await Sec.onReset(acc,newPw);
     acc=await cloudSave(acc); if(typeof Sec!=='undefined') acc=await Sec.onPassword(acc,newPw,cloudSave,{reset:true});
@@ -127,6 +129,12 @@ const Auth=(()=>{
   /* восстановление: личность уже подтверждена входом в Claude — можно задать новый пароль без письма */
   api.hosted=HOSTED;
   api.canReset=()=>HOSTED||!!(platform&&(platform.account||platform.legacy));
+  api.resetByLink=(t,newPw)=>hostedReset(newPw,null,t);
+  api.forgot=email=>Hosted.forgot(String(email||'').trim().toLowerCase());
+  api.mailOn=()=>!!(HOSTED&&Hosted.mailOn);
+  api.verified=()=>!HOSTED||!platform||!platform.me||platform.me.verified!==false;
+  api.verifyEmail=async t=>{ const r=await Hosted.verify(t); if(platform&&platform.me&&r&&r.email===platform.me.email) platform.me.verified=true; return r };
+  api.resendVerify=()=>Hosted.verifyResend();
   api.resetPassword=async(newPw,name,email)=>{ if(HOSTED) return hostedReset(newPw,email); if(!platform) throw {msg:$t('auth.vosstanovlenie_dostupn')};
     let acc=platform.account; if(!acc){ acc={name:name||platform.legacy?.name||platform.me.name||$t('auth.uchenik'),email:(email||'').trim().toLowerCase(),created:platform.legacy?.createdAt||today()} }
     acc={...acc,pw:await makePw(newPw)}; if(typeof Sec!=='undefined') acc=await Sec.onReset(acc,newPw); platform.account=acc; await platform.db.doc(`data/users/${platform.id}/account`).set(acc); try{ localStorage.setItem(`aia:v:${platform.id}:account`,JSON.stringify(acc)) }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — продолжаем без него */ }

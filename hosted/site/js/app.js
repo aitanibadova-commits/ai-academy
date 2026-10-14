@@ -110,7 +110,7 @@ const Hosted=(()=>{
     catch(e){ throw e.code==='user_limit'||e.code==='site_limit'?fail(e.status,'quota',{msg:$t('host.tts_limit')}):e.code==='not_configured'?fail(e.status,'not_configured'):e }
     return r.blob() }
   /* что включено на сервере (нейроголос и т. п.); без связи — повторяем каждые 20 секунд, пока не ответит */
-  let ttsOn=false; const loadStatus=()=>fetch(API+'/status',{cache:'no-store',credentials:'same-origin'}).then(r=>{ if(!r.ok) throw new Error('status '+r.status); return r.json() }).then(j=>{ ttsOn=!!j.tts; return j }).catch(()=>{ setTimeout(loadStatus,20000); return {} });
+  let ttsOn=false, mailOn=false; const loadStatus=()=>fetch(API+'/status',{cache:'no-store',credentials:'same-origin'}).then(r=>{ if(!r.ok) throw new Error('status '+r.status); return r.json() }).then(j=>{ ttsOn=!!j.tts; mailOn=!!j.mail; return j }).catch(()=>{ setTimeout(loadStatus,20000); return {} });
   const status=loadStatus();
   const caps={db,user,sample};
   /* тот же вход, что у рантайма Claude; недоступные здесь возможности (assets, downloads) → null, и приложение берёт запасной путь */
@@ -122,11 +122,16 @@ const Hosted=(()=>{
       try{ renderNavAuth(); toast($t('host.session_ended')); Router.go('#/login?next='+encodeURIComponent(location.hash||'#/')) }catch(e){ ErrorLog.add('hosted',e,{warn:true}) } }) }
 
   return {
-    api:API, get ending(){ return ending }, status, tts, get ttsOn(){ return ttsOn },
+    api:API, get ending(){ return ending }, status, tts, get ttsOn(){ return ttsOn }, get mailOn(){ return mailOn },
     signup:b=>call('POST','/auth/signup',b),
     login:b=>call('POST','/auth/login',b),
     logout:()=>call('POST','/auth/logout',{}),
     reset:b=>call('POST','/auth/reset',b),
+    /* письма (если на сервере подключён Resend): ссылка для сброса пароля и подтверждение почты */
+    forgot:email=>call('POST','/auth/forgot',{email}),
+    resetLink:b=>call('POST','/auth/reset-link',b),
+    verify:t=>call('POST','/auth/verify',{t}),
+    verifyResend:()=>call('POST','/auth/verify/resend',{}),
     password:(old,password)=>call('POST','/auth/password',{old,password}),
     endOthers:()=>call('POST','/auth/sessions/end-others',{}),
     remove:()=>call('DELETE','/auth/account') };
@@ -194,7 +199,7 @@ function groupNeeds(page,arg,q){
     case 'practice': return ['practice'];
     case 'onboarding': return ['onboarding'];
     case 'mentor': case 'program': case 'signals': return ['methodologist'];
-    case 'signup': case 'login': case 'reset': return ['auth'];
+    case 'signup': case 'login': case 'reset': case 'verify': return ['auth'];
     case 'models': case 'model': case 'tools': case 'prompts': case 'projects': case 'community': case 'progress': case 'portfolio': case 'mycourses': case 'plan': return ['pages'];
     default: return null;
   }
@@ -579,7 +584,13 @@ const Dialog=(()=>{
 const SysBanner={
   local:()=>!(window.claude&&window.claude.use),
   ok(){ try{ return localStorage.getItem('aia:localBannerOk')==='1' }catch(e){ return !!window.__localBannerOk } },
-  mount(page){ if(!this.local()||this.ok()||page==='lesson') return; const m=$('#main'); if(!m||m.querySelector('.sys-banner')) return;
+  /* свой хостинг с письмами: почта ещё не подтверждена — короткая плашка в кабинете (можно закрыть до следующего входа) */
+  verify(page){ if(typeof Auth==='undefined'||!Auth.user||!Auth.hosted||!Auth.mailOn||!Auth.mailOn()||Auth.verified()||window.__vbClosed||!['dashboard','account','plan','home'].includes(page)) return;
+    const m=$('#main'); if(!m||m.querySelector('.verify-banner')) return; const em=Auth.platform&&Auth.platform.me&&Auth.platform.me.email||'';
+    m.insertAdjacentHTML('afterbegin',`<div class="wrap"><div class="sys-banner verify-banner panel" role="status"><span class="sb-ico" aria-hidden="true">✉</span><div class="sb-text"><b>${$t('mail.banner')} ${esc(em)}</b></div><div class="row sb-btns"><button type="button" class="btn sm" data-vb="send">${$t('mail.resend')}</button><button type="button" class="btn sm ghost icon" data-vb="x" aria-label="✕">✕</button></div></div></div>`);
+    const b=m.querySelector('.verify-banner'); b.querySelector('[data-vb=x]').onclick=()=>{ window.__vbClosed=1; b.parentElement.remove() };
+    b.querySelector('[data-vb=send]').onclick=async e=>{ e.target.disabled=true; try{ await Auth.resendVerify(); toast($t('mail.resent')) }catch(x){ toast(x.code==='too_many'?$t('mail.too_many'):$t('host.server_error')); e.target.disabled=false } } },
+  mount(page){ this.verify(page); if(!this.local()||this.ok()||page==='lesson') return; const m=$('#main'); if(!m||m.querySelector('.sys-banner')) return;
     m.insertAdjacentHTML('afterbegin',`<div class="wrap"><div class="sys-banner panel" role="status"><span class="sb-ico" aria-hidden="true">⌂</span><div class="sb-text"><b>${$t('sysbanne.you_are_in')}</b><span class="small t2">${$t('sysbanne.cloud_sync_and')}</span></div><div class="row sb-btns"><button type="button" class="btn sm ghost" data-sb="more">${$t('sysbanne.what_does_this')}</button><button type="button" class="btn sm" data-sb="ok">${$t('sysbanne.got_it')}</button></div></div></div>`);
     const box=m.querySelector('.sys-banner');
     box.querySelector('[data-sb=ok]').onclick=()=>{ try{ localStorage.setItem('aia:localBannerOk','1') }catch(e){ window.__localBannerOk=1 } box.parentElement.remove() };
@@ -1231,7 +1242,7 @@ const Auth=(()=>{
     if(cur) Signals.log('visit'); api.finish(); renderNavAuth(); Router.render.keepScroll=true; Router.render() };
 
   api.register=async({name,email,password,remember})=>{ email=email.trim().toLowerCase(); name=name.trim();
-    if(HOSTED&&!platform){ let r; try{ r=await Hosted.signup({name,email,password,remember:!!remember}) }catch(e){ throw hostedErr(e) } await hostedAttach(r.user) }
+    if(HOSTED&&!platform){ let r; try{ r=await Hosted.signup({name,email,password,remember:!!remember}) }catch(e){ throw hostedErr(e) } await hostedAttach(r.user); if(r.verify==='sent') setTimeout(()=>toast(`${$t('mail.check_inbox')} ${email}`),1600) }
     if(platform){ if(platform.account) throw {field:'email',msg:`${$t('auth.na_etom_vhode')} ${platform.account.email}${$t('auth.voydite_v_nego')}`};
       let acc={name,email,pw:await makePw(password),created:today()}; platform.account=acc;
       try{ await platform.db.doc(`data/users/${platform.id}/account`).set(acc) }catch(e){ platform.account=null; throw {field:'email',msg:$t('auth.ne_udalos_sohranit')} }
@@ -1271,9 +1282,11 @@ const Auth=(()=>{
     if(typeof Sec!=='undefined'){ if(r.backupUsed) Sec.pendLog.push(['backup_code_used',{}]); acc=await Sec.onPassword(acc,password,cloudSave,{verified:true}) } else acc=await cloudSave(acc);
     writeSess({mode:'cloud',uid:platform.id},remember); await startCloud(acc); return cur }
   /* сброс на своём хостинге: личность подтверждает ключ восстановления (сервер проверяет его, разворачивая ключ данных) */
-  async function hostedReset(newPw,email){ const code=typeof Sec!=='undefined'?Sec.resetRecovery:null; if(!code) throw {msg:$t('host.need_recovery')};
-    let r; try{ r=await Hosted.reset({email:(email||'').trim().toLowerCase(),code,password:newPw}) }
-    catch(e){ if(typeof Sec!=='undefined') Sec.resetRecovery=null; if(e.code==='bad_recovery') throw {msg:$t('host.bad_recovery')}; throw {msg:hostedErr(e).msg} }
+  async function hostedReset(newPw,email,link){ const code=typeof Sec!=='undefined'?Sec.resetRecovery:null; if(!code&&!link) throw {msg:$t('host.need_recovery')};
+    let r; try{ r=link?await Hosted.resetLink({t:link,password:newPw}):await Hosted.reset({email:(email||'').trim().toLowerCase(),code,password:newPw}) }
+    catch(e){ if(typeof Sec!=='undefined') Sec.resetRecovery=null; if(e.code==='bad_recovery') throw {msg:$t('host.bad_recovery')}; if(e.code==='bad_token') throw {msg:$t('mail.link_bad')}; throw {msg:hostedErr(e).msg} }
+    /* по ссылке из письма ключ восстановления необязателен: если его ввели — заметки, чаты и файлы расшифруются новым паролем;
+       если нет — Sec.onReset создаст новый ключ шифрования (старые зашифрованные данные прочитать будет нельзя, прогресс и курсы сохранятся) */
     const {acc:a0}=await hostedAttach(r.user); if(!a0){ if(typeof Sec!=='undefined') Sec.resetRecovery=null; throw {msg:$t('host.server_error')} }
     let acc={...a0,pw:await makePw(newPw)}; if(typeof Sec!=='undefined') acc=await Sec.onReset(acc,newPw);
     acc=await cloudSave(acc); if(typeof Sec!=='undefined') acc=await Sec.onPassword(acc,newPw,cloudSave,{reset:true});
@@ -1282,6 +1295,12 @@ const Auth=(()=>{
   /* восстановление: личность уже подтверждена входом в Claude — можно задать новый пароль без письма */
   api.hosted=HOSTED;
   api.canReset=()=>HOSTED||!!(platform&&(platform.account||platform.legacy));
+  api.resetByLink=(t,newPw)=>hostedReset(newPw,null,t);
+  api.forgot=email=>Hosted.forgot(String(email||'').trim().toLowerCase());
+  api.mailOn=()=>!!(HOSTED&&Hosted.mailOn);
+  api.verified=()=>!HOSTED||!platform||!platform.me||platform.me.verified!==false;
+  api.verifyEmail=async t=>{ const r=await Hosted.verify(t); if(platform&&platform.me&&r&&r.email===platform.me.email) platform.me.verified=true; return r };
+  api.resendVerify=()=>Hosted.verifyResend();
   api.resetPassword=async(newPw,name,email)=>{ if(HOSTED) return hostedReset(newPw,email); if(!platform) throw {msg:$t('auth.vosstanovlenie_dostupn')};
     let acc=platform.account; if(!acc){ acc={name:name||platform.legacy?.name||platform.me.name||$t('auth.uchenik'),email:(email||'').trim().toLowerCase(),created:platform.legacy?.createdAt||today()} }
     acc={...acc,pw:await makePw(newPw)}; if(typeof Sec!=='undefined') acc=await Sec.onReset(acc,newPw); platform.account=acc; await platform.db.doc(`data/users/${platform.id}/account`).set(acc); try{ localStorage.setItem(`aia:v:${platform.id}:account`,JSON.stringify(acc)) }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — продолжаем без него */ }
@@ -2172,7 +2191,7 @@ const ROUTES=[
   [/^\/simulator$/,'simulator'],[/^\/practice(?:\/(\w+))?$/,'practice'],[/^\/dashboard$/,'dashboard'],[/^\/profile$/,'dashboard'],
   [/^\/models$/,'models'],[/^\/model\/([\w-]+)$/,'model'],[/^\/tools$/,'tools'],[/^\/prompts$/,'prompts'],
   [/^\/projects(?:\/(\w+))?$/,'projects'],[/^\/community$/,'community'],[/^\/admin(?:\/(\w+))?$/,'admin'],
-  [/^\/signup$/,'signup'],[/^\/login$/,'login'],[/^\/onboarding$/,'onboarding'],[/^\/plan$/,'plan'],[/^\/account$/,'account'],[/^\/mentor$/,'mentor'],[/^\/signals$/,'signals'],[/^\/progress$/,'progress'],[/^\/portfolio$/,'portfolio'],[/^\/my-courses$/,'mycourses'],[/^\/program$/,'program'],[/^\/reset$/,'reset'],[/^\/review$/,'review'],[/^\/exam\/(\w+)$/,'exam']
+  [/^\/signup$/,'signup'],[/^\/login$/,'login'],[/^\/onboarding$/,'onboarding'],[/^\/plan$/,'plan'],[/^\/account$/,'account'],[/^\/mentor$/,'mentor'],[/^\/signals$/,'signals'],[/^\/progress$/,'progress'],[/^\/portfolio$/,'portfolio'],[/^\/my-courses$/,'mycourses'],[/^\/program$/,'program'],[/^\/reset$/,'reset'],[/^\/verify$/,'verify'],[/^\/review$/,'review'],[/^\/exam\/(\w+)$/,'exam']
 ];
 const Router=(()=>{
   let leave=[];

@@ -9,7 +9,13 @@
 const SysBanner={
   local:()=>!(window.claude&&window.claude.use),
   ok(){ try{ return localStorage.getItem('aia:localBannerOk')==='1' }catch(e){ return !!window.__localBannerOk } },
-  mount(page){ if(!this.local()||this.ok()||page==='lesson') return; const m=$('#main'); if(!m||m.querySelector('.sys-banner')) return;
+  /* свой хостинг с письмами: почта ещё не подтверждена — короткая плашка в кабинете (можно закрыть до следующего входа) */
+  verify(page){ if(typeof Auth==='undefined'||!Auth.user||!Auth.hosted||!Auth.mailOn||!Auth.mailOn()||Auth.verified()||window.__vbClosed||!['dashboard','account','plan','home'].includes(page)) return;
+    const m=$('#main'); if(!m||m.querySelector('.verify-banner')) return; const em=Auth.platform&&Auth.platform.me&&Auth.platform.me.email||'';
+    m.insertAdjacentHTML('afterbegin',`<div class="wrap"><div class="sys-banner verify-banner panel" role="status"><span class="sb-ico" aria-hidden="true">✉</span><div class="sb-text"><b>${$t('mail.banner')} ${esc(em)}</b></div><div class="row sb-btns"><button type="button" class="btn sm" data-vb="send">${$t('mail.resend')}</button><button type="button" class="btn sm ghost icon" data-vb="x" aria-label="✕">✕</button></div></div></div>`);
+    const b=m.querySelector('.verify-banner'); b.querySelector('[data-vb=x]').onclick=()=>{ window.__vbClosed=1; b.parentElement.remove() };
+    b.querySelector('[data-vb=send]').onclick=async e=>{ e.target.disabled=true; try{ await Auth.resendVerify(); toast($t('mail.resent')) }catch(x){ toast(x.code==='too_many'?$t('mail.too_many'):$t('host.server_error')); e.target.disabled=false } } },
+  mount(page){ this.verify(page); if(!this.local()||this.ok()||page==='lesson') return; const m=$('#main'); if(!m||m.querySelector('.sys-banner')) return;
     m.insertAdjacentHTML('afterbegin',`<div class="wrap"><div class="sys-banner panel" role="status"><span class="sb-ico" aria-hidden="true">⌂</span><div class="sb-text"><b>${$t('sysbanne.you_are_in')}</b><span class="small t2">${$t('sysbanne.cloud_sync_and')}</span></div><div class="row sb-btns"><button type="button" class="btn sm ghost" data-sb="more">${$t('sysbanne.what_does_this')}</button><button type="button" class="btn sm" data-sb="ok">${$t('sysbanne.got_it')}</button></div></div></div>`);
     const box=m.querySelector('.sys-banner');
     box.querySelector('[data-sb=ok]').onclick=()=>{ try{ localStorage.setItem('aia:localBannerOk','1') }catch(e){ window.__localBannerOk=1 } box.parentElement.remove() };

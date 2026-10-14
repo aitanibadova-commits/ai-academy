@@ -21,3 +21,5 @@ Router.render.focus=false;
 Object.values(LESSONS).forEach(L=>{ const m=LESSON_META[L.id]; if(m) L.mins=typeof m.mins==='object'?(m.mins[courseLang(L.course)]||m.mins.ru):m.mins });
 /* первый заход на сайт: роутер отрисовал страницу раньше, чем подключились туры */
 (Auth.ready||Promise.resolve()).then(()=>setTimeout(()=>{ if(Tour.cur) return; if(!Tour.cur) $('#tour')?.remove(); const pg=document.body.dataset.page; if(pg==='lesson') startTour(); else if(pg==='home'||Auth.user) pageTour(false) },1600));
+/* письма на своём хостинге: статус сервера приходит после первой отрисовки — показать плашку «подтвердите почту», если нужно */
+if(typeof Hosted!=='undefined'&&Hosted&&Hosted.status) Hosted.status.then(()=>(Auth.ready||Promise.resolve()).then(()=>SysBanner.verify(document.body.dataset.page)));
