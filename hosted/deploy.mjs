@@ -87,20 +87,26 @@ async function main() {
       state.keySet = true; console.log('ключ сохранён');
     } else console.log('пропущено — добавить позже: node deploy.mjs --key');
   } else console.log('ключ уже задан (сменить: node deploy.mjs --key)');
-  /* письма (подтверждение почты, сброс пароля по ссылке) — Resend: node deploy.mjs --mail */
+  /* письма (подтверждение почты, сброс пароля по ссылке): node deploy.mjs --mail
+     1 — бесплатно через свой ящик Gmail (пароль приложения), 2 — Resend (нужен свой домен) */
   if (flag('mail')) {
-    console.log('Письма через Resend. Нужны: подтверждённый домен в resend.com → Domains и ключ из resend.com → API Keys.');
-    const rk = await askHidden('Ключ Resend (re_…): ');
-    if (rk) {
-      if (!/^re_/.test(rk)) console.log('Похоже, это не ключ Resend (обычно начинается с re_) — сохраняю как есть.');
-      const sec = netlify(['env:set', 'RESEND_API_KEY', rk, '--secret', '--context', 'production', 'deploy-preview', 'branch-deploy', '--force'], { capture: true });
-      if (sec.status !== 0 && netlify(['env:set', 'RESEND_API_KEY', rk, '--force'], { capture: true }).status !== 0) die('Не удалось сохранить ключ Resend.');
-      const from = (await ask('Отправитель (например: AI Academy <no-reply@ваш-домен.ru>): ')).trim();
-      if (from && netlify(['env:set', 'MAIL_FROM', from, '--force'], { capture: true }).status !== 0) die('Не удалось сохранить MAIL_FROM');
-      const site = (await ask('Адрес сайта для ссылок в письмах (Enter — основной адрес на Netlify): ')).trim();
-      if (site && netlify(['env:set', 'SITE_URL', site.replace(/\/+$/, ''), '--force'], { capture: true }).status !== 0) die('Не удалось сохранить SITE_URL');
-      console.log('письма настроены');
-    } else console.log('пропущено');
+    const setSecret = (k, v) => { const r = netlify(['env:set', k, v, '--secret', '--context', 'production', 'deploy-preview', 'branch-deploy', '--force'], { capture: true });
+      if (r.status !== 0 && netlify(['env:set', k, v, '--force'], { capture: true }).status !== 0) die('Не удалось сохранить ' + k); };
+    const setVar = (k, v) => { if (v && netlify(['env:set', k, v, '--force'], { capture: true }).status !== 0) die('Не удалось сохранить ' + k); };
+    const how = (await ask('Как отправлять письма? 1 — через ящик Gmail (бесплатно, без домена), 2 — через Resend (нужен домен) [1]: ')).trim() || '1';
+    if (how === '1') {
+      console.log('Нужен «пароль приложения» Google: myaccount.google.com → Безопасность → двухэтапная аутентификация (включить) →\nmyaccount.google.com/apppasswords → создать (название, например, AI Academy) → скопировать 16 букв.');
+      const user = (await ask('Адрес ящика Gmail: ')).trim();
+      const pass = await askHidden('Пароль приложения (16 букв, ввод скрыт): ');
+      if (user && pass) { setVar('SMTP_USER', user); setSecret('SMTP_PASS', pass); setVar('MAIL_FROM', `AI Academy <${user}>`); console.log('письма через Gmail настроены'); } else console.log('пропущено');
+    } else {
+      console.log('Нужны: подтверждённый домен в resend.com → Domains и ключ из resend.com → API Keys.');
+      const rk = await askHidden('Ключ Resend (re_…): ');
+      if (rk) { if (!/^re_/.test(rk)) console.log('Похоже, это не ключ Resend (обычно начинается с re_) — сохраняю как есть.');
+        setSecret('RESEND_API_KEY', rk); setVar('MAIL_FROM', (await ask('Отправитель (например: AI Academy <no-reply@ваш-домен.ru>): ')).trim()); console.log('письма через Resend настроены'); }
+      else console.log('пропущено');
+    }
+    setVar('SITE_URL', (await ask('Адрес сайта для ссылок в письмах (Enter — основной адрес на Netlify): ')).trim().replace(/\/+$/, ''));
   }
   const envs = { AI_DAILY_LIMIT: opt('limit'), AI_SITE_DAILY_LIMIT: opt('site-limit'), AIA_MODEL: opt('model') };
   for (const [k, v] of Object.entries(envs)) if (v) { if (netlify(['env:set', k, v, '--force'], { capture: true }).status !== 0) die('Не удалось сохранить ' + k); console.log(k + ' = ' + v); }

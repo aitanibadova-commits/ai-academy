@@ -1,13 +1,17 @@
-// Письма сайта: подтверждение почты и ссылка для сброса пароля. Отправляет сервис Resend (https://resend.com).
-// Настройки — только в секретных переменных сайта на Netlify (в браузер не попадают):
-//   RESEND_API_KEY — ключ API Resend (re_…);
-//   MAIL_FROM      — отправитель, например «AI Academy <no-reply@ваш-домен.ru>» (домен должен быть подтверждён в Resend);
-//   SITE_URL       — адрес сайта для ссылок в письмах (необязательно: по умолчанию — основной адрес сайта на Netlify).
-// Без ключа письма не отправляются, и сайт работает как раньше: пароль сбрасывается ключом восстановления.
+// Письма сайта: подтверждение почты и ссылка для сброса пароля. Два способа отправки (настройки — только в секретных
+// переменных сайта на Netlify, в браузер не попадают):
+//   1) БЕСПЛАТНО, без своего домена — через обычный почтовый ящик Gmail (SMTP, «пароль приложения»; до ~500 писем в сутки):
+//        SMTP_USER — адрес ящика (you@gmail.com) · SMTP_PASS — пароль приложения Google (16 букв, не обычный пароль!)
+//        SMTP_HOST / SMTP_PORT — необязательно (по умолчанию smtp.gmail.com : 465); подойдёт и Яндекс, Mail.ru и др.
+//   2) Resend (https://resend.com) — нужен свой домен: RESEND_API_KEY (re_…).
+//   MAIL_FROM — имя и адрес отправителя (необязательно; для Gmail — «AI Academy <you@gmail.com>»);
+//   SITE_URL  — адрес сайта для ссылок в письмах (необязательно: по умолчанию — основной адрес сайта на Netlify).
+// Если ничего не задано, письма не отправляются, и сайт работает как раньше: пароль сбрасывается ключом восстановления.
 // MAIL_SINK=1 — только для локальной проверки: письма никуда не уходят, а кладутся в хранилище (их читают автотесты).
 import * as S from './store.mjs';
 
-export const mailEnabled = () => !!process.env.RESEND_API_KEY || process.env.MAIL_SINK === '1';
+const smtpOn = () => !!(process.env.SMTP_USER && process.env.SMTP_PASS);
+export const mailEnabled = () => smtpOn() || !!process.env.RESEND_API_KEY || process.env.MAIL_SINK === '1';
 
 /* Адрес сайта для ссылок. Берём из настроек Netlify, а не из заголовка Host запроса: иначе злоумышленник мог бы
    подставить свой домен, и в письме ученику пришла бы ссылка на чужой сайт с его токеном. */
@@ -37,8 +41,23 @@ ${lines.map(l => `<tr><td style="font-size:15px;line-height:1.6;color:#3a3660;pa
   return { html, text };
 }
 
+/* SMTP (Gmail и любой другой ящик): соединение шифруется — 465 сразу по TLS, 587 только с STARTTLS (без него не отправляем) */
+let transport = null, tkey = '';
+async function viaSmtp({ to, subject, html, text }) {
+  const nm = (await import('nodemailer')).default;
+  const port = +process.env.SMTP_PORT || 465;
+  const key = [process.env.SMTP_HOST, port, process.env.SMTP_USER].join('|'); if (key !== tkey) { transport = null; tkey = key; }
+  transport = transport || nm.createTransport({ host: process.env.SMTP_HOST || 'smtp.gmail.com', port, secure: port === 465, requireTLS: port === 587,
+    auth: { user: process.env.SMTP_USER, pass: String(process.env.SMTP_PASS).replace(/\s+/g, '') },   /* пароль приложения Google показывают с пробелами — их убираем */
+    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000 });
+  const from = process.env.MAIL_FROM || `AI Academy <${process.env.SMTP_USER}>`;
+  try { await transport.sendMail({ from, to, subject, html, text }); return { ok: true }; }
+  catch (e) { transport = null; console.error('mail: SMTP не отправил письмо —', e && (e.response || e.code || e.message)); return { ok: false, error: 'send_failed' }; }
+}
+
 export async function sendMail({ to, subject, html, text, tag }) {
   if (process.env.MAIL_SINK === '1') { await S.set('outbox/' + to, { subject, html, text, tag, at: Date.now() }); return { ok: true }; }
+  if (smtpOn()) return viaSmtp({ to, subject, html, text });
   const key = process.env.RESEND_API_KEY; if (!key) return { ok: false, error: 'not_configured' };
   const from = process.env.MAIL_FROM || 'AI Academy <onboarding@resend.dev>';
   try {
