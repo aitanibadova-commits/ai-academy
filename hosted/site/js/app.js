@@ -321,9 +321,10 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
     if(Array.isArray(st.bookmarks)) out.bookmarks=st.bookmarks.map(b=>typeof b==='string'?nid(b):b).filter(b=>b!==null);
     if(typeof st.lastLesson==='string'){ const l=nid(st.lastLesson); out.lastLesson=l }
     return out };
-  const load=()=>{ const st=migrate(peek(uid)); s={...initial(),...(st||{})};
+  const load=()=>{ const raw=peek(uid), st=migrate(raw); s={...initial(),...(st||{})};
     /* перенос старого формата: один большой ключ → слайсы */
-    const b=base(uid); if(st&&rd(b+':meta')==null&&rd(b)!=null){ writeSlices(uid,s,NAMES); wr(b,null) } };
+    const b=base(uid); if(st&&rd(b+':meta')==null&&rd(b)!=null){ writeSlices(uid,s,NAMES); wr(b,null) }
+    else if(raw&&st!==raw) writeSlices(uid,s,NAMES) };   /* перенос на программу v2 сохраняется сразу */
   const save=(keys)=>{ if(dirtyUid!==uid){ flush(); dirtyUid=uid } (keys||NAMES).forEach(k=>dirty.add(NAMES.includes(k)&&!keys?k:slice(k))); dirty.add('meta');
     if(!keys){ flush(); } else if(!timer) timer=setTimeout(flush,120); if(api.remote) api.remote(s) };
   addEventListener('pagehide',flush); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flush() }); addEventListener('beforeunload',flush);
