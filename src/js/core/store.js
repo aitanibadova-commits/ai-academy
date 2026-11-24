@@ -13,7 +13,7 @@
 const Store=(()=>{
   const P='aia:state:'; let uid=null; try{ uid=localStorage.getItem('aia:session') }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — продолжаем без него */ }
 const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedPrompts:[],portfolio:[],practice:{},activity:{},projectsProgress:{},
-    customCourses:[],customLessons:{},posts:[],lastLesson:null,theme:'dark',notifsRead:false,achievements:[],plan:null,tasks:{},textSize:1,labs:{},exams:{},review:{},enrolled:{},phases:{},qAns:{},setup:0,lastPhase:{}});
+    customCourses:[],customLessons:{},posts:[],lastLesson:null,curV:2,theme:'dark',notifsRead:false,achievements:[],plan:null,tasks:{},textSize:1,labs:{},exams:{},review:{},enrolled:{},phases:{},qAns:{},setup:0,lastPhase:{}});
   const SLICES={
     user:['name','avatar','theme','textSize','lang','noPhysics','sound','vOn','vVoice','registered','createdAt'],
     progress:['xp','done','quiz','qAns','activity','achievements','practice','labs','exams','review','projectsProgress','portfolio','phases','lastPhase','lastLesson','bestPrompt','tasks'],
@@ -34,16 +34,27 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
     names.forEach(n=>wr(b+':'+n,JSON.stringify(parts[n]))) }
   let dirty=new Set(), timer=0, dirtyUid=null;
   const flush=()=>{ clearTimeout(timer); timer=0; if(!dirty.size) return; const names=[...dirty]; dirty=new Set(); writeSlices(dirtyUid,s,names) };
-  const load=()=>{ const st=peek(uid); s={...initial(),...(st||{})};
+  /* программа v2 (ноябрь 2026): уроки переставлены и объединены — прогресс по старым id переносится на новые (CURRICULUM_MOVES в courses.js).
+     Ключи вида «<id урока>…» в карточках прогресса и заметках переименовываются разом (не по цепочке), уроки, которых больше нет, убираются. */
+  const migrate=st=>{ if(!st||st.curV>=2||typeof CURRICULUM_MOVES==='undefined') return st; const MV=CURRICULUM_MOVES;
+    const nid=k=>{ const m=/^([a-z-]+-\d+-\d+)(.*)$/.exec(k); if(!m||!(m[1] in MV)) return k; return MV[m[1]]===null?null:MV[m[1]]+m[2] };
+    const out={...st,curV:2};
+    ['done','quiz','qAns','phases','lastPhase','notes','labs','review'].forEach(f=>{ const o=st[f]; if(!o||typeof o!=='object'||Array.isArray(o)) return; const n={};
+      Object.keys(o).forEach(k=>{ const k2=nid(k); if(k2!==null&&!(k2 in n&&k2===k)) n[k2]=o[k] }); out[f]=n });
+    if(Array.isArray(st.bookmarks)) out.bookmarks=st.bookmarks.map(b=>typeof b==='string'?nid(b):b).filter(b=>b!==null);
+    if(typeof st.lastLesson==='string'){ const l=nid(st.lastLesson); out.lastLesson=l }
+    return out };
+  const load=()=>{ const raw=peek(uid), st=migrate(raw); s={...initial(),...(st||{})};
     /* перенос старого формата: один большой ключ → слайсы */
-    const b=base(uid); if(st&&rd(b+':meta')==null&&rd(b)!=null){ writeSlices(uid,s,NAMES); wr(b,null) } };
+    const b=base(uid); if(st&&rd(b+':meta')==null&&rd(b)!=null){ writeSlices(uid,s,NAMES); wr(b,null) }
+    else if(raw&&st!==raw) writeSlices(uid,s,NAMES) };   /* перенос на программу v2 сохраняется сразу */
   const save=(keys)=>{ if(dirtyUid!==uid){ flush(); dirtyUid=uid } (keys||NAMES).forEach(k=>dirty.add(NAMES.includes(k)&&!keys?k:slice(k))); dirty.add('meta');
     if(!keys){ flush(); } else if(!timer) timer=setTimeout(flush,120); if(api.remote) api.remote(s) };
   addEventListener('pagehide',flush); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flush() }); addEventListener('beforeunload',flush);
   load(); const subs=new Set();
   const api={remote:null,get:()=>s,peek,flush,
     set(patch){ const p=typeof patch==='function'?patch(s):patch; s={...s,...p,_ts:Date.now()}; save(Object.keys(p||{})); subs.forEach(f=>f(s)) },
-    sub(f){subs.add(f);return()=>subs.delete(f)}, switchUser(id,preload){ flush(); uid=id; load(); if(preload) s={...initial(),...preload}; save() },
+    sub(f){subs.add(f);return()=>subs.delete(f)}, switchUser(id,preload){ flush(); uid=id; load(); if(preload) s={...initial(),...migrate(preload)}; save() },
     reset(){ const keep={name:s.name,registered:s.registered,createdAt:s.createdAt,theme:s.theme}; s={...initial(),...keep}; save(); location.hash='#/dashboard'; (api.remote&&typeof Vault!=='undefined'?Vault.flushNow().catch(()=>{}):Promise.resolve()).then(()=>location.reload()) }};
   return api;
 })();

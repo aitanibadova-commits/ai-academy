@@ -279,7 +279,7 @@ I18N.add({
  "cours.peresdat":["Пересдать"],
  "cours.sdat":["Сдать"],
  "cours.otkryt":["Открыть"],
- "cours.21_urok":["21 урок"],
+ "cours.21_urok":["22 урока","22 lessons"],
  "cours.video_razbor_keys":["Видео, разбор, кейс, тест из 3 вопросов и лабораторная в каждом"],
  "cours.5_ekzamenov_finalnyy":["5 экзаменов + финальный"],
  "cours.voprosy_na_primenenie":["Вопросы на применение, порог 70%, разбор ошибок и повторение"],

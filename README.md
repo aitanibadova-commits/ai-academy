@@ -42,6 +42,17 @@ python3 tools/build.py
 После изменения текстов уроков: `python3 tools/gen_lesson_index.py file://…/dist/ai-academy.html`
 пересчитает длительность уроков (`data/lesson-index.js`).
 
+## Программа курсов (v2, ноябрь 2026)
+
+10 курсов, 173 урока. Порядок тем собран по открытым программам известных курсов (Google AI Essentials и
+сертификаты Google по данным, маркетингу и UX, курсы DeepLearning.AI, учебник Anthropic по промптам и Anthropic Academy,
+HubSpot Content Marketing, Microsoft Generative AI for Beginners) — только как ориентир, тексты уроков свои.
+Источник правды — `tools/curriculum_v2.py`. Переход с программы v1 выполнил `tools/curriculum_apply.py`
+(объединённые уроки — `tools/curriculum_merge.py`). Прогресс учеников переносится автоматически по карте
+`CURRICULUM_MOVES` в `js/data/courses.js` (см. `migrate` в `js/core/store.js`).
+
+Озвучка: голос «М4» модели Supertonic 3 (код — MIT, модель — OpenRAIL-M), офлайн, `tools/voice/build_voice.py`.
+
 ## Правила
 
 1. **Один источник правды для данных пользователя** — `Vault` (облако + IndexedDB). `Store` — производное

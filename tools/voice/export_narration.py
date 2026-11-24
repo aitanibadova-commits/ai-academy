@@ -3,7 +3,7 @@
 Текст берётся тем же кодом приложения, что и в плеере (Deck.build + splitSent), — поэтому фразы совпадают один в один.
 Запуск (после python3 tools/build.py):  python3 tools/voice/export_narration.py narration.json
 Дальше:  python3 tools/voice/build_voice.py <папка модели> narration.json --asr <папка модели распознавания>
-Модель голоса (один раз): https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-denis-medium.tar.bz2
+Модель голоса (один раз): https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2
 Модель распознавания: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-small-zipformer-ru-2024-09-18.tar.bz2
 (распаковать; нужны pip-пакеты sherpa-onnx и numpy, а также ffmpeg)."""
 import asyncio, json, os, sys

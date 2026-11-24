@@ -1,36 +1,37 @@
 #!/usr/bin/env python3
 """Озвучка видеоуроков своим голосом — без внешних сервисов и без интернета.
-Голос: Piper «ru_RU-denis-medium» — «Денис» (нейросеть VITS, датасет NabuCasa под лицензией CC0), синтез на этом компьютере
-(onnxruntime). Ударения ставит Silero Stress (MIT) — см. stress.py; espeak-ng сам ставит их часто «по-роботски». На каждый урок — один звуковой файл и таблица фраз (какая фраза где начинается и кончается):
+Голос: Supertonic 3 (Supertone; код — MIT, модель — OpenRAIL-M), готовый голос №8 «М4» — мягкий мужской голос из набора модели,
+это не клон реального человека. Синтез на этом компьютере через sherpa-onnx (int8). Модель сама ставит ударения и интонацию —
+отдельный акцентор не нужен. На каждый урок — один звуковой файл и таблица фраз (какая фраза где начинается и кончается):
   src/media/voice/<id урока>.mp3      — звук (MP3 CBR 32 кбит/с, моно, 22 кГц: играет в любом браузере)
   src/js/data/voice/<id урока>.js     — VoiceTrack.add(id, {file, dur, segs:[[слайд, фраза, начало, конец, хэш], ...]})
 Плеер урока проигрывает нужный кусок файла и подсвечивает слова; если текст фразы поменяли (хэш не совпал) —
 эту фразу читает голос браузера, пока урок не переозвучат.
 
-Чтобы голос звучал по-человечески и не «заплетался»:
-  • ударения и омографы — Silero Stress, гласные пересчитываются под ударение (stress.py, таблица ru_vowels.json);
-  • умеренная живость модели (noise_scale 0.5, noise_w 0.7), темп чуть медленнее обычного (length_scale 1.15);
-  • длинные фразы режутся по знакам препинания на куски до 130 знаков с короткой паузой;
+Чтобы голос звучал по-человечески и разборчиво:
+  • темп чуть спокойнее обычного (speed 0.95), 8 шагов уточнения звука (num_steps) — баланс качества и скорости;
+  • текст заранее приводится к произносимому виду (normalize.py: числа словами, латиница — как говорят по-русски);
+  • длинные фразы режутся по знакам препинания на куски до 200 знаков с короткой паузой;
   • каждый кусок проверяется распознаванием речи (sherpa-onnx, офлайн-модель русского языка): если распознанный текст
-    сильно расходится с написанным (доля ошибочных букв > 0.18), кусок синтезируется заново, до 4 попыток, берётся лучший.
-Мягкость: естественный тон без сдвига, чуть теплее низ-середина, приглушены резкие верха и «с», лёгкий отзвук комнаты.
+    сильно расходится с написанным (доля ошибочных букв > 0.15), кусок синтезируется заново, до 3 попыток, берётся лучший.
+Мягкость: убран гул ниже 60 Гц, слегка приглушены резкие «с», выровнена громкость.
 
-Запуск:  python3 tools/voice/build_voice.py <папка модели голоса> <narration.json> [--asr <папка модели распознавания>] [id урока ...]
+Запуск:  python3 tools/voice/build_voice.py <папка модели Supertonic> <narration.json> [--asr <папка модели распознавания>] [id урока ...]
   narration.json — {id урока: [[фразы слайда 1], [фразы слайда 2], ...]} (tools/voice/export_narration.py).
-  Нужно: pip install silero-stress piper-phonemize onnxruntime sherpa-onnx; модели: vits-piper-ru_RU-denis-medium и sherpa-onnx-small-zipformer-ru-2024-09-18 (релизы github.com/k2-fsa/sherpa-onnx).
+  Нужно: pip install sherpa-onnx numpy scipy num2words; ffmpeg; модели (релизы github.com/k2-fsa/sherpa-onnx):
+  sherpa-onnx-supertonic-3-tts-int8-2026-05-11 и sherpa-onnx-small-zipformer-ru-2024-09-18.
   Уже озвученные уроки с тем же текстом и теми же настройками пропускаются."""
 import json, os, re, sys, subprocess
-import numpy as np, sherpa_onnx, onnxruntime as ort
-sys.path.insert(0, os.path.dirname(__file__)); from normalize import normalize; from stress import Stress
+import numpy as np, sherpa_onnx
+sys.path.insert(0, os.path.dirname(__file__)); from normalize import normalize
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MEDIA, DATA = os.path.join(ROOT, 'src', 'media', 'voice'), os.path.join(ROOT, 'src', 'js', 'data', 'voice')
-VOICE_ID = 'denis-3'                # меняется при смене голоса или настроек — тогда всё переозвучивается
-LENGTH, NOISE, NOISE_W = 1.15, 0.5, 0.7     # темп (больше — медленнее), случайность тембра и ритма
-GAP_CHUNK, GAP_SENT, GAP_SLIDE = 0.12, 0.32, 0.55   # паузы: внутри фразы, между фразами, между слайдами (секунды)
-MAX_CHUNK, MAX_CER, TRIES = 130, 0.18, 4
-POST = ('highpass=f=70,equalizer=f=250:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.5:g=-2.5,deesser=i=0.6,treble=g=-3:f=7000,'
-        'aecho=0.85:0.5:28:0.10,loudnorm=I=-17:TP=-1.5:LRA=9')
+VOICE_ID = 'supertonic3-m4-1'       # меняется при смене голоса или настроек — тогда всё переозвучивается
+SID, SPEED, STEPS = 8, 0.95, 8       # голос «М4», темп (меньше — медленнее), шаги уточнения звука
+GAP_CHUNK, GAP_SENT, GAP_SLIDE = 0.14, 0.34, 0.6    # паузы: внутри фразы, между фразами, между слайдами (секунды)
+MAX_CHUNK, MAX_CER, TRIES = 200, 0.15, 3
+POST = 'highpass=f=60,deesser=i=0.4,loudnorm=I=-17:TP=-1.5:LRA=9'
 
 def fnv(s):  # тот же короткий хэш считает плеер (core/voice-track.js)
     h = 0x811c9dc5
@@ -71,24 +72,17 @@ class Judge:
         return self._lev(r, h) / max(1, len(r))
 
 def main(model_dir, narration, only, asr_dir):
-    name = os.path.basename(model_dir.rstrip('/')).replace('vits-piper-', '')
-    cfg = json.load(open(f'{model_dir}/{name}.onnx.json', encoding='utf-8')); idmap = cfg['phoneme_id_map']
-    so = ort.SessionOptions(); so.intra_op_num_threads = 1; so.inter_op_num_threads = 1
-    sess = ort.InferenceSession(f'{model_dir}/{name}.onnx', so, providers=['CPUExecutionProvider'])
-    stress = Stress(); cache = {}
+    d = model_dir.rstrip('/')
+    tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
+        supertonic=sherpa_onnx.OfflineTtsSupertonicModelConfig(
+            duration_predictor=f'{d}/duration_predictor.int8.onnx', text_encoder=f'{d}/text_encoder.int8.onnx',
+            vector_estimator=f'{d}/vector_estimator.int8.onnx', vocoder=f'{d}/vocoder.int8.onnx', tts_json=f'{d}/tts.json',
+            unicode_indexer=f'{d}/unicode_indexer.bin', voice_style=f'{d}/voice.bin'), num_threads=int(os.environ.get('TTS_THREADS', '2')))))
 
     def synth(text):
-        """Текст → звук: фонемы espeak с ударениями Silero (stress.py) → модель Piper напрямую."""
-        out = []
-        if text not in cache: cache.clear(); cache[text] = stress.phonemes(text)   # фонемы одни на все попытки
-        for ph in cache[text]:
-            ids = idmap['^'] + idmap['_']
-            for ch in ph:
-                if ch in idmap: ids += idmap[ch] + idmap['_']
-            ids += idmap['$']
-            out.append(sess.run(None, {'input': np.array([ids], dtype=np.int64), 'input_lengths': np.array([len(ids)], dtype=np.int64),
-                                       'scales': np.array([NOISE, LENGTH, NOISE_W], dtype=np.float32)})[0].squeeze())
-        return np.concatenate(out) if out else np.zeros(1, np.float32), cfg['audio']['sample_rate']
+        g = sherpa_onnx.GenerationConfig(); g.sid = SID; g.speed = SPEED; g.num_steps = STEPS; g.extra = {'lang': 'ru'}
+        a = tts.generate(text, g)
+        return np.asarray(a.samples, dtype=np.float32), a.sample_rate
     judge = Judge(asr_dir) if asr_dir else None
     os.makedirs(MEDIA, exist_ok=True); os.makedirs(DATA, exist_ok=True)
     lessons = json.load(open(narration, encoding='utf-8'))
@@ -109,7 +103,7 @@ def main(model_dir, narration, only, asr_dir):
         sig = fnv(VOICE_ID + json.dumps(slides, ensure_ascii=False))
         js_path = os.path.join(DATA, lid + '.js')
         if os.path.exists(js_path) and sig in open(js_path, encoding='utf-8').read(): print('skip', lid); continue
-        sr = 22050; parts = []; segs = []; t = 0.0; worst = []
+        sr = 44100; parts = []; segs = []; t = 0.0; worst = []
         for k, sents in enumerate(slides):
             for j, s in enumerate(sents):
                 text = normalize(s)
@@ -129,7 +123,7 @@ def main(model_dir, narration, only, asr_dir):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', POST,
                         '-ar', '22050', '-c:a', 'libmp3lame', '-b:a', '32k', out], input=pcm, check=True)
         data = {'v': VOICE_ID, 'sig': sig, 'file': 'media/voice/%s.mp3' % lid, 'dur': round(t, 2), 'segs': segs}
-        open(js_path, 'w', encoding='utf-8').write('/* СГЕНЕРИРОВАНО tools/voice/build_voice.py — озвучка урока голосом «Денис» (Piper, офлайн). */\n'
+        open(js_path, 'w', encoding='utf-8').write('/* СГЕНЕРИРОВАНО tools/voice/build_voice.py — озвучка урока голосом «М4» (Supertonic 3, офлайн). */\n'
                                                   'VoiceTrack.add(%s,%s);\n' % (json.dumps(lid), json.dumps(data, ensure_ascii=False, separators=(',', ':'))))
         w = np.array(worst)
         print(lid, 'фраз', len(segs), 'минут', round(t / 60, 1), 'КБ', os.path.getsize(out) // 1024,

@@ -23,7 +23,7 @@ I18N.add({
  "tourscena.tracks":["Направления","Tracks"],
  "tourscena.courses_are_grouped":["Курсы сгруппированы по задачам: работа с документами, маркетинг, аналитика, код, агенты. Выберите то, что ближе к вашей работе.","Courses are grouped by job: documents, marketing, analytics, code, agents. Pick what fits your work."],
  "tourscena.popular_starting_point":["С чего обычно начинают","Popular starting points"],
- "tourscena.most_start_with":["Первый курс — «AI Pro: системная работа с LLM»: 21 урок по 40 минут с видео, подкастом, тренажёром и лабораторными.","Most start with “AI Pro”: 21 lessons of about 40 minutes with video, podcast, practice and labs."],
+ "tourscena.most_start_with":["Первый курс — «AI Pro: системная работа с LLM»: 22 урока по 40 минут с видео, подкастом, тренажёром и лабораторными.","Most start with “AI Pro”: 22 lessons of about 40 minutes with video, podcast, practice and labs."],
  "tourscena.search_everything":["Поиск по всему","Search everything"],
  "tourscena.courses_lessons_prompt":["Курсы, уроки, промпты, инструменты — и даже конкретные моменты уроков и ваши заметки. Быстрый вызов: / или Ctrl K.","Courses, lessons, prompts, tools — even specific lesson moments and your notes. Shortcut: / or Ctrl K."],
  "tourscena.learning_language":["Язык обучения","Learning language"],
