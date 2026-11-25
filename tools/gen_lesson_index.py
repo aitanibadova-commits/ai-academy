@@ -11,8 +11,13 @@ async def main(url):
     b=await p.chromium.launch(); pg=await b.new_page()
     await pg.route('**/*', lambda r: r.abort() if r.request.url.startswith('http') else r.continue_())
     await pg.goto(url); await pg.wait_for_timeout(1500)
+    # контент уроков в одно-файловой сборке «спит» до первого захода — будим всё, иначе PRO пуст
+    await pg.evaluate("""async()=>{ await Promise.all(Object.keys(window.__LAZY||{}).map(g=>Lazy.need(g).catch(()=>0)));
+      for(const el of [...document.querySelectorAll('script[type="text/plain"][data-lazy^="data/"]')]) await Lazy.script(el.dataset.lazy).catch(()=>0) }""")
+    await pg.wait_for_timeout(500)
     meta=await pg.evaluate("""(()=>{ const o={}; Object.values(LESSONS).forEach(L=>{ if(L.course==='ai-foundations'&&PRO[L.title]) o[L.id]={mins:L.mins,pro:1,capstone:PRO[L.title]?.lab?.capstone?1:0} }); return o })()""")
     await b.close()
+  if not meta: raise SystemExit('LESSON_META пуст — контент уроков не загрузился, файл не перезаписан')
   files=json.load(open(os.path.join(ROOT,'tools','lesson_files.json')))
   js='/* СГЕНЕРИРОВАНО tools/gen_lesson_index.py — не править руками.\n'
   js+='   LESSON_FILES — где лежит контент урока (по русскому названию урока, как ключи PRO/PRO_X/NARR).\n'
