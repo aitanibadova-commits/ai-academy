@@ -23,7 +23,9 @@ WORDS = {
  'at': 'эт', 'user': 'юзер', 'explain': 'эксплейн', 'merge': 'мёрдж', 'validate': 'валидейт', 'pull': 'пул', 'sum': 'сам',
  'confidence': 'конфиденс', 'evals': 'ивалс', 'eval': 'ивал', 'prompt': 'промпт', 'priority': 'прайорити', 'text': 'текст',
  'flexbox': 'флексбокс', 'label': 'лейбл', 'created': 'криэйтед', 'read': 'рид', 'unit': 'юнит', 'by': 'бай', 'head': 'хэд',
- 'df': 'ди-эф', 'assert': 'ассерт', 'kling': 'клинг', 'find': 'файнд', 'desktop': 'десктоп', 'ticket': 'тикет',
+ 'df': 'ди-эф', 'value': 'вэлью', 'counts': 'каунтс', 'coerce': 'коэрс', 'errors': 'эррорс',
+ 'decimal': 'десимал', 'encoding': 'энкодинг', 'dropna': 'дроп эн-эй', 'dt': 'ди-ти', 'str': 'стр', 'sep': 'сеп', 'usecols': 'юз колс',
+ 'dtype': 'ди-тайп', 'csv': 'си-эс-ви', 'to': 'ту', 'fillna': 'филл эн-эй', 'isna': 'из эн-эй', 'groupby': 'груп бай', 'pd': 'пи-ди', 'date': 'дейт', 'month': 'манс', 'assert': 'ассерт', 'kling': 'клинг', 'find': 'файнд', 'desktop': 'десктоп', 'ticket': 'тикет',
  'end': 'энд', 'turn': 'тёрн', 'batch': 'батч', 'deadline': 'дедлайн', 'client': 'клиент', 'company': 'компани',
  'openai': 'оупен эй-ай', 'product': 'продакт', 'seed': 'сид', 'review': 'ревью', 'soft': 'софт', 'warm': 'ворм',
  'flux': 'флакс', 'typescript': 'тайпскрипт', 'javascript': 'джаваскрипт', 'lighthouse': 'лайтхаус', 'tasks': 'таскс',
@@ -125,10 +127,35 @@ def numbers(t):
         except Exception: return m.group(0)
     return re.sub(r'\d+(?:[.,]\d+)?', conv, t)
 
+_ORD = ('первое второе третье четвёртое пятое шестое седьмое восьмое девятое десятое одиннадцатое двенадцатое тринадцатое '
+        'четырнадцатое пятнадцатое шестнадцатое семнадцатое восемнадцатое девятнадцатое двадцатое').split()
+_ORD += ['двадцать ' + x for x in _ORD[:9]] + ['тридцатое', 'тридцать первое']
+_MON = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
+
+def _year(y):
+    try:
+        from num2words import num2words
+        w = num2words(int(y), lang='ru', to='ordinal'); return re.sub(r'(ый|ой|ий)$', 'ого', w) + ' года'
+    except Exception: return y + ' года'
+
+def dates_and_points(t):
+    """«12.03» → «двенадцатое марта»; «пункт 7.2» → «пункт семь точка два» (а не «семь целых две десятых»)."""
+    t = re.sub(r'(?i)\b(пункт\w*|раздел\w*|глав\w*|приложени\w*|п\.|v)\s*(\d+)\.(\d+)\b', r'\1 \2 точка \3', t)
+    def d(m):
+        dd, mm = int(m.group(1)), int(m.group(2))
+        if 1 <= dd <= 31 and 1 <= mm <= 12 and len(m.group(2)) == 2:
+            return _ORD[dd - 1] + ' ' + _MON[mm - 1] + (' ' + _year(m.group(3)) if m.group(3) else '')
+        return m.group(0)
+    return re.sub(r'(?<![\d.,])(\d{1,2})\.(\d{2})(?:\.(\d{4}))?(?![\d.,]\d)', d, t)
+
 def normalize(text):
-    t = re.sub(r"[A-Za-z][A-Za-z0-9]*(?:[-/][A-Za-z0-9]+)*", lambda m: word(m.group(0)), text)
+    t = re.sub(r'(?<=[A-Za-z_])\(([^()а-яёА-ЯЁ]*)\)', r' \1', text)     # аргументы функции без скобок
+    t = re.sub(r'(?<=[A-Za-z0-9)])\.(?=[A-Za-z_])', ' точка ', t)   # код: «df.info()» → «ди-эф точка инфо»
+    t = re.sub(r'(?<![\w)])\.(?=[A-Za-z_])', 'точка ', t)            # «.dt.month» в начале
+    t = re.sub(r'\(\)', '', t); t = re.sub(r"(?<=[A-Za-z(=])'|'(?=[A-Za-z)])", '', t)
+    t = re.sub(r"[A-Za-z][A-Za-z0-9]*(?:[-/][A-Za-z0-9]+)*", lambda m: word(m.group(0)), t)
     for a, b in SYM: t = t.replace(a, b)
     t = re.sub(r'(\d)\s*[-–]\s*(\d)', r'\1 — \2', t)   # «2-3» → «2 — 3» (диапазон, а не минус)
-    t = numbers(t)
+    t = dates_and_points(t); t = numbers(t)
     t = re.sub(r'\s+', ' ', t).strip(); t = re.sub(r'\s+([,.;:!?])', r'\1', t); t = re.sub(r',\s*,', ',', t)
     return t

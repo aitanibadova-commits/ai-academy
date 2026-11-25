@@ -462,7 +462,10 @@ function mountWidgets(root){
    ВИДЕОУРОК НА СТРАНИЦЕ — анимированные слайды с озвучкой (Web Speech API)
    и субтитрами. Работает в любой среде без внешних плееров.
    ========================================================= */
-const splitSent=t=>(String(t).match(/[^.!?…]+[.!?…]+["»)]?|[^.!?…]+$/g)||[t]).map(s=>s.trim()).filter(Boolean);
+// конец фразы — знак препинания и пробел (или конец текста); точка внутри кода («df.info()», «pd.to_datetime») фразу не рвёт
+const splitSent=t=>{ const s=String(t), out=[], re=/[.!?…]+["»)]?(?=\s|$)/g; let st=0, m;
+  while((m=re.exec(s))){ out.push(s.slice(st,m.index+m[0].length)); st=m.index+m[0].length }
+  if(st<s.length) out.push(s.slice(st)); const r=out.map(x=>x.trim()).filter(Boolean); return r.length?r:[s] };
 function buildSlides(L){ const B=lessonBlocks(L); const c=findCourse(L.course); const S=[]; const lg=lessonLang(L);
   const lead=B.find(b=>b.type==='lead'); S.push({k:'title',h:lTitle(L),sub:cTitle(c),say:lead?lead.text:(B.find(b=>b.type==='text')?.paras[0]||lTitle(L))});
   B.forEach(b=>{ if(b.type==='section') S.push({k:'point',h:b.h,bul:splitSent(b.p).slice(0,3),say:b.p});
