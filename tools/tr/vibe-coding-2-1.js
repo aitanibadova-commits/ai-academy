@@ -1,0 +1,77 @@
+S({
+ lead: "A landing page — a one-page site that tells about a product and leads to one action — is the ideal first project. It’s small, the result is visible right away, and it exercises the whole cycle: task, generation, checking, edits. You can build a working page in an evening if you start from content rather than design.",
+ hook: "You ask AI to “make a beautiful landing page for my yoga studio” and get a neat page with phrases like “Discover the harmony within,” invented testimonials and three pricing plans you don’t have. You have to redo almost everything, and the evening goes into fighting someone else’s page.",
+ learn: [
+  "Prepare a landing page’s content and structure before asking AI for code",
+  "Build the page in stages: skeleton, blocks, styling, mobile version",
+  "Check the landing page before showing it: texts, links, buttons, speed and how it looks on a phone"
+ ],
+ s: [
+  ["One page, one action", "Before opening a tool, answer two questions: who the visitor is and what single action they should take. Sign up for a trial class, submit a request, download an app. Everything on the page works toward that action. If there are three actions, the page becomes a catalog and the visitor takes none. This goal is worth writing directly into the task for the AI."],
+  ["Content before design", "The model lays out pages excellently but doesn’t know the facts about your product and fills the gaps with generic phrases. So prepare the texts in advance: a headline with the main benefit, three or four advantages, how it works, answers to frequent questions, contacts. A draft can be made together with AI, but the facts — prices, addresses, testimonials — must be yours and real. Invented testimonials on a live site deceive visitors."],
+  ["A skeleton of blocks", "A typical landing page structure: a first screen with a headline and an action button, a benefits block, how it works, testimonials or other proof, frequent questions, a repeated call to action, a footer with contacts. Ask the assistant to first build a skeleton with your texts and simple styling. At this step, what matters is that everything is in place and easy to read, not that it’s beautiful."],
+  ["Choosing a tool", "Both paths work for a landing page. In Lovable or Replit you describe the page in a chat, see a preview and edit with words — convenient if you don’t want to install anything. In Cursor or Claude Code you work with files on your computer: a bit harder at the start, but the code is fully under your control. HTML and CSS are enough for a simple landing page — don’t let the assistant drag in a complex framework without need."],
+  ["Targeted edits", "When the skeleton is ready, improve one block at a time: “in the benefits block, make the cards three columns, don’t add icons, don’t change the texts.” The phrase “don’t change the texts” matters: otherwise the model often rewrites your wording along the way. If you like the style of some site, describe it in words — light background, lots of white space, one accent color — or attach a screenshot if the tool accepts images."],
+  ["Images and fonts", "Use only images you have the rights to: your own photos, stock with a clear license or generated ones. Ask the assistant to compress the images, set their dimensions and add meaningful alt text. One or two fonts are enough. Heavy images on the first screen are a common reason a page opens slowly on a phone."],
+  ["Checking before showing", "Open the page on a phone and on a computer. Read all the texts aloud — leftover template phrases become more noticeable. Click every link and button: placeholders instead of real addresses often go unnoticed. Make sure the action button is visible on the first screen. The Lighthouse check built into Chrome will point out problems with load speed and basic accessibility."]
+ ],
+ sx: [
+  ["Save return points", "Even on a small project, record each successful step: skeleton done, blocks done, mobile version done. If the assistant’s next edit spoils everything, you’ll roll back in seconds instead of persuading the model to put things back. Builders like Lovable and Replit have version history for this; in your own project — git commits."]
+ ],
+ viz: [
+  {kind: "flow", title: "A landing page in an evening: order of work", steps: ["The goal and the visitor’s one action", "Texts and facts — yours", "A skeleton of blocks with simple styling", "Targeted style edits, block by block", "Checking on phone and computer"]},
+  {kind: "code", title: "A prompt for a landing page skeleton", text: 'Make a one-page landing page in HTML and CSS, no frameworks.\nPage goal: sign-ups for a free trial class.\nBlocks: first screen with a headline and a button, benefits,\nhow a class works, frequent questions, contacts.\nUse only the texts below, don’t invent anything:\n<texts>\n...\n</texts>\nSimple styling: light background, one accent color.\nThe sign-up button is visible on a phone’s first screen.\nShow the structure plan first; code after confirmation.'},
+  {kind: "table", title: "Checking a landing page before showing it", head: ["What", "How to check"], rows: [["Texts", "Read aloud, remove template phrases"], ["Links and buttons", "Click each, no placeholders instead of addresses"], ["Phone view", "Open on a phone, no sideways scrolling"], ["Speed", "Lighthouse, weight of first-screen images"], ["Facts", "Prices, addresses, testimonials — real only"]]}
+ ],
+ cs: {
+  title: "Example: a pottery studio landing page",
+  before: "The first request, “make a beautiful site for the studio,” produced a page with invented testimonials, three pricing plans and buttons that led nowhere. Almost every block would have had to be redone.",
+  after: "They wrote the texts themselves first and defined one action — signing up for a workshop. They asked for a skeleton with only those texts, then edited one block at a time with the note “don’t change the texts” and recorded each step.",
+  result: "By the end of the evening the page was ready: real facts, one prominent sign-up button, a neat look on phones. Two failed edits were rolled back from version history in seconds."
+ },
+ err: [
+  "Asking AI to invent texts, prices and testimonials and leaving them on the live page",
+  "Starting with beauty while structure and content aren’t ready yet",
+  "Dragging in a complex framework for a page that only needs HTML and CSS",
+  "Not checking links and buttons — placeholders remain instead of addresses"
+ ],
+ why: "When content and the goal are set in advance, the model is left with what it does well: typical layout following a clear structure. Targeted edits with an explicit ban on touching anything else keep each step from breaking the previous one, and return points make experiments cheap.",
+ q: [
+  ["What should a landing page lead the visitor to?", ["As many actions as possible", "One clear action", "Reading every block", "Following on all social networks"], 1, "If there are three actions, the visitor takes none."],
+  ["Why prepare texts before asking for code?", ["AI can’t write texts", "Otherwise the model fills gaps with generic phrases and invented facts", "To make the page longer", "Texts load faster"], 1, "Facts — prices, addresses, testimonials — must be yours and real."],
+  ["Why add “don’t change the texts” to a styling request?", ["It speeds up the model", "Otherwise the model often rewrites your wording along the way", "It’s required by HTML", "To save tokens"], 1, "Targeted edits keep each step from breaking the previous one."],
+  ["What’s a common reason a landing page opens slowly on a phone?", ["Too few fonts", "Heavy images on the first screen", "A short headline", "Too few buttons"], 1, "Compress images and set their dimensions."]
+ ]
+});
+X({
+ s: [
+  ["The first-screen headline", "The first-screen headline must answer “what is this and why do I need it” in a couple of seconds. A working pattern: what you offer, for whom and what result the person will get. Compare “Discover the world of photography” with “A phone photography course for beginners: in a month, learn to shoot portraits in any light.” Ask the assistant for five options following this pattern based on your facts, choose the best and remove anything that sounds like an ad for any product."],
+  ["The five-second test", "A simple clarity check: show the first screen to an acquaintance for five seconds, close it and ask what the page is about and what you can do on it. If the person can’t answer, the issue is almost always the headline or an inconspicuous button, not colors and fonts. This test needs no tools and is a good reality check after long styling edits. Repeat it after changes to the first screen, and show the page to people who haven’t seen it yet."],
+  ["Where the button leads", "The main button must lead to an action that actually works. It can be a form on the same page, a messenger link, a phone call or an email. A call uses a link with the tel prefix, an email a link with the mailto prefix: on a phone they open the right app immediately. Check each such link on a real phone. If bookings go through an external service, make sure the link leads to the right booking page, not the homepage."],
+  ["Basics for search and social media", "Ask the assistant to fill in the page’s metadata. The title tag — the tab name and the headline in search results. The meta description — the short text under it. One top-level heading on the page. Open Graph tags, from which social networks and messengers build a link preview: title, description and image. And a site icon for the tab. It’s a few lines of code, but without them a link to your landing page in a chat looks bare and faceless."],
+  ["Analytics without excess", "To understand whether the page works, two things are enough: how many people visited and how many clicked the main button. Connect one analytics service and one event for the button click, not everything at once. Keep in mind that analytics collects data about visitors, so check your country’s legal requirements and mention it on the page if needed. The assistant will help insert the tracking code, but the choice of service and settings is your decision."],
+  ["A truthful page", "Before publishing, go through the facts once more asking “can this be confirmed?” Testimonials — only real ones, with their authors’ consent. Figures like “hundreds of happy students” — only if they really exist. Photos — your own or with a clear license. If you collect contacts, you need a short text on how you use them. The model easily adds plausible details, and on a live site they become promises you’re responsible for."]
+ ],
+ walk: {
+  title: "Walkthrough: a landing page for a mobile photography course",
+  task: "A photographer is launching a small phone photography course for beginners and wants to make, in one evening, a page where people can apply for the next cohort. The texts exist only as notes, and there was no site before. We’re working in a builder with a preview and a chat.",
+  steps: [
+   ["Gather the facts in one document", "Before opening the builder, we combine the notes into one text: who the course is for, what a person will learn to do, format and length, how classes work, who the author is, three frequent questions, contacts. Nothing that isn’t in this document should appear on the page. If a fact is missing, such as the exact start date, we write “date to be confirmed” rather than letting the model invent one."],
+   ["Ask for a skeleton from the document", "We paste the document and ask for a skeleton: a first screen with a headline and an “Apply” button, a “what you’ll learn” block, the course format, about the author, questions, a repeated button, contacts. We add: “use only facts from the document, don’t invent anything, simple styling.” First we check whether all the blocks are in place and in the right order, and only then think about style."],
+   ["Polish the first screen", "We ask for five headline options following the “what, for whom, what result” pattern and choose one. We check that a phone screen shows the headline, one line of explanation and the button without scrolling. We do the five-second test on an acquaintance. If they didn’t understand it’s a course, we change the headline, not the colors. We record the good version in the history."],
+   ["Hook up applications", "The button leads to a short form: name and contact method. Until we reach the lesson on forms, a messenger link or an email is fine — it’s an honest, working option. We check the link from a phone: does the right app open, and is the address correct? Next to the button, one line on what happens after applying: “I’ll reply within a day and tell you about the schedule.”"],
+   ["Final check", "We ask the assistant to fill in the title, description, social preview tags and a site icon. We send the preview link to ourselves in a messenger and see how it looks. We read all the texts aloud, click every link, open the page on a phone and a computer. We make sure there are no invented figures or testimonials on the page. Only then do we show it to people."]
+  ]
+ },
+ faq: [
+  ["Can I use generated images on a landing page?", "Yes, if the generation service’s terms allow such use and the image isn’t misleading. Illustrations and backgrounds are a good option. But generated “student photos,” “team photos” or “results” present as reality something that never happened and undermine trust. For the author block and work examples, it’s better to use real photos, even if they’re simpler."],
+  ["How do I make the landing page findable in search?", "The basics are correct metadata tags, a clear headline, meaningful texts and fast loading. But a one-page site rarely gets much search traffic on its own: usually people arrive via links from social media, newsletters and communities. So think about where you’ll share the link and check how its preview looks. The assistant can’t guarantee search rankings, and don’t believe promises about that."],
+  ["What if the assistant keeps rewriting my texts?", "Repeat the ban in every task: “don’t change the texts, only the styling.” Even more reliable is to move the texts into a separate file or block and tell the assistant it only includes them but doesn’t edit them. If an edit still changed the wording, reject it and repeat with the ban. And write the important rule into the project rules file so you don’t have to remind it every time."]
+ ]
+});
+Q([
+ ["К чему должен вести посетителя лендинг?", ["К как можно большему числу действий", "К одному понятному действию", "К прочтению каждого блока", "К подписке во всех соцсетях"], 1, "Если действий три, посетитель не делает ни одного."],
+ ["Зачем готовить тексты до запроса на код?", ["AI не умеет писать тексты", "Иначе модель заполнит пустоты общими фразами и выдуманными фактами", "Чтобы страница стала длиннее", "Тексты быстрее загружаются"], 1, "Факты — цены, адреса, отзывы — только ваши и реальные."],
+ ["Зачем добавлять «тексты не меняй» к запросу на оформление?", ["Так модель работает быстрее", "Иначе модель часто переписывает ваши формулировки по пути", "Этого требует HTML", "Чтобы сэкономить токены"], 1, "Точечные правки не дают каждому шагу ломать предыдущий."],
+ ["Частая причина медленной загрузки лендинга на телефоне?", ["Слишком мало шрифтов", "Тяжёлые изображения на первом экране", "Короткий заголовок", "Слишком мало кнопок"], 1, "Сжимайте картинки и задавайте им размеры."]
+]);
