@@ -1581,6 +1581,11 @@ const LESSON_META={
 "pro": 1,
 "capstone": 0
 },
+"ai-foundations-4-4": {
+"mins": 45,
+"pro": 1,
+"capstone": 0
+},
 "ai-foundations-5-1": {
 "mins": 44,
 "pro": 1,
@@ -1600,11 +1605,6 @@ const LESSON_META={
 "mins": 110,
 "pro": 1,
 "capstone": 1
-},
-"ai-foundations-4-4": {
-"mins": 45,
-"pro": 1,
-"capstone": 0
 }
 };
 /* ==== data/script-index.js ==== */
