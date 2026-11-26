@@ -29,6 +29,10 @@ for(const f of process.argv.slice(2)){
   const id=path.basename(f).replace(/\.js$/,''); const m=/^([a-z-]+)-(\d+)-(\d+)$/.exec(id); if(!m){ errs.push(`${f}: имя файла должно быть id урока`); continue }
   const [,course,mo,n]=m; let S=null,X=null,Q=null;
   try{ vm.runInNewContext(fs.readFileSync(f,'utf8'),{S:o=>{S=o},X:o=>{X=o},Q:o=>{Q=o}},{filename:f}) }catch(e){ errs.push(`${id}: ошибка разбора — ${e.message}`); continue }
+  /* верный вариант ставим на разные позиции (по кругу, сдвиг зависит от id) — одинаково в русских и английских вопросах */
+  const h=[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%4;
+  const spread=Q0=>Array.isArray(Q0)?Q0.map((x,k)=>{ if(!Array.isArray(x)||!Array.isArray(x[1])||x[1].length!==4) return x; const [q,o,a,ex]=x; const t=(k+h)%4; const rest=o.filter((_,j)=>j!==a); rest.splice(t,0,o[a]); return [q,rest,t,ex] }):Q0;
+  if(S&&S.q) S.q=spread(S.q); if(Q) Q=spread(Q);
   const before=errs.length; if(S) checkS(id,S); if(X) checkX(id,X); if(Q) checkQ(id,Q,'ru');
   if(errs.length>before) continue;
   const w=(dir,body)=>{ const p=path.join(D,dir,course,`${mo}-${n}.js`); fs.mkdirSync(path.dirname(p),{recursive:true}); fs.writeFileSync(p,body) };
