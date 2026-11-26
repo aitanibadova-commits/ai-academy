@@ -4,6 +4,7 @@
 const Actions={
   search:()=>openSearch(),
   install:()=>Pwa.install(),
+  listen:el=>Listen.start(el.dataset.slug),
   offline:el=>{ const slug=el.dataset.slug; if(Pwa.saved()[slug]) return Dialog.confirm({title:$t('pwa.remove'),text:$t('pwa.saved')+' · '+(Pwa.saved()[slug].mb||0)+' MB',ok:$t('pwa.remove'),danger:true}).then(y=>y&&Pwa.removeCourse(slug).then(()=>{ toast($t('pwa.removed')); el.textContent=$t('pwa.save') }));
     el.disabled=true; const t0=el.textContent; Pwa.saveCourse(slug,(d,n)=>{ el.textContent=`${$t('pwa.saving')} · ${Math.round(d/n*100)}%` })
       .then(r=>{ toast(`${$t('pwa.saved')} · ${r.mb} MB`); el.textContent='✓ '+$t('pwa.saved'); el.disabled=false })
@@ -22,7 +23,7 @@ const Actions={
   sheetClose:()=>closeAll(),
   bookmark:(el)=>{ const id=el.dataset.id; Store.set(s=>({bookmarks:s.bookmarks.includes(id)?s.bookmarks.filter(x=>x!==id):[...s.bookmarks,id]})); const on=Store.get().bookmarks.includes(id); el.setAttribute('aria-pressed',on); el.textContent=on?$t('actio.v_zakladkah'):$t('actio.v_zakladki') },
   complete:(el)=>{ const id=el.dataset.id; const L=LESSONS[id]; const was=!!Store.get().done[id]; const nx=el.dataset.next; if(!was){ if(window.__lessonT0) Signals.log('lesson_time',{ms:Math.min(Date.now()-window.__lessonT0,4*36e5),est:L.mins}); Effects.play('finish'); Transit.wave=true }
-    if(!was){ Store.set(s=>({done:{...s.done,[id]:today()}})); addXP(XP_RULES.lesson,$t('actio.urok_zavershen'));
+    if(!was){ Store.set(s=>({done:{...s.done,[id]:today()}})); reviewSeed(id); addXP(XP_RULES.lesson,$t('actio.urok_zavershen'));
       const c=findCourse(L.course), d=Store.get().done;
       if(allLessons(c).every(l=>d[l.id])) return courseDone(c);
       if(c.modules[L.module].lessons.every(l=>d[l.id])) return moduleDone(c,L.module,nx) }

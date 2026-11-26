@@ -85,6 +85,7 @@
   "core/storage-mgr.js",
   "core/security-notices.js",
   "core/pwa.js",
+  "core/listen.js",
   "core/router.js",
   "core/actions.js",
   "ui/search.js",

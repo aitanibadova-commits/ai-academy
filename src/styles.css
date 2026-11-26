@@ -1395,3 +1395,17 @@ html,body{overflow-x:clip}
 :root[data-dev="m"] #main a[target=_blank]:not(.btn){display:inline-flex;align-items:center;min-height:36px}
 /* телефон: лента этапов не закрепляется (этап и так виден в нижней панели) — больше места для текста и видео */
 :root[data-dev="m"] .phases{position:static}
+
+/* «Слушать курс» — плеер внизу экрана (core/listen.js) */
+.listen-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:60;width:min(860px,calc(100% - 24px));
+  background:var(--bg-3);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden;backdrop-filter:var(--glass)}
+.listen-bar .lb-prog{height:3px;background:var(--surface-2)}.listen-bar .lb-prog i{display:block;height:100%;background:var(--grad-iris)}
+.listen-bar .lb-row{display:flex;align-items:center;gap:var(--s3);padding:10px 14px;flex-wrap:wrap}
+.listen-bar .lb-meta{flex:1 1 220px;min-width:0;display:flex;flex-direction:column}
+.listen-bar .lb-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.listen-bar .lb-ctl{display:flex;align-items:center;gap:4px}
+.listen-bar button{min-width:36px;height:36px;border-radius:var(--r-pill);color:var(--text);font-size:.85rem}
+.listen-bar button:hover{background:var(--surface-2)}
+.listen-bar .lb-play{min-width:44px;height:44px;background:var(--grad-iris);color:#0b0d1a;font-weight:700}
+.listen-bar .lb-rate{font-variant-numeric:tabular-nums}.listen-bar .lb-time{font-variant-numeric:tabular-nums;margin:0 4px}
+@media (max-width:560px){.listen-bar .lb-time{display:none}.listen-bar .lb-row{gap:6px}}

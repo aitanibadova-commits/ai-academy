@@ -62,6 +62,8 @@ function contentNeeds(page,arg,arg2){
   const scripts=ls=>ls.filter(l=>l&&!isPro(l)).flatMap(l=>{ const r=[]; if(IX('SCRIPT_FILES')[l.id]) r.push('script:'+l.id); if(en(l)&&IX('SCRIPT_EN_FILES')[l.id]) r.push('script-en:'+l.id); return r });
   const exts=ls=>ls.filter(Boolean).flatMap(l=>{ const r=[]; if(IX('EXT_FILES')[l.id]) r.push('ext:'+l.id); if(en(l)&&IX('EXT_EN_FILES')[l.id]) r.push('ext-en:'+l.id); return r });
   if(page==='lesson'){ const L=LESSONS[arg]; if(!L) return null; const n=[...titles([L,nextLessonOf(L)]),...scripts([L,nextLessonOf(L)]),...exts([L,nextLessonOf(L)])]; return n.length?n:null }
+  /* повторение — уроки вопросов, которые сегодня в колоде (номер блока вопроса считается по контенту урока) */
+  if(page==='review'&&typeof reviewDue==='function'){ const ls=[...new Set(reviewDue().map(k=>k.split(':')[0]))].map(id=>LESSONS[id]).filter(Boolean); const n=[...titles(ls),...scripts(ls),...exts(ls)]; return n.length?n:null }
   if(page==='course'&&arg2==='program'){ const c=courseBy(arg); return c?titles(allLessons(c)):null }
   if(page==='exam'){ const c=courseBy('ai-foundations'); if(!c) return null; if(arg==='final') return titles(allLessons(c)); const m=c.modules[(+arg)-1]; return m?titles(m.lessons):null }
   if(page==='studio') return [...Object.keys(LESSON_FILES),...Object.keys(IX('SCRIPT_FILES')).map(id=>'script:'+id),...Object.keys(IX('EXT_FILES')).map(id=>'ext:'+id),...Object.keys(IX('SCRIPT_EN_FILES')).map(id=>'script-en:'+id),...Object.keys(IX('EXT_EN_FILES')).map(id=>'ext-en:'+id)];

@@ -269,6 +269,8 @@ function contentNeeds(page,arg,arg2){
   const scripts=ls=>ls.filter(l=>l&&!isPro(l)).flatMap(l=>{ const r=[]; if(IX('SCRIPT_FILES')[l.id]) r.push('script:'+l.id); if(en(l)&&IX('SCRIPT_EN_FILES')[l.id]) r.push('script-en:'+l.id); return r });
   const exts=ls=>ls.filter(Boolean).flatMap(l=>{ const r=[]; if(IX('EXT_FILES')[l.id]) r.push('ext:'+l.id); if(en(l)&&IX('EXT_EN_FILES')[l.id]) r.push('ext-en:'+l.id); return r });
   if(page==='lesson'){ const L=LESSONS[arg]; if(!L) return null; const n=[...titles([L,nextLessonOf(L)]),...scripts([L,nextLessonOf(L)]),...exts([L,nextLessonOf(L)])]; return n.length?n:null }
+  /* повторение — уроки вопросов, которые сегодня в колоде (номер блока вопроса считается по контенту урока) */
+  if(page==='review'&&typeof reviewDue==='function'){ const ls=[...new Set(reviewDue().map(k=>k.split(':')[0]))].map(id=>LESSONS[id]).filter(Boolean); const n=[...titles(ls),...scripts(ls),...exts(ls)]; return n.length?n:null }
   if(page==='course'&&arg2==='program'){ const c=courseBy(arg); return c?titles(allLessons(c)):null }
   if(page==='exam'){ const c=courseBy('ai-foundations'); if(!c) return null; if(arg==='final') return titles(allLessons(c)); const m=c.modules[(+arg)-1]; return m?titles(m.lessons):null }
   if(page==='studio') return [...Object.keys(LESSON_FILES),...Object.keys(IX('SCRIPT_FILES')).map(id=>'script:'+id),...Object.keys(IX('EXT_FILES')).map(id=>'ext:'+id),...Object.keys(IX('SCRIPT_EN_FILES')).map(id=>'script-en:'+id),...Object.keys(IX('EXT_EN_FILES')).map(id=>'ext-en:'+id)];
@@ -806,7 +808,7 @@ Pages.course=(q,slug,sub)=>{
       <h1 class="h1">${esc(cTitle(c))}</h1>
       <p class="lead" style="margin-top:16px">${esc(cDesc(c))}</p>
       <div class="lang-sw" role="group" aria-label="${$t('cours.yazyk_kursa')}"><span class="xs muted">${$t('cours.yazyk_kursa_2')}</span>${["ru","en"].map(lg=>`<button class="chip" data-act="setCourseLang" data-c="${c.slug}" data-l="${lg}" aria-pressed="${courseLang(c.slug)===lg}" ${hasLang(c.slug,lg)?"":"disabled"}>${LANGS[lg]}</button>`).join("")}<span class="xs muted">${c.slug==="ai-foundations"?$t('cours.polnaya_versiya_na'):$t('cours.programma_i_uroki')}</span></div>
-      <div class="row" style="margin-top:22px">${enrollCta(c,next,p)}<a href="#/simulator" class="btn lg">${$t('cours.otkryt_simulyator')}</a>${Pwa.ok?`<button class="btn lg ghost" data-act="offline" data-slug="${c.slug}">${Pwa.saved()[c.slug]?'✓ '+$t('pwa.saved'):$t('pwa.save')}</button>`:''}</div>
+      <div class="row" style="margin-top:22px">${enrollCta(c,next,p)}<a href="#/simulator" class="btn lg">${$t('cours.otkryt_simulyator')}</a>${Listen.available(c.slug)?`<button class="btn lg" data-act="listen" data-slug="${c.slug}">${Listen.resumeOf(c.slug)?$t('listen.resume'):$t('listen.btn')}</button>`:''}${Pwa.ok?`<button class="btn lg ghost" data-act="offline" data-slug="${c.slug}">${Pwa.saved()[c.slug]?'✓ '+$t('pwa.saved'):$t('pwa.save')}</button>`:''}</div>
     </div>
     <div class="panel pad">
       <div class="row" style="gap:12px;margin-bottom:16px">${c.instructor==='Команда AI Academy'?'<span class="brand-mark" style="width:34px;height:34px" aria-hidden="true"></span>':`<span class="avatar" aria-hidden="true">${esc(c.instructor[0])}</span>`}<div><div class="small">${esc(c.instructor)}</div><div class="xs muted">${$t('cours.avtor_kursa')}</div></div></div>
@@ -987,6 +989,11 @@ async function gradeLab(b,text,lg='ru'){
 const BOX_DAYS=[1,3,7,14,30];
 const addDays=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
 function reviewAdd(key){ Store.set(s=>({review:{...(s.review||{}),[key]:{box:0,due:addDays(1)}}})) }
+/* после завершения урока его вопросы (до трёх) встают в колоду: повторить завтра, затем через 3 и 7 дней (BOX_DAYS) —
+   ответили верно → следующая ступень, ошиблись → снова завтра. Вопросы, уже стоящие в колоде, не трогаем. */
+function reviewSeed(id){ const L=LESSONS[id]; if(!L) return 0; let B; try{ B=lessonBlocks(L) }catch(e){ ErrorLog.add('review-seed',e); return 0 }
+  const R=Store.get().review||{}, add={}; B.forEach((b,bi)=>{ if(b.type==='quiz'&&!b.x&&Object.keys(add).length<3&&!R[id+':'+bi]) add[id+':'+bi]={box:0,due:addDays(1),seed:1} });
+  if(Object.keys(add).length) Store.set(s=>({review:{...(s.review||{}),...add}})); return Object.keys(add).length }
 function reviewDue(){ const r=Store.get().review||{}; return Object.entries(r).filter(([,v])=>v.due<=today()).map(([k])=>k) }
 function quizByKey(k){ const [lid,bi]=k.split(':'); const L=LESSONS[lid]; if(!L) return null; const b=lessonBlocks(L)[+bi]; return b&&b.type==='quiz'?{L,b}:null }
 Pages.review=()=>{ const due=reviewDue().filter(quizByKey); const total=Object.keys(Store.get().review||{}).length;
@@ -996,7 +1003,7 @@ Pages.review=()=>{ const due=reviewDue().filter(quizByKey); const total=Object.k
 Pages.review.after=()=>{ const due=reviewDue().filter(quizByKey); let i=0; const host=$('#revHost'); if(!due.length) return;
   const draw=()=>{ if(i>=due.length){ host.innerHTML=`<div class="empty" data-float="4"><b>${$t('revie.gotovo')}</b><p style="margin-top:6px">${$t('revie.vse_povtoreniya_na')}</p><a class="btn primary" style="margin-top:14px" href="#/dashboard">${$t('revie.v_kabinet')}</a></div>`; Phys.scan(host); return }
     const k=due[i]; const {L,b}=quizByKey(k);
-    host.innerHTML=`<div class="panel pad review-card" style="--dir:1"><div class="row between"><span class="xs muted">${esc(L.title)}</span><span class="xs muted">${i+1} / ${due.length}</span></div><p style="font-weight:600;margin:10px 0">${esc(b.q)}</p>${b.opts.map((o,j)=>`<button class="quiz-opt" data-j="${j}"><span class="k">${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}<p class="small" data-fb style="margin-top:12px"></p><div class="row" style="justify-content:flex-end"><button class="btn primary" id="revNext" hidden>${$t('revie.dalshe')}</button></div></div>`;
+    host.innerHTML=`<div class="panel pad review-card" style="--dir:1"><div class="row between"><span class="xs muted">${esc(lTitle(L))}</span><span class="xs muted">${i+1} / ${due.length}</span></div><p style="font-weight:600;margin:10px 0">${esc(b.q)}</p>${b.opts.map((o,j)=>`<button class="quiz-opt" data-j="${j}"><span class="k">${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}<p class="small" data-fb style="margin-top:12px"></p><div class="row" style="justify-content:flex-end"><button class="btn primary" id="revNext" hidden>${$t('revie.dalshe')}</button></div></div>`;
     $$('[data-j]',host).forEach(btn=>btn.onclick=()=>{ const j=+btn.dataset.j; const ok=j===b.a; $$('[data-j]',host).forEach(x=>{ x.disabled=true; if(+x.dataset.j===b.a) x.classList.add('right') }); if(!ok) btn.classList.add('wrong');
       $('[data-fb]',host).innerHTML=(ok?$t('revie.b_style_color'):$t('revie.b_style_color_2'))+esc(b.ex||'');
       const cur=(Store.get().review||{})[k]||{box:0}; const box=ok?Math.min(4,cur.box+1):0;
@@ -2246,6 +2253,53 @@ const Pwa=(()=>{
     const k=isIOS?'pwa.ios_howto':ok?'pwa.menu_howto':'pwa.need_site'; return Dialog.confirm({title:$t('pwa.install'),text:$t(k),ok:$t('pwa.ok'),cancel:''}) }
   return { ok, install, saveCourse, removeCourse, courseFiles, saved, get canInstall(){ return !!prompt||(ok&&isIOS&&!standalone()) }, get installed(){ return standalone() } };
 })();
+/* ==== core/listen.js ==== */
+/* =========================================================
+   «Слушать курс» — весь курс подряд, как аудиокнига, по записанной озвучке (голос «М4»).
+   Плеер — полоска внизу экрана: не останавливается при переходах по сайту, играет в фоне и с выключенным
+   экраном; на телефоне управление есть и на экране блокировки (Media Session). Место (урок и секунда)
+   запоминается на устройстве — в следующий раз курс продолжится с него.
+   Только в версии для сайта: в одном файле (ai-academy.html) звука озвучки нет.
+   ========================================================= */
+const Listen=(()=>{
+  const KEY='aia:listen'; let A=null, list=[], i=0, slug=null, bar=null, rate=1;
+  const pos=()=>{ try{ return JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ return {} } };
+  const savePos=()=>{ if(!slug||!A) return; const p=pos(); p[slug]={id:list[i]&&list[i].id,t:Math.floor(A.currentTime||0),rate}; try{ localStorage.setItem(KEY,JSON.stringify(p)) }catch(e){ /* хранилище недоступно — место не запомнится */ } };
+  const en=s=>courseLang(s)==='en';
+  /* уроки курса, у которых есть запись на языке курса */
+  function tracks(s){ const c=courseBy(s); if(!c) return []; const E=en(s), V=E?(typeof VOICE_EN_FILES!=='undefined'?VOICE_EN_FILES:{}):(typeof VOICE_FILES!=='undefined'?VOICE_FILES:{});
+    return allLessons(c).filter(L=>V[L.id]).map(L=>({id:L.id,title:lTitle(L),src:(E?'media/voice-en/':'media/voice/')+L.id+'.mp3'})) }
+  const available=s=>!!window.__MEDIA&&tracks(s).length>0;
+  function draw(){ if(!bar){ bar=document.createElement('div'); bar.id='listenBar'; bar.className='listen-bar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label',$t('listen.title')); document.body.appendChild(bar);
+      bar.addEventListener('click',e=>{ const b=e.target.closest('[data-l]'); if(!b) return; const k=b.dataset.l;
+        if(k==='play') A.paused?A.play():A.pause(); if(k==='prev') go(i-1,0); if(k==='next') go(i+1,0); if(k==='back') A.currentTime=Math.max(0,A.currentTime-15); if(k==='fwd') A.currentTime=Math.min(A.duration||0,A.currentTime+15);
+        if(k==='rate'){ const R=[1,1.15,1.3,1.5,0.85]; rate=R[(R.indexOf(rate)+1)%R.length]; A.playbackRate=rate; savePos() }
+        if(k==='close') stop(); draw() }); }
+    const t=list[i]; if(!t){ bar.hidden=true; return } bar.hidden=false;
+    const c=courseBy(slug), d=A&&A.duration||0, cur=A&&A.currentTime||0;
+    bar.innerHTML=`<div class="lb-prog"><i style="width:${d?Math.min(100,cur/d*100):0}%"></i></div>
+      <div class="lb-row"><div class="lb-meta"><span class="xs muted">${esc(cTitle(c))} · ${i+1} / ${list.length}</span><a class="lb-title" href="#/lesson/${t.id}">${esc(t.title)}</a></div>
+      <div class="lb-ctl"><button data-l="prev" aria-label="${$t('listen.prev')}">⏮</button><button data-l="back" aria-label="−15 s">↺15</button>
+      <button data-l="play" class="lb-play" aria-label="${A&&!A.paused?$t('listen.pause'):$t('listen.play')}">${A&&!A.paused?'❚❚':'▶'}</button>
+      <button data-l="fwd" aria-label="+15 s">15↻</button><button data-l="next" aria-label="${$t('listen.next')}">⏭</button>
+      <button data-l="rate" class="lb-rate" aria-label="${$t('listen.speed')}">${rate}×</button><span class="xs muted lb-time">${fmtT(cur)} / ${fmtT(d)}</span>
+      <button data-l="close" aria-label="${$t('listen.close')}">✕</button></div></div>` }
+  function session(){ if(!('mediaSession' in navigator)) return; const t=list[i], c=courseBy(slug);
+    try{ navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'AI Academy',album:cTitle(c),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+      const h={play:()=>A.play(),pause:()=>A.pause(),previoustrack:()=>go(i-1,0),nexttrack:()=>go(i+1,0),seekbackward:()=>{A.currentTime-=15},seekforward:()=>{A.currentTime+=15}};
+      Object.entries(h).forEach(([k,f])=>{ try{ navigator.mediaSession.setActionHandler(k,f) }catch(e){ /* браузер не поддерживает это действие */ } }) }catch(e){ ErrorLog.add('listen-session',e) } }
+  function go(k,t){ if(k<0||k>=list.length){ if(k>=list.length){ toast($t('listen.done')); savePos() } return } i=k; A.src=list[i].src; A.playbackRate=rate;
+    const start=()=>{ if(t) A.currentTime=t; A.play().catch(()=>draw()) }; A.addEventListener('loadedmetadata',start,{once:true}); session(); draw(); savePos() }
+  function start(s){ if(!available(s)) return toast($t('listen.na')); slug=s; list=tracks(s);
+    if(!A){ A=new Audio(); A.preload='auto'; let last=0;
+      A.addEventListener('timeupdate',()=>{ const n=Date.now(); if(n-last>1000){ last=n; draw(); if(Math.floor(A.currentTime)%10===0) savePos() } });
+      A.addEventListener('ended',()=>go(i+1,0)); A.addEventListener('play',draw); A.addEventListener('pause',()=>{ draw(); savePos() });
+      A.addEventListener('error',()=>{ ErrorLog.add('listen',new Error('audio '+(list[i]&&list[i].src))); toast($t('listen.err')) });
+      addEventListener('pagehide',savePos) }
+    const p=pos()[s]; rate=p&&p.rate||1; const k=p?Math.max(0,list.findIndex(x=>x.id===p.id)):0; go(k,p&&list[k]&&list[k].id===p.id?p.t:0) }
+  function stop(){ if(A){ savePos(); A.pause() } if(bar) bar.hidden=true; slug=null }
+  return { start, stop, available, tracks, get playing(){ return !!(A&&!A.paused) }, get course(){ return slug }, resumeOf:s=>pos()[s]||null };
+})();
 /* ==== core/router.js ==== */
 /* =========================================================
    ROUTER (route-level rendering, page transitions)
@@ -2316,6 +2370,7 @@ const Router=(()=>{
 const Actions={
   search:()=>openSearch(),
   install:()=>Pwa.install(),
+  listen:el=>Listen.start(el.dataset.slug),
   offline:el=>{ const slug=el.dataset.slug; if(Pwa.saved()[slug]) return Dialog.confirm({title:$t('pwa.remove'),text:$t('pwa.saved')+' · '+(Pwa.saved()[slug].mb||0)+' MB',ok:$t('pwa.remove'),danger:true}).then(y=>y&&Pwa.removeCourse(slug).then(()=>{ toast($t('pwa.removed')); el.textContent=$t('pwa.save') }));
     el.disabled=true; const t0=el.textContent; Pwa.saveCourse(slug,(d,n)=>{ el.textContent=`${$t('pwa.saving')} · ${Math.round(d/n*100)}%` })
       .then(r=>{ toast(`${$t('pwa.saved')} · ${r.mb} MB`); el.textContent='✓ '+$t('pwa.saved'); el.disabled=false })
@@ -2334,7 +2389,7 @@ const Actions={
   sheetClose:()=>closeAll(),
   bookmark:(el)=>{ const id=el.dataset.id; Store.set(s=>({bookmarks:s.bookmarks.includes(id)?s.bookmarks.filter(x=>x!==id):[...s.bookmarks,id]})); const on=Store.get().bookmarks.includes(id); el.setAttribute('aria-pressed',on); el.textContent=on?$t('actio.v_zakladkah'):$t('actio.v_zakladki') },
   complete:(el)=>{ const id=el.dataset.id; const L=LESSONS[id]; const was=!!Store.get().done[id]; const nx=el.dataset.next; if(!was){ if(window.__lessonT0) Signals.log('lesson_time',{ms:Math.min(Date.now()-window.__lessonT0,4*36e5),est:L.mins}); Effects.play('finish'); Transit.wave=true }
-    if(!was){ Store.set(s=>({done:{...s.done,[id]:today()}})); addXP(XP_RULES.lesson,$t('actio.urok_zavershen'));
+    if(!was){ Store.set(s=>({done:{...s.done,[id]:today()}})); reviewSeed(id); addXP(XP_RULES.lesson,$t('actio.urok_zavershen'));
       const c=findCourse(L.course), d=Store.get().done;
       if(allLessons(c).every(l=>d[l.id])) return courseDone(c);
       if(c.modules[L.module].lessons.every(l=>d[l.id])) return moduleDone(c,L.module,nx) }
@@ -2538,5 +2593,5 @@ const _um8=Actions.userMenu; Actions.userMenu=el=>{ _um8(el); const m=$('#userMe
 /* ==== core/complete-undo.js ==== */
 /* v7: undo для завершения урока (Actions объявлены в роутере выше) */
 const _complete7=Actions.complete;
-Actions.complete=el=>{ const id=el.dataset.id; const was=!!Store.get().done[id]; const s=Store.get(); const snap={done:{...s.done},xp:s.xp,activity:{...s.activity},achievements:[...(s.achievements||[])]}; _complete7(el);
+Actions.complete=el=>{ const id=el.dataset.id; const was=!!Store.get().done[id]; const s=Store.get(); const snap={done:{...s.done},xp:s.xp,activity:{...s.activity},achievements:[...(s.achievements||[])],review:{...(s.review||{})}}; _complete7(el);
   if(!was) setTimeout(()=>undoToast($t('complundo.lesson_marked_complete'),()=>{ Store.set(snap); closeAll(); Router.go('#/lesson/'+id+'?p=summary') }),500) };

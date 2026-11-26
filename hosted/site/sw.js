@@ -2,7 +2,7 @@
    Стратегия: сначала сеть, при её отсутствии — кэш. Так после обновления сайта все сразу получают новую версию,
    а без интернета открываются уже посещённые страницы и курсы, скачанные кнопкой «Скачать для офлайна» (кэш aia-offline).
    Звук (mp3) плеер запрашивает кусками (Range) — из кэша такой запрос собирается вручную (ответ 206). */
-const VER='0166503e3b', RUN='aia-run-'+VER, OFF='aia-offline';
+const VER='a13dde8147', RUN='aia-run-'+VER, OFF='aia-offline';
 const SHELL=['./','index.html','m.html','js/data.js','js/app.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(RUN).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())) });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('aia-run-')&&k!==RUN).map(k=>caches.delete(k)))).then(()=>self.clients.claim())) });
