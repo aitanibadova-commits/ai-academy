@@ -647,7 +647,7 @@ function vizHtml(v){ if(!v) return '';
   if(v.kind==='code') return `<pre class="viz-code">${esc(v.text)}</pre>`; return '' }
 const Deck={ cache:{},
   build(L){ const key=L.id+':'+lessonLang(L)+':'+CUR_LANG; if(this.cache[key]) return this.cache[key]; /* у обычного урока — сценарий (SCRIPTS), устроенный так же, как pro-контент: тот же сборщик даёт подробный видеоурок */
-    const SC=!isPro(L)&&lessonLang(L)==='ru'?SCRIPTS[L.id]:null;
+    const SC=!isPro(L)?scriptOf(L):null;
     const P=isPro(L)?proData(L):SC?{lead:SC.lead,s:SC.s,cs:SC.cs,err:SC.err||[]}:null, X=isPro(L)?proX(L):SC?{hook:SC.hook,learn:SC.learn||[],sx:SC.sx||[],viz:(SC.viz||[]).slice(),err2:[],why:[SC.why||SC.lead]}:null, lg=lessonLang(L), c=findCourse(L.course); let S=[];
     if(!P){ S=buildSlides(L).map(s=>({kind:s.k==='title'?'title':s.k==='end'?'cta':s.k==='case'?'case':'point',chapter:s.k==='title'?$t('deck.intro'):s.k==='end'?$t('deck.summary'):s.h,title:s.h,body:s.k==='title'?s.sub:'',bullets:s.bul,say:s.say})); return this.cache[key]=S }
     const intro=$t('deck.intro'), sum=$t('deck.summary');
@@ -1358,7 +1358,7 @@ const MediaPipeline={
    ========================================================= */
 const _deckBuildExt=Deck.build.bind(Deck);
 Deck.build=function(L){ const S=_deckBuildExt(L); if(S.__ext) return S;
-  const E=lessonLang(L)==='ru'?EXTS[L.id]:null; if(!E) return S;
+  const E=extOf(L); if(!E) return S;
   const add=[], pt=(chapter,title,p,extra)=>{ const sn=splitSent(p); add.push({kind:'point',chapter,title,body:sn[0],bullets:sn.slice(1,3),say:(extra||'')+p}) };
   (E.s||[]).forEach(([h,p])=>pt(h,h,p));
   if(E.walk){ const w=E.walk, ch=w.title; add.push({kind:'hook',chapter:ch,title:w.title,body:w.task,say:w.task});

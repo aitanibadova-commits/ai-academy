@@ -15,7 +15,7 @@
   scripts — грузятся сразу (по порядку); файлы data/* и core/palette.js уходят в data.js, остальные — в app.js;
   groups  — {имя: {deps, files}} ленивые группы; content — файлы контента уроков;
   inline_assets — текстовые вложения (исходник пайплайна), едут вместе с группой studio."""
-import json, os, re, shutil, gzip
+import hashlib, json, os, re, shutil, gzip
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, DIST = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'dist')
 rd = lambda p: open(os.path.join(SRC, p), encoding='utf-8').read()
@@ -52,6 +52,18 @@ def ext_index():
        'const EXT_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
     return list(files.values())
 
+def en_index(kind):
+    """Английские версии: data/scripts-en/… и data/ext-en/… → data/<kind>-en-index.js (SCRIPT_EN_FILES / EXT_EN_FILES: id → файл)."""
+    base = os.path.join(SRC, 'js', 'data', kind + '-en'); files = {}
+    if os.path.isdir(base):
+        for course in sorted(os.listdir(base)):
+            for f in sorted(os.listdir(os.path.join(base, course))):
+                if re.fullmatch(r'\d+-\d+\.js', f): files['%s-%s' % (course, f[:-3])] = 'data/%s-en/%s/%s' % (kind, course, f)
+    name = {'scripts': 'SCRIPT_EN_FILES', 'ext': 'EXT_EN_FILES'}[kind]; key = {'scripts': 'script-en:', 'ext': 'ext-en:'}[kind]
+    wr(os.path.join(SRC, 'js', 'data', '%s-en-index.js' % kind), '/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   %s — английские версии: id урока → файл, грузится лениво (Content.ensure("%s"+id)). */\n'
+       'const %s=' % (name, key, name) + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
+    return list(files.values())
+
 def voice_index():
     """Озвучка уроков голосом курса (tools/voice/build_voice.py): data/voice/<id>.js — таблицы фраз (грузятся лениво),
     media/voice/<id>.mp3 — звук (только в версии для сайта). Индекс id → файл таблицы пересоздаётся при сборке."""
@@ -79,7 +91,7 @@ DEV_SINGLE = "<script>(function(){%sdocument.documentElement.dataset.dev=dev})()
 
 def build(quiet=False):
     man = json.load(open(os.path.join(SRC, 'manifest.json')))
-    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + ext_index() + voice_index()
+    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + ext_index() + en_index('scripts') + en_index('ext') + voice_index()
     assets = man.get('inline_assets', [])
     lazy_map = {g: {'deps': v.get('deps', [])} for g, v in groups.items()}
     asset_html = '\n'.join('<script type="text/plain" id="%s">%s</script>' % (a['id'], rd(a['src'])) for a in assets)
@@ -104,6 +116,13 @@ def build(quiet=False):
     html = (shell.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js">\n<link rel="preload" as="script" href="js/app.js">\n<style>\n%s</style>' % rd('styles.css'))
                  .replace('<!--SCRIPTS-->', lazy_tag + '\n<script src="js/data.js"></script>\n<script src="js/app.js"></script>')
                  .replace('<!--ASSETS-->', ''))
+    # PWA: манифест, иконки и service worker в корне сайта; версия кэша — хэш кода, чтобы после обновления старый кэш сбросился
+    pwa = os.path.join(SRC, 'pwa'); ver = hashlib.sha1((rd_path(os.path.join(web, 'js', 'data.js')) + rd_path(os.path.join(web, 'js', 'app.js'))).encode()).hexdigest()[:10]
+    if os.path.isdir(pwa):
+        for f in os.listdir(pwa):
+            if f == 'sw.js': wr(os.path.join(web, f), rd_path(os.path.join(pwa, f)).replace('__VERSION__', ver))
+            else: shutil.copy(os.path.join(pwa, f), os.path.join(web, f))
+    html = html.replace('<!--PWA-->', '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0b0d1a">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">')
     wr(os.path.join(web, 'm.html'), html.replace('<!--DEVICE-->', DEV_PHONE))
     html = html.replace('<!--DEVICE-->', DEV_LAPTOP)
     wr(os.path.join(web, 'index.html'), html)
@@ -120,7 +139,7 @@ def build(quiet=False):
     parts += [sleep(f, rd('js/' + f)) for f in content if not f.startswith('data/voice/')]  # озвучки в одном файле нет — таблицы фраз не нужны
     lazy1 = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps(lazy_map)
     html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % rd('styles.css'))
-                  .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', '').replace('<!--DEVICE-->', DEV_SINGLE))
+                  .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', '').replace('<!--DEVICE-->', DEV_SINGLE).replace('<!--PWA-->', ''))
     wr(os.path.join(DIST, 'ai-academy.html'), html1)
     build_hosted(web, html)
     if not quiet: report(web, html1)

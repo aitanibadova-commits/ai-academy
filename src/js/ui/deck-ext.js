@@ -6,7 +6,7 @@
    ========================================================= */
 const _deckBuildExt=Deck.build.bind(Deck);
 Deck.build=function(L){ const S=_deckBuildExt(L); if(S.__ext) return S;
-  const E=lessonLang(L)==='ru'?EXTS[L.id]:null; if(!E) return S;
+  const E=extOf(L); if(!E) return S;
   const add=[], pt=(chapter,title,p,extra)=>{ const sn=splitSent(p); add.push({kind:'point',chapter,title,body:sn[0],bullets:sn.slice(1,3),say:(extra||'')+p}) };
   (E.s||[]).forEach(([h,p])=>pt(h,h,p));
   if(E.walk){ const w=E.walk, ch=w.title; add.push({kind:'hook',chapter:ch,title:w.title,body:w.task,say:w.task});

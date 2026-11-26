@@ -222,6 +222,9 @@ const PRO={}, PRO_EN={}, PRO_X={}, PRO_X_EN={}, NARR={}, NARR_EN={};
 /* SCRIPTS[id урока] — сценарий видеоурока и теория для уроков без полного pro-контента (файл data/scripts/<курс>/<модуль>-<номер>.js
    вызывает Content.script(id, {lead, hook, learn, s, sx, viz, cs, err, why})). Ключ загрузки — 'script:'+id (см. SCRIPT_FILES). */
 const SCRIPTS={};
+/* Английские версии: data/scripts-en/… → Content.script(id, d, 'en') → SCRIPTS_EN[id] (ключ 'script-en:'+id), data/ext-en/… → EXTS_EN[id] ('ext-en:'+id).
+   Поле q у сценария — вопросы проверки урока: [[вопрос, [4 варианта], номер верного, пояснение], …]. */
+const SCRIPTS_EN={}, EXTS_EN={};
 /* EXTS[id урока] — продолжение видеоурока (+5 минут): data/ext/<курс>/<модуль>-<номер>.js → Content.ext(id, {s, walk, faq}); ключ загрузки 'ext:'+id (EXT_FILES). */
 const EXTS={};
 const Content=(()=>{
@@ -230,9 +233,10 @@ const Content=(()=>{
     PRO[title]=d.ru; if(d.en) PRO_EN[title]=d.en; if(d.x) PRO_X[title]=d.x; if(d.x_en) PRO_X_EN[title]=d.x_en; if(d.narr) NARR[title]=d.narr; if(d.narr_en) NARR_EN[title]=d.narr_en;
     have.add(title); ver++; (waiters.get(title)||[]).forEach(f=>f()); waiters.delete(title); subs.forEach(f=>{ try{ f(title) }catch(e){ ErrorLog.add('content-sub',e) } });
   }
-  function ext(id,d){ EXTS[id]=d; const t='ext:'+id; have.add(t); ver++; (waiters.get(t)||[]).forEach(f=>f()); waiters.delete(t); subs.forEach(f=>{ try{ f(t) }catch(e){ ErrorLog.add('content-sub',e) } }) }
-  function script(id,d){ SCRIPTS[id]=d; const t='script:'+id; have.add(t); ver++; (waiters.get(t)||[]).forEach(f=>f()); waiters.delete(t); subs.forEach(f=>{ try{ f(t) }catch(e){ ErrorLog.add('content-sub',e) } }) }
-  const fileOf=t=>LESSON_FILES[t]||(typeof SCRIPT_FILES!=='undefined'&&t.startsWith('script:')&&SCRIPT_FILES[t.slice(7)])||(typeof EXT_FILES!=='undefined'&&t.startsWith('ext:')&&EXT_FILES[t.slice(4)])||null;
+  function ext(id,d,lg){ const en=lg==='en'; (en?EXTS_EN:EXTS)[id]=d; const t=(en?'ext-en:':'ext:')+id; have.add(t); ver++; (waiters.get(t)||[]).forEach(f=>f()); waiters.delete(t); subs.forEach(f=>{ try{ f(t) }catch(e){ ErrorLog.add('content-sub',e) } }) }
+  function script(id,d,lg){ const en=lg==='en'; (en?SCRIPTS_EN:SCRIPTS)[id]=d; const t=(en?'script-en:':'script:')+id; have.add(t); ver++; (waiters.get(t)||[]).forEach(f=>f()); waiters.delete(t); subs.forEach(f=>{ try{ f(t) }catch(e){ ErrorLog.add('content-sub',e) } }) }
+  const fileOf=t=>LESSON_FILES[t]||(typeof SCRIPT_FILES!=='undefined'&&t.startsWith('script:')&&SCRIPT_FILES[t.slice(7)])||(typeof EXT_FILES!=='undefined'&&t.startsWith('ext:')&&EXT_FILES[t.slice(4)])
+    ||(typeof SCRIPT_EN_FILES!=='undefined'&&t.startsWith('script-en:')&&SCRIPT_EN_FILES[t.slice(10)])||(typeof EXT_EN_FILES!=='undefined'&&t.startsWith('ext-en:')&&EXT_EN_FILES[t.slice(7)])||null;
   const has=t=>have.has(t)||!fileOf(t);
   const wait=t=>has(t)?Promise.resolve():new Promise(r=>{ if(!waiters.has(t)) waiters.set(t,[]); waiters.get(t).push(r) });
   /** ensure(titles) — догрузить контент этих уроков; Promise выполняется, когда все зарегистрированы. */
@@ -241,6 +245,9 @@ const Content=(()=>{
   const all=()=>Object.keys(LESSON_FILES);
   return { lesson, script, ext, has, ensure, ensureAll:()=>ensure(all()), allLoaded:()=>all().every(has), get ver(){ return ver }, on(f){ subs.add(f); return ()=>subs.delete(f) } };
 })();
+/* сценарий и продолжение урока на языке урока (английских может не быть — тогда null) */
+const scriptOf=L=>L?(lessonLang(L)==='en'?SCRIPTS_EN[L.id]:SCRIPTS[L.id])||null:null;
+const extOf=L=>L?(lessonLang(L)==='en'?EXTS_EN[L.id]:EXTS[L.id])||null:null;
 /* мета урока без загрузки контента */
 const lessonMeta=L=>(L&&LESSON_META[L.id])||null;
 Object.values(LESSONS).forEach(L=>{ const m=LESSON_META[L.id]; if(m&&m.mins) L.mins=m.mins });
@@ -256,12 +263,15 @@ Object.values(LESSONS).forEach(L=>{ const m=LESSON_META[L.id]; if(m&&m.mins) L.m
 function contentNeeds(page,arg,arg2){
   const titles=ls=>ls.filter(l=>l&&isPro(l)).map(l=>l.title);
   /* для обычных уроков — сценарий видеоурока (он же теория), если он есть */
-  const scripts=ls=>ls.filter(l=>l&&!isPro(l)&&typeof SCRIPT_FILES!=='undefined'&&SCRIPT_FILES[l.id]).map(l=>'script:'+l.id);
-  const exts=ls=>ls.filter(l=>l&&typeof EXT_FILES!=='undefined'&&EXT_FILES[l.id]).map(l=>'ext:'+l.id);
+  const en=l=>lessonLang(l)==='en';
+  const IX=n=>({SCRIPT_FILES:typeof SCRIPT_FILES!=='undefined'?SCRIPT_FILES:{}, EXT_FILES:typeof EXT_FILES!=='undefined'?EXT_FILES:{},
+    SCRIPT_EN_FILES:typeof SCRIPT_EN_FILES!=='undefined'?SCRIPT_EN_FILES:{}, EXT_EN_FILES:typeof EXT_EN_FILES!=='undefined'?EXT_EN_FILES:{}})[n];
+  const scripts=ls=>ls.filter(l=>l&&!isPro(l)).flatMap(l=>{ const r=[]; if(IX('SCRIPT_FILES')[l.id]) r.push('script:'+l.id); if(en(l)&&IX('SCRIPT_EN_FILES')[l.id]) r.push('script-en:'+l.id); return r });
+  const exts=ls=>ls.filter(Boolean).flatMap(l=>{ const r=[]; if(IX('EXT_FILES')[l.id]) r.push('ext:'+l.id); if(en(l)&&IX('EXT_EN_FILES')[l.id]) r.push('ext-en:'+l.id); return r });
   if(page==='lesson'){ const L=LESSONS[arg]; if(!L) return null; const n=[...titles([L,nextLessonOf(L)]),...scripts([L,nextLessonOf(L)]),...exts([L,nextLessonOf(L)])]; return n.length?n:null }
   if(page==='course'&&arg2==='program'){ const c=courseBy(arg); return c?titles(allLessons(c)):null }
   if(page==='exam'){ const c=courseBy('ai-foundations'); if(!c) return null; if(arg==='final') return titles(allLessons(c)); const m=c.modules[(+arg)-1]; return m?titles(m.lessons):null }
-  if(page==='studio') return [...Object.keys(LESSON_FILES),...(typeof SCRIPT_FILES!=='undefined'?Object.keys(SCRIPT_FILES).map(id=>'script:'+id):[]),...(typeof EXT_FILES!=='undefined'?Object.keys(EXT_FILES).map(id=>'ext:'+id):[])];
+  if(page==='studio') return [...Object.keys(LESSON_FILES),...Object.keys(IX('SCRIPT_FILES')).map(id=>'script:'+id),...Object.keys(IX('EXT_FILES')).map(id=>'ext:'+id),...Object.keys(IX('SCRIPT_EN_FILES')).map(id=>'script-en:'+id),...Object.keys(IX('EXT_EN_FILES')).map(id=>'ext-en:'+id)];
   return null;
 }
 /* ==== core/util.js ==== */
@@ -432,7 +442,10 @@ const CRIT_RU={structure:'Structure',clarity:'Clarity',context:'Context',constra
 function lessonBlocks(L){
   const custom=Store.get().customLessons[L.id]; if(custom) return custom;
   if(isPro(L)) return proBlocks(L);
-  if(lessonLang(L)==='en') return genericBlocksEn(L);
+  if(lessonLang(L)==='en'){ const B=genericBlocksEn(L), SE=SCRIPTS_EN[L.id]; if(!SE) return B;
+    /* английский сценарий есть — теория и вопросы из него вместо шаблона */
+    const ti=B.findIndex(b=>b.type==='text'); if(ti>=0) B.splice(ti,1,...scriptBlocks(SE,EXTS_EN[L.id]));
+    const qi=B.findIndex(b=>b.type==='quiz'); if(qi>=0&&SE.q&&SE.q.length) B.splice(qi,1,...quizBlocks(SE.q)); return B }
   const c=courseBy(L.course)||{models:['Claude'],title:''};
   const B=[];
   B.push({type:'videos',list:[],q:L.title+$t('lessoblock.neyroset')+(c.models[0]||'')});
@@ -448,19 +461,25 @@ function lessonBlocks(L){
     `${$t('lessoblock.klyuchevaya_ideya_rezu')}`];
   /* есть сценарий урока (SCRIPTS) — теория из него: вступление, разделы, пример, ошибки; иначе — короткий шаблон */
   const SC=SCRIPTS[L.id];
-  if(SC){ B.push({type:'lead',text:SC.lead}); [...SC.s,...(SC.sx||[])].forEach(([h,p])=>B.push({type:'section',h,p})); const EX=EXTS[L.id]; if(EX) extBlocks(EX).forEach(b=>B.push(b)); if(SC.cs) B.push({type:'case',...SC.cs}); if(SC.err&&SC.err.length) B.push({type:'mistakes',items:SC.err}) }
+  if(SC) scriptBlocks(SC,EXTS[L.id]).forEach(b=>B.push(b));
   else B.push({type:'text',heading:L.title,paras});
   if(L.title==='Tokens') B.push({type:'interactive',widget:'tokens'});
   if(L.title==='Context Window') B.push({type:'interactive',widget:'context'});
   if(L.kind==='interactive'&&!special[L.title]) B.push({type:'interactive',widget:'compare'});
   B.push({type:'prompt',title:$t('lessoblock.shablon_dlya_etogo'),text:`${$t('lessoblock.ty')} {{${$t('lessoblock.rol')}}}${$t('lessoblock.zadacha')} ${L.title.toLowerCase()} ${$t('lessoblock.dlya')} {{${$t('lessoblock.situaciya')}}}${$t('lessoblock.kontekst')} {{${$t('ai.kontekst')}}}${$t('lessoblock.format_spisok_iz')}`});
   if(c.cat==='dev'||c.cat==='analytics') B.push({type:'code',lang:c.cat==='dev'?'typescript':'sql',code:c.cat==='dev'?`${$t('lessoblock.zapros_k_ai')} = await ai.complete({\n  system: "${$t('lessoblock.ty_senior_razrabotchik')}",\n  messages: [{ role: "user", content: task }],\n});`:`${$t('lessoblock.vyruchka_po_kogortam')}'month', first_order) AS cohort,\n       COUNT(DISTINCT user_id) AS users,\n       SUM(revenue) AS revenue\nFROM orders_by_user\nGROUP BY 1\nORDER BY 1;`});
-  B.push({type:'quiz',q:`${$t('lessoblock.chto_silnee_vsego')}${L.title}»?`,opts:[$t('lessoblock.dlinnyy_prompt'),$t('lessoblock.chetkaya_zadacha_konte'),$t('lessoblock.vezhlivye_formulirovki'),$t('lessoblock.povtorit_zapros_neskol')],a:1});
+  if(SC&&SC.q&&SC.q.length) quizBlocks(SC.q).forEach(b=>B.push(b));
+  else B.push({type:'quiz',q:`${$t('lessoblock.chto_silnee_vsego')}${L.title}»?`,opts:[$t('lessoblock.dlinnyy_prompt'),$t('lessoblock.chetkaya_zadacha_konte'),$t('lessoblock.vezhlivye_formulirovki'),$t('lessoblock.povtorit_zapros_neskol')],a:1});
   B.push({type:'checklist',title:$t('lessoblock.pered_sleduyuschim_uro'),items:[$t('lessoblock.posmotrel_primer_i'),$t('lessoblock.sohranil_shablon_promp'),$t('lessoblock.vypolnil_mini_zadanie')]});
   B.push(genericLab(L));
   if(L.idx===0) B.push({type:'download',files:[[$t('lessoblock.konspekt_uroka_pdf'),$t('lessoblock.240_kb')],[$t('lessoblock.shablony_promptov_md'),$t('lessoblock.12_kb')]]});
   return B;
 }
+/* теория из сценария урока: вступление, разделы, продолжение (+5 минут), пример, ошибки */
+function scriptBlocks(SC,EX){ const B=[{type:'lead',text:SC.lead}]; [...SC.s,...(SC.sx||[])].forEach(([h,p])=>B.push({type:'section',h,p}));
+  if(EX) extBlocks(EX).forEach(b=>B.push(b)); if(SC.cs) B.push({type:'case',...SC.cs}); if(SC.err&&SC.err.length) B.push({type:'mistakes',items:SC.err}); return B }
+/* вопросы проверки урока: [[вопрос, [варианты], номер верного, пояснение], …] → блоки quiz */
+const quizBlocks=Q=>Q.map(([q,opts,a,ex])=>({type:'quiz',q,opts,a,ex}));
 const BLOCK_TYPES=['text','video','image','interactive','quiz','code','prompt','simulator','ai-task','assignment','download','checklist'];
 /* продолжение урока (EXTS) в теории: разделы углубления, пошаговый разбор, вопросы и ответы — обычными разделами */
 function extBlocks(E){ const B=[]; (E.s||[]).forEach(([h,p])=>B.push({type:'section',h,p}));
@@ -787,7 +806,7 @@ Pages.course=(q,slug,sub)=>{
       <h1 class="h1">${esc(cTitle(c))}</h1>
       <p class="lead" style="margin-top:16px">${esc(cDesc(c))}</p>
       <div class="lang-sw" role="group" aria-label="${$t('cours.yazyk_kursa')}"><span class="xs muted">${$t('cours.yazyk_kursa_2')}</span>${["ru","en"].map(lg=>`<button class="chip" data-act="setCourseLang" data-c="${c.slug}" data-l="${lg}" aria-pressed="${courseLang(c.slug)===lg}" ${hasLang(c.slug,lg)?"":"disabled"}>${LANGS[lg]}</button>`).join("")}<span class="xs muted">${c.slug==="ai-foundations"?$t('cours.polnaya_versiya_na'):$t('cours.programma_i_uroki')}</span></div>
-      <div class="row" style="margin-top:22px">${enrollCta(c,next,p)}<a href="#/simulator" class="btn lg">${$t('cours.otkryt_simulyator')}</a></div>
+      <div class="row" style="margin-top:22px">${enrollCta(c,next,p)}<a href="#/simulator" class="btn lg">${$t('cours.otkryt_simulyator')}</a>${Pwa.ok?`<button class="btn lg ghost" data-act="offline" data-slug="${c.slug}">${Pwa.saved()[c.slug]?'✓ '+$t('pwa.saved'):$t('pwa.save')}</button>`:''}</div>
     </div>
     <div class="panel pad">
       <div class="row" style="gap:12px;margin-bottom:16px">${c.instructor==='Команда AI Academy'?'<span class="brand-mark" style="width:34px;height:34px" aria-hidden="true"></span>':`<span class="avatar" aria-hidden="true">${esc(c.instructor[0])}</span>`}<div><div class="small">${esc(c.instructor)}</div><div class="xs muted">${$t('cours.avtor_kursa')}</div></div></div>
@@ -934,7 +953,7 @@ const isPro=L=>!!(L&&L.course==='ai-foundations'&&lessonMeta(L)?.pro);
 function proBlocks(L){ const P=proData(L); const B=[];
   B.push({type:'lead',text:P.lead});
   B.push({type:'videos',list:P.video||[],q:P.q||L.title});
-  P.s.forEach(([h,p])=>B.push({type:'section',h,p})); if(lessonLang(L)==='ru'&&EXTS[L.id]) extBlocks(EXTS[L.id]).forEach(b=>B.push(b));
+  P.s.forEach(([h,p])=>B.push({type:'section',h,p})); if(extOf(L)) extBlocks(extOf(L)).forEach(b=>B.push(b));
   if(P.widget) B.push({type:'interactive',widget:P.widget});
   if(P.cs) B.push({type:'case',...P.cs});
   if(P.err) B.push({type:'mistakes',items:P.err});
@@ -2193,6 +2212,40 @@ const _adapt8=adaptations;
 adaptations=function(){ const out=_adapt8(); const w=Store.get().storageWarn||0; if(w>.8) out.push({id:'storage',title:$t('securnotic.osvobodit_mesto_v'),why:`${$t('securnotic.brauzer_zapolnen_na')} ${Math.round(w*100)}${$t('securnotic.starye_video_mozhno')}`,act:'open:#/account?tab=storage'}); return out };
 const _sigc8=Signals.compute.bind(Signals);
 Signals.compute=function(){ const r=_sigc8(); const g=Store.get(); return [...r,[$t('signa.podderzhka'),$t('securnotic.hranilische_brauzera'),g.storageWarn?Math.round(g.storageWarn*100)+'%':$t('securnotic.v_norme')],[$t('signa.podderzhka'),$t('securnotic.preduprezhdeniy_bezopa'),(g.secNotices||[]).filter(n=>n.t>Date.now()-14*864e5).length]] };
+/* ==== core/pwa.js ==== */
+/* =========================================================
+   PWA — установка на главный экран и уроки без интернета.
+   Работает только в версии для сайта (http/https): у файла, открытого двойным щелчком (file://), браузер
+   не разрешает service worker. Служебный файл — sw.js в корне сайта (src/pwa/sw.js, кладёт сборка).
+   • Pwa.install()        — системное окно «Установить приложение» (Chrome/Edge/Android) или подсказка для iPhone.
+   • Pwa.saveCourse(slug) — заранее скачать уроки курса вместе с озвучкой в кэш, чтобы они открывались офлайн.
+   ========================================================= */
+const Pwa=(()=>{
+  const ok=/^https?:$/.test(location.protocol)&&'serviceWorker' in navigator&&!!window.__MEDIA;
+  const OFF='aia-offline'; let prompt=null;
+  const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent), standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(ok){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>ErrorLog.add('pwa',e)));
+    addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); prompt=e });
+    addEventListener('appinstalled',()=>{ prompt=null; try{ toast($t('pwa.installed')) }catch(e){ /* уведомления ещё не готовы */ } }) }
+  const saved=()=>{ try{ return JSON.parse(localStorage.getItem('aia:offline')||'{}') }catch(e){ return {} } };
+  const mark=(slug,v)=>{ const s=saved(); if(v) s[slug]=v; else delete s[slug]; try{ localStorage.setItem('aia:offline',JSON.stringify(s)) }catch(e){ /* хранилище недоступно — отметка не сохранится, кэш останется */ } };
+  /* все файлы, нужные урокам курса офлайн: контент на обоих языках, таблицы фраз и звук озвучки, код страницы урока */
+  function courseFiles(slug){ const c=courseBy(slug); if(!c) return []; const F=new Set(Object.keys(window.__LAZY||{}).map(g=>'js/groups/'+g+'.js'));  /* весь код страниц — он небольшой, а без него офлайн не откроется вход или кабинет */
+    const add=(map,k)=>{ if(typeof map!=='undefined'&&map&&map[k]) F.add('js/'+map[k]) };
+    allLessons(c).forEach(L=>{ add(typeof LESSON_FILES!=='undefined'?LESSON_FILES:null,L.title); add(typeof SCRIPT_FILES!=='undefined'?SCRIPT_FILES:null,L.id); add(typeof EXT_FILES!=='undefined'?EXT_FILES:null,L.id);
+      add(typeof SCRIPT_EN_FILES!=='undefined'?SCRIPT_EN_FILES:null,L.id); add(typeof EXT_EN_FILES!=='undefined'?EXT_EN_FILES:null,L.id);
+      if(typeof VOICE_FILES!=='undefined'&&VOICE_FILES[L.id]){ F.add('js/'+VOICE_FILES[L.id]); F.add('media/voice/'+L.id+'.mp3') }
+      if(typeof VOICE_EN_FILES!=='undefined'&&VOICE_EN_FILES[L.id]){ F.add('js/'+VOICE_EN_FILES[L.id]); F.add('media/voice-en/'+L.id+'.mp3') } });
+    return [...F] }
+  async function saveCourse(slug,onp){ if(!ok) throw new Error($t('pwa.need_site')); const files=courseFiles(slug), cache=await caches.open(OFF); let done=0, bytes=0;
+    for(let i=0;i<files.length;i+=4){ await Promise.all(files.slice(i,i+4).map(async f=>{ const r=await fetch(f,{cache:'no-cache'}); if(!r.ok) throw new Error(f+': '+r.status);
+      bytes+=+(r.headers.get('content-length')||0); await cache.put(new URL(f,location.href).href,r); done++; onp&&onp(done,files.length) })) }
+    mark(slug,{at:Date.now(),mb:Math.round(bytes/1048576)}); return {files:files.length,mb:Math.round(bytes/1048576)} }
+  async function removeCourse(slug){ if(!ok) return; const cache=await caches.open(OFF); await Promise.all(courseFiles(slug).map(f=>cache.delete(new URL(f,location.href).href))); mark(slug,null) }
+  function install(){ if(prompt){ const p=prompt; prompt=null; return p.prompt() }
+    const k=isIOS?'pwa.ios_howto':ok?'pwa.menu_howto':'pwa.need_site'; return Dialog.confirm({title:$t('pwa.install'),text:$t(k),ok:$t('pwa.ok'),cancel:''}) }
+  return { ok, install, saveCourse, removeCourse, courseFiles, saved, get canInstall(){ return !!prompt||(ok&&isIOS&&!standalone()) }, get installed(){ return standalone() } };
+})();
 /* ==== core/router.js ==== */
 /* =========================================================
    ROUTER (route-level rendering, page transitions)
@@ -2262,10 +2315,15 @@ const Router=(()=>{
    ========================================================= */
 const Actions={
   search:()=>openSearch(),
+  install:()=>Pwa.install(),
+  offline:el=>{ const slug=el.dataset.slug; if(Pwa.saved()[slug]) return Dialog.confirm({title:$t('pwa.remove'),text:$t('pwa.saved')+' · '+(Pwa.saved()[slug].mb||0)+' MB',ok:$t('pwa.remove'),danger:true}).then(y=>y&&Pwa.removeCourse(slug).then(()=>{ toast($t('pwa.removed')); el.textContent=$t('pwa.save') }));
+    el.disabled=true; const t0=el.textContent; Pwa.saveCourse(slug,(d,n)=>{ el.textContent=`${$t('pwa.saving')} · ${Math.round(d/n*100)}%` })
+      .then(r=>{ toast(`${$t('pwa.saved')} · ${r.mb} MB`); el.textContent='✓ '+$t('pwa.saved'); el.disabled=false })
+      .catch(e=>{ ErrorLog.add('pwa-save',e); toast($t('pwa.fail')); el.textContent=t0; el.disabled=false }) },
   close:()=>closeAll(),
   /* «Как это работает?» — подсказки по текущей странице (туры грузятся лениво) */
   howTo:()=>Lazy.need('tours').then(()=>pageTour(true)),
-  drawer:()=>{ const ae=document.activeElement; if(ae&&ae!==document.body) modalReturn=ae; $('#drawerNav').innerHTML=(Auth.user?`<a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a>`:`<a href="#/signup">${$t('navauth.registraciya')}</a><a href="#/login">${$t('navauth.voyti')}</a>`)+$$('.nav-links a').map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')+`<a href="#/simulator">AI Simulator</a><button data-act="device" class="dev-switch" style="text-align:left;padding:9px 12px">${$t(IS_M?'dev.to_d':'dev.to_m')}</button>`+(Auth.user?`<button data-act="logout" style="color:var(--err);text-align:left;padding:9px 12px">${$t('actio.vyyti')}</button>`:''); $('#drawer').classList.add('open'); $('#scrim').classList.add('open') },
+  drawer:()=>{ const ae=document.activeElement; if(ae&&ae!==document.body) modalReturn=ae; $('#drawerNav').innerHTML=(Auth.user?`<a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a>`:`<a href="#/signup">${$t('navauth.registraciya')}</a><a href="#/login">${$t('navauth.voyti')}</a>`)+$$('.nav-links a').map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')+`<a href="#/simulator">AI Simulator</a><button data-act="device" class="dev-switch" style="text-align:left;padding:9px 12px">${$t(IS_M?'dev.to_d':'dev.to_m')}</button>`+(Pwa.installed?'':`<button data-act="install" style="text-align:left;padding:9px 12px">${$t('pwa.install')}</button>`)+(Auth.user?`<button data-act="logout" style="color:var(--err);text-align:left;padding:9px 12px">${$t('actio.vyyti')}</button>`:''); $('#drawer').classList.add('open'); $('#scrim').classList.add('open') },
   notifs:()=>{ const list=notifications(); Store.set({notifsSeen:today()+':'+list.length}); $('#notifDot').hidden=true; openModal(`<h2 class="h3" style="margin-bottom:12px">${$t('actio.uvedomleniya')}</h2>${list.length?list.map(([i,t,sub,h])=>`<a class="sr-item" href="${h}"><span class="sr-ico">${i}</span><span><b class="small" style="font-weight:600">${esc(t)}</b><span class="xs muted" style="display:block">${esc(sub)}</span></span></a>`).join(''):`<p class="small muted">${Auth.user?$t('actio.novyh_uvedomleniy_net'):$t('actio.voydite_chtoby_polucha')}</p>`}`,$t('actio.uvedomleniya')) },
   /* переключение версии сайта: телефон ↔ компьютер (выбор запоминается) */
   device:()=>{ const to=IS_M?'d':'m'; try{ localStorage.setItem('aia:dev',to) }catch(e){} if(window.__SPLIT) location.href=(to==='m'?'m.html':'index.html')+location.hash; else location.reload() },
@@ -2298,7 +2356,7 @@ const Actions={
     if(!window.claude||window.claude.__hosted){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:'application/json'})); a.download='ai-academy-data.json'; a.click(); return } copyText(data) },
   resetProgress:async()=>{ if(await Dialog.confirm({title:$t('actio.sbrosit_progress'),text:$t('actio.budut_udaleny_proydenn'),ok:$t('actio.sbrosit_progress_2'),danger:true})) Store.reset() },
   showCert:(el)=>{ courseDone(courseBy(el.dataset.c)) },
-  userMenu:()=>{ const m=$('#userMenu'); if(!m.hidden){ m.hidden=true; return } const u=Auth.user; m.innerHTML=`<div style="padding:10px 12px 8px"><b class="small" style="display:block">${esc(Store.get().name||u.name)}</b><span class="xs muted">${esc(u.email||'')}</span></div><div class="hr" style="margin:4px 0"></div><a href="#/dashboard">My AI Journey</a><a href="#/account">${$t('route.lichnyy_kabinet')}</a><a href="#/my-courses">${$t('journ.moi_kursy')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a><a href="#/account?tab=memory">${$t('journ.chto_ai_znaet')}</a><a href="#/account?tab=files">${$t('journ.moi_fayly')}</a><a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/dashboard">My AI Journey</a><a href="#/review">${$t('revie.povtorenie')}${reviewDue().length?' · '+reviewDue().length:''}</a><button data-act="theme">${$t('home.smenit_temu')}</button><button data-act="device">${$t(IS_M?'dev.to_d':'dev.to_m')}</button><div class="hr" style="margin:4px 0"></div><button data-act="logout" style="color:var(--err)">${$t('actio.vyyti')}</button>`; m.hidden=false },
+  userMenu:()=>{ const m=$('#userMenu'); if(!m.hidden){ m.hidden=true; return } const u=Auth.user; m.innerHTML=`<div style="padding:10px 12px 8px"><b class="small" style="display:block">${esc(Store.get().name||u.name)}</b><span class="xs muted">${esc(u.email||'')}</span></div><div class="hr" style="margin:4px 0"></div><a href="#/dashboard">My AI Journey</a><a href="#/account">${$t('route.lichnyy_kabinet')}</a><a href="#/my-courses">${$t('journ.moi_kursy')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a><a href="#/account?tab=memory">${$t('journ.chto_ai_znaet')}</a><a href="#/account?tab=files">${$t('journ.moi_fayly')}</a><a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/dashboard">My AI Journey</a><a href="#/review">${$t('revie.povtorenie')}${reviewDue().length?' · '+reviewDue().length:''}</a><button data-act="theme">${$t('home.smenit_temu')}</button><button data-act="device">${$t(IS_M?'dev.to_d':'dev.to_m')}</button>${Pwa.installed?'':`<button data-act="install">${$t('pwa.install')}</button>`}<div class="hr" style="margin:4px 0"></div><button data-act="logout" style="color:var(--err)">${$t('actio.vyyti')}</button>`; m.hidden=false },
   logout:async()=>{ await Auth.logout(); $('#userMenu').hidden=true; renderNavAuth(); document.documentElement.dataset.theme='dark'; toast($t('actio.vy_vyshli_iz')); Router.go('#/') },
   pwToggle:(el)=>{ const i=el.previousElementSibling; const show=i.type==='password'; i.type=show?'text':'password'; el.textContent=show?$t('actio.skryt'):$t('actio.pokazat'); el.setAttribute('aria-label',show?$t('actio.skryt_parol'):$t('actio.pokazat_parol')) },
   pace:(el)=>{ const p=Store.get().plan; savePlan(buildPlan(p.answers,el.dataset.pace)); Router.render.keepScroll=true; Router.render(); toast($t('actio.plan_pereschitan')) },
