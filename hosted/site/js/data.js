@@ -1965,11 +1965,15 @@ const EXT_FILES={
 /* ==== data/scripts-en-index.js ==== */
 /* СГЕНЕРИРОВАНО tools/build.py — не править руками.
    SCRIPT_EN_FILES — английские версии: id урока → файл, грузится лениво (Content.ensure("script-en:"+id)). */
-const SCRIPT_EN_FILES={};
+const SCRIPT_EN_FILES={
+"ai-business-1-1": "data/scripts-en/ai-business/1-1.js"
+};
 /* ==== data/ext-en-index.js ==== */
 /* СГЕНЕРИРОВАНО tools/build.py — не править руками.
    EXT_EN_FILES — английские версии: id урока → файл, грузится лениво (Content.ensure("ext-en:"+id)). */
-const EXT_EN_FILES={};
+const EXT_EN_FILES={
+"ai-business-1-1": "data/ext-en/ai-business/1-1.js"
+};
 /* ==== data/voice-index.js ==== */
 /* СГЕНЕРИРОВАНО tools/build.py — не править руками.
    VOICE_FILES — уроки, озвученные голосом курса: id урока → таблица фраз (звук — media/voice/<id>.mp3, только в версии для сайта).
