@@ -115,22 +115,22 @@ Content.script("ai-business-1-1", {
    "Which task is the best first candidate for AI in a business process?",
    [
     "Year-long demand forecasting",
-    "Drafting replies from the knowledge base, reviewed by an operator",
     "Legal assessment of a new contract",
-    "Deciding on customer compensation"
+    "Deciding on customer compensation",
+    "Drafting replies from the knowledge base, reviewed by an operator"
    ],
-   1,
+   3,
    "The result is quick to check and an error is cheap — exactly the corner of the map where AI pays off safely."
   ],
   [
    "A model produced a confident figure in a report, but the source data wasn’t in the prompt. What is the right conclusion?",
    [
+    "The model may have invented it: give it the data and check figures against the source",
     "Models can’t be used for reports",
     "The figure is probably correct because the model sounded confident",
-    "The model may have invented it: give it the data and check figures against the source",
     "Ask the model the same question again"
    ],
-   2,
+   0,
    "Without the data in front of them, models can fabricate plausible numbers. The fix is providing data and checking, not a ban."
   ],
   [
@@ -148,11 +148,11 @@ Content.script("ai-business-1-1", {
    "Why is AI usually more effective as an assistant than as a replacement?",
    [
     "Models work slowly",
-    "The person keeps the judgment and accountability while AI removes routine",
     "Assistants are cheaper to license",
+    "The person keeps the judgment and accountability while AI removes routine",
     "Replacement is forbidden by law everywhere"
    ],
-   1,
+   2,
    "AI takes drafts, search and summaries; the employee stays accountable for decisions. This pays back faster and is safer."
   ]
  ]

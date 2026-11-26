@@ -80,6 +80,16 @@ def voice_index():
        'const VOICE_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\nconst VOICE_MIN=' + json.dumps(mins, separators=(',', ':')) + ';\n')
     return list(files.values())
 
+def voice_en_index():
+    """Английская озвучка (build_voice.py --lang en): data/voice-en/<id>.js + media/voice-en/<id>.mp3 → VOICE_EN_FILES."""
+    base = os.path.join(SRC, 'js', 'data', 'voice-en'); files = {}
+    if os.path.isdir(base):
+        for f in sorted(os.listdir(base)):
+            if f.endswith('.js') and os.path.exists(os.path.join(SRC, 'media', 'voice-en', f[:-3] + '.mp3')): files[f[:-3]] = 'data/voice-en/' + f
+    wr(os.path.join(SRC, 'js', 'data', 'voice-en-index.js'), '/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   VOICE_EN_FILES — уроки с английской озвучкой голосом курса: id урока → таблица фраз (звук — media/voice-en/<id>.mp3). */\n'
+       'const VOICE_EN_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
+    return list(files.values())
+
 # Две версии сайта: index.html — для компьютера, m.html — для телефона (тот же код, но без тяжёлых эффектов, см. IS_M).
 # Телефон, открывший index.html, сразу переходит на m.html; выбор можно поменять в меню («Версия для …») — он запоминается.
 _DETECT = ("var P;try{P=localStorage.getItem('aia:dev')}catch(e){}"
@@ -91,7 +101,7 @@ DEV_SINGLE = "<script>(function(){%sdocument.documentElement.dataset.dev=dev})()
 
 def build(quiet=False):
     man = json.load(open(os.path.join(SRC, 'manifest.json')))
-    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + ext_index() + en_index('scripts') + en_index('ext') + voice_index()
+    shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + ext_index() + en_index('scripts') + en_index('ext') + voice_index() + voice_en_index()
     assets = man.get('inline_assets', [])
     lazy_map = {g: {'deps': v.get('deps', [])} for g, v in groups.items()}
     asset_html = '\n'.join('<script type="text/plain" id="%s">%s</script>' % (a['id'], rd(a['src'])) for a in assets)

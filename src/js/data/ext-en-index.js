@@ -76,5 +76,16 @@ const EXT_EN_FILES={
 "prompt-engineering-5-3": "data/ext-en/prompt-engineering/5-3.js",
 "prompt-engineering-5-4": "data/ext-en/prompt-engineering/5-4.js",
 "prompt-engineering-6-1": "data/ext-en/prompt-engineering/6-1.js",
-"prompt-engineering-6-2": "data/ext-en/prompt-engineering/6-2.js"
+"prompt-engineering-6-2": "data/ext-en/prompt-engineering/6-2.js",
+"vibe-coding-1-1": "data/ext-en/vibe-coding/1-1.js",
+"vibe-coding-1-2": "data/ext-en/vibe-coding/1-2.js",
+"vibe-coding-1-3": "data/ext-en/vibe-coding/1-3.js",
+"vibe-coding-2-1": "data/ext-en/vibe-coding/2-1.js",
+"vibe-coding-2-2": "data/ext-en/vibe-coding/2-2.js",
+"vibe-coding-2-3": "data/ext-en/vibe-coding/2-3.js",
+"vibe-coding-3-1": "data/ext-en/vibe-coding/3-1.js",
+"vibe-coding-3-2": "data/ext-en/vibe-coding/3-2.js",
+"vibe-coding-4-1": "data/ext-en/vibe-coding/4-1.js",
+"vibe-coding-4-2": "data/ext-en/vibe-coding/4-2.js",
+"vibe-coding-4-3": "data/ext-en/vibe-coding/4-3.js"
 };

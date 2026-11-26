@@ -20,14 +20,28 @@
   narration.json — {id урока: [[фразы слайда 1], [фразы слайда 2], ...]} (tools/voice/export_narration.py).
   Нужно: pip install sherpa-onnx numpy scipy num2words; ffmpeg; модели (релизы github.com/k2-fsa/sherpa-onnx):
   sherpa-onnx-supertonic-3-tts-int8-2026-05-11 и sherpa-onnx-small-zipformer-ru-2024-09-18.
-  Уже озвученные уроки с тем же текстом и теми же настройками пропускаются."""
+  Уже озвученные уроки с тем же текстом и теми же настройками пропускаются.
+  Английская озвучка: --lang en и модель распознавания sherpa-onnx-zipformer-small-en-2023-06-26."""
 import json, os, re, sys, subprocess
 import numpy as np, sherpa_onnx
-sys.path.insert(0, os.path.dirname(__file__)); from normalize import normalize
+sys.path.insert(0, os.path.dirname(__file__)); from normalize import normalize as normalize_ru
+from normalize_en import normalize as normalize_en
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MEDIA, DATA = os.path.join(ROOT, 'src', 'media', 'voice'), os.path.join(ROOT, 'src', 'js', 'data', 'voice')
-VOICE_ID = 'supertonic3-m4-1'       # меняется при смене голоса или настроек — тогда всё переозвучивается
+# Язык озвучки: ru (по умолчанию) или en (--lang en). Английская озвучка лежит отдельно: media/voice-en, data/voice-en,
+# в плеере её таблица регистрируется под ключом 'en:<id урока>'. Голос тот же — «М4», только lang='en'.
+LANGS = {
+  'ru': dict(media='voice', vid='supertonic3-m4-1', norm=normalize_ru, key='', keep='а-я', label='«М4»'),
+  'en': dict(media='voice-en', vid='supertonic3-m4-en-1', norm=normalize_en, key='en:', keep='a-z', label='«M4» (English)'),
+}
+LANG = 'ru'
+MEDIA = DATA = VOICE_ID = None
+def set_lang(lg):
+    global LANG, MEDIA, DATA, VOICE_ID
+    LANG = lg; c = LANGS[lg]
+    MEDIA, DATA = os.path.join(ROOT, 'src', 'media', c['media']), os.path.join(ROOT, 'src', 'js', 'data', c['media'])
+    VOICE_ID = c['vid']       # меняется при смене голоса или настроек — тогда всё переозвучивается
+set_lang('ru')
 SID, SPEED, STEPS = 8, 0.95, 8       # голос «М4», темп (меньше — медленнее), шаги уточнения звука
 GAP_CHUNK, GAP_SENT, GAP_SLIDE = 0.14, 0.34, 0.6    # паузы: внутри фразы, между фразами, между слайдами (секунды)
 MAX_CHUNK, MAX_CER, TRIES = 200, 0.15, 3
@@ -50,10 +64,14 @@ def chunks(s):
 class Judge:
     """Разборчивость: распознаём синтезированный кусок и сравниваем с текстом (доля ошибочных букв, CER)."""
     def __init__(self, d):
-        self.rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f'{d}/encoder.int8.onnx', decoder=f'{d}/decoder.onnx',
-            joiner=f'{d}/joiner.int8.onnx', tokens=f'{d}/tokens.txt', num_threads=1, sample_rate=16000, feature_dim=80)
-    @staticmethod
-    def _norm(t): return ' '.join(re.sub(r'[^а-я ]', ' ', t.lower().replace('ё', 'е')).split())
+        import glob
+        enc = (glob.glob(f'{d}/encoder*.int8.onnx') or glob.glob(f'{d}/encoder*.onnx'))[0]
+        dec = [x for x in glob.glob(f'{d}/decoder*.onnx') if 'int8' not in x][0]
+        joi = (glob.glob(f'{d}/joiner*.int8.onnx') or glob.glob(f'{d}/joiner*.onnx'))[0]
+        self.rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=enc, decoder=dec,
+            joiner=joi, tokens=f'{d}/tokens.txt', num_threads=1, sample_rate=16000, feature_dim=80)
+        self.keep = LANGS[LANG]['keep']
+    def _norm(self, t): return ' '.join(re.sub(r'[^%s ]' % self.keep, ' ', t.lower().replace('ё', 'е')).split())
     @staticmethod
     def _lev(a, b):
         d = list(range(len(b) + 1))
@@ -80,7 +98,7 @@ def main(model_dir, narration, only, asr_dir):
             unicode_indexer=f'{d}/unicode_indexer.bin', voice_style=f'{d}/voice.bin'), num_threads=int(os.environ.get('TTS_THREADS', '2')))))
 
     def synth(text):
-        g = sherpa_onnx.GenerationConfig(); g.sid = SID; g.speed = SPEED; g.num_steps = STEPS; g.extra = {'lang': 'ru'}
+        g = sherpa_onnx.GenerationConfig(); g.sid = SID; g.speed = SPEED; g.num_steps = STEPS; g.extra = {'lang': LANG}
         a = tts.generate(text, g)
         return np.asarray(a.samples, dtype=np.float32), a.sample_rate
     judge = Judge(asr_dir) if asr_dir else None
@@ -106,7 +124,7 @@ def main(model_dir, narration, only, asr_dir):
         sr = 44100; parts = []; segs = []; t = 0.0; worst = []
         for k, sents in enumerate(slides):
             for j, s in enumerate(sents):
-                text = normalize(s)
+                text = LANGS[LANG]['norm'](s)
                 if not text: continue
                 start = t; cs = chunks(text)
                 for m, c in enumerate(cs):
@@ -122,9 +140,9 @@ def main(model_dir, narration, only, asr_dir):
         # обработка не меняет длительность (только тон и тембр), поэтому таблица фраз остаётся точной; MP3 CBR — точная перемотка
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', POST,
                         '-ar', '22050', '-c:a', 'libmp3lame', '-b:a', '32k', out], input=pcm, check=True)
-        data = {'v': VOICE_ID, 'sig': sig, 'file': 'media/voice/%s.mp3' % lid, 'dur': round(t, 2), 'segs': segs}
-        open(js_path, 'w', encoding='utf-8').write('/* СГЕНЕРИРОВАНО tools/voice/build_voice.py — озвучка урока голосом «М4» (Supertonic 3, офлайн). */\n'
-                                                  'VoiceTrack.add(%s,%s);\n' % (json.dumps(lid), json.dumps(data, ensure_ascii=False, separators=(',', ':'))))
+        data = {'v': VOICE_ID, 'sig': sig, 'file': 'media/%s/%s.mp3' % (LANGS[LANG]['media'], lid), 'dur': round(t, 2), 'segs': segs}
+        open(js_path, 'w', encoding='utf-8').write('/* СГЕНЕРИРОВАНО tools/voice/build_voice.py — озвучка урока голосом %s (Supertonic 3, офлайн). */\n'
+                                                  'VoiceTrack.add(%s,%s);\n' % (LANGS[LANG]['label'], json.dumps(LANGS[LANG]['key'] + lid), json.dumps(data, ensure_ascii=False, separators=(',', ':'))))
         w = np.array(worst)
         print(lid, 'фраз', len(segs), 'минут', round(t / 60, 1), 'КБ', os.path.getsize(out) // 1024,
               'разборчивость: средняя ошибка %.3f, кусков хуже порога %d' % (w.mean(), int((w > MAX_CER).sum())), flush=True)
@@ -132,4 +150,5 @@ def main(model_dir, narration, only, asr_dir):
 if __name__ == '__main__':
     a = sys.argv[1:]; asr = None
     if '--asr' in a: i = a.index('--asr'); asr = a[i + 1]; del a[i:i + 2]
+    if '--lang' in a: i = a.index('--lang'); set_lang(a[i + 1]); del a[i:i + 2]
     main(a[0], a[1], set(a[2:]), asr)

@@ -19,6 +19,7 @@
   "data/scripts-en-index.js",
   "data/ext-en-index.js",
   "data/voice-index.js",
+  "data/voice-en-index.js",
   "core/lazy.js",
   "core/content.js",
   "core/util.js",

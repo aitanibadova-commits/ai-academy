@@ -771,22 +771,27 @@ const NeuroVoice={ cache:new Map(), off:false,
    • VoiceTrack.ensure(id) → Promise<таблица|null>;  VoiceTrack.seg(id, слайд, фраза, текст) → {start,end}|null
      (null, если текст фразы с тех пор изменили — хэш не совпал; тогда фразу читает другой голос).
    • VoiceTrack.chosen(lg, id) — выбран ли голос курса (по умолчанию — да, если урок озвучен).
+   • Английская озвучка: ключ 'en:'+id (VoiceTrack.key(L,lg)), таблицы — data/voice-en/<id>.js, звук — media/voice-en/<id>.mp3, список — VOICE_EN_FILES.
    ========================================================= */
 const VoiceTrack=(()=>{
   const T={}, wait={}; let broken=false;
   /* тот же короткий хэш FNV-1a по байтам UTF-8, что и в tools/voice/build_voice.py */
   const fnv=s=>{ let h=0x811c9dc5; for(const b of new TextEncoder().encode(s)){ h^=b; h=Math.imul(h,0x01000193)>>>0 } return h.toString(16).padStart(8,'0') };
-  const has=id=>!!(window.__MEDIA&&!broken&&typeof VOICE_FILES!=='undefined'&&VOICE_FILES[id]);
+  /* ключ — id урока (русская озвучка) или 'en:'+id (английская: VOICE_EN_FILES, media/voice-en/) */
+  const fileOf=k=>k.startsWith('en:')?(typeof VOICE_EN_FILES!=='undefined'&&VOICE_EN_FILES[k.slice(3)]):(typeof VOICE_FILES!=='undefined'&&VOICE_FILES[k]);
+  const has=id=>!!(window.__MEDIA&&!broken&&fileOf(id));
   function add(id,d){ const idx={}; d.segs.forEach(([k,j,a,b,h])=>{ idx[k+':'+j]={start:a,end:b,h} }); T[id]={...d,idx}; (wait[id]||[]).forEach(f=>f(T[id])); delete wait[id] }
   function ensure(id){ if(!has(id)) return Promise.resolve(null); if(T[id]) return Promise.resolve(T[id]);
-    return Lazy.script(VOICE_FILES[id]).then(()=>T[id]||new Promise(r=>{ (wait[id]=wait[id]||[]).push(r) })).catch(e=>{ ErrorLog.add('voice-track',e,{warn:true}); return null }) }
+    return Lazy.script(fileOf(id)).then(()=>T[id]||new Promise(r=>{ (wait[id]=wait[id]||[]).push(r) })).catch(e=>{ ErrorLog.add('voice-track',e,{warn:true}); return null }) }
   function seg(id,k,j,text){ const t=T[id]; if(!t||broken) return null; const s=t.idx[k+':'+j]; return s&&s.h===fnv(text)?s:null }
   const audios={};
   function audio(id){ if(!audios[id]){ const a=new Audio(); a.preload='auto'; a.src=T[id].file; audios[id]=a } return audios[id] }
   function chosen(lg,id){ if(!has(id)||!T[id]) return false; const want=(Store.get().vVoice||{})[lg]; return want==null||want==='__course' }
   /* файл не загрузился (нет сети, старая версия сайта) — до перезагрузки страницы озвучка идёт другими голосами */
   function fail(e){ broken=true; ErrorLog.add('voice-track',e||'audio error',{warn:true}) }
-  return { add, ensure, seg, audio, chosen, fail, has, ready:id=>!!T[id], fnv };
+  /* ключ озвучки урока на языке lg */
+  const key=(L,lg)=>(lg==='en'?'en:':'')+L.id;
+  return { add, ensure, seg, audio, chosen, fail, has, ready:id=>!!T[id], fnv, key };
 })();
 /* ==== ui/slides-player.js ==== */
 /* ---------- плеер видеоурока: моушн-сцены (ui/motion-deck.js) + озвучка ----------
@@ -794,7 +799,7 @@ const VoiceTrack=(()=>{
    голос курса «М4», записанный заранее (core/voice-track.js) → нейроголос сервера (если подключён) → голос браузера.
    Субтитр показывает фразу целиком и подсвечивает произносимое слово: по событиям голоса (onboundary),
    а если браузер их не присылает или голос выключен — по расчёту времени. Таймкод вверху — сколько осталось до конца. */
-function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Work.get(L.id); let i=Math.min(w.slide||0,S.length-1), si=0, playing=false, tok=0, timer=null, rate=Store.get().vRate||1, voiceOn=Store.get().vOn!==false, cc=true; const seen=new Set(w.seen||[]);
+function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L), vk=VoiceTrack.key(L,lg); const w=Work.get(L.id); let i=Math.min(w.slide||0,S.length-1), si=0, playing=false, tok=0, timer=null, rate=Store.get().vRate||1, voiceOn=Store.get().vOn!==false, cc=true; const seen=new Set(w.seen||[]);
   const sents=k=>splitSent(S[k].say); const chapters=[]; S.forEach((s,k)=>{ if(!chapters.length||chapters[chapters.length-1].t!==s.chapter) chapters.push({t:s.chapter,k}) });
   host.innerHTML=`<div class="dk-wrap"><div class="deck mo" tabindex="0" aria-label="${$t('slideplaye.slide_video_lesson')}">${MotionDeck.chrome()}<div class="dk-stage" data-d="stage"></div><div class="sl-cc" data-d="cc" aria-live="polite"></div>
     <button class="sl-big" data-d="big" aria-label="${$t('slideplaye.play')}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
@@ -812,7 +817,7 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
   /* расчёт длительности фраз — для таймкода «до конца» и подсветки слов без событий голоса */
   const est=t=>voiceOn?Math.max(900,t.length*66)/rate:Math.max(1800,t.length*62)/rate;
   /* у голоса курса длительность каждой фразы известна точно */
-  const estAt=(k,j)=>{ const t=sents(k)[j]||''; const g=course()?VoiceTrack.seg(L.id,k,j,t):null; return g?(g.end-g.start)*1000/rate+(j===sents(k).length-1?550:320)/rate:est(t) };
+  const estAt=(k,j)=>{ const t=sents(k)[j]||''; const g=course()?VoiceTrack.seg(vk,k,j,t):null; return g?(g.end-g.start)*1000/rate+(j===sents(k).length-1?550:320)/rate:est(t) };
   let t0=0, raf=0, wordTimer=null, gotB=false;
   const left=()=>{ let ms=0; for(let k=i;k<S.length;k++){ const n=sents(k); for(let j=(k===i?si:0);j<n.length;j++) ms+=estAt(k,j); if(k>i&&!course()) ms+=450 } if(playing) ms-=Math.min(performance.now()-t0,estAt(i,si)); return Math.max(0,ms) };
   const tc=()=>{ const ms=left(), el=q('tc'); if(el) el.textContent=`${String(Math.floor(ms/60000)).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}.${String(Math.floor(ms/10)%100).padStart(2,'0')}`; if(playing) raf=requestAnimationFrame(tc) };
@@ -823,8 +828,8 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
   const reveal=()=>{ q('cc').innerHTML=cc&&playing?MotionDeck.caption(sents(i)[si]||''):''; if(!playing) tc(); q('cc').hidden=!cc||!playing; const cur=$('[data-go-s].cur i',wrapEl); if(cur) cur.style.width=(playing?Math.round((si+1)/sents(i).length*100):0)+'%'; markTr() };
   const stop=()=>{ tok++; clearTimeout(timer); if(au){ au.onended=au.onerror=null; au.pause() } if(cau) cau.pause(); cancelAnimationFrame(craf); clearInterval(wordTimer); cancelAnimationFrame(raf); try{ speechSynthesis.cancel() }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } };
   /* нейроголос сервера (если включён на сайте и выбран) — один <audio> на плеер; следующая фраза загружается заранее */
-  let au=null, cau=null, cseg=null, craf=0; const course=()=>voiceOn&&VoiceTrack.chosen(lg,L.id); const neuro=()=>voiceOn&&!course()&&NeuroVoice.chosen(lg);
-  VoiceTrack.ensure(L.id).then(t=>{ if(t&&document.body.contains(host)){ fillVoices(); if(!playing) tc() } });
+  let au=null, cau=null, cseg=null, craf=0; const course=()=>voiceOn&&VoiceTrack.chosen(lg,vk); const neuro=()=>voiceOn&&!course()&&NeuroVoice.chosen(lg);
+  VoiceTrack.ensure(vk).then(t=>{ if(t&&document.body.contains(host)){ fillVoices(); if(!playing) tc() } });
   const nextText=()=>sents(i)[si+1]||(S[i+1]?sents(i+1)[0]:'');
   const say=(text,done)=>{ const my=++tok; const fin=()=>{ if(my===tok){ clearInterval(wordTimer); MotionDeck.mark(q('cc'),text.length); done() } };
     /* подсветка слов: по событиям голоса браузера, по времени записи нейроголоса или по расчёту времени */
@@ -836,8 +841,8 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
       if(voiceOn&&Voice.pick(lg)){ try{ const u=new SpeechSynthesisUtterance(text); u.voice=Voice.v; u.lang=Voice.v.lang; u.rate=rate; u.onend=fin; u.onerror=fin; u.onboundary=e=>{ if(my!==tok||e.charIndex==null) return; gotB=true; MotionDeck.mark(q('cc'),e.charIndex) }; speechSynthesis.speak(u); timer=setTimeout(fin,Math.max(4000,text.length*140/rate)); return }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } }
       timer=setTimeout(fin,Math.max(1800,text.length*62)/rate) };
     /* голос курса: играем кусок общего файла урока; между фразами звук не останавливаем — паузы уже в записи */
-    const g=course()?VoiceTrack.seg(L.id,i,si,text):null;
-    if(g){ cseg=g; cau=VoiceTrack.audio(L.id); cau.playbackRate=rate; cau.onerror=()=>{ VoiceTrack.fail(cau.error&&cau.error.message); if(my===tok){ cseg=null; browser() } };
+    const g=course()?VoiceTrack.seg(vk,i,si,text):null;
+    if(g){ cseg=g; cau=VoiceTrack.audio(vk); cau.playbackRate=rate; cau.onerror=()=>{ VoiceTrack.fail(cau.error&&cau.error.message); if(my===tok){ cseg=null; browser() } };
       if(cau.paused||Math.abs(cau.currentTime-g.start)>0.45) cau.currentTime=g.start;
       const tick=()=>{ if(my!==tok) return; if(cau.currentTime>=g.end-0.03||cau.ended){ fin(); return } craf=requestAnimationFrame(tick) };
       cau.play().then(()=>{ if(my===tok){ cancelAnimationFrame(craf); craf=requestAnimationFrame(tick) } }).catch(e=>{ if(my!==tok) return; if(e&&e.name==='NotAllowedError'){ playing=false; ui(); return } VoiceTrack.fail(e); cseg=null; browser() });
@@ -861,7 +866,7 @@ function mountDeck(host,L){ const S=Deck.build(L), lg=lessonLang(L); const w=Wor
   q('rate').onchange=e=>{ rate=+e.target.value; Store.set({vRate:rate}); if(playing){ stop(); step() } };
   q('voice').onclick=()=>{ voiceOn=!voiceOn; Store.set({vOn:voiceOn}); q('voice').innerHTML=`${voiceOn?'🔊':'🔇'} ${$t('slideplaye.voice')}`; q('voice').setAttribute('aria-pressed',voiceOn); if(voiceOn&&!Voice.pick(lg)) toast(T(lg,'noVoice')); if(playing){ stop(); step() } };
   /* выбор голоса: список голосов браузера для языка урока, лучшие — сверху */
-  const fillVoices=()=>{ const sel=q('vsel'); if(!sel) return; const vs=Voice.list(lg), nv=NeuroVoice.avail(), cv=VoiceTrack.ready(L.id)&&VoiceTrack.has(L.id); sel.closest('label').hidden=!vs.length&&!nv&&!cv; Voice.pick(lg); const cc0=cv&&VoiceTrack.chosen(lg,L.id), nc=!cc0&&NeuroVoice.chosen(lg);
+  const fillVoices=()=>{ const sel=q('vsel'); if(!sel) return; const vs=Voice.list(lg), nv=NeuroVoice.avail(), cv=VoiceTrack.ready(vk)&&VoiceTrack.has(vk); sel.closest('label').hidden=!vs.length&&!nv&&!cv; Voice.pick(lg); const cc0=cv&&VoiceTrack.chosen(lg,vk), nc=!cc0&&NeuroVoice.chosen(lg);
     sel.innerHTML=(cv?`<option value="__course" ${cc0?'selected':''}>✦ ${$t('motio.course_voice')}</option>`:'')+(nv?`<option value="__neuro" ${nc?'selected':''}>✦ ${$t('motio.neuro_voice')}</option>`:'')+vs.map(v=>`<option value="${esc(v.name)}" ${!nc&&!cc0&&Voice.v&&v.name===Voice.v.name?'selected':''}>${esc(v.name.replace(/^Microsoft\s+|\s+-\s+.*$/g,''))}</option>`).join('') };
   fillVoices(); try{ speechSynthesis.addEventListener('voiceschanged',fillVoices); Router.onLeave(()=>speechSynthesis.removeEventListener('voiceschanged',fillVoices)) }catch(e){ /* в браузере нет синтеза речи — список голосов скрыт */ }
   q('vsel').onchange=e=>{ Store.set(st=>({vVoice:{...(st.vVoice||{}),[lg]:e.target.value}})); Voice.pick(lg); if(!voiceOn){ voiceOn=true; Store.set({vOn:true}); q('voice').innerHTML=`🔊 ${$t('slideplaye.voice')}`; q('voice').setAttribute('aria-pressed',true) } if(playing){ stop(); step() } };
