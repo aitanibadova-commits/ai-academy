@@ -13,6 +13,16 @@ const PORT = +process.env.PORT || 8888;
 const DATA = process.env.DEV_DATA || path.join(ROOT, '.dev-data');
 
 const blobs = new BlobsServer({ directory: DATA, token: 'dev' });
+/* Локальный эмулятор Blobs не отдаёт ETag при чтении (настоящий Netlify Blobs отдаёт — getWithMetadata().etag).
+   Без этого условные записи (защита от затирания с другого устройства) локально не проверить, поэтому дописываем
+   заголовок тем же способом, каким эмулятор считает ETag при записи. Только для локального сервера. */
+{ const orig = BlobsServer.prototype.get;
+  BlobsServer.prototype.get = async function (req) {
+    const r = await orig.call(this, req);
+    try { const api = this.parseAPIRequest(req); const u = api?.url ?? new URL(req.url ?? '', this.address); const { dataPath, key } = this.getLocalPaths(u);
+      if (key && dataPath && r.status === 200 && !r.headers.get('etag') && !api?.useSignedURL) { const e = await BlobsServer.generateETag(dataPath); if (e) r.headers.set('etag', e); } } catch { /* без ETag — как было */ }
+    return r;
+  }; }
 const { port: bport } = await blobs.start();
 process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ edgeURL: `http://127.0.0.1:${bport}`, uncachedEdgeURL: `http://127.0.0.1:${bport}`, siteID: 'local', token: 'dev' })).toString('base64');
 

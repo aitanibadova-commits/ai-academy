@@ -36,7 +36,7 @@ const Hosted=(()=>{
   const db={
     doc:p=>({ async get(){ const pre=preDoc(p); const d=pre||await call('GET','/db?doc='+enc(p)); return {exists:!!d.exists,data:()=>d.data,etag:d.etag||null} },
       /* o.ifMatch — записать, только если версия на сервере та же (иначе ошибка conflict с текущей версией) */
-      async set(v,o={}){ PRE.docs.delete(p); const h={}; if(o.ifMatch) h['if-match']=o.ifMatch; try{ const r=await call('PUT','/db?doc='+enc(p),v,{headers:h}); return {etag:r&&r.etag||null} }
+      async set(v,o={}){ PRE.docs.delete(p); const h={}; if(o.ifMatch) h['if-match']=o.ifMatch; else if(o.ifNew) h['if-none-match']='*';   /* ifNew — только если документа ещё нет */ try{ const r=await call('PUT','/db?doc='+enc(p),v,{headers:h}); return {etag:r&&r.etag||null} }
         catch(e){ if(e.status===409&&e.code==='conflict') throw fail(409,'conflict',{current:{exists:!!e.exists,data:e.data,etag:e.etag||null}}); throw e } },
       async delete(){ PRE.docs.delete(p); await call('DELETE','/db?doc='+enc(p)) } }),
     /* o.prefix — массив префиксов (сервер отдаёт только их), o.limit / o.after — страницы; ответ {docs, next} */
@@ -47,7 +47,7 @@ const Hosted=(()=>{
       const qs='/db?col='+enc(p)+(pf.length?'&prefix='+enc(prefixKey(pf)):'')+(o.limit?'&limit='+o.limit:'')+(o.after?'&after='+enc(o.after):'');
       const d=await call('GET',qs); return {docs:(d.docs||[]).map(x=>({id:x.id,data:()=>x.data,etag:x.etag||null})),next:d.next||null} } }),
     /* пачка изменений одним запросом: [{path, data} | {path, del:true}, ifMatch?] → [{ok, etag} | {ok:false, error:'conflict', data, etag}] */
-    async batch(ops){ ops.forEach(o=>PRE.docs.delete(o.path)); const r=await call('POST','/db/batch',{ops:ops.map(o=>({doc:o.path,...(o.del?{del:true}:{data:o.data}),...(o.ifMatch?{ifMatch:o.ifMatch}:{})}))}); return r.results||[] } };
+    async batch(ops){ ops.forEach(o=>PRE.docs.delete(o.path)); const r=await call('POST','/db/batch',{ops:ops.map(o=>({doc:o.path,...(o.del?{del:true}:{data:o.data}),...(o.ifMatch?{ifMatch:o.ifMatch}:o.ifNew?{ifNew:true}:{})}))}); return r.results||[] } };
   let caps0=null; const capsSet=c=>{ if(!c) return; caps0=c; ttsOn=!!c.tts; mailOn=!!c.mail; statusRes(c) };
   async function boot(){ const d=await call('GET','/boot?docs='+BOOT_DOCS.join(',')+'&list='+BOOT_LIST.join(',')); capsSet(d.caps);
     if(d.user&&d.user.id){ const base=`data/users/${d.user.id}/`; PRE.docs.clear(); Object.entries(d.docs||{}).forEach(([n,v])=>PRE.docs.set(base+n,v));

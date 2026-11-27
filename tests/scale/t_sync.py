@@ -51,10 +51,10 @@ async def main():
         await bb.route('**/api/**', lambda r: r.abort())
         await bb.evaluate("(async()=>{ for(let i=0;i<5;i++){ Store.set({xp:(Store.get().xp||0)+1}); Work.set('ai-foundations-2-1',{n:i}); await new Promise(r=>setTimeout(r,100)) } Store.flush() })()")
         await bb.wait_for_timeout(2500); offl = await bb.evaluate('[Vault.status, Vault.pendingCount]')
-        await bb.unroute('**/api/**'); lb.clear(); await bb.evaluate("window.dispatchEvent(new Event('online'))"); await bb.wait_for_timeout(2500)
-        w = [x for x in lb if x[0] != 'GET']; after = await bb.evaluate('[Vault.status, Vault.pendingCount]')
-        R['offline'] = {'while_offline': offl, 'after': after, 'writes_after_online': len(w)}
-        check('без сети: правки в очереди; вернулась сеть — ушли одной пачкой', offl[0] == 'offline' and offl[1] >= 2 and after == ['saved', 0] and len(w) == 1, R['offline'])
+        c0 = await bb.evaluate('Vault.stats.conflicts'); await bb.unroute('**/api/**'); lb.clear(); await bb.evaluate("window.dispatchEvent(new Event('online'))"); await bb.wait_for_timeout(2500)
+        w = [x for x in lb if x[0] != 'GET']; after = await bb.evaluate('[Vault.status, Vault.pendingCount]'); dc = await bb.evaluate('Vault.stats.conflicts') - c0
+        R['offline'] = {'while_offline': offl, 'after': after, 'writes_after_online': len(w), 'conflicts_resolved': dc, 'docs': [[o['doc'].split('/')[-1]+('(ifMatch)' if 'ifMatch' in o else '(ifNew)' if 'ifNew' in o else '') for o in json.loads(x[2] or '{}').get('ops',[])] for x in w]}
+        check('без сети: правки в очереди; вернулась сеть — ушли одной пачкой (+1 повтор на каждый конфликт с другим устройством)', offl[0] == 'offline' and offl[1] >= 2 and after == ['saved', 0] and len(w) == 1 + dc, R['offline'])
         # 5. постраничные списки: 1 200 документов
         await a.evaluate("""(async()=>{ for(let i=0;i<1200;i++) Vault.put('note_'+String(i).padStart(5,'0'),{i}); await Vault.flushNow() })()""")
         la.clear(); t = await a.evaluate("(async()=>{ const t0=performance.now(); const x=await Vault.listRaw('note_'); return [Object.keys(x).length, Math.round(performance.now()-t0)] })()")

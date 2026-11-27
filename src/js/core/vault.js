@@ -56,11 +56,11 @@ const Vault=(()=>{
   const flush=async()=>{ t=null; if(!db||!pending.size) return; if(inFlight) return inFlight;
     inFlight=(async()=>{ setStatus('saving'); const items=[...pending]; pending.clear(); const retry=[];
       const one=async(k,v)=>{ const ifMatch=MERGE(k)?etags.get(k):null; stats.singleWrites++;
-        try{ if(v===null){ await db.doc(path(k)).delete(); etags.delete(k) } else { const r=await db.doc(path(k)).set(v,ifMatch?{ifMatch}:undefined); after(k,r&&r.etag); synced.set(k,sig(k,plainOf.has(k)?plainOf.get(k):v)) } if(v===null&&typeof IDB!=='undefined') IDB.outDel(uid,k) }
+        try{ if(v===null){ await db.doc(path(k)).delete(); etags.delete(k) } else { const r=await db.doc(path(k)).set(v,ifMatch?{ifMatch}:MERGE(k)?{ifNew:true}:undefined); after(k,r&&r.etag); synced.set(k,sig(k,plainOf.has(k)?plainOf.get(k):v)) } if(v===null&&typeof IDB!=='undefined') IDB.outDel(uid,k) }
         catch(e){ if(e&&e.code==='conflict') await resolve(k,v,e.current); else retry.push([k,v]) } };
       if(typeof db.batch==='function'){
         for(const part of chunk(items)){ stats.batches++; stats.docsSent+=part.length;
-          try{ const res=await db.batch(part.map(([k,v])=>({path:path(k),...(v===null?{del:true}:{data:v}),...(v!==null&&MERGE(k)&&etags.get(k)?{ifMatch:etags.get(k)}:{})})));
+          try{ const res=await db.batch(part.map(([k,v])=>({path:path(k),...(v===null?{del:true}:{data:v}),...(v!==null&&MERGE(k)?(etags.get(k)?{ifMatch:etags.get(k)}:{ifNew:true}):{})})));
             for(let i=0;i<part.length;i++){ const [k,v]=part[i], r=res[i]||{};
               if(r.ok){ if(v===null){ etags.delete(k); if(typeof IDB!=='undefined') IDB.outDel(uid,k) } else { after(k,r.etag); synced.set(k,sig(k,plainOf.has(k)?plainOf.get(k):v)) } }
               else if(r.error==='conflict') await resolve(k,v,{exists:!!r.exists,data:r.data,etag:r.etag||null});

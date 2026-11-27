@@ -6,12 +6,12 @@
   ]
  },
  "conflict": {
-  "conflicts_B": 0,
-  "merged_B": 0,
+  "conflicts_B": 1,
+  "merged_B": 1,
   "final": [
    true,
-   false,
-   null,
+   true,
+   "A",
    "B"
   ]
  },
@@ -24,11 +24,21 @@
    "saved",
    0
   ],
-  "writes_after_online": 2
+  "writes_after_online": 2,
+  "conflicts_resolved": 1,
+  "docs": [
+   [
+    "state(ifMatch)",
+    "work_ai-foundations-2-1(ifNew)"
+   ],
+   [
+    "state(ifMatch)"
+   ]
+  ]
  },
  "paging": {
   "docs": 1200,
-  "ms": 1752,
+  "ms": 1274,
   "list_requests": 3
  }
 }
