@@ -1,7 +1,7 @@
 == out/crawl_d.txt
-D #/lesson/claude-mastery-1-1?p=intro lesson {"overflow": 1442}
-D ERRORS 0
-exit 0
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 40000ms exceeded.
+exit 1
 == out/crawl_m.txt
 M #/lesson/ai-foundations-3-2?p=lab lesson {"bad": ["null"]}
 M ERRORS 0
@@ -20,30 +20,30 @@ ERRORS []
 exit 0
 == out/t30.txt
 swipe sub 0 -> 1
-ERRORS ['console:Failed to load resource: net::ERR_FILE_NOT_FOUND', 'console:Failed to load resource: net::ERR_FILE_NOT_FOUND', 'console:Failed to load resource: net::ERR_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 
+ERRORS ['console:Failed to load resource: net::ERR_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_FAILED'
 exit 0
 == out/t33.txt
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.
-exit 1
+cloud enc ['data/users/u_t1/chat_mentor', 'data/users/u_t1/work_ai-foundations-1-1', 'data/users/u_t1/chat_l_ai-foundations-1-1']
+ERRORS []
+exit 0
 == out/t34.txt
 hotkeys True
 []
 exit 0
 == out/t40.txt
-deleted #/ False reg {} leftover keys 0
-ERRORS []
-exit 0
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+exit 1
 == out/t42.txt
-after pw change notes старая заметка
-[]
-exit 0
+Call log:
+  - navigating to "file:///tmp/aia/backup_v7.html#/signup", waiting until "load"
+exit 1
 == out/t60.txt
   m_acc done steps 6
 m_ ERRORS []
 exit 0
 == out/t_mode.txt
-m hidden step link ['advanced', 'podcast', 'Простой режим: только главное\n✕\nВключили продвинутый режим — в нём ест']
+m hidden step link ['advanced', 'podcast', 'Включили продвинутый режим — в нём есть этап «Подкаст». Вернуть просто']
 ERRORS []
 exit 0
 == out/t_onb.txt
@@ -58,3 +58,23 @@ exit 0
 explain simpler [True, 'Авторегрессия']
 native dialogs [] ERRORS []
 exit 0
+== t_voice_en
+PASS переход на слайд — звук с нужной фразы 
+PASS пауза останавливает звук 
+PASS нет ошибок 
+ALL PASS
+== t_voice
+PASS переход на слайд — звук с нужной фразы 
+PASS пауза останавливает звук 
+PASS нет ошибок 
+ALL PASS
+== t_listen
+PASS место и скорость запоминаются 
+PASS после перезагрузки кнопка предлагает продолжить 
+PASS нет ошибок страницы 
+ALL PASS
+== t_pwa
+PASS без сети урок открывается 
+PASS без сети звук отдаётся кусками (206) 
+PASS нет ошибок страницы 
+ALL PASS
