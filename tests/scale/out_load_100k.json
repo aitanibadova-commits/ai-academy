@@ -1,0 +1,67 @@
+{
+ "delta_boot": true,
+ "note": "Локальный сервер hosted/server/dev.mjs + эмулятор Netlify Blobs, одна машина (2 ядра). Не тест Netlify.",
+ "base": "http://localhost:8893",
+ "conc": 200,
+ "levels": [
+  {
+   "virtual_users": 100000,
+   "max_open_requests": 200,
+   "sessions_ok": 100000,
+   "requests": 500000,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 3046.8,
+   "req_per_s": 164,
+   "sessions_per_s": 32.8,
+   "boot_docs_reused_from_device": 23330000,
+   "boot_docs_sent": 0,
+   "server_cpu_ms_per_request": 7.7,
+   "server_peak_rss_mb": 475,
+   "by_kind": {
+    "GET boot": {
+     "n": 100000,
+     "err": 0,
+     "p50": 5531,
+     "p95": 7200,
+     "p99": 7626,
+     "codes": {
+      "200": 100000
+     }
+    },
+    "POST db/batch": {
+     "n": 300000,
+     "err": 0,
+     "p50": 271,
+     "p95": 519,
+     "p99": 852,
+     "codes": {
+      "200": 300000
+     }
+    },
+    "GET db?doc": {
+     "n": 100000,
+     "err": 0,
+     "p50": 176,
+     "p95": 322,
+     "p99": 441,
+     "codes": {
+      "200": 100000
+     }
+    }
+   }
+  }
+ ],
+ "signup": {
+  "created": 1000,
+  "wall_s": 26,
+  "per_s": 38.5,
+  "p50": 199,
+  "p95": 302,
+  "errors": 0,
+  "codes": {
+   "200": 1000
+  },
+  "server_cpu_ms_per_signup": 48
+ }
+}
