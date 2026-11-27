@@ -2,6 +2,7 @@
    VOICE_EN_FILES — уроки с английской озвучкой голосом курса: id урока → таблица фраз (звук — media/voice-en/<id>.mp3). */
 const VOICE_EN_FILES={
 "ai-agents-5-1": "data/voice-en/ai-agents-5-1.js",
+"ai-business-1-1": "data/voice-en/ai-business-1-1.js",
 "ai-foundations-1-1": "data/voice-en/ai-foundations-1-1.js",
 "ai-foundations-1-2": "data/voice-en/ai-foundations-1-2.js",
 "ai-foundations-1-3": "data/voice-en/ai-foundations-1-3.js",
@@ -32,5 +33,19 @@ const VOICE_EN_FILES={
 "prompt-engineering-2-3": "data/voice-en/prompt-engineering-2-3.js",
 "prompt-engineering-3-1": "data/voice-en/prompt-engineering-3-1.js",
 "prompt-engineering-3-2": "data/voice-en/prompt-engineering-3-2.js",
-"prompt-engineering-3-3": "data/voice-en/prompt-engineering-3-3.js"
+"prompt-engineering-3-3": "data/voice-en/prompt-engineering-3-3.js",
+"prompt-engineering-4-1": "data/voice-en/prompt-engineering-4-1.js",
+"prompt-engineering-4-2": "data/voice-en/prompt-engineering-4-2.js",
+"prompt-engineering-4-3": "data/voice-en/prompt-engineering-4-3.js",
+"prompt-engineering-5-1": "data/voice-en/prompt-engineering-5-1.js",
+"prompt-engineering-5-2": "data/voice-en/prompt-engineering-5-2.js",
+"prompt-engineering-5-3": "data/voice-en/prompt-engineering-5-3.js",
+"prompt-engineering-5-4": "data/voice-en/prompt-engineering-5-4.js",
+"prompt-engineering-6-1": "data/voice-en/prompt-engineering-6-1.js",
+"prompt-engineering-6-2": "data/voice-en/prompt-engineering-6-2.js",
+"vibe-coding-1-1": "data/voice-en/vibe-coding-1-1.js",
+"vibe-coding-1-2": "data/voice-en/vibe-coding-1-2.js",
+"vibe-coding-1-3": "data/voice-en/vibe-coding-1-3.js",
+"vibe-coding-2-1": "data/voice-en/vibe-coding-2-1.js",
+"vibe-coding-2-2": "data/voice-en/vibe-coding-2-2.js"
 };
