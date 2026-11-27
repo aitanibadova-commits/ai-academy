@@ -1,0 +1,77 @@
+S({
+ lead: "A pivot table answers “how much, broken down by what” in a few clicks. The difficulty isn’t the clicks but correctly translating a work question into a layout: what goes into rows, what into columns, what into values and how to aggregate it. AI helps make this translation, prepare the data and check that the pivot’s total matches the source.",
+ hook: "The manager asks: “Which categories are growing online?” You build a pivot, drag fields around, get a table with forty columns by day and still can’t answer. And when a colleague builds her own pivot, her total is different — she counted orders, while you counted rows.",
+ learn: [
+  "Translate a work question into a pivot layout: rows, columns, values, filters and aggregation type",
+  "Prepare data for a pivot: one row per event, no totals or merged cells",
+  "Reconcile pivot totals with source data and notice the traps of averages and counting"
+ ],
+ s: [
+  ["The question before the layout", "Before opening the pivot builder, phrase the question in one sentence and ask the model to break it into a layout. For example: “Which product categories are growing in the online channel by month this year?” The model will answer: categories in rows, months in columns, sum of revenue in values, channel in the filter. This breakdown takes a minute and removes endless random dragging of fields."],
+  ["Data in long format", "A pivot table works with a flat list where one row is one event: an order, an order line, a visit. Each column is one attribute, with a single header row, no merged cells and no Total rows inside the data. If your table is already pivoted, with months in columns, ask the model to explain how to unpivot it back into long format. In Excel, Power Query works for this."],
+  ["What one row means", "The most common cause of discrepancies is a different understanding of what’s being counted. If a row in the data is an order line, then “count” in the pivot shows the number of lines, not orders. Tell the model directly what one row means in your data and ask how to get the count you need. For the number of unique orders, Excel has a distinct count through the data model, and Google Sheets has the COUNTUNIQUE aggregate."],
+  ["Aggregation type", "Sum, count, average, minimum — the choice of aggregation changes the meaning of the answer. Average order value can’t be obtained as the average of stores’ average order values: stores with few orders will distort the result. The right way is total revenue divided by total number of orders. Ask the model to check your layout for exactly this: “are there indicators here that can’t be averaged or summed directly?”"],
+  ["Dates and grouping", "If a date is in the rows or columns, the pivot may show each day separately. You need grouping by month, quarter or week. Check that the date in the source really is a date and not text, or grouping won’t work — a common echo of the cleaning lesson. For weeks, check with the model which day the week starts on: it differs between systems."],
+  ["Shares and comparisons", "Raw totals rarely answer “what’s growing.” You need the share of a row or column total, the difference from the previous period, the percentage change. In Excel and Google Sheets pivots, this is set through the show-values-as mode. Describe to the model which comparison you need and ask it to name the right mode. Then check one value with a calculator."],
+  ["Reconciling with the source", "The pivot’s grand total must match a simple sum of the source column with the same filters. If it doesn’t, look for the cause: a filter, empty values in the row field, text instead of numbers, an outdated source range. Rows added below the original range won’t be seen by the pivot. Turn the data into an Excel table — then the range expands by itself, and the pivot only needs refreshing."]
+ ],
+ sx: [
+  ["A pivot as a formula", "In Google Sheets, the same pivot can be described with a QUERY formula in a language similar to SQL. This is convenient when the result must recalculate automatically and be used further in formulas. The model easily writes such queries if you give it the range and column names. It’s also a good bridge to the next module on SQL."]
+ ],
+ viz: [
+  {kind: "table", title: "Question → pivot layout", head: ["Part of the question", "Where in the pivot", "Example"], rows: [["“Which categories”", "Rows", "Product category"], ["“by month”", "Columns, grouped by month", "Order date"], ["“are growing”", "Values: sum, difference from previous", "Revenue"], ["“online”", "Filter", "Channel = Online"]]},
+  {kind: "split", title: "Average order value: average of averages vs an honest calculation", bad: "Pivot: average order value by store, then the average of that column as the “chain’s average order value.” A small store weighs as much as a large one.", good: "Pivot: by store, sum of revenue and number of unique orders.\nChain average order value = total revenue / total number of orders.\nStore averages are only for comparing stores with each other.", note: "Averages and shares don’t add up or average directly — recalculate them from sums and counts."},
+  {kind: "code", title: "A pivot with a QUERY formula in Google Sheets", text: "Data on sheet Sales: A — date, B — category,\nC — channel, D — order number, E — revenue.\n\n=QUERY(Sales!A:E, \"select B, sum(E) where C = 'Online' group by B order by sum(E) desc label sum(E) 'Revenue'\", 1)\n\nReconciling the total with the source:\n=SUMIF(Sales!C:C,\"Online\",Sales!E:E)"}
+ ],
+ cs: {
+  title: "Example: a sales-channel report for a manager",
+  before: "An analyst built a pivot at random: forty columns by day, and “count” of order lines instead of orders. His total didn’t match his colleague’s, and half an hour went into arguing about whose table was right.",
+  after: "He phrased the question in one sentence, asked the model to break it into a layout and stated that a row in the data is an order line. The model suggested grouping by month and counting unique order numbers.",
+  result: "The pivot total was reconciled with the source column sum under the same filter — it matched. The discrepancy with the colleague was explained: she counted orders, while he had counted lines. Now the report states what exactly is being counted."
+ },
+ err: [
+  "Building a pivot without a question, dragging fields until something plausible appears",
+  "Counting rows instead of unique orders when a row in the data is an order line",
+  "Averaging average order values and adding up shares instead of recalculating from sums",
+  "Not refreshing the source range — new rows don’t get into the pivot"
+ ],
+ why: "A pivot table is grouping and aggregation, the same as GROUP BY in SQL. Errors in it are almost always logical: the wrong counting unit, the wrong aggregation, the wrong range. The model is good at breaking a question into dimensions and measures, and reconciling the grand total with the source catches most logical slips with a single check.",
+ q: [
+  ["What should you do before opening the pivot builder?", ["Drag fields until it looks right", "Phrase the question in one sentence and break it into rows, columns, values and filters", "Add every column", "Sort the data"], 1, "This removes random dragging of fields."],
+  ["A row in the data is an order line. What does “count” in a pivot show?", ["The number of orders", "The number of lines, not orders", "The number of customers", "Revenue"], 1, "For unique orders use a distinct count."],
+  ["How should a chain’s average order value be calculated?", ["Average the stores’ average order values", "Divide total revenue by total number of orders", "Take the largest store’s value", "Sum the averages"], 1, "Averages and shares don’t average directly."],
+  ["The pivot total doesn’t match the source sum. What’s a likely cause?", ["The pivot is too big", "A filter, empty values, text instead of numbers or an outdated source range", "The chart type", "The font"], 1, "An Excel table makes the range expand by itself."]
+ ]
+});
+X({
+ s: [
+  ["The calculated field trap", "In an Excel pivot you can add a calculated field, such as “Price times Quantity.” But such a field is calculated not row by row but from already summed values. You get the sum of prices times the sum of quantities — a meaningless number. For ratios like revenue per order this is actually correct, but for products it isn’t. The rule is simple: anything calculated row by row should be added as a column in the source data. Ask the model which of the two options suits your indicator."],
+  ["Referencing a pivot cell", "When you type an equals sign and click a pivot cell, Excel often inserts not an address but the GETPIVOTDATA function. Many people find it annoying, but it has a plus: it finds the value by field and item names, not by position. If the pivot layout changes, a plain address reference starts showing someone else’s number, but this function doesn’t. Ask the model to explain its arguments on your example, and you can build summary reports on it."],
+  ["Two tables without VLOOKUP", "If revenue is in the orders table and region is in the customer reference, people usually pull the region into orders with VLOOKUP. There’s another path: add both tables to Excel’s data model and link them by customer code. Then the pivot can use fields from both tables at once. Calculations in the data model are written as measures in DAX, which models handle well. Describe both tables, the link and exactly what needs to be calculated, such as the number of unique customers."],
+  ["The “(blank)” row", "If a “(blank)” row appears in a pivot, it’s not a formatting detail but a signal. It means the field you’re grouping by has unfilled values. Don’t hide this row with a filter until you understand how much money or how many orders are in it. Sometimes it holds a third of the revenue, and the question is no longer about the pivot but about the data source. Go back to the rules from the cleaning lesson and decide what to do with gaps in this field."],
+  ["Slicers for the reader", "If other people will look at the pivot, filters in the header are inconvenient: they’re not visible, and it’s easy to forget something is filtered. Slicers and timelines show selected values as buttons right on the sheet. One slicer can be connected to several pivots built on the same source, and then they all filter together. Ask the model which fields to turn into slicers for your reader’s questions — usually two or three are enough."],
+  ["Reading a pivot with the model", "You can show the model a finished pivot: copy the values with headers and describe what’s in the rows, columns and values. Ask not for conclusions but for hypotheses and checks: what looks unusual here, which breakdowns are worth adding, what could have distorted the picture. The model may notice, for example, that a category’s growth coincides with a new store opening. But it can’t explain causes from one table — you test the hypotheses against the data."]
+ ],
+ walk: {
+  title: "Walkthrough: sales structure by region for a manager",
+  task: "A manager asks to be shown monthly how the share of product categories in each region’s sales changes. The data is a flat export of order lines with date, region, category and amount. We need a pivot that can be refreshed once a month without rebuilding.",
+  steps: [
+   ["Formulate the question", "We write the question in one sentence: what share of each region’s revenue do categories provide in the last month, and how did it change from the previous one? We give the sentence to the model with the list of columns and ask for a layout. The expected answer: regions in rows, categories in columns, sum in values shown as a share of the row total, month in a filter or slicer."],
+   ["Prepare the source", "We turn the export into an Excel table so new months get into the pivot after a refresh. We check that the date is a date and the amount a number, and that there are no total rows inside the data. Separately we look for empty regions: otherwise a “(blank)” row appears in the pivot, and its shares won’t tell anyone anything."],
+   ["Build and set up shares", "We build the pivot per the layout and turn on show-values-as share of row total. Here it’s worth asking the model how share of row total, column total and grand total differ, and which one answers our question. We need the share within a region, so each row should add up to exactly one whole."],
+   ["Reconcile the numbers", "We check two things. The pivot’s grand total in sum mode matches the source column sum with the same month filter. And we recalculate one share by hand: the category’s revenue in the region divided by the region’s revenue. If the numbers match, we switch the display back to shares, confident there are correct sums behind them."],
+   ["Make it easy to read", "We sort regions by revenue rather than alphabetically, add a month slicer and rename fields in plain language. Next to it, using GETPIVOTDATA, we output two or three key numbers for the email to the manager. Next month we only need to add the data, refresh the pivot and pick the new month in the slicer."]
+  ]
+ },
+ faq: [
+  ["Which is better: a pivot or SUMIFS formulas?", "A pivot is faster for exploration: in a minute you can change breakdowns and look at the data from different angles. Formulas are better for a report with a fixed form, where cells must stay in place and feed further calculations. A common combination: find the answer with a pivot, and build the regular report with formulas. The model will help translate a pivot layout into a set of formulas."],
+  ["Why won’t the pivot group dates by month?", "Almost always because the date column contains at least one value that isn’t a date: text, an empty string with a space, a date in another format. Filter the column and find such values, or count with a formula how many cells aren’t numbers. Fix them using the rules from the cleaning lesson, refresh the pivot, and grouping will work."],
+  ["Can the model build a pivot in my file itself?", "In file analysis mode the model usually calculates such a table with code and returns a finished result, not an interactive pivot with filters. That’s convenient for a quick answer, but for a regular report it’s more reliable to get the layout from the model and build the pivot yourself. That way you control the source, filters and refresh, and the file stays clear to colleagues."]
+ ]
+});
+Q([
+ ["Что сделать до того, как открыть конструктор сводной?", ["Перетаскивать поля, пока не станет похоже", "Сформулировать вопрос одной фразой и разложить его на строки, столбцы, значения и фильтры", "Добавить все столбцы", "Отсортировать данные"], 1, "Так исчезает перетаскивание полей наугад."],
+ ["Строка в данных — позиция заказа. Что покажет «количество» в сводной?", ["Число заказов", "Число позиций, а не заказов", "Число клиентов", "Выручку"], 1, "Для уникальных заказов нужен подсчёт различных значений."],
+ ["Как посчитать средний чек сети?", ["Усреднить средние чеки магазинов", "Разделить общую выручку на общее число заказов", "Взять значение самого крупного магазина", "Сложить средние"], 1, "Средние и доли не усредняются напрямую."],
+ ["Итог сводной не совпадает с суммой источника. Вероятная причина?", ["Сводная слишком большая", "Фильтр, пустые значения, текст вместо чисел или устаревший диапазон источника", "Тип графика", "Шрифт"], 1, "Умная таблица сама расширяет диапазон."]
+]);

@@ -1,0 +1,77 @@
+S({
+ lead: "As soon as data lives in several tables, joins appear — combining tables — along with aggregates: sums, counts, averages by group. This is exactly where queries most often fail silently: no error message, just a number bigger or smaller than the real one. We’ll look at what to tell the model about your tables so it joins them correctly, and which traps to check in every query.",
+ hook: "You ask the model to calculate revenue by region taking order lines and payments into account. The query looks neat, runs, and the result is pretty. Only the revenue came out almost double last month’s — because orders with two payments were counted twice.",
+ learn: [
+  "Describe table granularity and relationships to the model so joins don’t multiply rows",
+  "Recognize the LEFT JOIN, COUNT and NULL traps in queries AI writes",
+  "Ask for queries that aggregate before joining via CTEs and check them step by step"
+ ],
+ s: [
+  ["Table granularity", "The most important thing the model must know about a table is what one row means. In orders one row is an order, in order_items an order line, in payments a payment, and an order can have several. This is called the table’s granularity, or grain. Write it in the schema next to each table. Without it, the model can’t know that joining orders with payments will multiply rows."],
+  ["Row multiplication", "When the orders table is joined with a table that has several rows per order, each order repeats as many times as it has lines or payments. The sum of amount from orders grows after such a join. Join with both lines and payments at once, and the repeats multiply. This is the most common silent error in analytical queries, and models make it when they don’t know the relationships."],
+  ["Aggregate before joining", "A reliable technique is to first roll the detailed table up to the grain of the main one, and then join. Sum the lines by order_id in a separate subquery, the payments in another, and only then join to orders one to one. Ask the model to write this explicitly with CTEs — common table expressions, WITH blocks at the start of the query. Each block can be run and checked separately."],
+  ["When LEFT becomes INNER", "LEFT JOIN keeps all rows of the left table, even without a match on the right. But if you then put a condition on a right-table column in WHERE, rows without a match, which have NULL there, are filtered out, and the query effectively becomes an ordinary INNER JOIN. For example, customers without orders disappear from the report. A condition on the right table belongs in ON. This is worth checking separately in every query from the model."],
+  ["COUNT comes in kinds", "COUNT(*) counts rows, COUNT(column) counts rows where the value isn’t NULL, and COUNT(DISTINCT column) counts unique values. After a join with order lines, COUNT(*) returns the number of lines, not orders. In the prompt, say exactly what needs counting: “the number of unique orders,” “the number of customers with at least one order.” Then the model picks the right form itself."],
+  ["NULL in aggregates", "SUM and AVG skip NULL. The average discount across orders where half have no discount filled in will be an average over the filled ones only — and higher than if empty discounts were counted as zero. Decide what NULL means in your data and tell the model. If empty means zero, you need COALESCE(discount, 0). If empty means “unknown,” such rows are better shown separately."],
+  ["WHERE and HAVING", "WHERE filters rows before grouping, HAVING filters groups after. “Regions with revenue over a million” is HAVING SUM(amount) > 1000000. “Only paid orders” is WHERE status = 'paid'. Put the status filter after grouping or the sum condition before it, and the query either won’t run or will calculate something else. When reviewing a query, check where each condition sits."]
+ ],
+ sx: [
+  ["Window functions", "Sometimes you need not to roll rows up but to add an aggregate to each: an order’s share of a customer’s revenue, a purchase number, a running total. Window functions do this — SUM() OVER, ROW_NUMBER() OVER with PARTITION BY. They don’t reduce the number of rows, so they neither multiply nor lose data. If the model suggests a subquery with a self-join for such a task, ask for a window version — it’s usually simpler and faster."]
+ ],
+ viz: [
+  {kind: "split", title: "A filter on the right table: in WHERE or in ON", bad: "SELECT c.id, COUNT(o.id)\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'paid'\nGROUP BY c.id;\n-- customers without paid orders disappeared", good: "SELECT c.id, COUNT(o.id) AS paid_orders\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id AND o.status = 'paid'\nGROUP BY c.id;\n-- all customers present, some with 0 orders", note: "A condition on the right table in WHERE turns a LEFT JOIN into an INNER JOIN."},
+  {kind: "code", title: "Aggregating before joining via a CTE", text: "WITH pay AS (\n  SELECT order_id, SUM(paid_amount) AS paid\n  FROM payments\n  GROUP BY order_id\n)\nSELECT c.region,\n       COUNT(DISTINCT o.id)      AS orders,\n       SUM(COALESCE(p.paid, 0))  AS paid_total\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nLEFT JOIN pay p  ON p.order_id = o.id\nGROUP BY c.region;"},
+  {kind: "table", title: "Join and aggregate traps", head: ["Trap", "Symptom", "Fix"], rows: [["One-to-many", "Totals bigger than real", "Aggregate before the join"], ["A WHERE condition after LEFT", "Unmatched rows disappeared", "Move the condition into ON"], ["COUNT(*) after a join", "Lines counted instead of orders", "COUNT(DISTINCT key)"], ["NULL in AVG and SUM", "An average over part of the rows", "COALESCE or a separate group"]]}
+ ],
+ cs: {
+  title: "Example: revenue by region including payments",
+  before: "The model joined orders, lines and payments in one query and summed amount from orders. Orders with several lines and payments were counted many times, and revenue by region came out heavily inflated.",
+  after: "The analyst added each table’s granularity to the schema and asked for lines and payments to be aggregated by order_id in separate CTEs and then joined one to one. He ran each CTE separately and reconciled the row counts.",
+  result: "The row count after the join matched the number of orders, and the total matched the sum from the orders table without joins. The granularity description stayed in the schema template for future queries."
+ },
+ err: [
+  "Not stating table granularity — a one-to-many join multiplies totals",
+  "Putting a condition on the right table in WHERE after a LEFT JOIN and losing rows",
+  "Using COUNT(*) after joining order lines instead of COUNT(DISTINCT order id)",
+  "Not deciding what NULL means and getting an average over the filled rows only"
+ ],
+ why: "A join doesn’t know what tables mean — it mechanically matches rows by key. If one side has several matches, rows multiply, and aggregates faithfully add up the repeats. The model writes correct syntax, but only you know the meaning of the relationships. Granularity in the schema and aggregating before joining carry that knowledge into the query.",
+ q: [
+  ["What is a table’s granularity?", ["Its size in megabytes", "What one row of the table means", "The number of columns", "Its sort order"], 1, "Write it next to each table in the schema."],
+  ["Why do totals inflate after joining orders with payments?", ["Payments are in another currency", "Orders with several payments repeat, and the sums add up the repeats", "The database is slow", "NULLs are counted"], 1, "Aggregate the detailed table before joining."],
+  ["A condition on the right table in WHERE after a LEFT JOIN does what?", ["Speeds up the query", "Removes unmatched rows, effectively making it an INNER JOIN", "Adds rows", "Nothing"], 1, "Move such a condition into ON."],
+  ["After joining order lines, how do you count orders?", ["COUNT(*)", "COUNT(DISTINCT order id)", "SUM(1)", "AVG(id)"], 1, "COUNT(*) would count lines, not orders."]
+ ]
+});
+X({
+ s: [
+  ["Keys that don’t match", "A join can lose rows not only because of logic but because of the keys themselves. NULL equals nothing, not even another NULL, so rows with an empty key never join. A customer code may be a number in one table and text with leading zeros or spaces in another. Before a complex query, ask the model to write a check: how many keys on each side found no match. If there are many, the problem is in the data, not the query."],
+  ["Reconciling two sources", "When you need to compare two tables, such as orders in the CRM and payments in the payment system, a full outer join, FULL OUTER JOIN, helps. It keeps rows from both sides, even without a match. The result splits into three groups: in both sources, only in the first, only in the second. Ask the model to add a group label column and a comparison of amounts for matched rows. You get a ready discrepancy report that’s easy to work through in order."],
+  ["Joining by period", "Sometimes a match is found not by equality but by date: the tariff in effect at the time of the order, the exchange rate on the payment day, the manager assigned to the customer in that period. The join condition then looks like the order date is greater than or equal to the start of validity and less than its end. The danger is overlapping periods: if two reference records are valid at once, the order doubles. Ask the model to check the reference for overlaps first."],
+  ["Conditional aggregation", "Often you need several indicators with different conditions from one table: paid, cancelled and refunded orders by region. There’s no need to write three queries and join them. A condition can go inside the aggregate: SUM with CASE WHEN, and in PostgreSQL also the FILTER clause. Ask the model to build such a pivot in one pass over the table. The query becomes shorter, and all indicators are guaranteed to be calculated over the same set of rows."],
+  ["Division that lies", "Shares and ratios in SQL hide two traps. The first is integer division: in PostgreSQL and some other databases, an integer divided by an integer gives an integer, and a share turns into zero. One of the numbers must be cast to a fractional type. The second is division by zero, which crashes the query. The standard solution is NULLIF in the denominator, so the result is empty rather than an error. Add both rules to your prompt template."],
+  ["Medians and dialects", "An average is easily skewed by large orders, so analysts often look at the median. But it’s not in the standard set of aggregates, and every database writes it differently: in PostgreSQL percentile_cont with WITHIN GROUP, in ClickHouse the quantile family of functions. Here it’s especially important to tell the model the dialect. And a median is easy to check: on a small group of a few rows, calculate it by hand."]
+ ],
+ walk: {
+  title: "Walkthrough: the share of repeat buyers by region",
+  task: "For each region we need to calculate, for a quarter, the number of buyers, the number who bought more than once and the share of repeat buyers. The data is in the orders, order lines and customers tables. The region is stored in the customer record, and an order can have many lines.",
+  steps: [
+   ["Define the granularity", "We write down each table’s grain: in orders a row is an order, in order_items an order line, in customers a customer. Order lines aren’t needed at all for this question: a customer’s order count comes from orders. This is the first thing we tell the model. If order_items is left in the schema without explanation, the model may join it too, and the order count will grow by the number of lines."],
+   ["Roll up to the customer", "We ask for the first WITH block: for each customer, the number of paid orders in the quarter from orders, with a half-open date condition. This block’s result is one row per customer. We run it separately and check: the row count equals the number of unique customer_id values among the quarter’s paid orders, with no duplicate keys."],
+   ["Join with the reference", "The second step joins the customer block to the customers reference to get the region. The join is one to one, so the row count must not change. We don’t lose customers without a region: we use LEFT JOIN and show them as a separate “region not specified” group. We ask the model to add a control row count before and after the join."],
+   ["Calculate shares without traps", "The final block groups by region: COUNT for all buyers, conditional aggregation for those with more than one order, and the share. In the share we cast the numerator to a fractional type and put NULLIF in the denominator. We check where the conditions are: the status and date filter is in the first block, before grouping, not in the final query’s HAVING."],
+   ["Reconcile the result", "The sum of buyers across all regions, including the no-region group, must match the row count of the first block. We check one customer with two orders and one with a single order by hand in the orders table. If everything matches, we save the query with comments on the definitions: “repeat means two or more paid orders in the quarter.”"]
+  ]
+ },
+ faq: [
+  ["Why not just add DISTINCT if rows doubled?", "DISTINCT removes identical rows from the result but doesn’t fix the cause. If sums were already calculated after multiplication, DISTINCT won’t fix them. And if two different orders happen to match on all selected columns, it will merge them into one, and you’ll lose data. When the model suggests DISTINCT as a cure, ask where the repeats came from and fix the join or aggregate before it."],
+  ["Are CTEs slower than subqueries?", "It depends on the database and its version. In many modern databases the optimizer can inline CTEs and execute them like subqueries, but there are cases where a block is computed separately. Don’t choose a query’s form based on rumors. Write it in whatever way is easiest to check, and if the query is slow, look at the execution plan with EXPLAIN and show it to the model."],
+  ["How do I explain relationships to the model if the database has no foreign keys?", "In analytics warehouses foreign keys are often not declared, and the model won’t see relationships in CREATE TABLE output. Describe them in words next to the schema: orders.customer_id references customers.id, a customer has many orders, an order has many lines. Add which keys are guaranteed unique. And check that with a query: the assumption “the code is unique” is violated in analytical data more often than it seems."]
+ ]
+});
+Q([
+ ["Что такое гранулярность таблицы?", ["Её размер в мегабайтах", "Что означает одна строка таблицы", "Число столбцов", "Порядок сортировки"], 1, "Пишите её в схеме рядом с каждой таблицей."],
+ ["Почему суммы растут после соединения заказов с платежами?", ["Платежи в другой валюте", "Заказы с несколькими платежами повторяются, и суммы складывают повторы", "База медленная", "Считаются NULL"], 1, "Агрегируйте подробную таблицу до соединения."],
+ ["Что делает условие на правую таблицу в WHERE после LEFT JOIN?", ["Ускоряет запрос", "Убирает строки без пары, фактически превращая запрос в INNER JOIN", "Добавляет строки", "Ничего"], 1, "Переносите такое условие в ON."],
+ ["Как посчитать заказы после соединения с позициями?", ["COUNT(*)", "COUNT(DISTINCT id заказа)", "SUM(1)", "AVG(id)"], 1, "COUNT(*) посчитал бы позиции, а не заказы."]
+]);
