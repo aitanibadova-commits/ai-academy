@@ -99,6 +99,30 @@ DEV_LAPTOP = "<script>(function(){%sif(dev==='m'){location.replace('m.html'+loca
 DEV_PHONE = "<script>document.documentElement.dataset.dev='m';window.__SPLIT=true</script>"
 DEV_SINGLE = "<script>(function(){%sdocument.documentElement.dataset.dev=dev})()</script>" % _DETECT
 
+def compact_maps(text):
+    """Карты файлов уроков (id → путь?h=хэш) в data.js занимают место на первом экране. Если все пути карты строятся из id
+    по одному шаблону (data/scripts/<курс>/<модуль>-<номер>.js или data/voice/<id>.js), карта записывается компактно —
+    id → хэш, а пути собирает крошечная функция __fx при загрузке. Результат в памяти тот же объект, что и раньше."""
+    helper = ('function __fx(d,c,o){var r={};for(var k in o){var m=/^(.*)-(\\d+-\\d+)$/.exec(k);'
+              'r[k]=d+(c&&m?m[1]+"/"+m[2]:k)+".js"+(o[k]?"?h="+o[k]:"")}return r}\n')
+    def repl(m):
+        name, body = m.group(1), m.group(2)
+        try: obj = json.loads(body)
+        except Exception: return m.group(0)
+        if not obj: return m.group(0)
+        for d, by_course in (('data/scripts/', True), ('data/ext/', True), ('data/scripts-en/', True), ('data/ext-en/', True), ('data/voice/', False), ('data/voice-en/', False)):
+            out = {}
+            for k, v in obj.items():
+                path, _, h = v.partition('?h=')
+                mm = re.match(r'^(.*)-(\d+-\d+)$', k)
+                exp = d + ((mm.group(1) + '/' + mm.group(2)) if by_course and mm else k) + '.js'
+                if path != exp: out = None; break
+                out[k] = h
+            if out is not None: return 'const %s=__fx(%s,%d,%s);' % (name, json.dumps(d), 1 if by_course else 0, json.dumps(out, separators=(',', ':')))
+        return m.group(0)
+    new = re.sub(r'const ([A-Z_]+_FILES)=(\{.*?\});', repl, text, flags=re.S)
+    return helper + new if new != text else text
+
 def build(quiet=False):
     man = json.load(open(os.path.join(SRC, 'manifest.json')))
     shell = rd('index.html'); groups = man.get('groups', {}); content = man.get('content', []) + script_index() + ext_index() + en_index('scripts') + en_index('ext') + voice_index() + voice_en_index()
@@ -119,18 +143,37 @@ def build(quiet=False):
     for f in content:
         d = os.path.join(web, 'js', f); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy(os.path.join(SRC, 'js', f), d)
     # __MEDIA: звуковые файлы озвучки лежат рядом (media/) — только в многофайловой версии и на хостинге
-    lazy_tag = '<script>window.__LAZY=%s;window.__INLINE=false;window.__MEDIA=true</script>' % json.dumps(lazy_map)
     media = os.path.join(SRC, 'media')
     if os.path.isdir(media): shutil.copytree(media, os.path.join(web, 'media'))
+    # ---------- сжатие кода (esbuild из tools/node_modules; нет его — сайт собирается без сжатия) ----------
+    mz = os.system('node "%s" "%s"%s' % (os.path.join(ROOT, 'tools', 'minify.js'), os.path.join(web, 'js'), ' >/dev/null' if quiet else ''))
+    if mz and not quiet: print('minify: пропущено (нет esbuild: cd tools && npm i)')
+    # ---------- адреса с отпечатком содержимого (?h=…) ----------
+    # Каждый js-файл получает в адресе короткий хэш своего содержимого. Не изменился файл — тот же адрес, и service worker
+    # отдаёт его из кэша без сети (повторный визит — ноль загрузок кода); изменился — новый адрес, старая копия не используется.
+    # Отпечатки пишутся в карты файлов внутри data.js (LESSON_FILES, SCRIPT_FILES, VOICE_FILES…), в карту групп __LAZY и в index.html.
+    fh = lambda path: hashlib.sha1(open(path, 'rb').read()).hexdigest()[:7]
+    jsdir = os.path.join(web, 'js'); hashes = {}
+    for dp, _, fs in os.walk(jsdir):
+        for f in fs:
+            full = os.path.join(dp, f); rel = os.path.relpath(full, jsdir).replace(os.sep, '/')
+            if rel != 'data.js': hashes[rel] = fh(full)
+    for g in lazy_map: lazy_map[g]['h'] = hashes.get('groups/%s.js' % g, '')
+    dpath = os.path.join(jsdir, 'data.js'); dtext = rd_path(dpath)
+    dtext = re.sub(r'"(data/[A-Za-z0-9_\-./]+\.js)"', lambda m: '"%s?h=%s"' % (m.group(1), hashes[m.group(1)]) if m.group(1) in hashes else m.group(0), dtext)
+    dtext = compact_maps(dtext)
+    wr(dpath, dtext); hashes['data.js'] = fh(dpath)
+    hd, ha = hashes['data.js'], hashes['app.js']
+    lazy_tag = '<script>window.__LAZY=%s;window.__INLINE=false;window.__MEDIA=true</script>' % json.dumps(lazy_map)
     # стили встраиваются в index.html (минус один запрос до первой отрисовки), скрипты подсказываются заранее через preload
-    html = (shell.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js">\n<link rel="preload" as="script" href="js/app.js">\n<style>\n%s</style>' % rd('styles.css'))
-                 .replace('<!--SCRIPTS-->', lazy_tag + '\n<script src="js/data.js"></script>\n<script src="js/app.js"></script>')
+    html = (shell.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js?h=%s">\n<link rel="preload" as="script" href="js/app.js?h=%s">\n<style>\n%s</style>' % (hd, ha, rd('styles.css')))
+                 .replace('<!--SCRIPTS-->', lazy_tag + '\n<script src="js/data.js?h=%s"></script>\n<script src="js/app.js?h=%s"></script>' % (hd, ha))
                  .replace('<!--ASSETS-->', ''))
-    # PWA: манифест, иконки и service worker в корне сайта; версия кэша — хэш кода, чтобы после обновления старый кэш сбросился
-    pwa = os.path.join(SRC, 'pwa'); ver = hashlib.sha1((rd_path(os.path.join(web, 'js', 'data.js')) + rd_path(os.path.join(web, 'js', 'app.js'))).encode()).hexdigest()[:10]
+    # PWA: манифест, иконки и service worker в корне сайта; версия — хэш всех отпечатков (любое изменение → новый service worker)
+    pwa = os.path.join(SRC, 'pwa'); ver = hashlib.sha1(json.dumps(hashes, sort_keys=True).encode()).hexdigest()[:10]
     if os.path.isdir(pwa):
         for f in os.listdir(pwa):
-            if f == 'sw.js': wr(os.path.join(web, f), rd_path(os.path.join(pwa, f)).replace('__VERSION__', ver))
+            if f == 'sw.js': wr(os.path.join(web, f), rd_path(os.path.join(pwa, f)).replace('__VERSION__', ver).replace('__SHELL_JS__', json.dumps(['js/data.js?h=' + hd, 'js/app.js?h=' + ha])))
             else: shutil.copy(os.path.join(pwa, f), os.path.join(web, f))
     html = html.replace('<!--PWA-->', '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0b0d1a">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">')
     wr(os.path.join(web, 'm.html'), html.replace('<!--DEVICE-->', DEV_PHONE))
@@ -147,7 +190,7 @@ def build(quiet=False):
             extra = 'document.body.insertAdjacentHTML("beforeend",%s);\n' % json.dumps(asset_html, ensure_ascii=False).replace('</', '<\\/')
         parts.append(sleep('groups/%s.js' % g, bundle(v['files']) + extra + 'Lazy.mark(%s);\n' % json.dumps(g)))
     parts += [sleep(f, rd('js/' + f)) for f in content if not f.startswith('data/voice/')]  # озвучки в одном файле нет — таблицы фраз не нужны
-    lazy1 = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps(lazy_map)
+    lazy1 = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps({g: {'deps': v['deps']} for g, v in lazy_map.items()})
     html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % rd('styles.css'))
                   .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', '').replace('<!--DEVICE-->', DEV_SINGLE).replace('<!--PWA-->', ''))
     wr(os.path.join(DIST, 'ai-academy.html'), html1)

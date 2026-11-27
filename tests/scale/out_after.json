@@ -1,0 +1,114 @@
+{
+ "1_first_visit_home": {
+  "requests": 5,
+  "static": 4,
+  "static_from_net_200": 4,
+  "served_by_sw_cache": 0,
+  "api_writes": [],
+  "not_modified_304": 0,
+  "kb_raw": 683,
+  "kb_gzip": 210,
+  "api": 1,
+  "api_by_kind": {
+   "GET boot?docs": 1
+  },
+  "external_attempts": [
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+   "https://fonts.googleapis.com/css2"
+  ]
+ },
+ "2_first_lesson": {
+  "requests": 1,
+  "static": 1,
+  "static_from_net_200": 0,
+  "served_by_sw_cache": 1,
+  "api_writes": [],
+  "not_modified_304": 0,
+  "kb_raw": 0,
+  "kb_gzip": 0,
+  "api": 0,
+  "api_by_kind": {},
+  "external_attempts": []
+ },
+ "3_repeat_visit_reload": {
+  "requests": 6,
+  "static": 5,
+  "static_from_net_200": 0,
+  "served_by_sw_cache": 5,
+  "api_writes": [],
+  "not_modified_304": 0,
+  "kb_raw": 0,
+  "kb_gzip": 0,
+  "api": 1,
+  "api_by_kind": {
+   "GET boot?docs": 1
+  },
+  "external_attempts": [
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+   "https://fonts.googleapis.com/css2"
+  ]
+ },
+ "4_signup": {
+  "requests": 7,
+  "static": 1,
+  "static_from_net_200": 0,
+  "served_by_sw_cache": 1,
+  "api_writes": [
+   "",
+   "security,state"
+  ],
+  "not_modified_304": 0,
+  "kb_raw": 0,
+  "kb_gzip": 0,
+  "api": 6,
+  "api_by_kind": {
+   "POST auth/signup": 1,
+   "GET boot?docs": 1,
+   "PUT db?doc": 2,
+   "GET db?col": 1,
+   "POST db/batch": 1
+  },
+  "external_attempts": [
+   "https://api.pwnedpasswords.com/range/8C6A2"
+  ]
+ },
+ "5_session_3_lessons_40_changes_10_notes_2_files": {
+  "requests": 2,
+  "static": 0,
+  "static_from_net_200": 0,
+  "served_by_sw_cache": 0,
+  "api_writes": [
+   "file_mwz56oupa98,file_mwz56ouqo77,state,work_ai-foundations-1-1",
+   "state"
+  ],
+  "not_modified_304": 0,
+  "kb_raw": 0,
+  "kb_gzip": 0,
+  "api": 2,
+  "api_by_kind": {
+   "POST db/batch": 2
+  },
+  "external_attempts": []
+ },
+ "6_reload_logged_in": {
+  "requests": 6,
+  "static": 4,
+  "static_from_net_200": 0,
+  "served_by_sw_cache": 4,
+  "api_writes": [
+   "state"
+  ],
+  "not_modified_304": 0,
+  "kb_raw": 0,
+  "kb_gzip": 0,
+  "api": 2,
+  "api_by_kind": {
+   "GET boot?docs": 1,
+   "POST db/batch": 1
+  },
+  "external_attempts": [
+   "https://fonts.googleapis.com/css2"
+  ]
+ },
+ "page_errors": []
+}

@@ -53,6 +53,6 @@ const Nudge={ check(page){ if(!Auth.user||['signup','login','reset','onboarding'
     const nd=$('#nudge'); Phys.pop(nd); if(fx) Effects.play(fx,nd);
     const close=()=>{ nd.animate&&!REDUCED?nd.animate([{opacity:1},{opacity:0,transform:'translateY(10px)'}],{duration:220}).onfinish=()=>nd.remove():nd.remove() };
     $('#nudgeX').onclick=close; $('#nudgeGo').onclick=()=>{ close(); if(!go) return; if(go==='practice') $('.ph[data-key="practice"]')?.click(); else if(go==='tutor'){ $('.tab[data-tab=tutor]')?.click(); if(innerWidth<=1180) Actions.sheet({dataset:{t:'#pRight'}}) } else Router.go(go) }; setTimeout(()=>$('#nudge')&&close(),20000) } };
-setInterval(()=>Nudge.check(document.body.dataset.page),60000);
+setInterval(()=>{ if(document.visibilityState==='visible') Nudge.check(document.body.dataset.page) },60000);   /* в свёрнутой вкладке не проверяем */
 window.__sessionStart=Date.now();
 

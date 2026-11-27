@@ -18,9 +18,9 @@ const Lazy=(()=>{
   /* Один файл (ai-academy.html): код групп и уроков лежит внутри страницы «спящим» — <script type="text/plain" data-lazy="путь">.
      Браузер его не разбирает и не выполняет, пока он не нужен; при первом заходе текст переносится в обычный скрипт
      и выполняется. Скорость старта — как у многофайловой версии, сеть не нужна, файл открывается двойным щелчком. */
-  const embedded=path=>{ const el=document.querySelector('script[type="text/plain"][data-lazy="'+path+'"]'); if(!el) return null;
+  const embedded=path=>{ path=path.split('?')[0]; const el=document.querySelector('script[type="text/plain"][data-lazy="'+path+'"]'); if(!el) return null;
     return new Promise((res,rej)=>{ try{ const s=document.createElement('script'); s.text=el.textContent; el.remove(); document.head.appendChild(s); res() }catch(e){ rej(e) } }) };
-  function load(path,attempt){ const emb=embedded(path); if(emb) return emb; return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=base+path+(attempt?'?r='+attempt:''); s.async=false;
+  function load(path,attempt){ const emb=embedded(path); if(emb) return emb; return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=base+path+(attempt?(path.includes('?')?'&':'?')+'r='+attempt:''); s.async=false;
     s.onload=()=>res(); s.onerror=()=>{ s.remove(); rej(new Error($t('lazy.ne_udalos_zagruzit')+path)) }; document.head.appendChild(s) }) }
   function script(path){
     if(window.__INLINE) return Promise.resolve();
@@ -34,7 +34,7 @@ const Lazy=(()=>{
   function after(name,fn){ if(marks.has(name)||!GROUPS[name]) return fn(); if(!hooks.has(name)) hooks.set(name,[]); hooks.get(name).push(fn) }
   function need(name){
     const g=GROUPS[name]; if(!g||marks.has(name)) return Promise.resolve();
-    if(!groups.has(name)) groups.set(name, Promise.all((g.deps||[]).map(need)).then(()=>window.__INLINE?waitMark(name):script('groups/'+name+'.js').then(()=>waitMark(name))).catch(e=>{ groups.delete(name); throw e }));
+    if(!groups.has(name)) groups.set(name, Promise.all((g.deps||[]).map(need)).then(()=>window.__INLINE?waitMark(name):script('groups/'+name+'.js'+(g.h?'?h='+g.h:'')).then(()=>waitMark(name))).catch(e=>{ groups.delete(name); throw e }));
     return groups.get(name);
   }
   return { script, need, mark, after, ready:name=>marks.has(name)||!GROUPS[name] };

@@ -9,6 +9,14 @@ const st = () => store || (store = getStore({ name: 'ai-academy', consistency: '
 
 export const get = key => st().get(key, { type: 'json' });
 export const set = (key, value) => st().setJSON(key, value);
+// с версией (ETag): чтение → {data, etag} | null; запись с условием → {modified, etag}
+//   onlyIfMatch — записать, только если документ не менялся с прочитанной версии (защита от затирания с другого устройства)
+//   onlyIfNew   — записать, только если документа ещё нет
+export async function getMeta(key) { const r = await st().getWithMetadata(key, { type: 'json' }); return r ? { data: r.data, etag: r.etag } : null; }
+export async function setCond(key, value, cond = {}) {
+  const o = cond.ifMatch ? { onlyIfMatch: cond.ifMatch } : cond.ifNew ? { onlyIfNew: true } : {};
+  const r = await st().setJSON(key, value, o); return { modified: r ? r.modified !== false : true, etag: r && r.etag };
+}
 export const del = key => st().delete(key);
 export async function list(prefix) {
   const keys = [];

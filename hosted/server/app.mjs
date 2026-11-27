@@ -4,11 +4,23 @@
 // и его локальный эмулятор пробуют «запасные» пути (path.html, path/index.html) и подменяют ответ.
 import { err, json } from './util.mjs';
 import * as S from './store.mjs';
-import { handleAuth, currentUser } from './auth.mjs';
-import { handleDb } from './db.mjs';
+import { handleAuth, currentUser, publicUser } from './auth.mjs';
+import { handleDb, readDoc, listDocs, parsePrefixes } from './db.mjs';
 import { handleAi } from './ai.mjs';
 import { handleTts, ttsEnabled } from './tts.mjs';
 import { mailEnabled } from './mail.mjs';
+
+const caps = () => ({ ai: !!process.env.ANTHROPIC_API_KEY, tts: ttsEnabled(), mail: mailEnabled() });
+const BOOT_DOCS = /^[A-Za-z0-9_\-.:@]{1,60}$/;
+async function boot(req, url) {
+  const c = await currentUser(req); if (!c) return json({ user: null, caps: caps() });
+  const own = `data/users/${c.user.id}`; const names = parsePrefixes(url.searchParams.get('docs')).filter(n => BOOT_DOCS.test(n)).slice(0, 8);
+  const lists = parsePrefixes(url.searchParams.get('list')).filter(n => BOOT_DOCS.test(n)).slice(0, 10);
+  const [docs, list] = await Promise.all([
+    Promise.all(names.map(async n => [n, await readDoc(own + '/' + n)])).then(Object.fromEntries),
+    lists.length ? listDocs(own, lists, 500, '') : null]);
+  return json({ user: publicUser(c.user), caps: caps(), docs, list, listPrefixes: lists });
+}
 
 export async function handle(req, ctx) {
   try {
@@ -16,9 +28,12 @@ export async function handle(req, ctx) {
     if (req.method !== 'GET' && req.headers.get('x-aia') !== '1') return err(400, 'csrf');
     if (path.startsWith('auth/')) return await handleAuth(req, path.slice(5), ctx);
     // проверка после публикации: хранилище отвечает, ключ модели задан (сам ключ не раскрывается)
-    if (path === 'status' && req.method === 'GET') { await S.get('status/ping'); return json({ ok: true, ai: !!process.env.ANTHROPIC_API_KEY, tts: ttsEnabled(), mail: mailEnabled() }); }
+    if (path === 'status' && req.method === 'GET') { await S.get('status/ping'); return json({ ok: true, ...caps() }); }
+    // запуск приложения одним запросом: кто вошёл + что включено на сервере + нужные документы своего раздела и список
+    // документов по префиксам (вместо отдельных /auth/me, /status, нескольких чтений документов и списков)
+    if (path === 'boot' && req.method === 'GET') return await boot(req, url);
     const c = await currentUser(req); if (!c) return err(401, 'no_session');
-    if (path === 'db') return await handleDb(req, c.user);
+    if (path === 'db' || path.startsWith('db/')) return await handleDb(req, c.user, path.slice(3));
     if (path === 'ai') return await handleAi(req, c.user);
     if (path === 'tts') return await handleTts(req, c.user);
     if (path === 'health') return new Response('ok');

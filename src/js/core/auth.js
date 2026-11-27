@@ -27,18 +27,18 @@ const Auth=(()=>{
 
   async function startCloud(acc){ Vault.use({db:platform.db,uid:platform.id}); try{ await Promise.race([Vault.ready,new Promise(r=>setTimeout(r,3000))]) }catch(e){ ErrorLog.add('auth',e,{warn:true}) } if(typeof SecureStore!=='undefined') await SecureStore.restore();
     let st=await Vault.get('state'); if(!st&&platform.legacy) st=platform.legacy; if(typeof StorageMgr!=='undefined') st=StorageMgr.mergeState(st,'p:'+platform.id);
-    Store.switchUser('p:'+platform.id,st||{name:acc.name,registered:true,createdAt:acc.created}); Store.remote=s=>Vault.put('state',s);
+    Store.switchUser('p:'+platform.id,st||{name:acc.name,registered:true,createdAt:acc.created}); if(!st) await Store.hydrate(); Store.remote=s=>Vault.put('state',s);
     if(!st) Vault.put('state',Store.get());
     cur={id:'p:'+platform.id,name:Store.get().name||acc.name,email:acc.email,provider:'cloud',avatar:acc.avatar||null};
     await Promise.all([Work.loadAll(),Files.loadAll()]); migrateLabs(); migrateUser(); if(typeof Sec!=='undefined') Sec.afterStart() }
-  async function startLocal(u){ Vault.use({uid:'l:'+u.id}); if(typeof SecureStore!=='undefined') await SecureStore.restore(); Store.remote=null; Store.switchUser(u.id); if(!Store.get().name) Store.set({name:u.name,registered:true,createdAt:u.created});
+  async function startLocal(u){ Vault.use({uid:'l:'+u.id}); if(typeof SecureStore!=='undefined') await SecureStore.restore(); Store.remote=null; Store.switchUser(u.id); await Store.hydrate(); if(!Store.get().name) Store.set({name:u.name,registered:true,createdAt:u.created});
     cur={id:u.id,name:Store.get().name||u.name,email:u.email,provider:'local',avatar:u.avatar||null};
     await Promise.all([Work.loadAll(),Files.loadAll()]); migrateLabs(); migrateUser(); if(typeof Sec!=='undefined') Sec.afterStart() }
 
   /* ---------- свой хостинг ---------- */
   const accCacheGet=id=>{ try{ return JSON.parse(localStorage.getItem(`aia:v:${id}:account`)||'null') }catch(e){ return null } };
   /* после входа на сервере: подключаем раздел пользователя и читаем документ аккаунта (нет связи — берём копию на устройстве) */
-  async function hostedAttach(me){ platform={...hostedCaps,me,id:me.id}; let acc=null, missing=false;
+  async function hostedAttach(me){ platform={...hostedCaps,me,id:me.id}; let acc=null, missing=false; await Hosted.prefetch(me.id);
     try{ const s=await platform.db.doc(`data/users/${me.id}/account`).get(); acc=s.exists?s.data():null; missing=!s.exists }catch(e){ ErrorLog.add('auth',e,{warn:true}); acc=accCacheGet(me.id) }
     platform.account=acc; return {acc,missing} }
   /* ответ сервера → понятная ошибка формы */

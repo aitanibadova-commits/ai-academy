@@ -12,7 +12,7 @@ const SESSION_DAYS = 30;
 const scrypt = (pw, salt) => new Promise((res, rej) => crypto.scrypt(String(pw), Buffer.from(salt, 'base64'), 64, { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }, (e, k) => e ? rej(e) : res(k)));
 async function hashPw(pw) { const salt = crypto.randomBytes(16).toString('base64'); return { salt, hash: (await scrypt(pw, salt)).toString('base64') }; }
 async function checkPw(pw, u) { const k = await scrypt(pw, u.salt); const h = Buffer.from(u.hash, 'base64'); return h.length === k.length && crypto.timingSafeEqual(h, k); }
-const publicUser = u => ({ id: u.id, name: u.name || '', email: u.email, avatarUrl: '', color: '#7a6cf0', verified: !!u.verified });
+export const publicUser = u => ({ id: u.id, name: u.name || '', email: u.email, avatarUrl: '', color: '#7a6cf0', verified: !!u.verified });
 const strongEnough = pw => typeof pw === 'string' && pw.length >= 8 && pw.length <= 200;
 
 /* ---------- счётчики попыток: защита от подбора пароля ---------- */

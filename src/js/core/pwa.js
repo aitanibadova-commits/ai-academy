@@ -15,7 +15,7 @@ const Pwa=(()=>{
   const saved=()=>{ try{ return JSON.parse(localStorage.getItem('aia:offline')||'{}') }catch(e){ return {} } };
   const mark=(slug,v)=>{ const s=saved(); if(v) s[slug]=v; else delete s[slug]; try{ localStorage.setItem('aia:offline',JSON.stringify(s)) }catch(e){ /* хранилище недоступно — отметка не сохранится, кэш останется */ } };
   /* все файлы, нужные урокам курса офлайн: контент на обоих языках, таблицы фраз и звук озвучки, код страницы урока */
-  function courseFiles(slug){ const c=courseBy(slug); if(!c) return []; const F=new Set(Object.keys(window.__LAZY||{}).map(g=>'js/groups/'+g+'.js'));  /* весь код страниц — он небольшой, а без него офлайн не откроется вход или кабинет */
+  function courseFiles(slug){ const c=courseBy(slug); if(!c) return []; const L=window.__LAZY||{}; const F=new Set(Object.keys(L).map(g=>'js/groups/'+g+'.js'+(L[g].h?'?h='+L[g].h:'')));  /* весь код страниц — он небольшой, а без него офлайн не откроется вход или кабинет */
     const add=(map,k)=>{ if(typeof map!=='undefined'&&map&&map[k]) F.add('js/'+map[k]) };
     allLessons(c).forEach(L=>{ add(typeof LESSON_FILES!=='undefined'?LESSON_FILES:null,L.title); add(typeof SCRIPT_FILES!=='undefined'?SCRIPT_FILES:null,L.id); add(typeof EXT_FILES!=='undefined'?EXT_FILES:null,L.id);
       add(typeof SCRIPT_EN_FILES!=='undefined'?SCRIPT_EN_FILES:null,L.id); add(typeof EXT_EN_FILES!=='undefined'?EXT_EN_FILES:null,L.id);

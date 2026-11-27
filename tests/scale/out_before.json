@@ -1,0 +1,101 @@
+{
+ "1_first_visit_home": {
+  "requests": 6,
+  "static": 4,
+  "static_from_net_200": 4,
+  "not_modified_304": 0,
+  "kb_raw": 782,
+  "kb_gzip": 234,
+  "api": 2,
+  "api_by_kind": {
+   "GET auth/me": 1,
+   "GET status": 1
+  },
+  "external_attempts": [
+   "https://cdn.jsdelivr.net/npm/dexie@4.0.8/dist/dexie.min.js",
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+   "https://fonts.googleapis.com/css2"
+  ]
+ },
+ "2_first_lesson": {
+  "requests": 1,
+  "static": 1,
+  "static_from_net_200": 1,
+  "not_modified_304": 0,
+  "kb_raw": 26,
+  "kb_gzip": 7,
+  "api": 0,
+  "api_by_kind": {},
+  "external_attempts": []
+ },
+ "3_repeat_visit_reload": {
+  "requests": 7,
+  "static": 5,
+  "static_from_net_200": 5,
+  "not_modified_304": 0,
+  "kb_raw": 807,
+  "kb_gzip": 242,
+  "api": 2,
+  "api_by_kind": {
+   "GET status": 1,
+   "GET auth/me": 1
+  },
+  "external_attempts": [
+   "https://cdn.jsdelivr.net/npm/dexie@4.0.8/dist/dexie.min.js",
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+   "https://fonts.googleapis.com/css2"
+  ]
+ },
+ "4_signup": {
+  "requests": 13,
+  "static": 1,
+  "static_from_net_200": 1,
+  "not_modified_304": 0,
+  "kb_raw": 10,
+  "kb_gzip": 4,
+  "api": 12,
+  "api_by_kind": {
+   "POST auth/signup": 1,
+   "GET db?doc": 3,
+   "PUT db?doc": 4,
+   "GET db?col": 4
+  },
+  "external_attempts": [
+   "https://api.pwnedpasswords.com/range/8C6A2"
+  ]
+ },
+ "5_session_3_lessons_40_changes_10_notes_2_files": {
+  "requests": 5,
+  "static": 0,
+  "static_from_net_200": 0,
+  "not_modified_304": 0,
+  "kb_raw": 0,
+  "kb_gzip": 0,
+  "api": 5,
+  "api_by_kind": {
+   "PUT db?doc": 5
+  },
+  "external_attempts": []
+ },
+ "6_reload_logged_in": {
+  "requests": 14,
+  "static": 4,
+  "static_from_net_200": 4,
+  "not_modified_304": 0,
+  "kb_raw": 782,
+  "kb_gzip": 234,
+  "api": 10,
+  "api_by_kind": {
+   "GET status": 1,
+   "GET auth/me": 1,
+   "GET db?doc": 3,
+   "GET db?col": 4,
+   "PUT db?doc": 1
+  },
+  "external_attempts": [
+   "https://cdn.jsdelivr.net/npm/dexie@4.0.8/dist/dexie.min.js",
+   "https://fonts.googleapis.com/css2"
+  ]
+ },
+ "page_errors": []
+}

@@ -24,10 +24,14 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
   const slice=k=>k==='_ts'?'meta':(sliceOf[k]||'misc'); const NAMES=[...Object.keys(SLICES),'misc','meta'];
   const mem={}; let s; const base=id=>P+(id||'guest');
   const rd=k=>{ let v=mem[k]; try{ const x=localStorage.getItem(k); if(x!=null) v=x }catch(e){ /* хранилище браузера недоступно — читаем из памяти */ } return v };
-  const wr=(k,v)=>{ mem[k]=v; try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v) }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — данные остаются в памяти */ } };
+  /* большой слайс (тысячи заметок, библиотека) может не влезть в localStorage (~5 МБ на сайт): тогда он уходит в IndexedDB,
+     а в localStorage остаётся метка {"__idb":1}; при загрузке такие слайсы дочитываются из IndexedDB (Store.hydrate) */
+  const MARK='{"__idb":1}', inIdb=new Set();
+  const wr=(k,v)=>{ mem[k]=v; try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); if(inIdb.has(k)){ inIdb.delete(k); if(typeof IDB!=='undefined') IDB.put('__store',k,null) } }
+    catch(e){ if(v!=null&&typeof IDB!=='undefined'&&IDB.ok!==undefined){ try{ localStorage.setItem(k,MARK); inIdb.add(k); IDB.put('__store',k,v) }catch(e2){ /* хранилище браузера недоступно — данные остаются в памяти */ } } } };
   /** peek(id) — сохранённое состояние пользователя без загрузки (слайсы или старый формат); null, если ничего нет */
   function peek(id){ const b=base(id); let found=false, out={};
-    for(const n of NAMES){ const v=rd(b+':'+n); if(v!=null){ found=true; try{ Object.assign(out,JSON.parse(v)) }catch(e){ ErrorLog.add('store',e,{warn:true}) } } }
+    for(const n of NAMES){ const v=rd(b+':'+n); if(v!=null){ found=true; if(v===MARK){ inIdb.add(b+':'+n); continue } try{ Object.assign(out,JSON.parse(v)) }catch(e){ ErrorLog.add('store',e,{warn:true}) } } }
     if(found) return out; const old=rd(b); if(old!=null){ try{ return JSON.parse(old) }catch(e){ ErrorLog.add('store',e,{warn:true}) } } return null }
   function writeSlices(id,state,names){ const b=base(id); const parts={}; names.forEach(n=>parts[n]={});
     for(const [k,v] of Object.entries(state)){ const n=slice(k); if(parts[n]) parts[n][k]=v }
@@ -52,7 +56,11 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
     if(!keys){ flush(); } else if(!timer) timer=setTimeout(flush,120); if(api.remote) api.remote(s) };
   addEventListener('pagehide',flush); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flush() }); addEventListener('beforeunload',flush);
   load(); const subs=new Set();
-  const api={remote:null,get:()=>s,peek,flush,
+  /* дочитать слайсы, вынесенные в IndexedDB (см. wr); вызывается при входе до первой отрисовки данных пользователя */
+  async function hydrate(){ const b=base(uid)+':'; const ks=[...inIdb].filter(k=>k.startsWith(b)); if(!ks.length||typeof IDB==='undefined') return;
+    for(const k of ks){ const v=mem[k]&&mem[k]!==MARK?mem[k]:await IDB.get('__store',k); if(v){ try{ const part=JSON.parse(v); const cur={...s}; Object.keys(part).forEach(f=>{ cur[f]=part[f] }); s=cur }catch(e){ ErrorLog.add('store',e,{warn:true}) } } }
+    subs.forEach(f=>f(s)) }
+  const api={remote:null,get:()=>s,peek,flush,hydrate,
     set(patch){ const p=typeof patch==='function'?patch(s):patch; s={...s,...p,_ts:Date.now()}; save(Object.keys(p||{})); subs.forEach(f=>f(s)) },
     sub(f){subs.add(f);return()=>subs.delete(f)}, switchUser(id,preload){ flush(); uid=id; load(); if(preload) s={...initial(),...migrate(preload)}; save() },
     reset(){ const keep={name:s.name,registered:s.registered,createdAt:s.createdAt,theme:s.theme}; s={...initial(),...keep}; save(); location.hash='#/dashboard'; (api.remote&&typeof Vault!=='undefined'?Vault.flushNow().catch(()=>{}):Promise.resolve()).then(()=>location.reload()) }};

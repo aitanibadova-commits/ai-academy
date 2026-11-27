@@ -78,7 +78,10 @@ const Hero3D=(()=>{
   }
   return {
     energy(v){ E.t=Math.max(0,Math.min(1,v)) }, pulse(){ E.p=1 },
-    mount(el,opts){ E.t=0; E.v=0; if(!el||IS_M||!webgl()) return; const go=()=>load().then(()=>{ if(document.body.contains(el)&&!state) state=build(el,opts) }).catch(e=>{ ErrorLog.add('hero3d',e instanceof Error?e:$t('hero3.three_js_ne'),{warn:true}) });
+    /* экономный режим: режим экономии трафика, медленная сеть, мало памяти или ядер — 3D (~150 КБ Three.js и постоянная отрисовка)
+       не грузим, остаётся статичный фон, как на телефоне */
+    mount(el,opts){ E.t=0; E.v=0; const nc=navigator.connection; const lite=!!(nc&&(nc.saveData||/(^|-)2g$/.test(nc.effectiveType||'')))||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2);
+      if(!el||IS_M||lite||!webgl()) return; const go=()=>load().then(()=>{ if(document.body.contains(el)&&!state) state=build(el,opts) }).catch(e=>{ ErrorLog.add('hero3d',e instanceof Error?e:$t('hero3.three_js_ne'),{warn:true}) });
       ('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,200) },
     unmount(){ if(state){ state.destroy(); state=null } }
   };

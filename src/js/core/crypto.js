@@ -6,7 +6,7 @@
    StorageMgr — квоты, категории, политика хранения, очистка, слияние при синхронизации
    ========================================================= */
 /* транспорт: только HTTPS; CSP для собственного хостинга (в песочнице Claude действует политика платформы) */
-const CSP_POLICY="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; connect-src 'self' https://api.pwnedpasswords.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests";
+const CSP_POLICY="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; connect-src 'self' https://api.pwnedpasswords.com; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests";
 (()=>{ try{ if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname)){ location.replace('https:'+location.href.slice(5)); return }
   if((!window.claude||window.claude.__hosted)&&/^https?:$/.test(location.protocol)){ const m=document.createElement('meta'); m.httpEquiv='Content-Security-Policy'; m.content=CSP_POLICY; document.head.prepend(m) } }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } })();
 
@@ -84,7 +84,9 @@ const Sec={ tok:null, pendLog:[], notice:null, recovery:null, cache:[],
     if(this.purgeLocked){ this.purgeLocked=false; [...Vault.locked].forEach(k=>{ Vault.locked.delete(k); Vault.remove(k) }) }
     if(!SecureStore.ready&&Vault.locked.size) setTimeout(()=>unlockPrompt(),600) },
   async migrateEnc(){ if(!SecureStore.ready) return; for(const k of [...Vault.plainKeys]){ if(k.startsWith('work_')&&Work.cache[k.slice(5)]) Vault.put(k,Work.cache[k.slice(5)]); else if(k.startsWith('file_')&&Files.cache[k.slice(5)]) Vault.put(k,Files.cache[k.slice(5)]) }
-    try{ const chats=await Vault.listRaw('chat_'); for(const [k,v] of Object.entries(chats)) if(v&&!v.__enc) Vault.put(k,v) }catch(e){ ErrorLog.add('crypto',e,{warn:true}) } },
+    /* чаты без шифрования (от версий до v8) перешифровываются один раз на пользователя — дальше список чатов при входе не запрашивается */
+    const mk='aia:encmig:'+(Vault.__uid()||''); try{ if(localStorage.getItem(mk)) return }catch(e){ /* без отметки — проверим и в этот раз */ }
+    try{ const chats=await Vault.listRaw('chat_'); for(const [k,v] of Object.entries(chats)) if(v&&!v.__enc) Vault.put(k,v); try{ localStorage.setItem(mk,'1') }catch(e){ /* отметка не сохранится — проверим в следующий раз */ } }catch(e){ ErrorLog.add('crypto',e,{warn:true}) } },
   /* проверка пароля по базе утечек Have I Been Pwned: наружу уходят только первые 5 символов SHA-1 (k-анонимность) */
   async pwned(pw){ try{ const h=(await sha1hex(pw)).toUpperCase(); const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),2500); const r=await fetch('https://api.pwnedpasswords.com/range/'+h.slice(0,5),{signal:ctl.signal,headers:{'Add-Padding':'true'}}); clearTimeout(tm); if(!r.ok) return null; const line=(await r.text()).split('\n').find(l=>l.startsWith(h.slice(5))); return line?+line.split(':')[1]:0 }catch(e){ return null /* сервис недоступен — проверить не удалось (не путать с «пароль не найден в утечках») */ } } };
 /* если ключ шифрования на этом устройстве недоступен — просим пароль, данные не перезаписываются */
