@@ -1,0 +1,34 @@
+{
+ "batch": {
+  "requests": 3,
+  "kinds": [
+   "db/batch"
+  ]
+ },
+ "conflict": {
+  "conflicts_B": 0,
+  "merged_B": 0,
+  "final": [
+   true,
+   false,
+   null,
+   "B"
+  ]
+ },
+ "offline": {
+  "while_offline": [
+   "offline",
+   2
+  ],
+  "after": [
+   "saved",
+   0
+  ],
+  "writes_after_online": 2
+ },
+ "paging": {
+  "docs": 1200,
+  "ms": 1752,
+  "list_requests": 3
+ }
+}

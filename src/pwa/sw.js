@@ -21,7 +21,9 @@ async function fromCache(req){ const url=req.url.split('#')[0]; for(const ig of 
 async function ranged(req,res){ const m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||''); if(!m) return res;
   const buf=await res.arrayBuffer(), n=buf.byteLength, a=m[1]?+m[1]:0, b=m[2]?Math.min(+m[2],n-1):n-1;
   return new Response(buf.slice(a,b+1),{status:206,headers:{'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Content-Range':`bytes ${a}-${b}/${n}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}}) }
-self.addEventListener('fetch',e=>{ const req=e.request; if(req.method!=='GET') return; const u=new URL(req.url); if(u.origin!==location.origin||u.pathname.startsWith('/api/')) return;
+/* звук может лежать на отдельном CDN (sw.js?m=<origin>) — его тоже берём из кэша без сети */
+const MEDIA_ORIGIN=new URL(location.href).searchParams.get('m')||'';
+self.addEventListener('fetch',e=>{ const req=e.request; if(req.method!=='GET') return; const u=new URL(req.url); if((u.origin!==location.origin&&u.origin!==MEDIA_ORIGIN)||u.pathname.startsWith('/api/')) return;
   if(immutable(u)&&!u.searchParams.has('r')){ e.respondWith(cacheFirst(req).catch(async()=>(await fromCache(req))||new Response('',{status:504,statusText:'offline'}))); return }
   const isRange=req.headers.has('range');
   e.respondWith(fetch(req).then(r=>{ if(r.ok&&r.status===200&&!isRange&&!u.pathname.endsWith('.mp3')){ const cp=r.clone(); caches.open(RUN).then(c=>c.put(req.url.split('#')[0],cp)) } return r })

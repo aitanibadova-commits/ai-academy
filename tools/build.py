@@ -201,14 +201,24 @@ def build_hosted(web, html):
     """Сборка для своего хостинга: копия dist/web + флаг AIA_HOSTED + netlify.toml с заголовками безопасности."""
     hosted = os.path.join(ROOT, 'hosted')
     if not os.path.isdir(hosted): return
-    site = os.path.join(hosted, 'site'); shutil.rmtree(site, ignore_errors=True); shutil.copytree(web, site)
-    flag = '<script>window.AIA_HOSTED={api:"/api"}</script>\n'
+    # AIA_MEDIA_BASE=https://<cdn>/ — звук озвучки (основной трафик: ~3–4 МБ на урок) отдаётся с отдельного бесплатного CDN
+    # для статики (например, Cloudflare Pages), а не с Netlify, где трафик бесплатного тарифа ограничен. Тогда media/ не кладётся
+    # в hosted/site, а собирается в hosted/media-cdn/ вместе с файлом _headers (разрешение CORS — для «Скачать для офлайна»).
+    mbase = os.environ.get('AIA_MEDIA_BASE', '').strip()
+    site = os.path.join(hosted, 'site'); shutil.rmtree(site, ignore_errors=True)
+    shutil.copytree(web, site, ignore=(lambda d, names: ['media'] if mbase and os.path.abspath(d) == os.path.abspath(web) else []))
+    cdn = os.path.join(hosted, 'media-cdn'); shutil.rmtree(cdn, ignore_errors=True)
+    if mbase:
+        shutil.copytree(os.path.join(web, 'media'), os.path.join(cdn, 'media'))
+        wr(os.path.join(cdn, '_headers'), '/media/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=86400\n')
+    flag = '<script>window.AIA_HOSTED={api:"/api"}%s</script>\n' % (';window.AIA_MEDIA_BASE=%s' % json.dumps(mbase) if mbase else '')
     assert '<script>window.__LAZY=' in html  # (вместе с сайтом копируются и media/ — звук озвучки)
     wr(os.path.join(site, 'index.html'), html.replace('<script>window.__LAZY=', flag + '<script>window.__LAZY=', 1))
     mh = rd_path(os.path.join(web, 'm.html')); assert '<script>window.__LAZY=' in mh
     wr(os.path.join(site, 'm.html'), mh.replace('<script>window.__LAZY=', flag + '<script>window.__LAZY=', 1))
     csp = re.search(r'const CSP_POLICY="([^"]+)"', rd('js/core/crypto.js')).group(1)
     csp = csp.replace("object-src 'none'", "object-src 'none'; frame-ancestors 'none'")
+    if mbase: o = re.match(r'https?://[^/]+', mbase).group(0); csp = csp.replace("connect-src 'self'", "connect-src 'self' " + o)
     wr(os.path.join(hosted, 'netlify.toml'), NETLIFY_TOML % {'csp': csp})
 
 NETLIFY_TOML = """# Файл создаётся сборкой (tools/build.py) — правьте шаблон там.

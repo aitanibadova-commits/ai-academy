@@ -9,7 +9,7 @@ const Pwa=(()=>{
   const ok=/^https?:$/.test(location.protocol)&&'serviceWorker' in navigator&&!!window.__MEDIA;
   const OFF='aia-offline'; let prompt=null;
   const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent), standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  if(ok){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>ErrorLog.add('pwa',e)));
+  if(ok){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js'+(window.AIA_MEDIA_BASE?'?m='+encodeURIComponent(new URL(window.AIA_MEDIA_BASE).origin):'')).catch(e=>ErrorLog.add('pwa',e)));
     addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); prompt=e });
     addEventListener('appinstalled',()=>{ prompt=null; try{ toast($t('pwa.installed')) }catch(e){ /* уведомления ещё не готовы */ } }) }
   const saved=()=>{ try{ return JSON.parse(localStorage.getItem('aia:offline')||'{}') }catch(e){ return {} } };
@@ -19,11 +19,11 @@ const Pwa=(()=>{
     const add=(map,k)=>{ if(typeof map!=='undefined'&&map&&map[k]) F.add('js/'+map[k]) };
     allLessons(c).forEach(L=>{ add(typeof LESSON_FILES!=='undefined'?LESSON_FILES:null,L.title); add(typeof SCRIPT_FILES!=='undefined'?SCRIPT_FILES:null,L.id); add(typeof EXT_FILES!=='undefined'?EXT_FILES:null,L.id);
       add(typeof SCRIPT_EN_FILES!=='undefined'?SCRIPT_EN_FILES:null,L.id); add(typeof EXT_EN_FILES!=='undefined'?EXT_EN_FILES:null,L.id);
-      if(typeof VOICE_FILES!=='undefined'&&VOICE_FILES[L.id]){ F.add('js/'+VOICE_FILES[L.id]); F.add('media/voice/'+L.id+'.mp3') }
-      if(typeof VOICE_EN_FILES!=='undefined'&&VOICE_EN_FILES[L.id]){ F.add('js/'+VOICE_EN_FILES[L.id]); F.add('media/voice-en/'+L.id+'.mp3') } });
+      if(typeof VOICE_FILES!=='undefined'&&VOICE_FILES[L.id]){ F.add('js/'+VOICE_FILES[L.id]); F.add(mediaURL('media/voice/'+L.id+'.mp3')) }
+      if(typeof VOICE_EN_FILES!=='undefined'&&VOICE_EN_FILES[L.id]){ F.add('js/'+VOICE_EN_FILES[L.id]); F.add(mediaURL('media/voice-en/'+L.id+'.mp3')) } });
     return [...F] }
   async function saveCourse(slug,onp){ if(!ok) throw new Error($t('pwa.need_site')); const files=courseFiles(slug), cache=await caches.open(OFF); let done=0, bytes=0;
-    for(let i=0;i<files.length;i+=4){ await Promise.all(files.slice(i,i+4).map(async f=>{ const r=await fetch(f,{cache:'no-cache'}); if(!r.ok) throw new Error(f+': '+r.status);
+    for(let i=0;i<files.length;i+=4){ await Promise.all(files.slice(i,i+4).map(async f=>{ const r=await fetch(f,{cache:'no-cache',mode:/^https?:/.test(f)?'cors':undefined}); if(!r.ok) throw new Error(f+': '+r.status);
       bytes+=+(r.headers.get('content-length')||0); await cache.put(new URL(f,location.href).href,r); done++; onp&&onp(done,files.length) })) }
     mark(slug,{at:Date.now(),mb:Math.round(bytes/1048576)}); return {files:files.length,mb:Math.round(bytes/1048576)} }
   async function removeCourse(slug){ if(!ok) return; const cache=await caches.open(OFF); await Promise.all(courseFiles(slug).map(f=>cache.delete(new URL(f,location.href).href))); mark(slug,null) }

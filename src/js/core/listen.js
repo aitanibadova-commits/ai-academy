@@ -12,7 +12,7 @@ const Listen=(()=>{
   const en=s=>courseLang(s)==='en';
   /* уроки курса, у которых есть запись на языке курса */
   function tracks(s){ const c=courseBy(s); if(!c) return []; const E=en(s), V=E?(typeof VOICE_EN_FILES!=='undefined'?VOICE_EN_FILES:{}):(typeof VOICE_FILES!=='undefined'?VOICE_FILES:{});
-    return allLessons(c).filter(L=>V[L.id]).map(L=>({id:L.id,title:lTitle(L),src:(E?'media/voice-en/':'media/voice/')+L.id+'.mp3'})) }
+    return allLessons(c).filter(L=>V[L.id]).map(L=>({id:L.id,title:lTitle(L),src:mediaURL((E?'media/voice-en/':'media/voice/')+L.id+'.mp3')})) }
   const available=s=>!!window.__MEDIA&&tracks(s).length>0;
   function draw(){ if(!bar){ bar=document.createElement('div'); bar.id='listenBar'; bar.className='listen-bar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label',$t('listen.title')); document.body.appendChild(bar);
       bar.addEventListener('click',e=>{ const b=e.target.closest('[data-l]'); if(!b) return; const k=b.dataset.l;

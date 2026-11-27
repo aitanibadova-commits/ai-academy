@@ -26,16 +26,16 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
   const rd=k=>{ let v=mem[k]; try{ const x=localStorage.getItem(k); if(x!=null) v=x }catch(e){ /* хранилище браузера недоступно — читаем из памяти */ } return v };
   /* большой слайс (тысячи заметок, библиотека) может не влезть в localStorage (~5 МБ на сайт): тогда он уходит в IndexedDB,
      а в localStorage остаётся метка {"__idb":1}; при загрузке такие слайсы дочитываются из IndexedDB (Store.hydrate) */
-  const MARK='{"__idb":1}', inIdb=new Set();
+  const MARK='{"__idb":1}', inIdb=new Set(), unhydrated=new Set();   /* unhydrated — вынесенные слайсы, ещё не дочитанные: их не перезаписываем */
   const wr=(k,v)=>{ mem[k]=v; try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); if(inIdb.has(k)){ inIdb.delete(k); if(typeof IDB!=='undefined') IDB.put('__store',k,null) } }
     catch(e){ if(v!=null&&typeof IDB!=='undefined'&&IDB.ok!==undefined){ try{ localStorage.setItem(k,MARK); inIdb.add(k); IDB.put('__store',k,v) }catch(e2){ /* хранилище браузера недоступно — данные остаются в памяти */ } } } };
   /** peek(id) — сохранённое состояние пользователя без загрузки (слайсы или старый формат); null, если ничего нет */
   function peek(id){ const b=base(id); let found=false, out={};
-    for(const n of NAMES){ const v=rd(b+':'+n); if(v!=null){ found=true; if(v===MARK){ inIdb.add(b+':'+n); continue } try{ Object.assign(out,JSON.parse(v)) }catch(e){ ErrorLog.add('store',e,{warn:true}) } } }
+    for(const n of NAMES){ const v=rd(b+':'+n); if(v!=null){ found=true; if(v===MARK){ inIdb.add(b+':'+n); unhydrated.add(b+':'+n); continue } try{ Object.assign(out,JSON.parse(v)) }catch(e){ ErrorLog.add('store',e,{warn:true}) } } }
     if(found) return out; const old=rd(b); if(old!=null){ try{ return JSON.parse(old) }catch(e){ ErrorLog.add('store',e,{warn:true}) } } return null }
   function writeSlices(id,state,names){ const b=base(id); const parts={}; names.forEach(n=>parts[n]={});
     for(const [k,v] of Object.entries(state)){ const n=slice(k); if(parts[n]) parts[n][k]=v }
-    names.forEach(n=>wr(b+':'+n,JSON.stringify(parts[n]))) }
+    names.forEach(n=>{ if(!unhydrated.has(b+':'+n)) wr(b+':'+n,JSON.stringify(parts[n])) }) }
   let dirty=new Set(), timer=0, dirtyUid=null;
   const flush=()=>{ clearTimeout(timer); timer=0; if(!dirty.size) return; const names=[...dirty]; dirty=new Set(); writeSlices(dirtyUid,s,names) };
   /* программа v2 (ноябрь 2026): уроки переставлены и объединены — прогресс по старым id переносится на новые (CURRICULUM_MOVES в courses.js).
@@ -55,10 +55,10 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
   const save=(keys)=>{ if(dirtyUid!==uid){ flush(); dirtyUid=uid } (keys||NAMES).forEach(k=>dirty.add(NAMES.includes(k)&&!keys?k:slice(k))); dirty.add('meta');
     if(!keys){ flush(); } else if(!timer) timer=setTimeout(flush,120); if(api.remote) api.remote(s) };
   addEventListener('pagehide',flush); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flush() }); addEventListener('beforeunload',flush);
-  load(); const subs=new Set();
+  load(); const subs=new Set(); setTimeout(()=>{ if(unhydrated.size) hydrate() },0);   /* гость или до входа: вынесенные слайсы дочитываются сразу после загрузки скриптов */
   /* дочитать слайсы, вынесенные в IndexedDB (см. wr); вызывается при входе до первой отрисовки данных пользователя */
   async function hydrate(){ const b=base(uid)+':'; const ks=[...inIdb].filter(k=>k.startsWith(b)); if(!ks.length||typeof IDB==='undefined') return;
-    for(const k of ks){ const v=mem[k]&&mem[k]!==MARK?mem[k]:await IDB.get('__store',k); if(v){ try{ const part=JSON.parse(v); const cur={...s}; Object.keys(part).forEach(f=>{ cur[f]=part[f] }); s=cur }catch(e){ ErrorLog.add('store',e,{warn:true}) } } }
+    for(const k of ks){ if(!unhydrated.has(k)) continue; const v=mem[k]&&mem[k]!==MARK?mem[k]:await IDB.get('__store',k); if(v){ try{ const part=JSON.parse(v); const cur={...s}; Object.keys(part).forEach(f=>{ if(!(f in cur)||JSON.stringify(cur[f])===JSON.stringify(initial()[f])) cur[f]=part[f] }); s=cur }catch(e){ ErrorLog.add('store',e,{warn:true}) } } unhydrated.delete(k) }
     subs.forEach(f=>f(s)) }
   const api={remote:null,get:()=>s,peek,flush,hydrate,
     set(patch){ const p=typeof patch==='function'?patch(s):patch; s={...s,...p,_ts:Date.now()}; save(Object.keys(p||{})); subs.forEach(f=>f(s)) },

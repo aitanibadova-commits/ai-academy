@@ -20,7 +20,7 @@ const VoiceTrack=(()=>{
     return Lazy.script(fileOf(id)).then(()=>T[id]||new Promise(r=>{ (wait[id]=wait[id]||[]).push(r) })).catch(e=>{ ErrorLog.add('voice-track',e,{warn:true}); return null }) }
   function seg(id,k,j,text){ const t=T[id]; if(!t||broken) return null; const s=t.idx[k+':'+j]; return s&&s.h===fnv(text)?s:null }
   const audios={};
-  function audio(id){ if(!audios[id]){ const a=new Audio(); a.preload='auto'; a.src=T[id].file; audios[id]=a } return audios[id] }
+  function audio(id){ if(!audios[id]){ const a=new Audio(); a.preload='auto'; a.src=mediaURL(T[id].file); audios[id]=a } return audios[id] }
   function chosen(lg,id){ if(!has(id)||!T[id]) return false; const want=(Store.get().vVoice||{})[lg]; return want==null||want==='__course' }
   /* файл не загрузился (нет сети, старая версия сайта) — до перезагрузки страницы озвучка идёт другими голосами */
   function fail(e){ broken=true; ErrorLog.add('voice-track',e||'audio error',{warn:true}) }

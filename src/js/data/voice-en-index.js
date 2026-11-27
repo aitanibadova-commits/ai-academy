@@ -31,6 +31,7 @@ const VOICE_EN_FILES={
 "ai-marketing-2-1": "data/voice-en/ai-marketing-2-1.js",
 "ai-marketing-2-2": "data/voice-en/ai-marketing-2-2.js",
 "ai-marketing-3-1": "data/voice-en/ai-marketing-3-1.js",
+"ai-marketing-3-2": "data/voice-en/ai-marketing-3-2.js",
 "prompt-engineering-1-1": "data/voice-en/prompt-engineering-1-1.js",
 "prompt-engineering-1-2": "data/voice-en/prompt-engineering-1-2.js",
 "prompt-engineering-1-3": "data/voice-en/prompt-engineering-1-3.js",

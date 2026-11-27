@@ -1,0 +1,68 @@
+{
+ "pages": {
+  "#/": {
+   "heap_mb": 2.7,
+   "dom": 497
+  },
+  "#/catalog": {
+   "heap_mb": 2.9,
+   "dom": 121
+  },
+  "#/course/ai-foundations": {
+   "heap_mb": 2.9,
+   "dom": 240
+  },
+  "#/lesson/ai-foundations-1-1": {
+   "heap_mb": 3,
+   "dom": 173
+  }
+ },
+ "idb_10000": {
+  "write_ms": 2095,
+  "per_doc_us": 209,
+  "count": 10000,
+  "count_ms": 1,
+  "page50_ms": 23,
+  "page_size": 50,
+  "full_list_ms": 2104,
+  "full_list_n": 10000,
+  "get_ok": true,
+  "heap_mb_after": 4.2
+ },
+ "idb_100000": {
+  "write_ms": 14176,
+  "per_doc_us": 142,
+  "count": 100000,
+  "count_ms": 3,
+  "page50_ms": 4,
+  "page_size": 50,
+  "full_list_ms": null,
+  "full_list_n": null,
+  "get_ok": true,
+  "heap_mb_after": 4.5
+ },
+ "store_10k_library": {
+  "set_flush_ms": 159,
+  "ls_slice": "{\"__idb\":1}",
+  "size_mb": 6.4,
+  "reload_ready_s": 0.36,
+  "items_after_reload": 10000,
+  "heap_mb": 17.1
+ },
+ "events_6000": {
+  "add_ms": 14049,
+  "kept": 5001
+ },
+ "zip_30mb": {
+  "worker": {
+   "total_ms": 876,
+   "longest_block_ms": 91,
+   "mb": 29
+  },
+  "main_thread": {
+   "total_ms": 568,
+   "longest_block_ms": 568,
+   "mb": 29
+  }
+ }
+}
