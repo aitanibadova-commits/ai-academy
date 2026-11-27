@@ -60,6 +60,17 @@ async def main():
         la.clear(); t = await a.evaluate("(async()=>{ const t0=performance.now(); const x=await Vault.listRaw('note_'); return [Object.keys(x).length, Math.round(performance.now()-t0)] })()")
         cols = [x for x in la if x[1] == 'db?col']; R['paging'] = {'docs': t[0], 'ms': t[1], 'list_requests': len(cols)}
         check('1 200 документов читаются страницами по 500 (3 запроса)', t[0] == 1200 and len(cols) == 3, R['paging'])
+        # 6. повторный запуск: документы, которые уже есть в IndexedDB, сервер не присылает; изменённые с другого устройства — присылает
+        await a.evaluate("""(async()=>{ for(let i=0;i<60;i++) Vault.put('work_d'+String(i).padStart(3,'0'),{notes:'черновик '+i,updated:Date.now()}); await Vault.flushNow(); await IDB.flush() })()""")
+        await bb.evaluate("""(async()=>{ await Vault.flushNow() })()""")
+        await a.reload(); await ready(a); await a.wait_for_function('Auth.user', timeout=30000)
+        d1 = await a.evaluate("(async()=>{ const n=Object.keys(Work.cache||{}).filter(k=>/^d\d{3}$/.test(k)).length; return [Hosted.stats.deltaBoots, Hosted.stats.reused, n] })()")
+        await bb.evaluate("""(async()=>{ const k='work_d007'; Work.cache&&delete Work.cache['d007']; await Vault.get(k); Vault.put(k,{notes:'с другого устройства',updated:Date.now()+5000}); await Vault.flushNow() })()""")
+        la.clear(); await a.reload(); await ready(a); await a.wait_for_function('Auth.user', timeout=30000)
+        d2 = await a.evaluate("(async()=>{ const w=(Work.cache||{})['d007']; return [Hosted.stats.deltaBoots, Hosted.stats.reused, w&&w.notes] })()")
+        boots = [x for x in la if x[1].startswith('boot')]
+        R['delta_boot'] = {'first_reload': d1, 'after_remote_change': d2, 'boot_requests': [x[0] for x in boots]}
+        check('повторный запуск: 60 черновиков взяты с устройства, изменённый на другом устройстве пришёл с сервера', d1[0] == 1 and d1[1] >= 60 and d1[2] == 60 and d2[0] == 1 and d2[2] == 'с другого устройства' and boots and boots[0][0] == 'POST', R['delta_boot'])
         check('нет ошибок страниц', not errs, errs)
         await b.close()
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_sync.json'), 'w').write(json.dumps(R, ensure_ascii=False, indent=1))

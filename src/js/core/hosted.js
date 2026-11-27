@@ -49,9 +49,18 @@ const Hosted=(()=>{
     /* пачка изменений одним запросом: [{path, data} | {path, del:true}, ifMatch?] → [{ok, etag} | {ok:false, error:'conflict', data, etag}] */
     async batch(ops){ ops.forEach(o=>PRE.docs.delete(o.path)); const r=await call('POST','/db/batch',{ops:ops.map(o=>({doc:o.path,...(o.del?{del:true}:{data:o.data}),...(o.ifMatch?{ifMatch:o.ifMatch}:o.ifNew?{ifNew:true}:{})}))}); return r.results||[] } };
   let caps0=null; const capsSet=c=>{ if(!c) return; caps0=c; ttsOn=!!c.tts; mailOn=!!c.mail; statusRes(c) };
-  async function boot(){ const d=await call('GET','/boot?docs='+BOOT_DOCS.join(',')+'&list='+BOOT_LIST.join(',')); capsSet(d.caps);
+  /* повторный запуск: браузер сообщает версии документов, которые уже лежат у него в IndexedDB (по прошлому входу),
+     сервер присылает только изменившиеся — остальные берутся с устройства. Первый запуск и гость — обычный GET. */
+  const LAST='aia:hosted:uid', stats={reused:0,boots:0,deltaBoots:0}; const ek=e=>String(e||'').replace(/^W\//,'').replace(/"/g,'').slice(0,16);
+  async function boot(){ let last=null, known={}; try{ last=localStorage.getItem(LAST) }catch(e){ /* без отметки — полный запуск */ }
+    if(last&&typeof IDB!=='undefined'){ const all=await Promise.race([IDB.etags(last,BOOT_LIST),new Promise(r=>setTimeout(()=>r({}),1500))]); Object.entries(all).forEach(([k,e])=>{ known[k]=ek(e) }) }
+    stats.boots++; if(Object.keys(known).length) stats.deltaBoots++; const d=Object.keys(known).length?await call('POST','/boot',{docs:BOOT_DOCS,list:BOOT_LIST,known,kuid:last}):await call('GET','/boot?docs='+BOOT_DOCS.join(',')+'&list='+BOOT_LIST.join(',')); capsSet(d.caps);
     if(d.user&&d.user.id){ const base=`data/users/${d.user.id}/`; PRE.docs.clear(); Object.entries(d.docs||{}).forEach(([n,v])=>PRE.docs.set(base+n,v));
-      PRE.list=d.list?{col:`data/users/${d.user.id}`,prefixes:d.listPrefixes||BOOT_LIST,docs:d.list.docs||[],next:d.list.next||null,used:new Set()}:null; PRE.at=Date.now() }
+      let docs=d.list&&d.list.docs||[];
+      if(docs.some(x=>x.same)){ const out=[]; for(const x of docs){ if(!x.same){ out.push(x); continue } const v=d.user.id===last&&typeof IDB!=='undefined'?await IDB.get(last,x.id):null; if(v==null){ out.length=0; docs=null; break } out.push({id:x.id,data:v,etag:x.etag}) }
+        if(docs) docs=out; stats.reused+=(docs?docs.length-(d.list.docs.filter(x=>!x.same).length):0) }
+      PRE.list=d.list&&docs?{col:`data/users/${d.user.id}`,prefixes:d.listPrefixes||BOOT_LIST,docs,next:d.list.next||null,used:new Set()}:null; PRE.at=Date.now()
+      try{ localStorage.setItem(LAST,d.user.id) }catch(e){ /* без отметки — следующий запуск будет полным */ } }
     return d.user||null }
   /* me(): null — не вошли; ошибка со status 0 — нет связи с сервером (тогда вход продолжается по копии на устройстве) */
   const user={ async me(){ return boot() } };
@@ -89,7 +98,7 @@ const Hosted=(()=>{
       try{ renderNavAuth(); toast($t('host.session_ended')); Router.go('#/login?next='+encodeURIComponent(location.hash||'#/')) }catch(e){ ErrorLog.add('hosted',e,{warn:true}) } }) }
 
   return {
-    api:API, get ending(){ return ending }, status, tts,
+    api:API, stats, get ending(){ return ending }, status, tts,
     /* после входа/регистрации: одним запросом подтянуть документы пользователя (если они ещё не подтянуты при запуске) */
     async prefetch(uid){ if(fresh()&&PRE.docs.has(`data/users/${uid}/account`)) return; try{ await boot() }catch(e){ /* нет связи — документы прочитаются обычными запросами */ } }, get ttsOn(){ return ttsOn }, get mailOn(){ return mailOn },
     signup:b=>call('POST','/auth/signup',b),

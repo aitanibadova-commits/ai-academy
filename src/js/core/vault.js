@@ -37,7 +37,7 @@ const Vault=(()=>{
   const setStatus=s=>{ status=s; subs.forEach(f=>{ try{f(s)}catch(e){ ErrorLog.add('vault',e,{warn:true}) } }) };
   const lk=k=>`aia:v:${uid||'guest'}:${k}`;
   const big=k=>/^(work_|chat_|file_)/.test(k);
-  const localPut=(k,v)=>{ if(typeof IDB!=='undefined') IDB.put(uid||'guest',k,v); if(big(k)&&typeof IDB!=='undefined'&&IDB.ok){ try{ localStorage.removeItem(lk(k)) }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — продолжаем без него */ } return } try{ v===null?localStorage.removeItem(lk(k)):localStorage.setItem(lk(k),JSON.stringify(v)) }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — продолжаем без него */ } };
+  const localPut=(k,v,etag)=>{ if(typeof IDB!=='undefined') IDB.put(uid||'guest',k,v,etag); if(big(k)&&typeof IDB!=='undefined'&&IDB.ok){ try{ localStorage.removeItem(lk(k)) }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — продолжаем без него */ } return } try{ v===null?localStorage.removeItem(lk(k)):localStorage.setItem(lk(k),JSON.stringify(v)) }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — продолжаем без него */ } };
   const localGet=k=>{ try{ return JSON.parse(localStorage.getItem(lk(k))||'null') }catch(e){ return null } };
   const path=k=>`data/users/${uid}/${k}`;
   const sizeOf=v=>{ try{ return JSON.stringify(v).length }catch(e){ return 0 } };
@@ -52,17 +52,17 @@ const Vault=(()=>{
     if(k==='state'&&typeof Store!=='undefined'&&Store.remote){ Store.set(merged); return }   /* Store.set → Store.remote → Vault.put */
     if(k.startsWith('work_')&&typeof Work!=='undefined') Work.cache[k.slice(5)]=merged;
     Vault.put(k,merged) }
-  const after=(k,etag)=>{ if(etag) etags.set(k,etag); if(typeof IDB!=='undefined') IDB.outDel(uid,k) };
+  const after=(k,etag,v)=>{ if(etag) etags.set(k,etag); if(typeof IDB!=='undefined'){ IDB.outDel(uid,k); if(etag&&v!=null&&!pending.has(k)) IDB.put(uid,k,v,etag) } };
   const flush=async()=>{ t=null; if(!db||!pending.size) return; if(inFlight) return inFlight;
     inFlight=(async()=>{ setStatus('saving'); const items=[...pending]; pending.clear(); const retry=[];
       const one=async(k,v)=>{ const ifMatch=MERGE(k)?etags.get(k):null; stats.singleWrites++;
-        try{ if(v===null){ await db.doc(path(k)).delete(); etags.delete(k) } else { const r=await db.doc(path(k)).set(v,ifMatch?{ifMatch}:MERGE(k)?{ifNew:true}:undefined); after(k,r&&r.etag); synced.set(k,sig(k,plainOf.has(k)?plainOf.get(k):v)) } if(v===null&&typeof IDB!=='undefined') IDB.outDel(uid,k) }
+        try{ if(v===null){ await db.doc(path(k)).delete(); etags.delete(k) } else { const r=await db.doc(path(k)).set(v,ifMatch?{ifMatch}:MERGE(k)?{ifNew:true}:undefined); after(k,r&&r.etag,v); synced.set(k,sig(k,plainOf.has(k)?plainOf.get(k):v)) } if(v===null&&typeof IDB!=='undefined') IDB.outDel(uid,k) }
         catch(e){ if(e&&e.code==='conflict') await resolve(k,v,e.current); else retry.push([k,v]) } };
       if(typeof db.batch==='function'){
         for(const part of chunk(items)){ stats.batches++; stats.docsSent+=part.length;
           try{ const res=await db.batch(part.map(([k,v])=>({path:path(k),...(v===null?{del:true}:{data:v}),...(v!==null&&MERGE(k)?(etags.get(k)?{ifMatch:etags.get(k)}:{ifNew:true}):{})})));
             for(let i=0;i<part.length;i++){ const [k,v]=part[i], r=res[i]||{};
-              if(r.ok){ if(v===null){ etags.delete(k); if(typeof IDB!=='undefined') IDB.outDel(uid,k) } else { after(k,r.etag); synced.set(k,sig(k,plainOf.has(k)?plainOf.get(k):v)) } }
+              if(r.ok){ if(v===null){ etags.delete(k); if(typeof IDB!=='undefined') IDB.outDel(uid,k) } else { after(k,r.etag,v); synced.set(k,sig(k,plainOf.has(k)?plainOf.get(k):v)) } }
               else if(r.error==='conflict') await resolve(k,v,{exists:!!r.exists,data:r.data,etag:r.etag||null});
               else retry.push([k,v]) } }
           catch(e){ part.forEach(x=>retry.push(x)) } } }
@@ -80,7 +80,7 @@ const Vault=(()=>{
   function remoteList(prefix,limit){ if(!lq){ lq={prefixes:new Set(),wait:[],limit:0}; const my=lq; setTimeout(()=>run(my),30) } lq.prefixes.add(prefix); lq.limit=Math.max(lq.limit,limit||0);
     return new Promise((res,rej)=>lq.wait.push({prefix,res,rej}));
     async function run(my){ lq=null; const pf=[...my.prefixes]; stats.lists++; const cap=my.limit||20000;
-      try{ const all=[]; let after=null, guard=0; do{ const qs=await db.collection(`data/users/${uid}`).get({prefix:pf,limit:500,after}); qs.docs.forEach(d=>{ all.push(d); if(d.etag) etags.set(d.id,d.etag) }); after=qs.next||null }while(after&&all.length<cap&&++guard<100);
+      try{ const all=[]; let after=null, guard=0; do{ const qs=await db.collection(`data/users/${uid}`).get({prefix:pf,limit:500,after}); qs.docs.forEach(d=>{ all.push(d); if(d.etag){ etags.set(d.id,d.etag); if(typeof IDB!=='undefined'&&!pending.has(d.id)) IDB.put(uid,d.id,d.data(),d.etag) } }); after=qs.next||null }while(after&&all.length<cap&&++guard<100);
         my.wait.forEach(w=>{ const out={}; all.forEach(d=>{ if(d.id.startsWith(w.prefix)) out[d.id]=JSON.parse(JSON.stringify(d.data())) }); w.res(out) }) }
       catch(e){ my.wait.forEach(w=>w.rej(e)) } } }
   return {
@@ -107,7 +107,7 @@ const Vault=(()=>{
     async get(k){ const d=await open(k,await this.getRaw(k)); if(d!=null&&db&&!pending.has(k)) synced.set(k,sig(k,d)); return d },
     async getRaw(k){ if(pending.has(k)) return pending.get(k);
       if(db){ if(inflightGet.has(k)) return JSON.parse(JSON.stringify(await inflightGet.get(k)??null));
-        const p=(async()=>{ stats.gets++; try{ const s=await db.doc(path(k)).get(); if(s.etag) etags.set(k,s.etag); if(s.exists){ const d=s.data(); localPut(k,d); return d } return undefined }catch(e){ ErrorLog.add('vault',e,{warn:true}); return undefined } })();
+        const p=(async()=>{ stats.gets++; try{ const s=await db.doc(path(k)).get(); if(s.etag) etags.set(k,s.etag); if(s.exists){ const d=s.data(); localPut(k,d,s.etag); return d } return undefined }catch(e){ ErrorLog.add('vault',e,{warn:true}); return undefined } })();
         inflightGet.set(k,p); let d; try{ d=await p }finally{ inflightGet.delete(k) } if(d!==undefined) return JSON.parse(JSON.stringify(d)) }
       const l=localGet(k); if(l!=null) return l; return typeof IDB!=='undefined'?await IDB.get(uid||'guest',k):null },
     async list(prefix,o){ const raw=await this.listRaw(prefix,o); const out={}; for(const [k,v] of Object.entries(raw)){ const d=await open(k,v); if(d!=null){ out[k]=d; if(db&&!pending.has(k)) synced.set(k,sig(k,d)) } } return out },

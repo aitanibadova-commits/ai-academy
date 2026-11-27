@@ -35,14 +35,20 @@ async function writeOp(op) {
   return { ok: true, etag: r.etag };
 }
 
-/* список документов папки: по префиксам, отсортировано по имени, страница limit после ключа after */
-export async function listDocs(col, prefixes, limit, after) {
+/* список документов папки: по префиксам, отсортировано по имени, страница limit после ключа after.
+   known — {id: начало ETag} документов, которые уже лежат у браузера (IndexedDB): если версия на сервере та же,
+   документ не читается и не отправляется, вместо него — {id, etag, same:1}. Запуск приложения у ученика с сотнями
+   черновиков стоит одно чтение списка вместо сотни чтений документов. */
+const etagKey = e => String(e || '').replace(/^W\//, '').replace(/"/g, '').slice(0, 16);
+export async function listDocs(col, prefixes, limit, after, known) {
   const base = 'd/' + col + '/';
-  const keys = new Set();
-  for (const p of prefixes.length ? prefixes : ['']) (await S.list(base + p)).forEach(k => { if (!k.slice(base.length).includes('/')) keys.add(k); });
-  let ids = [...keys].map(k => k.slice(base.length)).sort(); if (after) ids = ids.filter(id => id > after);
+  const meta = new Map();
+  for (const p of prefixes.length ? prefixes : ['']) (await S.listMeta(base + p)).forEach(b => { if (!b.key.slice(base.length).includes('/')) meta.set(b.key.slice(base.length), b.etag); });
+  let ids = [...meta.keys()].sort(); if (after) ids = ids.filter(id => id > after);
   const page = ids.slice(0, limit), next = ids.length > limit ? page[page.length - 1] : null;
-  const docs = await Promise.all(page.map(async id => { const r = await S.getMeta(base + id); return r && r.data != null ? { id, data: r.data, etag: r.etag } : null; }));
+  const docs = await Promise.all(page.map(async id => {
+    const e = meta.get(id); if (known && e && known[id] && known[id] === etagKey(e)) return { id, etag: e, same: 1 };
+    const r = await S.getMeta(base + id); return r && r.data != null ? { id, data: r.data, etag: r.etag } : null; }));
   return { docs: docs.filter(Boolean), next };
 }
 export const parsePrefixes = s => (s ? String(s).split(',').map(x => x.trim()).filter((x, i, a) => a.indexOf(x) === i) : []);

@@ -18,6 +18,12 @@ export async function setCond(key, value, cond = {}) {
   const r = await st().setJSON(key, value, o); return { modified: r ? r.modified !== false : true, etag: r && r.etag };
 }
 export const del = key => st().delete(key);
+// список с версиями: [{key, etag}] — по ним сервер понимает, какие документы у браузера уже есть, не читая их
+export async function listMeta(prefix) {
+  const out = [];
+  for await (const page of st().list({ prefix, paginate: true })) page.blobs.forEach(b => out.push({ key: b.key, etag: b.etag || '' }));
+  return out;
+}
 export async function list(prefix) {
   const keys = [];
   for await (const page of st().list({ prefix, paginate: true })) page.blobs.forEach(b => keys.push(b.key));

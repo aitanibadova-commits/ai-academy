@@ -38,7 +38,22 @@
  },
  "paging": {
   "docs": 1200,
-  "ms": 1274,
+  "ms": 1341,
   "list_requests": 3
+ },
+ "delta_boot": {
+  "first_reload": [
+   1,
+   60,
+   60
+  ],
+  "after_remote_change": [
+   1,
+   61,
+   "с другого устройства"
+  ],
+  "boot_requests": [
+   "POST"
+  ]
  }
 }

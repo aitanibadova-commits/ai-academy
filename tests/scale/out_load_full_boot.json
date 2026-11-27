@@ -1,0 +1,154 @@
+{
+ "note": "Локальный сервер hosted/server/dev.mjs + эмулятор Netlify Blobs, одна машина (2 ядра). Не тест Netlify.",
+ "base": "http://localhost:8893",
+ "conc": 200,
+ "levels": [
+  {
+   "virtual_users": 100,
+   "max_open_requests": 100,
+   "sessions_ok": 100,
+   "requests": 500,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 1.6,
+   "req_per_s": 314,
+   "sessions_per_s": 62.7,
+   "server_cpu_ms_per_request": 3.66,
+   "server_peak_rss_mb": 228,
+   "by_kind": {
+    "GET boot": {
+     "n": 100,
+     "err": 0,
+     "p50": 918,
+     "p95": 1493,
+     "p99": 1497,
+     "codes": {
+      "200": 100
+     }
+    },
+    "POST db/batch": {
+     "n": 300,
+     "err": 0,
+     "p50": 101,
+     "p95": 129,
+     "p99": 632,
+     "codes": {
+      "200": 300
+     }
+    },
+    "GET db?doc": {
+     "n": 100,
+     "err": 0,
+     "p50": 54,
+     "p95": 97,
+     "p99": 105,
+     "codes": {
+      "200": 100
+     }
+    }
+   }
+  },
+  {
+   "virtual_users": 1000,
+   "max_open_requests": 200,
+   "sessions_ok": 1000,
+   "requests": 5000,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 28.3,
+   "req_per_s": 177,
+   "sessions_per_s": 35.3,
+   "server_cpu_ms_per_request": 6.87,
+   "server_peak_rss_mb": 315,
+   "by_kind": {
+    "GET boot": {
+     "n": 1000,
+     "err": 0,
+     "p50": 4462,
+     "p95": 7625,
+     "p99": 7818,
+     "codes": {
+      "200": 1000
+     }
+    },
+    "POST db/batch": {
+     "n": 3000,
+     "err": 0,
+     "p50": 181,
+     "p95": 368,
+     "p99": 769,
+     "codes": {
+      "200": 3000
+     }
+    },
+    "GET db?doc": {
+     "n": 1000,
+     "err": 0,
+     "p50": 129,
+     "p95": 245,
+     "p99": 345,
+     "codes": {
+      "200": 1000
+     }
+    }
+   }
+  },
+  {
+   "virtual_users": 10000,
+   "max_open_requests": 200,
+   "sessions_ok": 10000,
+   "requests": 50000,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 685.7,
+   "req_per_s": 73,
+   "sessions_per_s": 14.6,
+   "server_cpu_ms_per_request": 17.32,
+   "server_peak_rss_mb": 413,
+   "by_kind": {
+    "GET boot": {
+     "n": 10000,
+     "err": 0,
+     "p50": 13000,
+     "p95": 15102,
+     "p99": 16640,
+     "codes": {
+      "200": 10000
+     }
+    },
+    "POST db/batch": {
+     "n": 30000,
+     "err": 0,
+     "p50": 193,
+     "p95": 559,
+     "p99": 2709,
+     "codes": {
+      "200": 30000
+     }
+    },
+    "GET db?doc": {
+     "n": 10000,
+     "err": 0,
+     "p50": 117,
+     "p95": 207,
+     "p99": 418,
+     "codes": {
+      "200": 10000
+     }
+    }
+   }
+  }
+ ],
+ "signup": {
+  "created": 1000,
+  "wall_s": 23.5,
+  "per_s": 42.6,
+  "p50": 183,
+  "p95": 271,
+  "errors": 0,
+  "codes": {
+   "200": 1000
+  },
+  "server_cpu_ms_per_signup": 43
+ }
+}

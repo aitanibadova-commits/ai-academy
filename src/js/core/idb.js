@@ -46,7 +46,11 @@ const IDB=(()=>{ let db=null, mode=null; const U=()=>Vault.__uid()||'guest'; con
   let evAdds=0;
 
   return { ready, get ok(){ return !!db }, get mode(){ return mode }, flush:()=>{ if(qt){ clearTimeout(qt); return drain() } return qp||Promise.resolve() },
-    async put(uid,key,val){ if(!await ready) return; return enqueue('docs',uid,key,val===null?null:{uid,key,val,updated:Date.now()}) },
+    /* etag — версия документа на сервере, если val совпадает с серверной копией (после чтения или успешной записи);
+       локальная правка без etag его сбрасывает. По ним запуск приложения запрашивает только изменившееся (Hosted.boot) */
+    async put(uid,key,val,etag){ if(!await ready) return; return enqueue('docs',uid,key,val===null?null:{uid,key,val,updated:Date.now(),...(etag?{etag}:{})}) },
+    async etags(uid,prefixes){ if(!await ready||!db) return {}; try{ await this.flush(); const out={};
+        for(const p of prefixes){ const rows=await ro('docs',st=>st.getAll(range(uid,p))); rows.forEach(r=>{ if(r.etag&&r.val!=null) out[r.key]=r.etag }) } return out }catch(e){ return {} } },
     async get(uid,key){ const x=queued('docs',uid,key); if(x.hit) return x.row?x.row.val:null; if(!await ready||!db) return null; try{ const r=await ro('docs',st=>st.get([uid,key])); return r?.val??null }catch(e){ return null } },
     /* документы по префиксу ключа: {key: val}; o.limit — не больше стольких, o.after — продолжить после этого ключа (страницы) */
     async list(uid,prefix,o={}){ if(!await ready||!db) return {}; try{
