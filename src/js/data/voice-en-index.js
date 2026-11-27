@@ -1,5 +1,36 @@
 /* СГЕНЕРИРОВАНО tools/build.py — не править руками.
    VOICE_EN_FILES — уроки с английской озвучкой голосом курса: id урока → таблица фраз (звук — media/voice-en/<id>.mp3). */
 const VOICE_EN_FILES={
-"ai-agents-5-1": "data/voice-en/ai-agents-5-1.js"
+"ai-agents-5-1": "data/voice-en/ai-agents-5-1.js",
+"ai-foundations-1-1": "data/voice-en/ai-foundations-1-1.js",
+"ai-foundations-1-2": "data/voice-en/ai-foundations-1-2.js",
+"ai-foundations-1-3": "data/voice-en/ai-foundations-1-3.js",
+"ai-foundations-1-4": "data/voice-en/ai-foundations-1-4.js",
+"ai-foundations-1-5": "data/voice-en/ai-foundations-1-5.js",
+"ai-foundations-2-1": "data/voice-en/ai-foundations-2-1.js",
+"ai-foundations-2-2": "data/voice-en/ai-foundations-2-2.js",
+"ai-foundations-2-3": "data/voice-en/ai-foundations-2-3.js",
+"ai-foundations-2-4": "data/voice-en/ai-foundations-2-4.js",
+"ai-foundations-2-5": "data/voice-en/ai-foundations-2-5.js",
+"ai-foundations-3-1": "data/voice-en/ai-foundations-3-1.js",
+"ai-foundations-3-2": "data/voice-en/ai-foundations-3-2.js",
+"ai-foundations-3-3": "data/voice-en/ai-foundations-3-3.js",
+"ai-foundations-3-4": "data/voice-en/ai-foundations-3-4.js",
+"ai-foundations-4-1": "data/voice-en/ai-foundations-4-1.js",
+"ai-foundations-4-2": "data/voice-en/ai-foundations-4-2.js",
+"ai-foundations-4-3": "data/voice-en/ai-foundations-4-3.js",
+"ai-foundations-4-4": "data/voice-en/ai-foundations-4-4.js",
+"ai-foundations-5-1": "data/voice-en/ai-foundations-5-1.js",
+"ai-foundations-5-2": "data/voice-en/ai-foundations-5-2.js",
+"ai-foundations-5-3": "data/voice-en/ai-foundations-5-3.js",
+"ai-foundations-6-1": "data/voice-en/ai-foundations-6-1.js",
+"prompt-engineering-1-1": "data/voice-en/prompt-engineering-1-1.js",
+"prompt-engineering-1-2": "data/voice-en/prompt-engineering-1-2.js",
+"prompt-engineering-1-3": "data/voice-en/prompt-engineering-1-3.js",
+"prompt-engineering-2-1": "data/voice-en/prompt-engineering-2-1.js",
+"prompt-engineering-2-2": "data/voice-en/prompt-engineering-2-2.js",
+"prompt-engineering-2-3": "data/voice-en/prompt-engineering-2-3.js",
+"prompt-engineering-3-1": "data/voice-en/prompt-engineering-3-1.js",
+"prompt-engineering-3-2": "data/voice-en/prompt-engineering-3-2.js",
+"prompt-engineering-3-3": "data/voice-en/prompt-engineering-3-3.js"
 };

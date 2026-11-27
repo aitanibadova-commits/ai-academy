@@ -66,5 +66,11 @@ const SCRIPT_EN_FILES={
 "vibe-coding-3-2": "data/scripts-en/vibe-coding/3-2.js",
 "vibe-coding-4-1": "data/scripts-en/vibe-coding/4-1.js",
 "vibe-coding-4-2": "data/scripts-en/vibe-coding/4-2.js",
-"vibe-coding-4-3": "data/scripts-en/vibe-coding/4-3.js"
+"vibe-coding-4-3": "data/scripts-en/vibe-coding/4-3.js",
+"vibe-coding-5-1": "data/scripts-en/vibe-coding/5-1.js",
+"vibe-coding-5-2": "data/scripts-en/vibe-coding/5-2.js",
+"vibe-coding-5-3": "data/scripts-en/vibe-coding/5-3.js",
+"vibe-coding-6-1": "data/scripts-en/vibe-coding/6-1.js",
+"vibe-coding-6-2": "data/scripts-en/vibe-coding/6-2.js",
+"vibe-coding-6-3": "data/scripts-en/vibe-coding/6-3.js"
 };
