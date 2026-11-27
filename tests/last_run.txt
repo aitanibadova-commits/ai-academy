@@ -1,7 +1,7 @@
 == out/crawl_d.txt
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 40000ms exceeded.
-exit 1
+D #/lesson/ai-foundations-3-2?p=lab lesson {"bad": ["null"]}
+D ERRORS 0
+exit 0
 == out/crawl_m.txt
 M #/lesson/ai-foundations-3-2?p=lab lesson {"bad": ["null"]}
 M ERRORS 0
@@ -20,12 +20,12 @@ ERRORS []
 exit 0
 == out/t30.txt
 swipe sub 0 -> 1
-ERRORS ['console:Failed to load resource: net::ERR_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_FAILED'
+ERRORS ['console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED', 'console:Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED']
 exit 0
 == out/t33.txt
-cloud enc ['data/users/u_t1/chat_mentor', 'data/users/u_t1/work_ai-foundations-1-1', 'data/users/u_t1/chat_l_ai-foundations-1-1']
-ERRORS []
-exit 0
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.
+exit 1
 == out/t34.txt
 hotkeys True
 []
@@ -77,4 +77,60 @@ ALL PASS
 PASS без сети урок открывается 
 PASS без сети звук отдаётся кусками (206) 
 PASS нет ошибок страницы 
+ALL PASS
+== t_media_cdn
+PASS «Скачать для офлайна» сохранил звук с CDN 
+PASS без сети звук с CDN — из кэша кусками (206) 
+PASS нет ошибок страницы 
+ALL PASS
+== t_hosted
+PASS нет баннера локального режима 
+PASS подпись о хранении на сервере 
+PASS вошли после регистрации, облачный режим h_AXl6Ll6F82y6
+PASS выдан ключ восстановления 87KF-CH2X-QJRJ-BENS-244M-2ARG
+PASS заметка на сервере зашифрована 
+PASS в аккаунте нет пароля в открытом виде 
+PASS чужие данные/публикация/подделка запроса/«..» отклонены ['400 forbidden', '400 forbidden', '400 forbidden', '400 csrf', '400 bad_path']
+PASS подключена модель сервера 
+PASS ответ модели пришёл потоком ['FAKE-MODEL ответ на: проверка потока', 8]
+PASS лимит запросов: честное уведомление Добро пожаловать, Тест Хостинг!✕Дневной лимит вопросов к модели исчерпан — он обновится завтра. Пока отвечаю по материалам уроков.✕
+PASS прогресс и заметка на другом устройстве [777, {'notes': 'секретная заметка'}]
+PASS после перезагрузки вход сохранён 
+PASS без связи с сервером: вход и данные с устройства [True, 778]
+PASS изменения без связи ушли на сервер, когда связь вернулась 778
+PASS видеоурок в стиле моушн-графики 
+PASS по умолчанию — записанный голос курса 
+PASS нейроголос сервера доступен в списке 
+PASS нейроголос: фразы озвучены сервером, слова подсвечиваются [[200, 200, 200, 200, 200, 200, 200], [5, True]]
+PASS готовая фраза отдаётся из хранилища [200, 'audio/mpeg']
+PASS гость: модель не тратится, честное сообщение Войдите, чтобы задавать вопросы модели. Пока отвечаю по материалам уроков.✕
+PASS неверный пароль отклонён 
+PASS без кода сервер не пускает (даже в обход страницы) [401, 'need_2fa']
+PASS неверный код 2FA отклонён 
+PASS вход с кодом 2FA 
+PASS резервный код сработал и вычеркнут 
+PASS повторно резервный код не принимается 401
+PASS сеанс на другом устройстве закрыт после смены пароля http://localhost:8890/#/login?next=%23%2Flesson%2Fai-foundations-1-1
+PASS старый пароль больше не подходит 401
+PASS на этом устройстве сеанс жив 
+PASS чужой ключ восстановления отклонён Email или ключ восстановления не подходят.
+PASS после сброса заметки читаются {'notes': 'секретная заметка'}
+PASS пароль до сброса больше не подходит 401
+PASS сброс закрыл все прежние сеансы 
+PASS выход закрыл сеанс на сервере 
+PASS вход с новым паролем и 2FA 
+PASS аккаунт удалён на сервере [None, 401]
+PASS CSP не блокирует ничего в приложении 
+PASS нет ошибок страницы 
+PASS нет ошибок в журнале 
+ALL PASS
+== client_scale
+PASS память страниц < 60 МБ, DOM < 6000 элементов {"#/": {"heap_mb": 2.7, "dom": 497}, "#/catalog": {"heap_mb": 2.9, "dom": 121}, "#/course/ai-foundations": {"heap_mb": 2.9, "dom": 240}, "#/lesson/ai-foundations-1-1": {"heap_mb": 3, "dom": 173}}
+PASS IndexedDB 10000 документов: записаны, страница по 50 быстрее 200 мс {"write_ms": 784, "per_doc_us": 78, "count": 10000, "count_ms": 3, "page50_ms": 3, "page_size": 50, "full_list_ms": 341, "full_list_n": 10000, "get_ok": true, "heap_mb_after": 4.4}
+PASS IndexedDB 100000 документов: записаны, страница по 50 быстрее 200 мс {"write_ms": 8094, "per_doc_us": 81, "count": 100000, "count_ms": 5, "page50_ms": 3, "page_size": 50, "full_list_ms": null, "full_list_n": null, "get_ok": true, "heap_mb_after": 4.2}
+PASS Store: 10 000 записей (≈6.4 МБ) — слайс в IndexedDB, после перезагрузки все на месте {"set_flush_ms": 40, "ls_slice": "{\"__idb\":1}", "size_mb": 6.4, "reload_ready_s": 0.39, "items_after_reload": 10000, "heap_mb": 17.1}
+PASS уменьшился — слайс вернулся в localStorage "{\"notes\":{},\"bookmarks\":[],\"sa"
+PASS журнал событий обрезается (около 5 000 из 6 000; проверка — раз в 200 записей) {"add_ms": 3154, "kept": 5001}
+PASS экспорт 30 МБ: с фоновым потоком интерфейс блокируется меньше {"worker": {"total_ms": 244, "longest_block_ms": 0, "mb": 29}, "main_thread": {"total_ms": 125, "longest_block_ms": 125, "mb": 29}}
+PASS нет ошибок страницы []
 ALL PASS

@@ -23,6 +23,22 @@ const blobs = new BlobsServer({ directory: DATA, token: 'dev' });
       if (key && dataPath && r.status === 200 && !r.headers.get('etag') && !api?.useSignedURL) { const e = await BlobsServer.generateETag(dataPath); if (e) r.headers.set('etag', e); } } catch { /* без ETag — как было */ }
     return r;
   }; }
+/* Список в эмуляторе Blobs обходит каталоги и делает stat КАЖДОЙ записи, даже не подходящей под префикс: на уровне
+   d/data/users/ это все пользователи сразу, и цена одного списка растёт с числом учеников. Настоящий Netlify Blobs
+   отдаёт список по префиксу на своей стороне. Чтобы нагрузочный тест мерил наш код, а не эмулятор, здесь неподходящие
+   записи отбрасываются до stat (результат тот же). Только для локального сервера. */
+{ const { join, relative, sep } = path;
+  BlobsServer.walk = async function walk(o) {
+    const { directories, path: dir, prefix, result, rootPath } = o;
+    for (const entry of await fs.promises.readdir(dir)) {
+      const entryPath = join(dir, entry); let key = relative(rootPath, entryPath); if (sep !== '/') key = key.split(sep).join('/');
+      if (!prefix.startsWith(key.slice(0, prefix.length))) continue;
+      const stat = await fs.promises.stat(entryPath);
+      if (!stat.isDirectory()) { result.blobs?.push({ etag: await BlobsServer.generateETag(entryPath), key, last_modified: stat.mtime.toISOString(), size: stat.size }); continue; }
+      if (directories && key.startsWith(prefix)) { result.directories?.push(key); continue; }
+      await walk.call(this, { directories, path: entryPath, prefix, result, rootPath });
+    }
+  }; }
 const { port: bport } = await blobs.start();
 process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ edgeURL: `http://127.0.0.1:${bport}`, uncachedEdgeURL: `http://127.0.0.1:${bport}`, siteID: 'local', token: 'dev' })).toString('base64');
 
