@@ -29,7 +29,9 @@ const Vault=(()=>{
   const stats={batches:0,docsSent:0,singleWrites:0,skipped:0,conflicts:0,merged:0,lists:0,gets:0};
   const etags=new Map(), synced=new Map(), plainOf=new Map(), inflightGet=new Map();
   /* отпечаток для сравнения «изменилось ли»: у состояния не учитываем _ts (время правки меняется и без изменений по существу) */
-  const sig=(k,v)=>k==='state'&&v&&typeof v==='object'?JSON.stringify({...v,_ts:0}):JSON.stringify(v);
+  /* подпись для «не отправлять то же самое»: у состояния не учитываются отметка времени и счётчики поведения (sig — визиты,
+   часы занятий; меняются при каждом открытии). Изменение только в них не создаёт запрос — они уедут со следующей настоящей правкой */
+const sig=(k,v)=>k==='state'&&v&&typeof v==='object'?JSON.stringify({...v,_ts:0,sig:0}):JSON.stringify(v);
   const MERGE=k=>k==='state'||k.startsWith('work_'); const mergers={};
   /* v8: заметки, черновики, чаты и файлы шифруются AES-GCM до записи (локально и в облако — сервер видит только шифротекст) */
   const sens=k=>/^(work_|chat_|file_)/.test(k); const SS=()=>typeof SecureStore!=='undefined'?SecureStore:null;

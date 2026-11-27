@@ -6,14 +6,13 @@
   "served_by_sw_cache": 0,
   "api_writes": [],
   "not_modified_304": 0,
-  "kb_raw": 683,
-  "kb_gzip": 210,
+  "kb_raw": 688,
+  "kb_gzip": 211,
   "api": 1,
   "api_by_kind": {
    "GET boot?docs": 1
   },
   "external_attempts": [
-   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
    "https://fonts.googleapis.com/css2"
   ]
  },
@@ -44,7 +43,6 @@
    "GET boot?docs": 1
   },
   "external_attempts": [
-   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
    "https://fonts.googleapis.com/css2"
   ]
  },
@@ -78,7 +76,7 @@
   "static_from_net_200": 0,
   "served_by_sw_cache": 0,
   "api_writes": [
-   "file_mwz56oupa98,file_mwz56ouqo77,state,work_ai-foundations-1-1",
+   "file_mwzkhoki0zo,file_mwzkhokjcs6,state,work_ai-foundations-1-1",
    "state"
   ],
   "not_modified_304": 0,
@@ -91,20 +89,19 @@
   "external_attempts": []
  },
  "6_reload_logged_in": {
-  "requests": 6,
+  "requests": 5,
   "static": 4,
   "static_from_net_200": 0,
   "served_by_sw_cache": 4,
   "api_writes": [
-   "state"
+   ""
   ],
   "not_modified_304": 0,
   "kb_raw": 0,
   "kb_gzip": 0,
-  "api": 2,
+  "api": 1,
   "api_by_kind": {
-   "GET boot?docs": 1,
-   "POST db/batch": 1
+   "POST boot": 1
   },
   "external_attempts": [
    "https://fonts.googleapis.com/css2"

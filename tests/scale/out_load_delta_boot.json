@@ -1,0 +1,161 @@
+{
+ "delta_boot": true,
+ "note": "Локальный сервер hosted/server/dev.mjs + эмулятор Netlify Blobs, одна машина (2 ядра). Не тест Netlify.",
+ "base": "http://localhost:8893",
+ "conc": 200,
+ "levels": [
+  {
+   "virtual_users": 100,
+   "max_open_requests": 100,
+   "sessions_ok": 100,
+   "requests": 500,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 1.2,
+   "req_per_s": 416,
+   "sessions_per_s": 83.1,
+   "boot_docs_reused_from_device": 0,
+   "boot_docs_sent": 0,
+   "server_cpu_ms_per_request": 2.86,
+   "server_peak_rss_mb": 218,
+   "by_kind": {
+    "GET boot": {
+     "n": 100,
+     "err": 0,
+     "p50": 754,
+     "p95": 1036,
+     "p99": 1080,
+     "codes": {
+      "200": 100
+     }
+    },
+    "POST db/batch": {
+     "n": 300,
+     "err": 0,
+     "p50": 84,
+     "p95": 134,
+     "p99": 351,
+     "codes": {
+      "200": 300
+     }
+    },
+    "GET db?doc": {
+     "n": 100,
+     "err": 0,
+     "p50": 48,
+     "p95": 83,
+     "p99": 106,
+     "codes": {
+      "200": 100
+     }
+    }
+   }
+  },
+  {
+   "virtual_users": 1000,
+   "max_open_requests": 200,
+   "sessions_ok": 1000,
+   "requests": 5000,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 28.5,
+   "req_per_s": 175,
+   "sessions_per_s": 35,
+   "boot_docs_reused_from_device": 600,
+   "boot_docs_sent": 0,
+   "server_cpu_ms_per_request": 7.58,
+   "server_peak_rss_mb": 319,
+   "by_kind": {
+    "GET boot": {
+     "n": 1000,
+     "err": 0,
+     "p50": 4352,
+     "p95": 7772,
+     "p99": 8037,
+     "codes": {
+      "200": 1000
+     }
+    },
+    "POST db/batch": {
+     "n": 3000,
+     "err": 0,
+     "p50": 238,
+     "p95": 365,
+     "p99": 524,
+     "codes": {
+      "200": 3000
+     }
+    },
+    "GET db?doc": {
+     "n": 1000,
+     "err": 0,
+     "p50": 162,
+     "p95": 244,
+     "p99": 283,
+     "codes": {
+      "200": 1000
+     }
+    }
+   }
+  },
+  {
+   "virtual_users": 10000,
+   "max_open_requests": 200,
+   "sessions_ok": 10000,
+   "requests": 50000,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 533.6,
+   "req_per_s": 94,
+   "sessions_per_s": 18.7,
+   "boot_docs_reused_from_device": 276000,
+   "boot_docs_sent": 0,
+   "server_cpu_ms_per_request": 13.51,
+   "server_peak_rss_mb": 352,
+   "by_kind": {
+    "GET boot": {
+     "n": 10000,
+     "err": 0,
+     "p50": 9641,
+     "p95": 10401,
+     "p99": 10775,
+     "codes": {
+      "200": 10000
+     }
+    },
+    "POST db/batch": {
+     "n": 30000,
+     "err": 0,
+     "p50": 192,
+     "p95": 790,
+     "p99": 1334,
+     "codes": {
+      "200": 30000
+     }
+    },
+    "GET db?doc": {
+     "n": 10000,
+     "err": 0,
+     "p50": 141,
+     "p95": 430,
+     "p99": 802,
+     "codes": {
+      "200": 10000
+     }
+    }
+   }
+  }
+ ],
+ "signup": {
+  "created": 1000,
+  "wall_s": 23.2,
+  "per_s": 43.1,
+  "p50": 177,
+  "p95": 266,
+  "errors": 0,
+  "codes": {
+   "200": 1000
+  },
+  "server_cpu_ms_per_signup": 43
+ }
+}
