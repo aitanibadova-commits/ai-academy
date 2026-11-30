@@ -2,10 +2,12 @@
   "name": "ai-academy-hosted",
   "private": true,
   "type": "module",
-  "description": "AI Academy на своём хостинге: сайт + сервер (вход, данные, модель) на Netlify",
+  "description": "AI Academy на своём хостинге: сайт + сервер (вход, данные, модель) — Netlify, свой Node-сервер (SQLite) или Cloudflare Workers (D1)",
   "scripts": {
     "deploy": "node deploy.mjs",
-    "dev": "node server/dev.mjs"
+    "dev": "node server/dev.mjs",
+    "start": "node server/node.mjs",
+    "cf:dev": "cd cloudflare && npx wrangler dev"
   },
   "engines": {
     "node": ">=18.18"

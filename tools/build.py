@@ -220,6 +220,37 @@ def build_hosted(web, html):
     csp = csp.replace("object-src 'none'", "object-src 'none'; frame-ancestors 'none'")
     if mbase: o = re.match(r'https?://[^/]+', mbase).group(0); csp = csp.replace("connect-src 'self'", "connect-src 'self' " + o)
     wr(os.path.join(hosted, 'netlify.toml'), NETLIFY_TOML % {'csp': csp})
+    # свой сервер (server/node.mjs) берёт ту же политику CSP отсюда
+    wr(os.path.join(hosted, 'server', 'csp.json'), json.dumps({'csp': csp}, ensure_ascii=False) + '\n')
+    build_cloudflare(hosted, site, csp)
+
+def build_cloudflare(hosted, site, csp):
+    """Cloudflare Workers Static Assets: папка public = hosted/site (жёсткие ссылки — место на диске не удваивается) + _headers."""
+    cf = os.path.join(hosted, 'cloudflare')
+    if not os.path.isdir(cf): return
+    pub = os.path.join(cf, 'public'); shutil.rmtree(pub, ignore_errors=True)
+    def link(src, dst):
+        try: os.link(src, dst)
+        except OSError: shutil.copy2(src, dst)
+    shutil.copytree(site, pub, copy_function=link)
+    wr(os.path.join(pub, '_headers'), CF_HEADERS % {'csp': csp})
+
+CF_HEADERS = """# Файл создаётся сборкой (tools/build.py). Заголовки для Cloudflare Workers Static Assets — те же, что в netlify.toml.
+/*
+  Content-Security-Policy: %(csp)s
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(self)
+  Cross-Origin-Opener-Policy: same-origin
+
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/media/*
+  Cache-Control: public, max-age=86400
+"""
 
 NETLIFY_TOML = """# Файл создаётся сборкой (tools/build.py) — правьте шаблон там.
 [build]

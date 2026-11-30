@@ -9,9 +9,12 @@ import { verifyTotp, verifyBackup } from './totp.mjs';
 import { mailEnabled, siteUrl, sendMail, letter } from './mail.mjs';
 
 const SESSION_DAYS = 30;
-const scrypt = (pw, salt) => new Promise((res, rej) => crypto.scrypt(String(pw), Buffer.from(salt, 'base64'), 64, { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }, (e, k) => e ? rej(e) : res(k)));
-async function hashPw(pw) { const salt = crypto.randomBytes(16).toString('base64'); return { salt, hash: (await scrypt(pw, salt)).toString('base64') }; }
-async function checkPw(pw, u) { const k = await scrypt(pw, u.salt); const h = Buffer.from(u.hash, 'base64'); return h.length === k.length && crypto.timingSafeEqual(h, k); }
+/* scrypt: N — цена хэша (память и процессор). Хранится у пользователя (u.n), поэтому её можно менять переменной AIA_SCRYPT_N,
+   не ломая вход тем, кто зарегистрировался раньше. По умолчанию 16384 (≈16 МБ памяти, десятки мс процессора). */
+const SCRYPT_N = () => { const n = +process.env.AIA_SCRYPT_N; return [4096, 8192, 16384, 32768, 65536].includes(n) ? n : 16384; };
+const scrypt = (pw, salt, N = 16384) => new Promise((res, rej) => crypto.scrypt(String(pw), Buffer.from(salt, 'base64'), 64, { N, r: 8, p: 1, maxmem: 160 * N * 8 * 1.2 | 0 }, (e, k) => e ? rej(e) : res(k)));
+async function hashPw(pw) { const salt = crypto.randomBytes(16).toString('base64'), n = SCRYPT_N(); return { salt, hash: (await scrypt(pw, salt, n)).toString('base64'), n }; }
+async function checkPw(pw, u) { const k = await scrypt(pw, u.salt, u.n || 16384); const h = Buffer.from(u.hash, 'base64'); return h.length === k.length && crypto.timingSafeEqual(h, k); }
 export const publicUser = u => ({ id: u.id, name: u.name || '', email: u.email, avatarUrl: '', color: '#7a6cf0', verified: !!u.verified });
 const strongEnough = pw => typeof pw === 'string' && pw.length >= 8 && pw.length <= 200;
 

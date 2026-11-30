@@ -29,7 +29,7 @@ const rss = () => { if (!SRV_PID) return null; try { return Math.round(+fs.readF
 const ipOf = i => `10.${(i >> 16) & 255}.${(i >> 8) & 255}.${i & 255}`;
 
 async function req(method, path, { body, cookie, ip, stats, kind }) {
-  const h = { 'x-aia': '1', 'x-nf-client-connection-ip': ip };
+  const h = { 'x-aia': '1', 'x-nf-client-connection-ip': ip, 'x-forwarded-for': ip, 'cf-connecting-ip': ip };   /* свой сервер берёт адрес из X-Forwarded-For (TRUST_PROXY=1), Worker — из CF-Connecting-IP */
   if (cookie) h.cookie = cookie; if (body !== undefined) h['content-type'] = 'application/json';
   const t0 = performance.now(); let status = 0, data = null, setCookie = null;
   try {

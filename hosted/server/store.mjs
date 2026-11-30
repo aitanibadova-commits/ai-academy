@@ -1,34 +1,20 @@
-// Хранилище: Netlify Blobs (встроено в Netlify, отдельный аккаунт не нужен).
-// Ключи:  u/<id> — пользователь · e/<sha256(email)> — индекс по email · s/<sha256(токена)> — сеанс
-//         us/<id> — список сеансов пользователя · d/<путь> — документы приложения · rl/… — счётчики попыток · q/… — квоты AI
-//         ev/<sha256(токена)>, evu/<id> — ссылка подтверждения почты · pr/<sha256(токена)>, pru/<id> — ссылка сброса пароля
-import { getStore } from '@netlify/blobs';
+// Хранилище сервера — один интерфейс, три реализации (код API одинаковый на всех площадках):
+//   • Netlify Blobs  — store-netlify.mjs (по умолчанию; сайт на Netlify);
+//   • SQLite         — store-sql.mjs + node:sqlite (свой Node-сервер: node.mjs, Docker);
+//   • Cloudflare D1  — store-sql.mjs + привязка D1 (Cloudflare Workers: cloudflare/worker.mjs).
+// Точка входа площадки вызывает useStore(...) до первого запроса; если не вызвала — берётся Netlify Blobs.
+// Интерфейс: get/set/del — JSON по ключу; getMeta/setCond — с версией (ETag) и условной записью;
+// list/listMeta — ключи по префиксу; getBuf/setBuf — двоичные данные.
+let impl = null, loading = null;
+export function useStore(s) { impl = s; }
+const I = () => impl || loading || (loading = import('./store-netlify.mjs').then(m => (impl = m)));
 
-let store = null;
-const st = () => store || (store = getStore({ name: 'ai-academy', consistency: 'strong' }));
-
-export const get = key => st().get(key, { type: 'json' });
-export const set = (key, value) => st().setJSON(key, value);
-// с версией (ETag): чтение → {data, etag} | null; запись с условием → {modified, etag}
-//   onlyIfMatch — записать, только если документ не менялся с прочитанной версии (защита от затирания с другого устройства)
-//   onlyIfNew   — записать, только если документа ещё нет
-export async function getMeta(key) { const r = await st().getWithMetadata(key, { type: 'json' }); return r ? { data: r.data, etag: r.etag } : null; }
-export async function setCond(key, value, cond = {}) {
-  const o = cond.ifMatch ? { onlyIfMatch: cond.ifMatch } : cond.ifNew ? { onlyIfNew: true } : {};
-  const r = await st().setJSON(key, value, o); return { modified: r ? r.modified !== false : true, etag: r && r.etag };
-}
-export const del = key => st().delete(key);
-// список с версиями: [{key, etag}] — по ним сервер понимает, какие документы у браузера уже есть, не читая их
-export async function listMeta(prefix) {
-  const out = [];
-  for await (const page of st().list({ prefix, paginate: true })) page.blobs.forEach(b => out.push({ key: b.key, etag: b.etag || '' }));
-  return out;
-}
-export async function list(prefix) {
-  const keys = [];
-  for await (const page of st().list({ prefix, paginate: true })) page.blobs.forEach(b => keys.push(b.key));
-  return keys;
-}
-// двоичные данные (озвучка): хранятся как есть, без JSON
-export const getBuf = key => st().get(key, { type: 'arrayBuffer' });
-export const setBuf = (key, buf) => st().set(key, buf);
+export const get = async key => (await I()).get(key);
+export const set = async (key, value) => (await I()).set(key, value);
+export const getMeta = async key => (await I()).getMeta(key);
+export const setCond = async (key, value, cond = {}) => (await I()).setCond(key, value, cond);
+export const del = async key => (await I()).del(key);
+export const listMeta = async prefix => (await I()).listMeta(prefix);
+export const list = async prefix => (await I()).list(prefix);
+export const getBuf = async key => (await I()).getBuf(key);
+export const setBuf = async (key, buf) => (await I()).setBuf(key, buf);

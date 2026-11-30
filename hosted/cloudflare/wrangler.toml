@@ -1,0 +1,27 @@
+# AI Academy на Cloudflare Workers + D1 + Static Assets. Подробно — README.md в этой папке.
+name = "ai-academy"
+main = "worker.mjs"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Сайт (папку public собирает tools/build.py из hosted/site + файл _headers).
+# Код Worker'а запускается только для /api/* — остальные файлы Cloudflare отдаёт сам, бесплатно и без счёта запросов.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# База: создаётся командой  npx wrangler d1 create ai-academy  — выведенный database_id вставьте сюда.
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-academy"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[alias]
+"@netlify/blobs" = "./stub-empty.mjs"
+"nodemailer" = "./stub-empty.mjs"
+
+[vars]
+# Цена хэша пароля (scrypt N). На бесплатном Workers на запрос даётся 10 мс процессора: N=4096 занимает ~8 мс и укладывается,
+# N=16384 (как на Netlify и своём сервере, ~35 мс) — нет. На платном Workers (30 с процессора) поставьте 16384. См. README.
+AIA_SCRYPT_N = "4096"

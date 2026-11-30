@@ -2,3 +2,7 @@ node_modules/
 .netlify/
 .dev-data/
 media-cdn/
+.node-data/
+cloudflare/public/
+cloudflare/.wrangler/
+cloudflare/node_modules/

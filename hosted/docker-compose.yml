@@ -1,0 +1,23 @@
+# Сервер + автоматический HTTPS (Caddy сам получает сертификат Let's Encrypt — бесплатно).
+# 1) направьте домен (A-запись) на машину;  2) DOMAIN=academy.example.com docker compose up -d
+# HTTPS обязателен: cookie входа помечена Secure и на голом http (кроме localhost) браузер её не сохранит.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      TRUST_PROXY: "1"            # адрес ученика — от Caddy (X-Forwarded-For)
+      SITE_URL: "https://${DOMAIN}"
+      # ANTHROPIC_API_KEY: ""     # необязательно; секреты лучше передавать через файл .env рядом (не коммитить)
+      # ADMIN_EMAILS: ""
+    env_file: [{ path: .env, required: false }]
+    volumes: [ "aia-data:/data" ]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: [ "80:80", "443:443" ]
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:8080
+    volumes: [ "caddy-data:/data" ]
+volumes:
+  aia-data: {}
+  caddy-data: {}
