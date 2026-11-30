@@ -22,6 +22,8 @@ export default {
     const h = new Headers(req.headers); h.delete('x-forwarded-for'); h.set('x-nf-client-connection-ip', ip.split(',')[0].trim());
     const r = await handle(new Request(req, { headers: h }), { site: { url: env.SITE_URL || url.origin } });
     const out = new Response(r.body, r); out.headers.set('cross-origin-resource-policy', 'same-origin'); if (!out.headers.has('cache-control')) out.headers.set('cache-control', 'no-store');
+    // поток (ответ модели по кусочкам): без сжатия — иначе сжатие копит текст и ученик видит ответ целиком в конце
+    if (!/json/.test(out.headers.get('content-type') || '')) { out.headers.set('content-encoding', 'identity'); out.headers.set('cache-control', 'no-store, no-transform'); }
     return out;
   },
 };

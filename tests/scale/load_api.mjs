@@ -24,8 +24,11 @@ const ek = e => String(e || '').replace(/^W\//, '').replace(/"/g, '').slice(0, 1
 const OUT = process.env.OUT || new URL('./out_load.json', import.meta.url).pathname;
 
 const pct = (a, p) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return Math.round(s[Math.min(s.length - 1, Math.floor(p / 100 * s.length))]); };
-const cpuMs = () => { if (!SRV_PID) return null; try { const f = fs.readFileSync(`/proc/${SRV_PID}/stat`, 'utf8').split(') ')[1].split(' '); return (+f[11] + +f[12]) * 10; } catch { return null; } };
-const rss = () => { if (!SRV_PID) return null; try { return Math.round(+fs.readFileSync(`/proc/${SRV_PID}/status`, 'utf8').match(/VmRSS:\s+(\d+)/)[1] / 1024); } catch { return null; } };
+// процессы сервера: сам SRV_PID и все его потомки (кластер Node — по процессу на ядро, wrangler → workerd)
+const tree = () => { if (!SRV_PID) return []; const kids = new Map(); for (const d of fs.readdirSync('/proc')) { if (!/^\d+$/.test(d)) continue; try { const pp = +fs.readFileSync(`/proc/${d}/stat`, 'utf8').split(') ')[1].split(' ')[1]; (kids.get(pp) || kids.set(pp, []).get(pp)).push(+d); } catch {} }
+  const out = [], st = [SRV_PID]; while (st.length) { const p = st.pop(); out.push(p); (kids.get(p) || []).forEach(c => st.push(c)); } return out; };
+const cpuMs = () => { if (!SRV_PID) return null; let t = 0; for (const p of tree()) { try { const f = fs.readFileSync(`/proc/${p}/stat`, 'utf8').split(') ')[1].split(' '); t += (+f[11] + +f[12]) * 10; } catch {} } return t; };
+const rss = () => { if (!SRV_PID) return null; let t = 0; for (const p of tree()) { try { t += +fs.readFileSync(`/proc/${p}/status`, 'utf8').match(/VmRSS:\s+(\d+)/)[1]; } catch {} } return Math.round(t / 1024); };
 const ipOf = i => `10.${(i >> 16) & 255}.${(i >> 8) & 255}.${i & 255}`;
 
 async function req(method, path, { body, cookie, ip, stats, kind }) {

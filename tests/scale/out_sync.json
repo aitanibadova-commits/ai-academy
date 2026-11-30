@@ -38,7 +38,7 @@
  },
  "paging": {
   "docs": 1200,
-  "ms": 708,
+  "ms": 1442,
   "list_requests": 3
  },
  "delta_boot": {

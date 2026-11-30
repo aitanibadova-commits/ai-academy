@@ -40,6 +40,17 @@ const DATA = path.resolve(process.env.DATA_DIR || path.join(ROOT, '.node-data'))
 const N = Math.max(1, +process.env.WORKERS || (os.availableParallelism ? os.availableParallelism() : os.cpus().length));
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 
+/* только для автотестов (как в dev.mjs): учебная заглушка модели вместо настоящего API. В работе не включать. */
+if (cluster.isPrimary && process.env.DEV_FAKE_AI === '1') {
+  const { startFakeAi } = await import('./fake-ai.mjs');
+  process.env.ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || 'dev-key';
+  process.env.AIA_ANTHROPIC_URL = await startFakeAi(0, process.env.ANTHROPIC_API_KEY);
+  process.env.ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY || 'dev-tts';
+  process.env.AIA_TTS_URL = process.env.AIA_ANTHROPIC_URL.replace('/v1/messages', '/tts');
+  process.env.AZURE_SPEECH_KEY = process.env.AZURE_SPEECH_KEY || 'dev-az'; process.env.AZURE_SPEECH_REGION = process.env.AZURE_SPEECH_REGION || 'dev';
+  process.env.AIA_AZURE_URL = process.env.AIA_ANTHROPIC_URL.replace('/v1/messages', '/azure');
+}
+
 if (cluster.isPrimary && N > 1) {
   fs.mkdirSync(DATA, { recursive: true });
   // база создаётся одним процессом до старта остальных — чтобы они не спорили за первую запись схемы
@@ -120,6 +131,12 @@ if (cluster.isPrimary && N > 1) {
       { site: { url: process.env.SITE_URL || '' } });
     const h = { 'cross-origin-resource-policy': 'same-origin', ...SEC }; r.headers.forEach((v, k) => { h[k] = v; }); if (!h['cache-control']) h['cache-control'] = 'no-store';
     const setCookies = r.headers.getSetCookie ? r.headers.getSetCookie() : []; if (setCookies.length) h['set-cookie'] = setCookies;
+    // поток (ответ модели по кусочкам, звук) — отдаём сразу, как приходит, без накопления
+    if (r.body && !/json/.test(h['content-type'] || '')) {
+      delete h['content-length']; res.writeHead(r.status, h); res.flushHeaders();
+      const rd = r.body.getReader(); try { for (;;) { const { done, value } = await rd.read(); if (done) break; res.write(value); } } catch { /* клиент закрыл соединение */ }
+      return res.end();
+    }
     const buf = Buffer.from(await r.arrayBuffer());
     // ответы API — JSON, часто заметного размера (запуск приложения со списком документов): сжимаем
     if (buf.length > 1400 && /\bgzip\b/.test(String(req.headers['accept-encoding'] || '')) && /json/.test(h['content-type'] || '')) {
