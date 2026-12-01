@@ -5,9 +5,13 @@
 #   bash tests/run_tests.sh unit       — только модульные (≈ 1 мин)
 # Итог — таблица PASS/FAIL по наборам и код выхода 1, если что-то упало. Журналы — tests/out/run_*.log
 cd "$(dirname "$0")/.." || exit 1
-MODE=${1:-quick}; mkdir -p tests/out; export APP=${APP:-file://$PWD/dist/web/index.html}
+MODE=${1:-quick}; mkdir -p tests/out; rm -f tests/out/run_*.log*; export APP=${APP:-file://$PWD/dist/web/index.html}
+# серверы, оставшиеся от прерванного прошлого запуска, заняли бы порты тестов
+pkill -f "hosted/server/dev.mjs|server/node.mjs|server/dev.mjs" 2>/dev/null; pkill -f "wrangler dev --port 88" 2>/dev/null; sleep 1
 declare -a NAMES RESULTS
-run(){ local name=$1; shift; local log="tests/out/run_${name//[^a-zA-Z0-9_]/_}.log"; local t0=$SECONDS
+N=0
+run(){ local name=$1; shift; N=$((N+1)); local log; log=$(printf 'tests/out/run_%02d.log' $N); local t0=$SECONDS
+  echo "$name" > "$log.name"
   echo "▶ $name"; timeout ${TMO:-1800} "$@" > "$log" 2>&1; local rc=$?
   local tail; tail=$(grep -E "ALL PASS|SOME FAILED|# pass|# fail|PASS ни|ИТОГО" "$log" | tail -2 | tr '\n' ' ')
   NAMES+=("$name"); RESULTS+=("$([ $rc -eq 0 ] && echo PASS || echo "FAIL($rc)") $((SECONDS-t0))с  $tail"); }
