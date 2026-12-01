@@ -24,7 +24,10 @@ export function sessionCookie(value, maxAgeSec) {
 }
 export const clientIp = req => (req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'local';
 export const normEmail = e => String(e || '').trim().toLowerCase();
-export const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 200;
+/* Адрес — только из безопасных символов: без ; , < > " ( ) : [ ] \ и пробелов. Такие символы допускает стандарт, но разборщики
+   адресов (в том числе nodemailer ≤ 10.1.3, GHSA-8c8m-p3m8-cjg8 и др.) на них ошибаются и могут отправить письмо не туда. */
+export const validEmail = e => typeof e === 'string' && e.length <= 200 &&
+  /^[\p{L}\p{N}.!#$%&'*+/=?^_`{|}~-]+@[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?(?:\.[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?)*\.(?:\p{L}{2,}|xn--[a-z0-9-]+)$/iu.test(e);
 
 // путь документа: только безопасные символы, без «..», не длиннее 300
 export const validPath = p => typeof p === 'string' && p.length > 0 && p.length <= 300 && /^[A-Za-z0-9_\-.:/@]+$/.test(p) && !p.split('/').some(s => s === '' || s === '.' || s === '..');
