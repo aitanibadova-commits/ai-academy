@@ -170,7 +170,7 @@ def build(quiet=False):
     hd, ha = hashes['data.js'], hashes['app.js']
     lazy_tag = '<script>window.__LAZY=%s;window.__INLINE=false;window.__MEDIA=true</script>' % json.dumps(lazy_map)
     # стили встраиваются в index.html (минус один запрос до первой отрисовки), скрипты подсказываются заранее через preload
-    html = (shell.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js?h=%s">\n<link rel="preload" as="script" href="js/app.js?h=%s">\n<style>\n%s</style>' % (hd, ha, rd('styles.css')))
+    html = (shell.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js?h=%s">\n<link rel="preload" as="script" href="js/app.js?h=%s">\n<style>\n%s</style>' % (hd, ha, styles_min()))
                  .replace('<!--SCRIPTS-->', lazy_tag + '\n<script src="js/data.js?h=%s"></script>\n<script src="js/app.js?h=%s"></script>' % (hd, ha))
                  .replace('<!--ASSETS-->', ''))
     # PWA: манифест, иконки и service worker в корне сайта; версия — хэш всех отпечатков (любое изменение → новый service worker)
@@ -195,7 +195,7 @@ def build(quiet=False):
         parts.append(sleep('groups/%s.js' % g, bundle(v['files']) + extra + 'Lazy.mark(%s);\n' % json.dumps(g)))
     parts += [sleep(f, rd('js/' + f)) for f in content if not f.startswith('data/voice/')]  # озвучки в одном файле нет — таблицы фраз не нужны
     lazy1 = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps({g: {'deps': v['deps']} for g, v in lazy_map.items()})
-    html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % rd('styles.css'))
+    html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % styles_min())
                   .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', '').replace('<!--DEVICE-->', DEV_SINGLE).replace('<!--PWA-->', ''))
     wr(os.path.join(DIST, 'ai-academy.html'), html1)
     build_hosted(web, html)
@@ -235,6 +235,17 @@ def build_hosted(web, html):
     # свой сервер (server/node.mjs) берёт ту же политику CSP отсюда
     wr(os.path.join(hosted, 'server', 'csp.json'), json.dumps({'csp': csp}, ensure_ascii=False) + '\n')
     build_cloudflare(hosted, site, csp)
+
+_CSS = None
+def styles_min():
+    """styles.css для встраивания в страницы — сжатый esbuild (tools/minify_css.js); нет esbuild — как есть."""
+    global _CSS
+    if _CSS is None:
+        src = os.path.join(SRC, 'styles.css'); tmp = os.path.join(DIST, '.styles.min.css')
+        os.makedirs(DIST, exist_ok=True)
+        rc = os.system('node "%s" "%s" "%s" >/dev/null 2>&1' % (os.path.join(ROOT, 'tools', 'minify_css.js'), src, tmp))
+        _CSS = rd_path(tmp) if rc == 0 and os.path.exists(tmp) else rd('styles.css')
+    return _CSS
 
 def build_cloudflare(hosted, site, csp):
     """Cloudflare Workers Static Assets: папка public = hosted/site (жёсткие ссылки — место на диске не удваивается) + _headers."""

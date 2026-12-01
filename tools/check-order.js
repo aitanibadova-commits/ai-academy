@@ -2,12 +2,12 @@
 // имя, которое объявлено позже (в следующем файле или ниже по тексту для const/let).
 // Тела функций не учитываются, кроме немедленно вызываемых и колбэков forEach/map/… при загрузке.
 const fs = require('fs'), path = require('path');
-const acorn = require('/tmp/aia/ana/node_modules/acorn');
-const walk = require('/tmp/aia/ana/node_modules/acorn-walk');
-const SRC = process.argv[2] || '/srv/ai-academy/src';
+const acorn = require(require('path').join(__dirname,'node_modules','acorn'));
+const walk = require(require('path').join(__dirname,'node_modules','acorn-walk'));
+const SRC = process.argv[2] || path.join(__dirname, '..', 'src');   /* по умолчанию — src рядом с tools */
 const order = JSON.parse(fs.readFileSync(path.join(SRC, 'manifest.json'))).scripts;
 const LAZY_CB = /^(addEventListener|setTimeout|setInterval|then|catch|onStatus|onChange|requestAnimationFrame|sub|onLeave|defineProperty)$/;
-const files = order.map(f => ({ f, ast: acorn.parse(fs.readFileSync(path.join(SRC, f), 'utf8'), { ecmaVersion: 'latest', locations: true }) }));
+const files = order.map(f => ({ f, ast: acorn.parse(fs.readFileSync(path.join(fs.existsSync(path.join(SRC, 'js')) ? path.join(SRC, 'js') : SRC, f), 'utf8'), { ecmaVersion: 'latest', locations: true }) }));
 // все объявления: имя -> {file index, stmt index, hoisted, node}
 const decl = {};
 files.forEach((F, fi) => F.ast.body.forEach((st, si) => {

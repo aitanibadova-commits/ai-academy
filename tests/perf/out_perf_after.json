@@ -1,0 +1,158 @@
+{
+ "cold_desktop": {
+  "ready_s": 0.2,
+  "dcl": 140,
+  "load": 157,
+  "fcp": 112,
+  "requests": 5,
+  "kb": 706
+ },
+ "cold_phone_cpu4x_3g": {
+  "ready_s": 4.55,
+  "dcl": 3892,
+  "load": 4233,
+  "fcp": 1956,
+  "requests": 5,
+  "kb": 706
+ },
+ "session": {
+  "snap_start": {
+   "heap_mb": 3.6,
+   "listeners_doc": 13,
+   "listeners_win": 31,
+   "nodes": 239,
+   "intervals": 2,
+   "lsWrites": 23,
+   "lsKB": 3,
+   "lsTotalKB": 2,
+   "longN": 1
+  },
+  "after_90_nav": {
+   "heap_mb": 6.9,
+   "listeners_doc": 15,
+   "listeners_win": 31,
+   "nodes": 207,
+   "intervals": 2,
+   "lsWrites": 23,
+   "lsKB": 3,
+   "lsTotalKB": 2,
+   "longN": 7
+  },
+  "after_80_lesson_phases": {
+   "heap_mb": 10.3,
+   "listeners_doc": 37,
+   "listeners_win": 33,
+   "nodes": 564,
+   "intervals": 2,
+   "lsWrites": 100,
+   "lsKB": 13,
+   "lsTotalKB": 2,
+   "longN": 7
+  },
+  "after_240_nav": {
+   "heap_mb": 10.4,
+   "listeners_doc": 37,
+   "listeners_win": 31,
+   "nodes": 633,
+   "intervals": 2,
+   "lsWrites": 100,
+   "lsKB": 13,
+   "lsTotalKB": 2,
+   "longN": 14
+  },
+  "nav_ms": {
+   "median": 96,
+   "p95": 201,
+   "slowest_routes_median": [
+    [
+     226,
+     "#/prompts"
+    ],
+    [
+     171,
+     "#/course/prompt-engineering"
+    ],
+    [
+     164,
+     "#/account?tab=profile"
+    ],
+    [
+     143,
+     "#/simulator"
+    ],
+    [
+     140,
+     "#/course/ai-foundations"
+    ],
+    [
+     137,
+     "#/courses"
+    ],
+    [
+     124,
+     "#/account?tab=storage"
+    ],
+    [
+     121,
+     "#/portfolio"
+    ]
+   ]
+  },
+  "lesson_phase_ms": {
+   "median": 61,
+   "p95": 151,
+   "max": 266
+  },
+  "longest_tasks": [
+   [
+    205,
+    "#/projects"
+   ],
+   [
+    110,
+    "#/prompts"
+   ],
+   [
+    75,
+    "#/projects"
+   ],
+   [
+    72,
+    "#/prompts"
+   ],
+   [
+    64,
+    "#/projects"
+   ],
+   [
+    64,
+    "#/projects"
+   ],
+   [
+    62,
+    ""
+   ],
+   [
+    62,
+    "#/prompts"
+   ],
+   [
+    62,
+    "#/projects"
+   ],
+   [
+    61,
+    "#/projects"
+   ],
+   [
+    60,
+    "#/practice"
+   ],
+   [
+    52,
+    "#/tools"
+   ]
+  ],
+  "page_errors": []
+ }
+}
