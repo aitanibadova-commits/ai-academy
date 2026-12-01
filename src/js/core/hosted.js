@@ -112,5 +112,8 @@ const Hosted=(()=>{
     verifyResend:()=>call('POST','/auth/verify/resend',{}),
     password:(old,password)=>call('POST','/auth/password',{old,password}),
     endOthers:()=>call('POST','/auth/sessions/end-others',{}),
+    /* подтверждение личности перед опасным действием (выключить 2FA, новые резервные коды, новый ключ восстановления, удаление):
+       сервер принимает такие изменения только 10 минут после пароля/кода — украденный сеанс их сделать не сможет */
+    elevate:b=>call('POST','/auth/elevate',b),
     remove:()=>call('DELETE','/auth/account') };
 })();

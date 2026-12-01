@@ -10,6 +10,7 @@ start_server() {
             U=http://127.0.0.1:$FPORT
             FAKE="--var ANTHROPIC_API_KEY:dev-key --var AIA_ANTHROPIC_URL:$U/v1/messages --var ELEVENLABS_API_KEY:dev-tts --var AIA_TTS_URL:$U/tts --var AZURE_SPEECH_KEY:dev-az --var AZURE_SPEECH_REGION:dev --var AIA_AZURE_URL:$U/azure --var AI_DAILY_LIMIT:${AI_DAILY_LIMIT:-150}"
           fi
+          for v in MAIL_SINK ADMIN_EMAILS ADMIN_IDS AIA_TEST_FRESH_MS; do eval "val=\${$v:-}"; [ -n "$val" ] && FAKE="$FAKE --var $v:$val"; done
           ( cd hosted/cloudflare && exec "$WR" dev --port $PORT --local --persist-to "$DATA" --var AIA_TEST_TRUST_IP:1 $FAKE ) > "$DATA.log" 2>&1 & ;;
     *)    ( cd hosted && exec env DEV_FAKE_AI=1 PORT=$PORT DEV_DATA=$DATA node server/dev.mjs ) > "$DATA.log" 2>&1 & ;;
   esac

@@ -2,14 +2,15 @@
 // сервера (ANTHROPIC_API_KEY) и в браузер не попадает. Ответ передаётся по мере генерации (потоком).
 // Защита бюджета: только для вошедших, лимит запросов на человека в день и общий лимит сайта в день.
 import * as S from './store.mjs';
-import { err, day, readJson } from './util.mjs';
+import { err, day, readJson, update } from './util.mjs';
 
 const MODEL = () => process.env.AIA_MODEL || 'claude-sonnet-5';
 const API = () => process.env.AIA_ANTHROPIC_URL || 'https://api.anthropic.com/v1/messages';
 const PER_USER = () => +process.env.AI_DAILY_LIMIT || 150;
 const PER_SITE = () => +process.env.AI_SITE_DAILY_LIMIT || 3000;
 
-async function bump(key, limit) { const k = 'q/' + key + '/' + day(); const n = ((await S.get(k)) || 0) + 1; if (n > limit) return false; await S.set(k, n); return true; }
+/* дневной счётчик — атомарно: параллельные запросы не проскочат лимит (каждый вопрос к модели стоит денег) */
+async function bump(key, limit) { let ok = false; await update(S, 'q/' + key + '/' + day(), n => { n = n || 0; ok = n < limit; return ok ? n + 1 : n; }); return ok; }
 
 // приводим историю к требованиям API: начинается с пользователя, роли чередуются (одинаковые подряд — склеиваем)
 function normalize(turns) {

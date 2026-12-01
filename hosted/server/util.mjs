@@ -10,7 +10,7 @@ export const now = () => Date.now();
 export const day = () => new Date().toISOString().slice(0, 10);
 
 export function cookies(req) {
-  const out = {}; (req.headers.get('cookie') || '').split(/;\s*/).forEach(p => { const i = p.indexOf('='); if (i > 0) out[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); });
+  const out = {}; (req.headers.get('cookie') || '').split(/;\s*/).forEach(p => { const i = p.indexOf('='); if (i > 0) { let v = p.slice(i + 1); try { v = decodeURIComponent(v); } catch { /* испорченная cookie — берём как есть, а не падаем */ } out[p.slice(0, i)] = v; } });
   return out;
 }
 // Имя cookie с приставкой __Host-: браузер примет её только по HTTPS, только от этого же домена и только на весь сайт —
@@ -34,4 +34,17 @@ export async function readJson(req, limit) {
   if (text.length > limit) { const e = new Error('too_large'); e.status = 413; throw e; }
   if (!text) return undefined;
   try { return JSON.parse(text); } catch { const e = new Error('bad_json'); e.status = 400; throw e; }
+}
+
+/* Атомарный счётчик в хранилище: прочитать с версией → записать, только если версия не изменилась (иначе повторить).
+   Без этого параллельные запросы читали одно и то же значение, и лимит попыток можно было превысить в разы,
+   просто отправив много запросов одновременно. fn(старое значение или null) → новое значение. */
+export async function update(S, key, fn, tries = 8) {
+  for (let i = 0; i < tries; i++) {
+    const cur = await S.getMeta(key); const next = fn(cur ? cur.data : null);
+    const r = await S.setCond(key, next, cur ? { ifMatch: cur.etag } : { ifNew: true });
+    if (r.modified) return next;
+    await new Promise(res => setTimeout(res, 5 + Math.random() * 20 * (i + 1)));
+  }
+  const e = new Error('busy'); e.status = 503; throw e;
 }

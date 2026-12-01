@@ -14,6 +14,21 @@ const Store=(()=>{
   const P='aia:state:'; let uid=null; try{ uid=localStorage.getItem('aia:session') }catch(e){ /* хранилище браузера недоступно (приватный режим или нет места) — продолжаем без него */ }
 const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedPrompts:[],portfolio:[],practice:{},activity:{},projectsProgress:{},
     customCourses:[],customLessons:{},posts:[],lastLesson:null,curV:2,theme:'dark',notifsRead:false,achievements:[],plan:null,tasks:{},textSize:1,labs:{},exams:{},review:{},enrolled:{},phases:{},qAns:{},setup:0,lastPhase:{}});
+  /* Типы полей проверяются при КАЖДОМ поступлении данных (загрузка, вход, синхронизация с облака, Store.set):
+     поле, которое по умолчанию число, может быть только числом и т. д. Без этого испорченное или подделанное состояние
+     (например, xp: "<img onerror=…>", записанное в облачную копию с другого устройства) попадало бы в разметку как HTML. */
+  const DEF=initial(), WORD=/^[\w.-]{0,40}$/;
+  const fit=o=>{ if(!o||typeof o!=='object'||Array.isArray(o)) return o; let r=null;
+    for(const k of Object.keys(o)){ const v=o[k]; let w=v;
+      if(k in DEF&&v!=null){ const d=DEF[k];
+        if(typeof d==='number') w=Number.isFinite(+v)&&typeof v!=='object'?+v:d;
+        else if(typeof d==='boolean') w=typeof v==='boolean'?v:!!v;
+        else if(typeof d==='string') w=typeof v==='string'?v:d;
+        else if(Array.isArray(d)) w=Array.isArray(v)?v:d;
+        else if(d&&typeof d==='object') w=typeof v==='object'&&!Array.isArray(v)?v:d }
+      if((k==='lang'||k==='lessonMode'||k==='theme')&&v!=null&&!(typeof v==='string'&&WORD.test(v))) w=undefined;
+      if(w!==v){ r=r||{...o}; if(w===undefined) delete r[k]; else r[k]=w } }
+    return r||o };
   const SLICES={
     user:['name','avatar','theme','textSize','lang','noPhysics','sound','vOn','vVoice','registered','createdAt'],
     progress:['xp','done','quiz','qAns','activity','achievements','practice','labs','exams','review','projectsProgress','portfolio','phases','lastPhase','lastLesson','bestPrompt','tasks'],
@@ -48,7 +63,7 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
     if(Array.isArray(st.bookmarks)) out.bookmarks=st.bookmarks.map(b=>typeof b==='string'?nid(b):b).filter(b=>b!==null);
     if(typeof st.lastLesson==='string'){ const l=nid(st.lastLesson); out.lastLesson=l }
     return out };
-  const load=()=>{ const raw=peek(uid), st=migrate(raw); s={...initial(),...(st||{})};
+  const load=()=>{ const raw=peek(uid), st=fit(migrate(raw)); s={...initial(),...(st||{})};
     /* перенос старого формата: один большой ключ → слайсы */
     const b=base(uid); if(st&&rd(b+':meta')==null&&rd(b)!=null){ writeSlices(uid,s,NAMES); wr(b,null) }
     else if(raw&&st!==raw) writeSlices(uid,s,NAMES) };   /* перенос на программу v2 сохраняется сразу */
@@ -58,11 +73,11 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
   load(); const subs=new Set(); setTimeout(()=>{ if(unhydrated.size) hydrate() },0);   /* гость или до входа: вынесенные слайсы дочитываются сразу после загрузки скриптов */
   /* дочитать слайсы, вынесенные в IndexedDB (см. wr); вызывается при входе до первой отрисовки данных пользователя */
   async function hydrate(){ const b=base(uid)+':'; const ks=[...inIdb].filter(k=>k.startsWith(b)); if(!ks.length||typeof IDB==='undefined') return;
-    for(const k of ks){ if(!unhydrated.has(k)) continue; const v=mem[k]&&mem[k]!==MARK?mem[k]:await IDB.get('__store',k); if(v){ try{ const part=JSON.parse(v); const cur={...s}; Object.keys(part).forEach(f=>{ if(!(f in cur)||JSON.stringify(cur[f])===JSON.stringify(initial()[f])) cur[f]=part[f] }); s=cur }catch(e){ ErrorLog.add('store',e,{warn:true}) } } unhydrated.delete(k) }
+    for(const k of ks){ if(!unhydrated.has(k)) continue; const v=mem[k]&&mem[k]!==MARK?mem[k]:await IDB.get('__store',k); if(v){ try{ const part=fit(JSON.parse(v)); const cur={...s}; Object.keys(part).forEach(f=>{ if(!(f in cur)||JSON.stringify(cur[f])===JSON.stringify(initial()[f])) cur[f]=part[f] }); s=cur }catch(e){ ErrorLog.add('store',e,{warn:true}) } } unhydrated.delete(k) }
     subs.forEach(f=>f(s)) }
   const api={remote:null,get:()=>s,peek,flush,hydrate,
-    set(patch){ const p=typeof patch==='function'?patch(s):patch; s={...s,...p,_ts:Date.now()}; save(Object.keys(p||{})); subs.forEach(f=>f(s)) },
-    sub(f){subs.add(f);return()=>subs.delete(f)}, switchUser(id,preload){ flush(); uid=id; load(); if(preload) s={...initial(),...migrate(preload)}; save() },
+    set(patch){ const p=fit(typeof patch==='function'?patch(s):patch); s={...s,...p,_ts:Date.now()}; save(Object.keys(p||{})); subs.forEach(f=>f(s)) },
+    sub(f){subs.add(f);return()=>subs.delete(f)}, switchUser(id,preload){ flush(); uid=id; load(); if(preload) s={...initial(),...fit(migrate(preload))}; save() },
     reset(){ const keep={name:s.name,registered:s.registered,createdAt:s.createdAt,theme:s.theme}; s={...initial(),...keep}; save(); location.hash='#/dashboard'; (api.remote&&typeof Vault!=='undefined'?Vault.flushNow().catch(()=>{}):Promise.resolve()).then(()=>location.reload()) }};
   return api;
 })();

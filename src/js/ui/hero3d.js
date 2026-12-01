@@ -5,7 +5,10 @@
    ========================================================= */
 const Hero3D=(()=>{
   let state=null, loading=null; const E={t:0,v:0,p:0};
-  const load=()=>loading||(loading=new Promise((res,rej)=>{ if(window.THREE) return res(); const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s) }));
+  const load=()=>loading||(loading=new Promise((res,rej)=>{ if(window.THREE) return res(); /* three.js r128 лежит на своём сайте (js/vendor) — внешние скрипты не нужны и запрещены CSP. Однофайловая версия открывается
+     с диска, рядом файла нет: тогда — тот же r128 с CDN (там CSP не действует) */
+    const add=(src,next)=>{ const s=document.createElement('script'); s.src=src; s.async=true; s.onload=res; s.onerror=()=>{ s.remove(); next() }; document.head.appendChild(s) };
+    add('js/vendor/three.r128.min.js',()=>location.protocol==='file:'?add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',rej):rej()) }));
   const webgl=()=>{ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl')||c.getContext('experimental-webgl')) }catch(e){ return false } };
   function build(el,opts={}){ const compact=!!opts.compact;
     const T=THREE; const W=el.clientWidth, H=el.clientHeight;

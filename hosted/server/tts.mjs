@@ -7,7 +7,7 @@
 // Каждая фраза озвучивается один раз и кладётся в хранилище: следующий ученик получает готовый звук мгновенно и бесплатно.
 // Защита бюджета: лимит новых (ещё не озвученных) символов на ученика и на весь сайт в день.
 import * as S from './store.mjs';
-import { err, day, sha256, readJson } from './util.mjs';
+import { err, day, sha256, readJson, update } from './util.mjs';
 
 const env = k => process.env[k];
 const PER_USER = () => +env('TTS_DAILY_CHARS') || 30000;
@@ -39,7 +39,7 @@ const PROVIDERS = {
 const provider = () => PROVIDERS.azure.on() ? ['azure', PROVIDERS.azure] : PROVIDERS.elevenlabs.on() ? ['elevenlabs', PROVIDERS.elevenlabs] : [null, null];
 export const ttsEnabled = () => !!provider()[0];
 
-async function spend(key, n, limit) { const k = 'q/' + key + '/' + day(); const used = (await S.get(k)) || 0; if (used + n > limit) return false; await S.set(k, used + n); return true; }
+async function spend(key, n, limit) { let ok = false; await update(S, 'q/' + key + '/' + day(), used => { used = used || 0; ok = used + n <= limit; return ok ? used + n : used; }); return ok; }
 const audio = buf => new Response(buf, { status: 200, headers: { 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=31536000, immutable' } });
 
 export async function handleTts(req, user) {

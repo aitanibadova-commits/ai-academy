@@ -10,6 +10,7 @@ const Actions={
       .then(r=>{ toast(`${$t('pwa.saved')} · ${r.mb} MB`); el.textContent='✓ '+$t('pwa.saved'); el.disabled=false })
       .catch(e=>{ ErrorLog.add('pwa-save',e); toast($t('pwa.fail')); el.textContent=t0; el.disabled=false }) },
   close:()=>closeAll(),
+  selectAll:(el)=>{ try{ el.select() }catch(e){ /* не поле ввода */ } },
   /* «Как это работает?» — подсказки по текущей странице (туры грузятся лениво) */
   howTo:()=>Lazy.need('tours').then(()=>pageTour(true)),
   drawer:()=>{ const ae=document.activeElement; if(ae&&ae!==document.body) modalReturn=ae; $('#drawerNav').innerHTML=(Auth.user?`<a href="#/plan">${$t('navauth.moy_plan')}</a><a href="#/mentor">${$t('chat.ai_metodolog')}</a>`:`<a href="#/signup">${$t('navauth.registraciya')}</a><a href="#/login">${$t('navauth.voyti')}</a>`)+$$('.nav-links a').map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')+`<a href="#/simulator">AI Simulator</a><button data-act="device" class="dev-switch" style="text-align:left;padding:9px 12px">${$t(IS_M?'dev.to_d':'dev.to_m')}</button>`+(Pwa.installed?'':`<button data-act="install" style="text-align:left;padding:9px 12px">${$t('pwa.install')}</button>`)+(Auth.user?`<button data-act="logout" style="color:var(--err);text-align:left;padding:9px 12px">${$t('actio.vyyti')}</button>`:''); $('#drawer').classList.add('open'); $('#scrim').classList.add('open') },
@@ -77,7 +78,7 @@ function defaultBlock(t){ return ({text:{type:'text',heading:$t('actio.novyy_raz
 function editBlocks(fn){ const lid=$('#blockList').dataset.lid; const bl=JSON.parse(JSON.stringify(lessonBlocks(LESSONS[lid]))); fn(bl); Store.set(s=>({customLessons:{...s.customLessons,[lid]:bl}})); Router.render.keepScroll=true; Router.render(); toast($t('actio.urok_sohranen')) }
 
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-act]'); if(a){ e.preventDefault(); Actions[a.dataset.act]&&Actions[a.dataset.act](a); return }
+  const a=e.target.closest('[data-act]'); if(a){ e.preventDefault(); const f=Object.prototype.hasOwnProperty.call(Actions,a.dataset.act)&&Actions[a.dataset.act]; typeof f==='function'&&f(a); return }
   const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); Router.go(g.dataset.go,true); return }
   const c=e.target.closest('[data-copy]'); if(c){ copyText(c.dataset.copy); return }
   const ce=e.target.closest('[data-copy-el]'); if(ce){ copyText($(ce.dataset.copyEl).textContent); return }

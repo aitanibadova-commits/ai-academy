@@ -27,5 +27,5 @@ const SysBanner={
         <li>${$t('sysbanne.cloud_storage_for')}</li></ul>
       <b class="small" style="display:block;margin-top:14px">${$t('sysbanne.works')}</b><ul class="l7-list" style="margin-top:6px"><li>${$t('sysbanne.all_lessons_tests')}</li><li>${$t('sysbanne.exporting_all_your')}</li></ul>
       <p class="small t2" style="margin-top:14px">${$t('sysbanne.tip_clearing_browser')}</p>
-      <div class="row" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn primary" onclick="closeAll()">${$t('sysbanne.got_it')}</button></div>`,$t('sysbanne.local_mode')) }
+      <div class="row" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn primary" data-act="close">${$t('sysbanne.got_it')}</button></div>`,$t('sysbanne.local_mode')) }
 };

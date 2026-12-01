@@ -8,4 +8,7 @@ function code(secret, counter) { const b = Buffer.alloc(8); b.writeBigUInt64BE(B
   const o = h[h.length - 1] & 15; const n = ((h[o] & 127) << 24 | h[o + 1] << 16 | h[o + 2] << 8 | h[o + 3]) % 1e6; return String(n).padStart(6, '0'); }
 export function verifyTotp(secret, input) { const c = String(input || '').replace(/\s/g, ''); if (!/^\d{6}$/.test(c)) return false; const t = Math.floor(Date.now() / 30000);
   return [-1, 0, 1].some(d => crypto.timingSafeEqual(Buffer.from(code(secret, t + d)), Buffer.from(c))); }
+/* номер 30-секундного шага, которому соответствует код (±1 шаг), или null — для защиты от повторного использования кода */
+export function totpStep(secret, input) { const c = String(input || '').replace(/\s/g, ''); if (!/^\d{6}$/.test(c)) return null; const t = Math.floor(Date.now() / 30000);
+  for (const d of [-1, 0, 1]) if (crypto.timingSafeEqual(Buffer.from(code(secret, t + d)), Buffer.from(c))) return t + d; return null; }
 export function verifyBackup(list, input) { const h = crypto.createHash('sha256').update(String(input || '').toUpperCase().replace(/[-\s]/g, '')).digest('hex'); return (list || []).indexOf(h); } // номер кода в списке или -1

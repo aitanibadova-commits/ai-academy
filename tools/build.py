@@ -15,6 +15,7 @@
   scripts — грузятся сразу (по порядку); файлы data/* и core/palette.js уходят в data.js, остальные — в app.js;
   groups  — {имя: {deps, files}} ленивые группы; content — файлы контента уроков;
   inline_assets — текстовые вложения (исходник пайплайна), едут вместе с группой studio."""
+import base64, hashlib
 import hashlib, json, os, re, shutil, gzip
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, DIST = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'dist')
@@ -142,6 +143,9 @@ def build(quiet=False):
         wr(os.path.join(web, 'js', 'groups', g + '.js'), bundle(v['files']) + extra + 'Lazy.mark(%s);\n' % json.dumps(g))
     for f in content:
         d = os.path.join(web, 'js', f); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy(os.path.join(SRC, 'js', f), d)
+    # сторонние библиотеки — со своего же сайта (three.js для 3D-заставки): скрипты только с 'self', без внешних CDN в CSP
+    vend = os.path.join(SRC, 'vendor')
+    if os.path.isdir(vend): shutil.copytree(vend, os.path.join(web, 'js', 'vendor'), dirs_exist_ok=True)
     # __MEDIA: звуковые файлы озвучки лежат рядом (media/) — только в многофайловой версии и на хостинге
     media = os.path.join(SRC, 'media')
     if os.path.isdir(media): shutil.copytree(media, os.path.join(web, 'media'))
@@ -218,6 +222,14 @@ def build_hosted(web, html):
     wr(os.path.join(site, 'm.html'), mh.replace('<script>window.__LAZY=', flag + '<script>window.__LAZY=', 1))
     csp = re.search(r'const CSP_POLICY="([^"]+)"', rd('js/core/crypto.js')).group(1)
     csp = csp.replace("object-src 'none'", "object-src 'none'; frame-ancestors 'none'")
+    # встроенные <script> страниц (определение устройства, шрифты, флаг хостинга, карта модулей) разрешаются только по хэшу
+    # содержимого: любой другой встроенный скрипт или обработчик on…= (например, внедрённый через данные) браузер не исполнит
+    hashes = []
+    for name in ('index.html', 'm.html'):
+        for body in re.findall(r'<script>(.*?)</script>', rd_path(os.path.join(site, name)), re.S):
+            h = "'sha256-%s'" % base64.b64encode(hashlib.sha256(body.encode('utf-8')).digest()).decode()
+            if h not in hashes: hashes.append(h)
+    csp = csp.replace("script-src 'self'", "script-src 'self' " + ' '.join(hashes), 1)
     if mbase: o = re.match(r'https?://[^/]+', mbase).group(0); csp = csp.replace("connect-src 'self'", "connect-src 'self' " + o)
     wr(os.path.join(hosted, 'netlify.toml'), NETLIFY_TOML % {'csp': csp})
     # свой сервер (server/node.mjs) берёт ту же политику CSP отсюда

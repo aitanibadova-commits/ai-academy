@@ -1,3 +1,4 @@
+import time
 # Свой хостинг (hosted/): регистрация → данные на сервере → вход с другого устройства, шифрование, доступ только к своему,
 # модель через сервер (поток, лимит), 2FA на сервере (код и резервный код), смена пароля, завершение сеансов,
 # сброс пароля ключом восстановления, выход, удаление аккаунта. Запуск: tests/t_hosted.sh (поднимает локальный сервер).
@@ -145,6 +146,8 @@ async def main():
         await e.evaluate('Actions.logout()'); await e.wait_for_function('!Auth.user && location.hash==="#/"'); await e.wait_for_timeout(600)
         check('выход закрыл сеанс на сервере', await e.evaluate("fetch('/api/auth/me').then(r=>r.json()).then(j=>j.user)") is None)
         await e.evaluate("(()=>{ window.__rr=[]; const R=Router.render; Router.render=function(...a){ window.__rr.push((location.hash)+' '+String(new Error().stack).split('\\n').slice(2,5).join(' | ')); return R.apply(this,a) }; Object.assign(Router.render,R) })()")
+        # сервер принимает каждый код 2FA один раз: если с прошлого входа не прошло 30 секунд, ждём следующий код (как и человек)
+        await e.wait_for_timeout(int((30 - (time.time() % 30)) * 1000) + 300)
         await login_form(e, EMAIL, PW3, totp=lambda: e.evaluate(f"TOTP.code('{secret}')"))
         try: await e.wait_for_function('Auth.user', timeout=30000)
         except Exception:

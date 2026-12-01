@@ -6,9 +6,10 @@
    StorageMgr — квоты, категории, политика хранения, очистка, слияние при синхронизации
    ========================================================= */
 /* транспорт: только HTTPS; CSP для собственного хостинга (в песочнице Claude действует политика платформы) */
-const CSP_POLICY="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; connect-src 'self' https://api.pwnedpasswords.com; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests";
+const CSP_POLICY="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; connect-src 'self' https://api.pwnedpasswords.com; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests";
 (()=>{ try{ if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname)){ location.replace('https:'+location.href.slice(5)); return }
-  if((!window.claude||window.claude.__hosted)&&/^https?:$/.test(location.protocol)){ const m=document.createElement('meta'); m.httpEquiv='Content-Security-Policy'; m.content=CSP_POLICY; document.head.prepend(m) } }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } })();
+  /* однофайловая версия держит модули внутри страницы и запускает их встроенными скриптами — строгая CSP без хэшей её бы сломала */
+  if((!window.claude||window.claude.__hosted)&&/^https?:$/.test(location.protocol)&&!document.querySelector('script[type="text/plain"][data-lazy]')){ const m=document.createElement('meta'); m.httpEquiv='Content-Security-Policy'; m.content=CSP_POLICY; document.head.prepend(m) } }catch(e){ /* необязательная возможность браузера — без неё всё работает */ } })();
 
 const b64e=buf=>{ const a=new Uint8Array(buf); let s=''; for(let i=0;i<a.length;i+=0x8000) s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000)); return btoa(s) };
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));

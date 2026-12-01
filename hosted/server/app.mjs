@@ -38,7 +38,7 @@ export async function handle(req, ctx) {
     // документов по префиксам (вместо отдельных /auth/me, /status, нескольких чтений документов и списков)
     if (path === 'boot' && (req.method === 'GET' || req.method === 'POST')) return await boot(req, url);
     const c = await currentUser(req); if (!c) return err(401, 'no_session');
-    if (path === 'db' || path.startsWith('db/')) return await handleDb(req, c.user, path.slice(3));
+    if (path === 'db' || path.startsWith('db/')) return await handleDb(req, c.user, path.slice(3), c);
     if (path === 'ai') return await handleAi(req, c.user);
     if (path === 'tts') return await handleTts(req, c.user);
     if (path === 'health') return new Response('ok');

@@ -4,8 +4,10 @@
    • язык конкретного курса — Store.courseLang[slug] (выбирается на странице курса)
    ========================================================= */
 const LANGS={ru:$t('catal.russkiy'),en:'English'};
-const prefLang=()=>Store.get().lang||'ru';
-const courseLang=slug=>(Store.get().courseLang||{})[slug]||prefLang();
+/* язык — только из белого списка: значение из состояния (импорт, синхронизация) попадает в разметку и атрибуты */
+const LANG_OK=v=>v==='en'||v==='ru';
+const prefLang=()=>{ const v=Store.get().lang; return LANG_OK(v)?v:'ru' };
+const courseLang=slug=>{ const v=(Store.get().courseLang||{})[slug]; return LANG_OK(v)?v:prefLang() };
 const lessonLang=L=>L?courseLang(L.course):prefLang();
 const cTitle=(c,lg=courseLang(c.slug))=>lg==='en'&&COURSE_EN[c.slug]?COURSE_EN[c.slug][0]:c.title;
 const cDesc=(c,lg=courseLang(c.slug))=>lg==='en'&&COURSE_EN[c.slug]?COURSE_EN[c.slug][1]:c.desc;
