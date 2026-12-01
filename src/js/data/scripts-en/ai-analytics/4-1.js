@@ -123,15 +123,15 @@ Content.script("ai-analytics-4-1", {
    "Use a half-open interval: start inclusive, next period’s start exclusive."
   ],
   [
-   "Why ask the model to list its assumptions?",
+   "The model wrote an SQL query and added an assumption: “status = 'paid' means payment”. What should you do with it?",
    [
-    "Each assumption shows a guess you need to check against your data",
-    "To lengthen the answer",
-    "It speeds up the query",
-    "It’s required by the database"
+    "Delete it: the assumptions list only lengthens the answer",
+    "Run the query: the model has already checked this itself",
+    "Check it against your data and rules before running",
+    "Ask for a query that has no assumptions at all"
    ],
-   0,
-   "This catches meaning errors syntax won’t reveal."
+   2,
+   "This catches meaning errors syntax won’t reveal: refunds, cancelled orders, time zones."
   ],
   [
    "Where should a model-written query first be run?",

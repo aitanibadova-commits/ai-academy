@@ -29,7 +29,10 @@ const Tour={ cur:null,
     const root=$('#tour'), q=s=>root.querySelector(`[data-t="${s}"]`);
     q('x').onclick=()=>this.end(); q('skip').onclick=()=>this.end(); q('back').onclick=()=>this.go(this.cur.i-1); q('next').onclick=()=>this.go(this.cur.i+1);
     root.querySelector('.tour-shade').onclick=()=>{ const c=root.querySelector('.tour-card'); c.animate&&!REDUCED&&c.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:260}) };
-    this.onKey=e=>{ if(!this.cur) return; if(e.key==='Escape'){ e.preventDefault(); this.end() } else if(e.key==='ArrowRight'||(e.key==='Enter'&&!(e.target.closest&&e.target.closest('#tour button')))){ e.preventDefault(); e.stopPropagation(); this.go(this.cur.i+1) } else if(e.key==='ArrowLeft'){ e.preventDefault(); e.stopPropagation(); this.go(this.cur.i-1) } };
+    this.onKey=e=>{ if(!this.cur) return; if(e.key==='Escape'){ e.preventDefault(); this.end() } else if(e.key==='ArrowRight'||(e.key==='Enter'&&!(e.target.closest&&e.target.closest('#tour button')))){ e.preventDefault(); e.stopPropagation(); this.go(this.cur.i+1) } else if(e.key==='ArrowLeft'){ e.preventDefault(); e.stopPropagation(); this.go(this.cur.i-1) }
+      /* окно тура объявлено модальным (aria-modal) — Tab ходит по его кнопкам по кругу, а не «уходит» в конец страницы */
+      else if(e.key==='Tab'){ const root=$('#tour'); if(!root) return; const f=[...root.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null); if(!f.length) return;
+        const i=f.indexOf(document.activeElement); e.preventDefault(); f[e.shiftKey?(i<=0?f.length-1:i-1):(i<0||i===f.length-1?0:i+1)].focus() } };
     this.onMove=()=>{ cancelAnimationFrame(this.raf); this.raf=requestAnimationFrame(()=>this.place(true)) };
     addEventListener('keydown',this.onKey,true); addEventListener('resize',this.onMove); addEventListener('scroll',this.onMove,true);
     Router.onLeave(()=>this.end(true)); this.go(0) },

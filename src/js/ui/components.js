@@ -67,3 +67,9 @@ function aiBadge(){ return `<span class="ai-src"><span class="dot" style="color:
 /* Кнопки-иконки (✕, ?, ↺, 🎙…) получают всплывающую подсказку из aria-label — чтобы было понятно, что они делают, и мышью */
 const iconTitles=()=>{ document.querySelectorAll('button[aria-label]:not([title]),a[aria-label]:not([title])').forEach(b=>{ if(!/[a-zа-яё]{3}/i.test(b.textContent||'')) b.title=b.getAttribute('aria-label') }) };
 let iconT=0; new MutationObserver(()=>{ if(iconT) return; iconT=requestAnimationFrame(()=>{ iconT=0; iconTitles() }) }).observe(document.documentElement,{childList:true,subtree:true});
+/* Закрытые окна (поиск, модальное окно, боковое меню) спрятаны прозрачностью/сдвигом, но их поля и кнопки оставались
+   доступны по Tab: клавиатура «проваливалась» в невидимое поле поиска. inert убирает закрытое окно из порядка фокуса и от
+   экранных читалок, не меняя внешний вид и анимацию открытия/закрытия. */
+(()=>{ const sync=el=>{ if(!el) return; const open=el.classList.contains('open'); if(el.inert===open) el.inert=!open };
+  const init=()=>['#modal','#searchModal','#drawer'].forEach(s=>{ const el=$(s); if(!el||el.__inertObs) return; el.__inertObs=1; sync(el); new MutationObserver(()=>sync(el)).observe(el,{attributes:true,attributeFilter:['class']}) });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init(); setTimeout(init,0) })();

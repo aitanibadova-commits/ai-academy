@@ -12,7 +12,9 @@ const Narr={ SPELL:/\b(API|LLM|CRM|SQL|HR|KPI|ROI|PDF|CSV|AI|GPT|TTS|SSML|ID|URL
 /* сценарий подключается к раскадровке: слайд говорит живым текстом, транскрипт = то, что произносит ведущий */
 const _deckBuild8=Deck.build.bind(Deck);
 Deck.build=function(L){ const key=L.id+':'+lessonLang(L)+':'+CUR_LANG; if(this.cache[key]) return this.cache[key]; const S=_deckBuild8(L); const N=(lessonLang(L)==='en'&&typeof NARR_EN!=='undefined'?NARR_EN:typeof NARR!=='undefined'?NARR:{})[L.title];
-  if(N&&N.length===S.length) S.forEach((s,i)=>{ s.narr=N[i]; s.say=Narr.plain(N[i]); s.parts=Narr.parts(N[i]) }); return this.cache[key]=S };
+  /* сценарии озвучки хранятся по НАЗВАНИЮ урока, а одинаковые названия есть в разных курсах («Длинные документы»):
+     озвучка pro-урока применяется только к самому pro-уроку, иначе урок другого курса мог бы получить чужой текст */
+  if(N&&N.length===S.length&&(typeof isPro!=='function'||isPro(L))) S.forEach((s,i)=>{ s.narr=N[i]; s.say=Narr.plain(N[i]); s.parts=Narr.parts(N[i]) }); return this.cache[key]=S };
 function lessonScript(L){ const lg=lessonLang(L); return Deck.build(L).map((s,i)=>({i,chapter:s.chapter,title:s.title,plain:s.say,ssml:Narr.ssml(s.narr||s.say,lg)})) }
 Object.values(LESSONS).forEach(L=>{ if(L.course!=='ai-foundations') return; const cur=LESSON_MEDIA[L.id]||{}; Object.defineProperty(cur,'script',{get:()=>lessonScript(L),enumerable:false,configurable:true}); LESSON_MEDIA[L.id]=cur });
 
