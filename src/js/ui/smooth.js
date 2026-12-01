@@ -30,10 +30,13 @@ const Smooth=(()=>{
     io=io||new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ io.unobserve(en.target); show(en.target) } }),{rootMargin:'0px 0px -6% 0px',threshold:.01});
     const list=$$(REVEAL,root).filter(el=>!el.closest(SKIP)&&!el.parentElement.closest(REVEAL+'.sm-rv')).slice(0,IS_M?60:140);
     const vh=innerHeight; let n=0;
-    list.forEach(el=>{ const r=el.getBoundingClientRect(); if(!r.width&&!r.height) return; el.classList.add('sm-rv');
+    /* сначала все замеры, потом все изменения классов: чередование «замер → смена класса» заставляло браузер
+       пересчитывать стили и раскладку страницы на каждой карточке (на странице промптов — ~130 мс блокировки) */
+    const rects=list.map(el=>el.getBoundingClientRect());
+    list.forEach((el,i)=>{ const r=rects[i]; if(!r.width&&!r.height) return; el.classList.add('sm-rv');
       if(r.top<vh){ el.style.transitionDelay=Math.min(n++*(IS_M?35:45),IS_M?280:420)+'ms'; requestAnimationFrame(()=>requestAnimationFrame(()=>show(el))) }
       else io.observe(el) });
     /* страховка: что бы ни случилось с наблюдателем, через 2,5 с всё видно */
-    setTimeout(()=>list.forEach(el=>{ if(el.classList.contains('sm-rv')&&!el.classList.contains('sm-on')&&el.getBoundingClientRect().top<innerHeight*1.5) show(el) }),2500) }
+    setTimeout(()=>{ const vh=innerHeight*1.5; list.filter(el=>el.classList.contains('sm-rv')&&!el.classList.contains('sm-on')&&el.getBoundingClientRect().top<vh).forEach(show) },2500) }
   return {reveal,get on(){ return !off() }};
 })();

@@ -1,0 +1,158 @@
+{
+ "cold_desktop": {
+  "ready_s": 0.25,
+  "dcl": 193,
+  "load": 195,
+  "fcp": 128,
+  "requests": 5,
+  "kb": 698
+ },
+ "cold_phone_cpu4x_3g": {
+  "ready_s": 4.86,
+  "dcl": 4007,
+  "load": 4362,
+  "fcp": 1852,
+  "requests": 5,
+  "kb": 697
+ },
+ "session": {
+  "snap_start": {
+   "heap_mb": 3.6,
+   "listeners_doc": 12,
+   "listeners_win": 31,
+   "nodes": 239,
+   "intervals": 2,
+   "lsWrites": 23,
+   "lsKB": 3,
+   "lsTotalKB": 2,
+   "longN": 1
+  },
+  "after_90_nav": {
+   "heap_mb": 6.8,
+   "listeners_doc": 14,
+   "listeners_win": 31,
+   "nodes": 207,
+   "intervals": 2,
+   "lsWrites": 23,
+   "lsKB": 3,
+   "lsTotalKB": 2,
+   "longN": 8
+  },
+  "after_80_lesson_phases": {
+   "heap_mb": 10.2,
+   "listeners_doc": 37,
+   "listeners_win": 33,
+   "nodes": 564,
+   "intervals": 2,
+   "lsWrites": 112,
+   "lsKB": 15,
+   "lsTotalKB": 2,
+   "longN": 9
+  },
+  "after_240_nav": {
+   "heap_mb": 10.4,
+   "listeners_doc": 37,
+   "listeners_win": 31,
+   "nodes": 633,
+   "intervals": 2,
+   "lsWrites": 112,
+   "lsKB": 15,
+   "lsTotalKB": 2,
+   "longN": 20
+  },
+  "nav_ms": {
+   "median": 134,
+   "p95": 267,
+   "slowest_routes_median": [
+    [
+     244,
+     "#/tools"
+    ],
+    [
+     221,
+     "#/prompts"
+    ],
+    [
+     193,
+     "#/projects"
+    ],
+    [
+     175,
+     "#/practice/p1"
+    ],
+    [
+     175,
+     "#/courses"
+    ],
+    [
+     171,
+     "#/review"
+    ],
+    [
+     168,
+     "#/course/ai-foundations"
+    ],
+    [
+     167,
+     "#/signals"
+    ]
+   ]
+  },
+  "lesson_phase_ms": {
+   "median": 85,
+   "p95": 209,
+   "max": 280
+  },
+  "longest_tasks": [
+   [
+    180,
+    "#/projects"
+   ],
+   [
+    168,
+    "#/projects"
+   ],
+   [
+    140,
+    "#/projects"
+   ],
+   [
+    139,
+    "#/projects"
+   ],
+   [
+    117,
+    "#/prompts"
+   ],
+   [
+    113,
+    ""
+   ],
+   [
+    101,
+    "#/community"
+   ],
+   [
+    93,
+    "#/prompts"
+   ],
+   [
+    79,
+    "#/course/ai-foundations/program"
+   ],
+   [
+    78,
+    "#/lesson/ai-content-2-2"
+   ],
+   [
+    77,
+    "#/prompts"
+   ],
+   [
+    71,
+    "#/tools"
+   ]
+  ],
+  "page_errors": []
+ }
+}
