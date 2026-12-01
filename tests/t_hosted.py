@@ -1,3 +1,4 @@
+import sys
 import time
 # Свой хостинг (hosted/): регистрация → данные на сервере → вход с другого устройства, шифрование, доступ только к своему,
 # модель через сервер (поток, лимит), 2FA на сервере (код и резервный код), смена пароля, завершение сеансов,
@@ -82,8 +83,13 @@ async def main():
         off = await bpg.evaluate("(async()=>{ Store.set({xp:Store.get().xp+1}); Store.flush(); await new Promise(r=>setTimeout(r,400)); return [!!Auth.user, Store.get().xp] })()")
         check('без связи с сервером: вход и данные с устройства', off[0] and off[1] >= 778, off)
         await bpg.unroute('**/api/**')
-        await bpg.evaluate('Vault.flushNow()'); await bpg.wait_for_timeout(300)
-        srv = await bpg.evaluate(f"fetch('/api/db?doc=data/users/{uid}/state').then(r=>r.json()).then(j=>j.data.xp)")
+        await bpg.evaluate('Vault.flushNow()')
+        # запись может пройти через конфликт версий и объединение (лишний круг до сервера) — ждём до 6 с, а не фиксированные 300 мс
+        srv = 0
+        for _ in range(30):
+            await bpg.wait_for_timeout(200)
+            srv = await bpg.evaluate(f"fetch('/api/db?doc=data/users/{uid}/state').then(r=>r.json()).then(j=>j.data.xp)")
+            if srv >= 778: break
         check('изменения без связи ушли на сервер, когда связь вернулась', srv >= 778, srv)
         # ---------- 5в. видеоурок: моушн-сцены и нейроголос сервера (с кэшем фраз) ----------
         tts_calls = []
@@ -172,4 +178,5 @@ async def main():
         check('нет ошибок в журнале', not logs, logs)
         await b.close()
     print('ALL PASS' if ok_all else 'SOME FAILED')
+    sys.exit(0 if ok_all else 1)   # раньше выход всегда был 0 — общий запуск не видел падений
 asyncio.run(main())

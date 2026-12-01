@@ -56,6 +56,8 @@ if (cluster.isPrimary && N > 1) {
   // база создаётся одним процессом до старта остальных — чтобы они не спорили за первую запись схемы
   const { sqliteStore } = await import('./store-sql.mjs'); await sqliteStore(path.join(DATA, 'ai-academy.db'));
   for (let i = 0; i < N; i++) cluster.fork();
+  /* шина сеансов: процесс, закрывший сеанс (выход, сброс пароля), сообщает остальным — их кэши сбрасываются сразу */
+  cluster.on('message', (from, m) => { if (m && m.aiaSession) for (const id in cluster.workers) { const w = cluster.workers[id]; if (w !== from) w.send(m); } });
   cluster.on('exit', (w, code, sig) => { if (!w.exitedAfterDisconnect) { console.error(`процесс ${w.process.pid} завершился (${sig || code}) — перезапуск`); cluster.fork(); } });
   console.log(`AI Academy: http://localhost:${PORT}  (процессов: ${N}, база: ${path.join(DATA, 'ai-academy.db')})`);
 } else {
@@ -64,6 +66,7 @@ if (cluster.isPrimary && N > 1) {
   const { useStore } = await import('./store.mjs');
   useStore(await sqliteStore(path.join(DATA, 'ai-academy.db')));
   const { handle } = await import('./app.mjs');
+  if (cluster.isWorker) { const A = await import('./auth.mjs'); A.setSessionBus(m => process.send({ aiaSession: m })); process.on('message', m => { if (m && m.aiaSession) A.onBusMessage(m.aiaSession); }); }
   const { securityHeaders } = await import('./headers.mjs');
   const SEC = securityHeaders(SITE);
 

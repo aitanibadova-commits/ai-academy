@@ -1,0 +1,114 @@
+{
+ "delta_boot": true,
+ "note": "Локальный сервер hosted/server/dev.mjs + эмулятор Netlify Blobs, одна машина (2 ядра). Не тест Netlify.",
+ "base": "http://localhost:8893",
+ "conc": 200,
+ "levels": [
+  {
+   "virtual_users": 100,
+   "max_open_requests": 100,
+   "sessions_ok": 100,
+   "requests": 500,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 0.3,
+   "req_per_s": 1458,
+   "sessions_per_s": 291.6,
+   "boot_docs_reused_from_device": 0,
+   "boot_docs_sent": 0,
+   "server_cpu_ms_per_request": 0.68,
+   "server_peak_rss_mb": 311,
+   "by_kind": {
+    "GET boot": {
+     "n": 100,
+     "err": 0,
+     "p50": 84,
+     "p95": 119,
+     "p99": 119,
+     "codes": {
+      "200": 100
+     }
+    },
+    "POST db/batch": {
+     "n": 300,
+     "err": 0,
+     "p50": 67,
+     "p95": 109,
+     "p99": 123,
+     "codes": {
+      "200": 300
+     }
+    },
+    "GET db?doc": {
+     "n": 100,
+     "err": 0,
+     "p50": 28,
+     "p95": 79,
+     "p99": 85,
+     "codes": {
+      "200": 100
+     }
+    }
+   }
+  },
+  {
+   "virtual_users": 1000,
+   "max_open_requests": 200,
+   "sessions_ok": 1000,
+   "requests": 5000,
+   "errors": 0,
+   "error_rate": 0,
+   "wall_s": 2.5,
+   "req_per_s": 1963,
+   "sessions_per_s": 392.6,
+   "boot_docs_reused_from_device": 600,
+   "boot_docs_sent": 0,
+   "server_cpu_ms_per_request": 0.55,
+   "server_peak_rss_mb": 355,
+   "by_kind": {
+    "GET boot": {
+     "n": 1000,
+     "err": 0,
+     "p50": 91,
+     "p95": 186,
+     "p99": 204,
+     "codes": {
+      "200": 1000
+     }
+    },
+    "POST db/batch": {
+     "n": 3000,
+     "err": 0,
+     "p50": 102,
+     "p95": 185,
+     "p99": 213,
+     "codes": {
+      "200": 3000
+     }
+    },
+    "GET db?doc": {
+     "n": 1000,
+     "err": 0,
+     "p50": 74,
+     "p95": 142,
+     "p99": 184,
+     "codes": {
+      "200": 1000
+     }
+    }
+   }
+  }
+ ],
+ "signup": {
+  "created": 1000,
+  "wall_s": 21.8,
+  "per_s": 45.9,
+  "p50": 169,
+  "p95": 236,
+  "errors": 0,
+  "codes": {
+   "200": 1000
+  },
+  "server_cpu_ms_per_signup": 42
+ }
+}

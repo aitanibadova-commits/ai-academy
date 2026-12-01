@@ -38,8 +38,13 @@ async function createSession(user, remember, req, otp = false) {
    не ходят каждый раз в хранилище. Выход и «завершить сеансы» убирают запись сразу; на других экземплярах
    закрытый сеанс перестаёт действовать не позже чем через 10 секунд. */
 const SESS_TTL = 10e3, sessCache = new Map();
-const forget = h => sessCache.delete(h);
-const forgetUser = uid => { for (const [h, v] of sessCache) if (v.user && v.user.id === uid) sessCache.delete(h); };
+/* Кэш сеансов — в памяти процесса (до 10 с). Если процессов несколько (свой сервер в кластере), закрытие сеанса
+   рассылается остальным через «шину» (setSessionBus), иначе в соседнем процессе сеанс жил бы до 10 с после выхода или сброса. */
+let bus = null;
+export function setSessionBus(b) { bus = b; }
+export function onBusMessage(m) { if (!m) return; if (m.h) sessCache.delete(m.h); if (m.uid) for (const [h, v] of sessCache) if (v.user && v.user.id === m.uid) sessCache.delete(h); }
+const forget = h => { sessCache.delete(h); if (bus) try { bus({ h }); } catch { /* шина необязательна */ } };
+const forgetUser = uid => { for (const [h, v] of sessCache) if (v.user && v.user.id === uid) sessCache.delete(h); if (bus) try { bus({ uid }); } catch { /* шина необязательна */ } };
 export async function currentUser(req) {
   const t = cookies(req)[SESSION_COOKIE]; if (!t || t.length > 200) return null;
   const h = sha256(t); const c = sessCache.get(h);
@@ -52,8 +57,9 @@ export async function currentUser(req) {
 }
 async function dropSessions(uid, keepHash) {
   const list = (await S.get('us/' + uid)) || [];
-  list.filter(h => h !== keepHash).forEach(forget);
+  /* сначала удалить из хранилища, потом сбросить кэши — иначе соседний процесс мог успеть закэшировать сеанс заново */
   await Promise.all(list.filter(h => h !== keepHash).map(h => S.del('s/' + h)));
+  list.filter(h => h !== keepHash).forEach(h => forget(h));
   const gone = new Set(list.filter(h => h !== keepHash));   /* убираем только закрытые — сеанс, созданный в эту же секунду, не потеряется */
   await update(S, 'us/' + uid, l => (Array.isArray(l) ? l : []).filter(h => !gone.has(h)));
 }
