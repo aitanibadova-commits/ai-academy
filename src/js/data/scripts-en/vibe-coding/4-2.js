@@ -106,7 +106,7 @@ Content.script("vibe-coding-4-2", {
    "What does authorization answer?",
    [
     "Who the user is",
-    "How fast the server is",
+    "How fast the server responds to this user",
     "Which browser and device are used to sign in",
     "What this user is allowed to do"
    ],
@@ -130,7 +130,7 @@ Content.script("vibe-coding-4-2", {
     "In plain text",
     "Only as a hash made with a password algorithm like bcrypt or Argon2",
     "Encoded in Base64 so they can’t be read at a casual glance at the database",
-    "In localStorage"
+    "In localStorage on the user’s device, so the server never stores any passwords at all"
    ],
    1,
    "A plain-text password in the database is unacceptable in any prototype."

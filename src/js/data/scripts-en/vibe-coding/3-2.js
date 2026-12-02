@@ -72,7 +72,7 @@ Content.script("vibe-coding-3-2", {
   [
    "What does “mobile first” mean?",
    [
-    "Building only for phones",
+    "Building only for phones and showing desktop visitors a stretched version of the mobile layout",
     "Testing on a phone last, once the desktop version is fully finished and approved by everyone",
     "Base styles for a narrow screen, with media queries adding rules for wider ones",
     "Using a mobile framework"
@@ -83,7 +83,7 @@ Content.script("vibe-coding-3-2", {
   [
    "A page scrolls sideways on a phone. What’s the usual cause?",
    [
-    "Too many fonts loaded",
+    "Too many fonts loaded, which stops lines of text from wrapping properly on a narrow screen",
     "An outdated browser that miscalculates the screen width on newer phones",
     "Too much text",
     "Some element is wider than the screen, often with a fixed width"

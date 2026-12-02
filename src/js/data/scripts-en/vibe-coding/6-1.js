@@ -107,7 +107,7 @@ Content.script("vibe-coding-6-1", {
   [
    "How should the model’s output be treated in the product?",
    [
-    "As the final decision",
+    "As the final decision, saved straight to the database",
     "As something to hide from the user, showing only the result after moderator review",
     "As a suggestion the code validates and the user can edit",
     "As test data"

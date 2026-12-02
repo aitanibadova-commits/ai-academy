@@ -86,7 +86,7 @@ Content.script("vibe-coding-1-2", {
     "To close the gaps the assistant would otherwise fill with typical solutions",
     "Assistants refuse to work without one and ask you to describe the project point by point first",
     "To make the app bigger",
-    "It’s required by app stores"
+    "App stores require it at publication, and without the document the app won’t pass their review"
    ],
    0,
    "A PRD is one or two pages you attach to the first request."
@@ -94,7 +94,7 @@ Content.script("vibe-coding-1-2", {
   [
    "Which PRD section is most often underrated?",
    [
-    "The document’s title",
+    "The document’s title and version number at the top",
     "What’s out of scope for the first version",
     "The font choice",
     "The author’s name and contact details at the top"
@@ -116,7 +116,7 @@ Content.script("vibe-coding-1-2", {
   [
    "Why split the work into stages?",
    [
-    "To make the project take longer",
+    "To make the project take longer and give the client more points for approval and payment",
     "Assistants can only write one file at a time and lose the earlier files when moving on to new ones",
     "To avoid writing a PRD",
     "So each stage can be built, checked and saved without breaking earlier ones"

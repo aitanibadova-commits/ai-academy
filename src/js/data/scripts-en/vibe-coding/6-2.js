@@ -119,7 +119,7 @@ Content.script("vibe-coding-6-2", {
   [
    "Where should secrets be set for a deployed app?",
    [
-    "In the committed .env file",
+    "In the committed .env file, in a private repository",
     "In public browser variables, but with obscure names so they aren’t found",
     "In the hosting’s environment variable settings",
     "In the README"

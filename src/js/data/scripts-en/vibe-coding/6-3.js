@@ -109,7 +109,7 @@ Content.script("vibe-coding-6-3", {
   [
    "A user asks to “add an export button.” What should you do first?",
    [
-    "Build the button right away",
+    "Build the button right away and ask for feedback once it’s live in the next release",
     "Ignore the request",
     "Find out what they’re trying to do — there may be a simpler solution",
     "Ask the assistant to add every export format to be sure of pleasing every user"
@@ -121,7 +121,7 @@ Content.script("vibe-coding-6-3", {
    "Which reviews should be handled first?",
    [
     "New feature requests",
-    "Requests for a dark theme",
+    "Requests for a dark theme and other visual improvements",
     "The loudest single review that got the most reactions",
     "Bugs, especially those affecting data and access"
    ],

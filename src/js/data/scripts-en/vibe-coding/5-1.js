@@ -97,7 +97,7 @@ Content.script("vibe-coding-5-1", {
    "An API request returns 200, but the screen is empty. Where is the problem likely?",
    [
     "In the frontend: the data arrived but rendered wrong",
-    "On the server, in the request handler",
+    "On the server, in the request handler returning an empty array",
     "In the database: the query returned an empty set without an error",
     "In the network cable"
    ],

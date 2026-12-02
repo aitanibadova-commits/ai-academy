@@ -104,7 +104,7 @@ Content.script("vibe-coding-2-3", {
   [
    "Why might an app show a blank screen after publishing but work locally?",
    [
-    "Users have slow internet",
+    "Users have slow internet, so the scripts don’t manage to load before the page times out",
     "The browser is too new to support code built for older versions of the hosting platform",
     "Environment variables from the local .env aren’t set on the hosting",
     "The code is too short"
@@ -115,7 +115,7 @@ Content.script("vibe-coding-2-3", {
   [
    "Where can a secret key NOT go?",
    [
-    "A server-only environment variable",
+    "A server-only environment variable that only backend code on the hosting can read",
     "The hosting’s secret settings",
     "A local .env that isn’t committed and only exists on your own computer",
     "A variable with a public prefix like VITE_ or NEXT_PUBLIC_"
@@ -140,7 +140,7 @@ Content.script("vibe-coding-2-3", {
     "Make quick fixes on the live site before users notice anything",
     "Roll back to the previous version, then investigate",
     "Delete the project",
-    "Wait for it to fix itself"
+    "Wait for it to fix itself once every user’s browser cache has refreshed"
    ],
    1,
    "Rollback makes any error temporary."

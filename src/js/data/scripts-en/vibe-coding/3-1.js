@@ -112,7 +112,7 @@ Content.script("vibe-coding-3-1", {
    "Where should state needed by two sibling components live?",
    [
     "In each of them separately, synced with effects",
-    "In a global variable",
+    "In a global variable on the window object",
     "In their nearest common parent",
     "In localStorage only"
    ],

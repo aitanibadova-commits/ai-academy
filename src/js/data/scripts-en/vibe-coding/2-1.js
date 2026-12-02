@@ -119,7 +119,7 @@ Content.script("vibe-coding-2-1", {
   [
    "Why prepare texts before asking for code?",
    [
-    "AI can’t write website copy",
+    "AI can’t write website copy and always produces it in a generic tone, however you phrase the request",
     "Otherwise the model fills gaps with generic phrases and invented facts",
     "To make the page longer so it ranks better in search for the company’s key queries",
     "Texts load faster"
@@ -141,7 +141,7 @@ Content.script("vibe-coding-2-1", {
   [
    "What’s a common reason a landing page opens slowly on a phone?",
    [
-    "Too few fonts loaded",
+    "Too few fonts loaded for the page text",
     "A short headline",
     "Too few buttons and links on the first screen",
     "Heavy images on the first screen"

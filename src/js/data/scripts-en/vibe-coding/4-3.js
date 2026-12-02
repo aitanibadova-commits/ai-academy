@@ -110,7 +110,7 @@ Content.script("vibe-coding-4-3", {
    [
     "Through your backend, which holds the key and checks limits",
     "Directly, with the key in the page code, but compressed and minified",
-    "Through a public proxy",
+    "Through a free public proxy that hides your key from the users",
     "Via localStorage"
    ],
    0,
@@ -122,7 +122,7 @@ Content.script("vibe-coding-4-3", {
     "Model JSON always arrives with errors in quotes, brackets and field value types",
     "One non-standard answer can break the interface; check fields and values first",
     "To make it faster",
-    "Providers require it"
+    "Model providers require it in their API terms of use: without checks your access may be cut off"
    ],
    1,
    "If validation fails, retry once or show a tidy error."
@@ -142,7 +142,7 @@ Content.script("vibe-coding-4-3", {
    "What is prompt injection?",
    [
     "A faster model",
-    "A database error",
+    "A database error caused by unescaped user input",
     "A provider-side prompt caching technique to save tokens",
     "User text trying to override your instructions"
    ],

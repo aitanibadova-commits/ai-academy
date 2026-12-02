@@ -115,7 +115,7 @@ Content.script("vibe-coding-1-1", {
    [
     "It’s trying to trick you",
     "Libraries hide some of their functions, and the assistant can see them while the docs can’t",
-    "It only knows old languages",
+    "It only knows old versions of languages and libraries, so it confuses modern functions with obsolete ones",
     "It generates plausible code and doesn’t check it against reality without tools"
    ],
    3,
@@ -127,7 +127,7 @@ Content.script("vibe-coding-1-1", {
     "Only what has entered its context",
     "Everything on your computer and in your open programs",
     "Everything on GitHub",
-    "Whatever it guesses correctly"
+    "Whatever it guesses correctly from the project name"
    ],
    0,
    "If it hasn’t seen the settings file, it will invent its own."

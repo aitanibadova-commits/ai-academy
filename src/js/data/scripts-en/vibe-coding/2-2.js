@@ -112,7 +112,7 @@ Content.script("vibe-coding-2-2", {
    "Where should a mailing-service key live?",
    [
     "In the page’s HTML",
-    "In a comment in the code",
+    "In a comment in the code so it isn’t lost",
     "On the server, in an environment variable",
     "In the form’s hidden field that the user can’t see"
    ],

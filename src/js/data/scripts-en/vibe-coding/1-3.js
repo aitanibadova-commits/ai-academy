@@ -105,7 +105,7 @@ Content.script("vibe-coding-1-3", {
     "Is the code pretty?",
     "Does everything that changed relate to the task?",
     "How many lines were added and removed in each file?",
-    "Which model wrote it?"
+    "Which model wrote it, and which version of it was used?"
    ],
    1,
    "If five files changed for a button fix, find out why before accepting."
@@ -136,7 +136,7 @@ Content.script("vibe-coding-1-3", {
    "Which change is a red flag?",
    [
     "A new dependency you didn’t ask for",
-    "A renamed CSS class in one file",
+    "A renamed CSS class in one file of the project",
     "A fixed typo in a comment on the payment function",
     "A new blank line"
    ],

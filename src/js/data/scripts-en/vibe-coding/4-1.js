@@ -108,7 +108,7 @@ Content.script("vibe-coding-4-1", {
    "How do you prevent SQL injection?",
    [
     "Use parameterized queries or an ORM instead of concatenating strings",
-    "Hide the database address",
+    "Hide the database address and change the default port so attackers can’t find the server",
     "Use a longer password",
     "Validate only in the browser before the form is sent, so bad input never reaches the server"
    ],
