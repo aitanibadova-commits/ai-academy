@@ -110,7 +110,7 @@ Content.script("ai-content-1-2", {
    [
     "A single viral post that is then repeated in different formats on every platform",
     "A list of hashtags",
-    "A monthly publishing schedule",
+    "A monthly publishing schedule with dates, times and platforms for every post",
     "A recurring type of material with a clear purpose and fixed form"
    ],
    3,
@@ -141,7 +141,7 @@ Content.script("ai-content-1-2", {
   [
    "How do you test whether a pillar is viable?",
    [
-    "Ask friends and colleagues whether the topic interests them",
+    "Ask friends and colleagues whether the topic interests them and count how many say yes",
     "Publish one post in the pillar and see how many likes it collects in a day",
     "Ask the model for twenty topics and see whether it starts repeating",
     "Count the words"

@@ -115,7 +115,7 @@ Content.script("ai-business-1-1", {
    "Which task is the best first candidate for AI in a business process?",
    [
     "Forecasting demand a year ahead for all product groups and regions",
-    "Legal assessment of a new contract",
+    "Legal assessment of a new contract with a major client, with no lawyer involved",
     "Deciding on customer compensation",
     "Drafting replies from the knowledge base, reviewed by an operator"
    ],
@@ -128,7 +128,7 @@ Content.script("ai-business-1-1", {
     "The model may have invented it: give it the data and check figures against the source",
     "Models can’t be used for reports",
     "The figure is probably correct: the model answered confidently and without caveats, so it knows the data",
-    "Ask the model the same question again"
+    "Ask the model the same question again in a new chat and see whether the figure matches"
    ],
    0,
    "Without the data in front of them, models can fabricate plausible numbers. The fix is providing data and checking, not a ban."
@@ -150,7 +150,7 @@ Content.script("ai-business-1-1", {
     "Models work slowly",
     "Assistants are cheaper to license, while full replacement needs a separate provider plan",
     "The person keeps the judgment and accountability while AI removes routine",
-    "Replacing staff is forbidden by law everywhere"
+    "Fully replacing staff with AI is forbidden by law in almost every country in the world"
    ],
    2,
    "AI takes drafts, search and summaries; the employee stays accountable for decisions. This pays back faster and is safer."

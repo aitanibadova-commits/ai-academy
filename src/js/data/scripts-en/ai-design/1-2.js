@@ -101,7 +101,7 @@ Content.script("ai-design-1-2", {
    "Why require a verbatim quote for every finding?",
    [
     "To make the report longer and more solid for the client who pays for the research",
-    "The model requires it",
+    "The model requires it, otherwise it can’t group the findings into themes",
     "For design purposes",
     "It makes the material verifiable and catches invented claims"
    ],
@@ -125,7 +125,7 @@ Content.script("ai-design-1-2", {
     "As full research data, provided the synthetic sample is large enough",
     "Only as a warm-up to test question wording or sketch hypotheses",
     "Instead of interviews",
-    "In final presentations"
+    "In final presentations as a supplement to real customer interviews"
    ],
    1,
    "They reflect averaged ideas from texts, not your customers’ behavior."

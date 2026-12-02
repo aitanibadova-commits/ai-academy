@@ -126,7 +126,7 @@ Content.script("ai-content-5-4", {
     "To rest",
     "Platforms require it: without breaks the algorithm cuts the reach of posts",
     "A plan without slack breaks at the first unexpected event",
-    "To post less"
+    "To post less and avoid overloading followers with content during the week"
    ],
    2,
    "The slot is for a timely topic or a reaction to news."

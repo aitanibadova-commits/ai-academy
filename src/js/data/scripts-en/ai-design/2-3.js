@@ -128,7 +128,7 @@ Content.script("ai-design-2-3", {
     "As step-by-step instructions with the button and menu names",
     "As the user’s goal, without words from the interface",
     "As a yes/no question",
-    "As a multiple-choice quiz"
+    "As a multiple-choice quiz so the results are quicker to count"
    ],
    1,
    "Words from the buttons in a task are a hint."
@@ -136,7 +136,7 @@ Content.script("ai-design-2-3", {
   [
    "What should you do when a participant gets stuck?",
    [
-    "Show them the right button so no time is lost",
+    "Show them the right button so no time is lost, and mark the spot as a problem in the notes",
     "End the test",
     "Not help, and ask a neutral question like “What do you expect to see here?”",
     "Explain how it should be done and ask them to redo the task from the start with the hint"

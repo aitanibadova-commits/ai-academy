@@ -136,7 +136,7 @@ Content.script("ai-business-2-2", {
    "What does a control group give you?",
    [
     "It removes the influence of season, workload and other external factors",
-    "Faster results than a regular pilot",
+    "Faster results than a regular pilot, because two groups are compared at once",
     "Cheaper licenses",
     "More enthusiastic participants who are keener to try new things and give more feedback"
    ],

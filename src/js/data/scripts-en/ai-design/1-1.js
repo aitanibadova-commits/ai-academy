@@ -149,7 +149,7 @@ Content.script("ai-design-1-1", {
    [
     "Getting a beautiful result right away and skipping the stages of understanding",
     "Using too many colors and effects on a single interface screen at the same time",
-    "Generating too few options",
+    "Generating too few options and choosing a weak one from among them",
     "Hiring an illustrator"
    ],
    0,

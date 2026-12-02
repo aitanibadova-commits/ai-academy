@@ -122,7 +122,7 @@ Content.script("ai-business-2-3", {
    [
     "A fast way to write prompts from ready-made templates in a library",
     "A type of model update",
-    "A way to save tokens by compressing the prompt",
+    "A way to save tokens by compressing the prompt into short commands",
     "Text in the input data that looks like a command to the model"
    ],
    3,

@@ -116,7 +116,7 @@ Content.script("ai-business-5-2", {
     "A long, detailed policy that spells out every possible case and the sanctions for violations",
     "One page with concrete examples of what’s allowed, not allowed and what to check",
     "Strict penalties",
-    "Approval by lawyers only"
+    "Approval of the rules by lawyers only, with every employee signing that they’ve read them"
    ],
    1,
    "No one reads a long policy, while examples show how a rule applies in real work."

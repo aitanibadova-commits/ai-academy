@@ -122,7 +122,7 @@ Content.script("ai-design-4-2", {
    "What should a prompt for mark sketches ask for?",
    [
     "3D, gold, highlights and the brand name in large letters under the mark in the centre",
-    "As many details as possible",
+    "As many details as possible, so the designer has plenty to choose from later",
     "A simple flat shape, one color, white background, no text or effects",
     "A photorealistic image"
    ],

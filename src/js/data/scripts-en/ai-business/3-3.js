@@ -85,7 +85,7 @@ Content.script("ai-business-3-3", {
    [
     "It’s too expensive",
     "Models can’t read long texts and cut them off entirely after the first page or so",
-    "It has no clear title",
+    "It has no clear title, so search can’t work out the document’s topic from its name alone",
     "A retrieved fragment can contain timelines without the conditions they apply to"
    ],
    3,

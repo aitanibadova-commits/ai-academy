@@ -119,7 +119,7 @@ Content.script("ai-design-2-1", {
   [
    "Why give the model a content inventory?",
    [
-    "To make the prompt longer",
+    "To make the prompt longer: with a detailed request the model generates neater screens",
     "Tools require it",
     "To speed up generation: with a ready list the model spends less time looking for elements",
     "Otherwise it adds typical elements from other products that you don’t have"

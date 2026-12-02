@@ -98,7 +98,7 @@ Content.script("ai-content-2-4", {
    [
     "A completely new text on the same topic in a better style",
     "Only a score",
-    "A shorter title",
+    "A shorter, catchier title for the post",
     "A list of edits: quote, problem, suggested alternative"
    ],
    3,

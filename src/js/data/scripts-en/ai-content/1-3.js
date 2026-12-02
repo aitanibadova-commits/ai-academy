@@ -102,7 +102,7 @@ Content.script("ai-content-1-3", {
    [
     "It makes the table more detailed and clearer for the manager who approves it",
     "A key idea is half a finished post, unlike a bare topic",
-    "Platforms require it",
+    "Platforms require it when you upload scheduled posts via a planner",
     "It replaces the date"
    ],
    1,

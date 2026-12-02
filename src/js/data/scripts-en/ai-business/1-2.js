@@ -117,7 +117,7 @@ Content.script("ai-business-1-2", {
     "With a map of a specific process broken into steps",
     "With choosing the most powerful model on the market and testing it",
     "With a chatbot on the website",
-    "With buying licenses for the whole company"
+    "With buying licenses for the whole company and general training"
    ],
    0,
    "The effect appears at the level of a specific step, not a department or a tool."

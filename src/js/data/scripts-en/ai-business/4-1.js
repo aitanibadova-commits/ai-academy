@@ -98,7 +98,7 @@ Content.script("ai-business-4-1", {
   [
    "What is the first check before analyzing variances?",
    [
-    "Choosing a chart color",
+    "Choosing a chart color and the report template for management",
     "Writing the conclusion for management on variances right away",
     "Sending the report",
     "Reconciling the model’s totals with the report"

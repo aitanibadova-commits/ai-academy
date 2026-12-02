@@ -111,7 +111,7 @@ Content.script("ai-business-3-1", {
     "Models can’t count and mix up the order of numbers on a one-to-ten scale",
     "Without descriptions of the levels, the numbers come out random",
     "It’s too short",
-    "The CRM doesn’t support numbers"
+    "The CRM doesn’t support decimal numbers and rounds every score"
    ],
    1,
    "It’s easier for the model to pick a category described in words than to guess a number."
@@ -122,7 +122,7 @@ Content.script("ai-business-3-1", {
     "To make the answer longer and look better justified to the head of the sales team",
     "For SEO",
     "So a manager can verify the conclusion in seconds and catch invented signs",
-    "So the customer sees them"
+    "So the customer sees their own words in the email and feels they were read carefully"
    ],
    2,
    "The rule: no supporting quote, the sign doesn’t count."
@@ -144,7 +144,7 @@ Content.script("ai-business-3-1", {
     "Write shorter and not mention what isn’t in the card",
     "Make up plausible details so the email sounds personal",
     "Refuse to write",
-    "Search the internet for data and not cite any links"
+    "Search the internet for the missing client data and not cite any links"
    ],
    0,
    "One invented detail undermines trust in the whole email and the sender."

@@ -133,7 +133,7 @@ Content.script("ai-content-2-3", {
    [
     "Count the words by eye and divide by an average speaking pace",
     "Ask the model",
-    "Look at the file size",
+    "Look at the voiceover file size and convert it into minutes",
     "Read the script aloud with a timer at your normal pace"
    ],
    3,

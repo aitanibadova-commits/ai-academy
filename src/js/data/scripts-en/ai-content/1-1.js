@@ -96,7 +96,7 @@ Content.script("ai-content-1-1", {
    [
     "A detailed list of the product’s advantages and how it beats competitors",
     "Beautiful words",
-    "Statistics and figures",
+    "Statistics and figures that back up every single claim in the story",
     "Conflict — what stops the hero from getting what they want"
    ],
    3,

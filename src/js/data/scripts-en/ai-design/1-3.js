@@ -104,7 +104,7 @@ Content.script("ai-design-1-3", {
    [
     "It’s longer",
     "It’s the team’s shared opinion about what users think of the product overall",
-    "It’s a quote",
+    "It’s a quote from a respondent that the whole team found most striking",
     "It’s a non-obvious understanding of the cause and motive behind behavior"
    ],
    3,

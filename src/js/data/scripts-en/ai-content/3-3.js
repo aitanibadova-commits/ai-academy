@@ -109,7 +109,7 @@ Content.script("ai-content-3-3", {
   [
    "Where is an avatar most appropriate?",
    [
-    "The founder’s personal stories",
+    "The founder’s personal stories about how the business started",
     "Apologies",
     "Instructions, product updates and versions in other languages",
     "Emotional appeals to the audience at difficult moments for the company"

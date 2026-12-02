@@ -121,7 +121,7 @@ Content.script("ai-business-3-2", {
    "What does the “not discussed” rule in a summary prompt do?",
    [
     "Shortens the summary",
-    "Speeds up call processing",
+    "Speeds up call processing, because empty topics are skipped entirely",
     "Hides the customer’s sensitive data from the final summary",
     "Protects against the model filling in what it expects"
    ],

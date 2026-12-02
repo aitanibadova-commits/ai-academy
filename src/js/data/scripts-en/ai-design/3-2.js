@@ -140,7 +140,7 @@ Content.script("ai-design-3-2", {
     "Sharp shadows, drama and a sense of tension",
     "Neon effects",
     "Calm and understated luxury",
-    "High contrast"
+    "High contrast and deep blacks"
    ],
    2,
    "“Pompous gloss” is often cured with one phrase about soft light without highlights."

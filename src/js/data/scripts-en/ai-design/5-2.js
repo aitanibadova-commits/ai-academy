@@ -126,7 +126,7 @@ Content.script("ai-design-5-2", {
   [
    "Why do short cuts help AI video?",
    [
-    "They make files smaller",
+    "They make files smaller, so the video loads faster and stutters less on viewers’ phones",
     "Platforms require them",
     "They replace color correction: with frequent cuts the tone difference between clips is invisible",
     "Clips often drift toward the end, and short shots and cuts hide small discrepancies"

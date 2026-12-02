@@ -108,7 +108,7 @@ Content.script("ai-content-1-4", {
   [
    "Why does a neural network write in a generic style by default?",
    [
-    "It was trained badly on literary texts",
+    "It was trained badly on literary texts and personal blogs",
     "It picks the most probable words for the task",
     "It’s tired",
     "It always copies the style of one popular author"
@@ -120,7 +120,7 @@ Content.script("ai-content-1-4", {
    "What is the most powerful part of a style guide?",
    [
     "A list of adjectives describing your tone",
-    "The guide’s title",
+    "The guide’s title and a brief brand description",
     "Sample excerpts from your own texts",
     "Its length"
    ],

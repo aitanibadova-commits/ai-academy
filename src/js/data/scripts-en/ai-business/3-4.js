@@ -144,7 +144,7 @@ Content.script("ai-business-3-4", {
    [
     "To spend time",
     "Because complaints are rare and you can’t build statistics across all channels from them",
-    "The law requires it",
+    "The law requires random checks of a set share of all support dialogues every month",
     "Missed escalations and wrong answers don’t always end in a complaint"
    ],
    3,

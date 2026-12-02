@@ -86,7 +86,7 @@ Content.script("ai-content-3-1", {
    "What is a cover’s main job?",
    [
     "To explain in a split second what the piece is about and stand out in the feed",
-    "To be a beautiful picture",
+    "To be a beautiful picture that people enjoy looking at for a long time",
     "To show as many details of the piece as possible so the viewer gets it all at once",
     "To repeat the title"
    ],
@@ -98,7 +98,7 @@ Content.script("ai-content-3-1", {
    [
     "To save disk space",
     "It’s most often seen small, in the feed and on a phone",
-    "Platforms require it",
+    "Platforms require a small preview size for all uploaded covers",
     "Large images load slowly and reduce the post’s reach in the algorithms"
    ],
    1,

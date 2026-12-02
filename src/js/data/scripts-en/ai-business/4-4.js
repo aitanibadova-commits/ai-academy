@@ -122,7 +122,7 @@ Content.script("ai-business-4-4", {
     "Fill in a plausible value from similar requests",
     "Reject the request",
     "Return null so the workflow asks the requester",
-    "Approve the request"
+    "Approve the request and flag the missing field for the accountant"
    ],
    2,
    "The workflow asks a clarifying question before the request moves on."
@@ -131,7 +131,7 @@ Content.script("ai-business-4-4", {
    "Why phrase policy flags as “possible non-compliance”?",
    [
     "To sound polite towards the person who submitted it",
-    "It’s required by n8n",
+    "It’s required by n8n for any text field in a workflow",
     "To hide problems",
     "The flag is a hint for the approver, not a verdict"
    ],

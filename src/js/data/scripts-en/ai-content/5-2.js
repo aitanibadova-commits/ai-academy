@@ -114,7 +114,7 @@ Content.script("ai-content-5-2", {
   [
    "What is the main safeguard of auto-publishing?",
    [
-    "A fast and stable internet connection",
+    "A fast, stable internet connection so posts aren’t lost while uploading to platforms",
     "Posting more often",
     "One caption for every platform, so there are no differences between versions of the piece",
     "Only pieces with “approved” status from a person enter the queue"
@@ -136,7 +136,7 @@ Content.script("ai-content-5-2", {
   [
    "Why adapt a piece to each platform?",
    [
-    "To give the team more work",
+    "To give the team more work and assign a separate owner to each platform",
     "Platforms differ in aspect ratio, caption length and manner",
     "To avoid links and not lead the audience away from a platform that penalises it",
     "It’s required by law"

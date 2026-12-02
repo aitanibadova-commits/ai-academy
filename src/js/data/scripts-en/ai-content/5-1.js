@@ -108,7 +108,7 @@ Content.script("ai-content-5-1", {
   [
    "Which piece is worth repurposing?",
    [
-    "Any recent post from the last week",
+    "Any recent post from the last week while the topic is still current",
     "The shortest one",
     "A strong, long-lived piece that got a response",
     "A piece that performed poorly, to give it a second chance"

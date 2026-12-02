@@ -98,7 +98,7 @@ Content.script("ai-content-2-2", {
    [
     "To make the prompt longer: models obey detailed requests with lots of context better",
     "It sets the text apart, and the model mustn’t invent it",
-    "The model requires it",
+    "The model requires source material, or it refuses to write",
     "To save time"
    ],
    1,
@@ -107,7 +107,7 @@ Content.script("ai-content-2-2", {
   [
    "Why ask for an outline before the text?",
    [
-    "Outlines look neater",
+    "Outlines look neater and are easier to show to a manager for approval",
     "Without a ready outline the model can’t write long texts coherently and in order",
     "An outline can be fixed in a minute, while rewriting a text takes long",
     "Platforms require it"

@@ -134,7 +134,7 @@ Content.script("ai-design-2-2", {
     "An error code and a link to technical documentation for developers",
     "What happened and what to do now, without blaming the user",
     "An apology only",
-    "Exclamation marks"
+    "Exclamation marks and large red text so the user is sure to notice the error"
    ],
    1,
    "Always check whether the copy contains a next step."

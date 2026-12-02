@@ -138,7 +138,7 @@ Content.script("ai-design-6-2", {
     "Hidden completely",
     "As “AI option → your decision” pairs showing selection and craft",
     "Make AI the main character of the case, showing how it came up with everything itself",
-    "As a list of prompts"
+    "As a full list of the prompts used at each stage, without commentary"
    ],
    1,
    "Employers look for taste, selection and craft."

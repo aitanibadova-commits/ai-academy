@@ -87,7 +87,7 @@ Content.script("ai-content-3-2", {
    [
     "A finished ad from one idea, with scenes, sound and editing",
     "One short shot from a description of what’s visible in it",
-    "A full-length film",
+    "A full-length film with plot and dialogue from a single description",
     "A script"
    ],
    1,

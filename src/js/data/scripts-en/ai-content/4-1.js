@@ -92,7 +92,7 @@ Content.script("ai-content-4-1", {
     "The voice itself: synthesis sounds flat and emotionless",
     "A text written for the eye rather than the ear",
     "The microphone",
-    "The file format"
+    "The output file format and its bitrate"
    ],
    1,
    "Long sentences, numbers and abbreviations trip up the ear and the synthesis."
@@ -125,7 +125,7 @@ Content.script("ai-content-4-1", {
     "Your own, or a person’s who has given explicit consent with clear boundaries",
     "Anyone’s whose recordings you have, if the voice is only for internal company videos",
     "Any celebrity’s",
-    "A colleague’s without asking"
+    "A colleague’s without asking, if the video is internal and only staff will ever hear it"
    ],
    0,
    "Using someone’s voice without permission violates their rights and deceives the audience."

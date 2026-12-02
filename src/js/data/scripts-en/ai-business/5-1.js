@@ -126,7 +126,7 @@ Content.script("ai-business-5-1", {
     "A project with high value and low complexity",
     "A project with high value and high complexity",
     "Any cheap project",
-    "A project without metrics"
+    "A project without metrics, so it can’t visibly fail"
    ],
    0,
    "Quick wins deliver results in weeks and build the team’s trust."
@@ -148,7 +148,7 @@ Content.script("ai-business-5-1", {
     "Never: it is approved once for the whole period",
     "Every day",
     "About once a quarter, based on results",
-    "Only when management changes"
+    "Only when the company’s management changes"
    ],
    2,
    "A strategy that isn’t reviewed describes a different reality within six months."

@@ -158,7 +158,7 @@ Content.script("ai-content-4-2", {
    [
     "“In the style of” a famous artist, naming their best-known song and album",
     "By properties of the sound: genre, mood, tempo, instruments and purpose",
-    "With a song title",
+    "With a song title and the artist the new melody should sound like",
     "With one word"
    ],
    1,

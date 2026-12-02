@@ -113,7 +113,7 @@ Content.script("ai-business-2-1", {
     "Counting from the model’s speed and forgetting human checking and edit time",
     "Forgetting the monthly service fee and the cost of tokens under heavy load on the system",
     "Using a spreadsheet",
-    "Measuring the baseline"
+    "Measuring the baseline too carefully and over too long a period, which delays the pilot"
    ],
    0,
    "If an employee checks a draft for five minutes, savings are counted from those five minutes, not from zero."
@@ -143,7 +143,7 @@ Content.script("ai-business-2-1", {
   [
    "What makes a pilot an experiment rather than a demo?",
    [
-    "A beautiful presentation of results for management",
+    "A beautiful presentation of results for management with quotes from the happiest participants",
     "Using the newest model",
     "Running it on the most successful and illustrative examples, picked by the project team in advance",
     "A metric, success threshold and timeframe set in advance, ideally with a control group"

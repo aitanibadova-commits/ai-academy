@@ -123,7 +123,7 @@ Content.script("ai-design-3-1", {
    "How should you iterate on a result?",
    [
     "Rewrite the whole prompt",
-    "Add the word “masterpiece”",
+    "Add the word “masterpiece” and “8K” to the prompt",
     "Change one block at a time and compare",
     "Generate a hundred times without changes"
    ],

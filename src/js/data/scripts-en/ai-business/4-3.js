@@ -88,7 +88,7 @@ Content.script("ai-business-4-3", {
     "How the expert does the work today, shown on a real case",
     "An old instruction approved several years ago by the department’s management",
     "A template from the internet",
-    "The model’s general knowledge"
+    "The model’s general knowledge of how such processes usually work"
    ],
    0,
    "An old instruction is often outdated, and a living expert shows the current process and its caveats."
@@ -107,7 +107,7 @@ Content.script("ai-business-4-3", {
   [
    "What is usually missing from procedures?",
    [
-    "Titles and a clear structure of sections",
+    "Titles, a clear structure of sections and a linked table of contents",
     "Step numbers",
     "Exceptions: what to do when something goes off the main path",
     "The company logo, owner contacts and the date of the last review"

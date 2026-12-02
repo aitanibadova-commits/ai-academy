@@ -130,7 +130,7 @@ Content.script("ai-design-4-1", {
   [
    "What should you check yourself rather than trust the model on?",
    [
-    "The number of syllables and how it sounds",
+    "The number of syllables and how it sounds aloud",
     "The name’s length and how easy it is to pronounce in other languages",
     "Domain, social handle and trademark availability",
     "Alphabetical order"

@@ -143,7 +143,7 @@ Content.script("ai-business-4-2", {
   [
    "What does sensitivity analysis show?",
    [
-    "The model’s color scheme and sheet formatting",
+    "The model’s color scheme, sheet formatting and tab order",
     "Who owns the model and who last edited each formula",
     "How much the output depends on each key driver",
     "How many sheets there are"

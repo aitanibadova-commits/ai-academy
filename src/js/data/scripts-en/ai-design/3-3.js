@@ -115,7 +115,7 @@ Content.script("ai-design-3-3", {
     "The generator is broken",
     "Each generation starts from randomness, and unspecified details are decided anew",
     "The prompt is too short, so the model fills in the scene from recent pictures in the feed",
-    "The scenes are too different"
+    "The scenes are too different, so the generator picks a new style for each new scene"
    ],
    1,
    "The designer’s job is to fix these decisions explicitly."
@@ -135,7 +135,7 @@ Content.script("ai-design-3-3", {
    "What can be used as a style reference?",
    [
     "Any illustration from the internet, as long as it fits the mood and colors",
-    "A competitor’s artwork",
+    "A competitor’s artwork, if you change its colors and don’t name the source in the brief",
     "A random photo",
     "Your own or licensed work, such as the best picture of the series"
    ],
