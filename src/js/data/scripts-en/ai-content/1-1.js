@@ -94,9 +94,9 @@ Content.script("ai-content-1-1", {
   [
    "What drives a story forward?",
    [
-    "A list of advantages",
+    "A detailed list of the product’s advantages and how it beats competitors",
     "Beautiful words",
-    "Statistics",
+    "Statistics and figures",
     "Conflict — what stops the hero from getting what they want"
    ],
    3,
@@ -106,7 +106,7 @@ Content.script("ai-content-1-1", {
    "Why include a failed attempt in the hero’s journey?",
    [
     "It shows the solution isn’t obvious and makes the turning point more valuable",
-    "To make the text longer",
+    "To make the text longer so the reader stays on the story page for more time",
     "Readers like sad stories",
     "It’s required by the format"
    ],
@@ -116,9 +116,9 @@ Content.script("ai-content-1-1", {
   [
    "What can AI do with a real story?",
    [
-    "Invent it from scratch",
+    "Invent it from scratch, adding real details at the very end for credibility",
     "Help structure the material and suggest options, while details come from reality",
-    "Replace the interview",
+    "Fully replace the interview",
     "Guarantee virality"
    ],
    1,

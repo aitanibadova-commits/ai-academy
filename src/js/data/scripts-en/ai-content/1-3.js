@@ -90,9 +90,9 @@ Content.script("ai-content-1-3", {
    "What should you determine before asking the model for a plan?",
    [
     "A realistic publishing rhythm you can sustain",
-    "The color scheme",
+    "The color scheme and fonts for all future posts",
     "The number of hashtags",
-    "Competitors’ schedules"
+    "The publishing schedules of the main competitors"
    ],
    0,
    "Three posts a week consistently are better than daily posts that stop after ten days."
@@ -100,7 +100,7 @@ Content.script("ai-content-1-3", {
   [
    "Why is the key idea column important?",
    [
-    "It makes the table longer",
+    "It makes the table more detailed and clearer for the manager who approves it",
     "A key idea is half a finished post, unlike a bare topic",
     "Platforms require it",
     "It replaces the date"
@@ -122,9 +122,9 @@ Content.script("ai-content-1-3", {
   [
    "Why keep a reserve of evergreen posts?",
    [
-    "To post more often",
+    "To post more often than the main plan allows and grow reach faster",
     "For SEO",
-    "To replace the plan",
+    "To replace the main plan",
     "So the plan survives when something goes wrong"
    ],
    3,

@@ -87,7 +87,7 @@ Content.script("ai-content-3-1", {
    [
     "To explain in a split second what the piece is about and stand out in the feed",
     "To be a beautiful picture",
-    "To show as many details as possible",
+    "To show as many details of the piece as possible so the viewer gets it all at once",
     "To repeat the title"
    ],
    0,
@@ -96,10 +96,10 @@ Content.script("ai-content-3-1", {
   [
    "Why test a cover at small size?",
    [
-    "To save space",
+    "To save disk space",
     "It’s most often seen small, in the feed and on a phone",
     "Platforms require it",
-    "Large images load slowly"
+    "Large images load slowly and reduce the post’s reach in the algorithms"
    ],
    1,
    "If it’s unclear in the thumbnail what’s depicted, remove details."
@@ -107,7 +107,7 @@ Content.script("ai-content-3-1", {
   [
    "Where is it more reliable to add text to a cover?",
    [
-    "Generate it in the image",
+    "Generate the lettering in the image within the same prompt",
     "In the video description",
     "In a graphics editor, over space reserved for it",
     "Nowhere"
@@ -118,7 +118,7 @@ Content.script("ai-content-3-1", {
   [
    "How do you make covers recognizable as a series?",
    [
-    "Use a new style every time",
+    "Use a new style every time so the covers never get boring",
     "Add more colors",
     "Use different fonts",
     "Save a successful prompt as a template and change only the subject"

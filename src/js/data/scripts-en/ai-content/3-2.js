@@ -85,9 +85,9 @@ Content.script("ai-content-3-2", {
   [
    "What does a video generator create from a prompt?",
    [
-    "A finished ad from an idea",
+    "A finished ad from one idea, with scenes, sound and editing",
     "One short shot from a description of what’s visible in it",
-    "A full film",
+    "A full-length film",
     "A script"
    ],
    1,
@@ -96,10 +96,10 @@ Content.script("ai-content-3-2", {
   [
    "Why is image-to-video more reliable for a series?",
    [
-    "It’s faster",
+    "It generates the video faster",
     "It’s free",
     "The reference frame keeps the character, objects and palette the same",
-    "It requires no prompt"
+    "It needs no prompt: the model works out motion from the picture itself"
    ],
    2,
    "Text-to-video gives freedom, but each clip looks slightly different."
@@ -119,7 +119,7 @@ Content.script("ai-content-3-2", {
    "What to do if an artifact keeps repeating in a shot?",
    [
     "Simplify the shot: remove background people, shorten the action, change the angle",
-    "Generate a hundred more times",
+    "Generate the same shot a hundred more times until the artifact disappears by chance",
     "Publish it anyway",
     "Switch to text"
    ],

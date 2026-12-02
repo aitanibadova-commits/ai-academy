@@ -108,10 +108,10 @@ Content.script("ai-content-5-1", {
   [
    "Which piece is worth repurposing?",
    [
-    "Any recent post",
+    "Any recent post from the last week",
     "The shortest one",
     "A strong, long-lived piece that got a response",
-    "A piece that performed poorly"
+    "A piece that performed poorly, to give it a second chance"
    ],
    2,
    "A weak piece in ten formats is still weak."
@@ -119,7 +119,7 @@ Content.script("ai-content-5-1", {
   [
    "How does adaptation differ from slicing?",
    [
-    "It’s shorter",
+    "It’s shorter and contains only the most striking quotes from the original piece",
     "It uses more emoji",
     "There’s no difference",
     "The content is rebuilt for the platform and format, not just cut into chunks"
@@ -133,7 +133,7 @@ Content.script("ai-content-5-1", {
     "The person who sees it may never have read the core piece",
     "Platforms require it",
     "It’s shorter that way",
-    "To avoid links"
+    "To avoid linking to the core piece and losing traffic inside the platform"
    ],
    0,
    "Each format needs its own context, idea and ending."
@@ -141,9 +141,9 @@ Content.script("ai-content-5-1", {
   [
    "Why spread derivatives over time?",
    [
-    "To save effort",
+    "To save the team’s effort",
     "The material works longer and reaches those who missed the first publication",
-    "Platforms limit posts",
+    "Platforms limit posts per day and hide extra publications from followers",
     "To confuse competitors"
    ],
    1,

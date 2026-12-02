@@ -110,7 +110,7 @@ Content.script("ai-content-5-3", {
    [
     "The goal of the piece: reach, trust or inquiries",
     "The number of likes",
-    "Competitors’ numbers",
+    "Competitors’ numbers in the same niche for last month",
     "The day of the week"
    ],
    0,
@@ -121,7 +121,7 @@ Content.script("ai-content-5-3", {
    [
     "Passive likes",
     "Actions that require effort: saving, sharing, watching to the end, clicking",
-    "Follower count",
+    "Growth in followers during the week after the piece was published",
     "Number of impressions only"
    ],
    1,
@@ -141,7 +141,7 @@ Content.script("ai-content-5-3", {
   [
    "How should an observation be turned into action?",
    [
-    "Change everything at once",
+    "Change everything at once: format, time, topic, delivery",
     "Copy the viral video",
     "Ignore it",
     "Formulate a hypothesis and test it with one change"

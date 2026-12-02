@@ -108,10 +108,10 @@ Content.script("ai-content-1-4", {
   [
    "Why does a neural network write in a generic style by default?",
    [
-    "It’s trained badly",
+    "It was trained badly on literary texts",
     "It picks the most probable words for the task",
     "It’s tired",
-    "It always copies one author"
+    "It always copies the style of one popular author"
    ],
    1,
    "Describing the layers of the voice and adding samples narrows the model’s choices."
@@ -119,7 +119,7 @@ Content.script("ai-content-1-4", {
   [
    "What is the most powerful part of a style guide?",
    [
-    "A list of adjectives",
+    "A list of adjectives describing your tone",
     "The guide’s title",
     "Sample excerpts from your own texts",
     "Its length"
@@ -142,9 +142,9 @@ Content.script("ai-content-1-4", {
    "What must the model not invent in your voice?",
    [
     "Personal stories and first-person experience",
-    "Sentence length",
+    "Sentence length and paragraph rhythm",
     "Paragraph breaks",
-    "Synonyms"
+    "Synonyms for your favourite words"
    ],
    0,
    "Invented first-person stories destroy trust faster than any template style."

@@ -120,7 +120,7 @@ Content.script("ai-content-2-3", {
   [
    "What is a two-column script?",
    [
-    "Text in two languages",
+    "Text in two languages: original on the left, subtitle translation on the right",
     "Two versions of the script",
     "What’s heard on the left, what’s seen on screen on the right",
     "Script and comments"
@@ -131,7 +131,7 @@ Content.script("ai-content-2-3", {
   [
    "How do you check a video’s running time reliably?",
    [
-    "Count words by eye",
+    "Count the words by eye and divide by an average speaking pace",
     "Ask the model",
     "Look at the file size",
     "Read the script aloud with a timer at your normal pace"
@@ -143,8 +143,8 @@ Content.script("ai-content-2-3", {
    "What should you do if the script runs too long?",
    [
     "Ask the model to shorten a specific block, cutting introductions and repetitions first",
-    "Speak faster",
-    "Delete the hook",
+    "Speak faster when recording",
+    "Delete the hook at the start so the video gets straight to the point and saves seconds",
     "Leave it as is"
    ],
    0,

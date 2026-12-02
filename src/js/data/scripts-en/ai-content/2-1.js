@@ -104,8 +104,8 @@ Content.script("ai-content-2-1", {
   [
    "Why does a general request produce banal ideas?",
    [
-    "The model is outdated",
-    "The request is too long",
+    "The model is outdated and doesn’t know recent topics and formats",
+    "The request is too long, so the model loses the main point",
     "Ideas are always banal",
     "The model returns the most probable answers for a general input"
    ],
@@ -116,7 +116,7 @@ Content.script("ai-content-2-1", {
    "What is the best raw material for ideas?",
    [
     "What only you have: customer questions, objections, data, experience",
-    "Lists of trending topics",
+    "Lists of trending topics from analytics services and weekly roundups",
     "Competitors’ headlines",
     "Random words"
    ],
@@ -126,9 +126,9 @@ Content.script("ai-content-2-1", {
   [
    "Why separate generation and selection?",
    [
-    "To save tokens",
+    "To save tokens: evaluating in the same request costs several times more",
     "Evaluating along the way kills unusual ideas that seem strange at first",
-    "The model can’t evaluate",
+    "The model can’t evaluate ideas",
     "It’s required by the plan"
    ],
    1,
@@ -137,8 +137,8 @@ Content.script("ai-content-2-1", {
   [
    "What should a selected idea become before writing?",
    [
-    "A finished text right away",
-    "A hashtag",
+    "Straight into a finished text while the idea is fresh and still has energy",
+    "A hashtag and a short caption",
     "A short brief: for whom, the main idea, format, what makes it different",
     "A survey"
    ],

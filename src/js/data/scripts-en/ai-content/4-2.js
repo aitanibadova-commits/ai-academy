@@ -123,7 +123,7 @@ Content.script("ai-content-4-2", {
   [
    "What should you decide before writing a podcast script?",
    [
-    "The intro music",
+    "The intro music and the episode’s sound design",
     "The episode cover",
     "The format: solo, host dialogue or guest interview",
     "The publication date"
@@ -134,7 +134,7 @@ Content.script("ai-content-4-2", {
   [
    "What makes a podcast dialogue worth listening to?",
    [
-    "Hosts agreeing with each other",
+    "Hosts agreeing with each other on everything and keeping the tone",
     "Long introductions",
     "Identical voices",
     "Friction, different positions and specifics"
@@ -156,7 +156,7 @@ Content.script("ai-content-4-2", {
   [
    "How should you describe music in a generation prompt?",
    [
-    "“In the style of” a famous artist",
+    "“In the style of” a famous artist, naming their best-known song and album",
     "By properties of the sound: genre, mood, tempo, instruments and purpose",
     "With a song title",
     "With one word"

@@ -115,7 +115,7 @@ Content.script("ai-content-5-4", {
     "Daily random posts",
     "A core piece — one deeply worked topic a week that derivatives grow from",
     "A large ad budget",
-    "A new tool every week"
+    "A new tool every week to keep up with the market, and constant experiments"
    ],
    1,
    "The research is done once but works many times."
@@ -124,7 +124,7 @@ Content.script("ai-content-5-4", {
    "Why leave a free slot in each week’s plan?",
    [
     "To rest",
-    "Platforms require it",
+    "Platforms require it: without breaks the algorithm cuts the reach of posts",
     "A plan without slack breaks at the first unexpected event",
     "To post less"
    ],
@@ -135,7 +135,7 @@ Content.script("ai-content-5-4", {
    "Why produce content in batches?",
    [
     "It’s more fun",
-    "Batches are cheaper to publish",
+    "Batches are cheaper to publish: scheduling services discount bulk uploads of material",
     "Platforms prefer batches",
     "Switching between tasks eats the most time, and batches keep the result consistent"
    ],
@@ -146,9 +146,9 @@ Content.script("ai-content-5-4", {
    "What does a rights register record?",
    [
     "Each resource’s source, terms, attribution, consents and labeling rule",
-    "Only passwords",
+    "Only account passwords",
     "Follower counts",
-    "Publishing times"
+    "Publishing times and the reach of each piece by platform for the whole year"
    ],
    0,
    "An hour of boring work saves weeks of disputes in case of a claim."

@@ -114,9 +114,9 @@ Content.script("ai-content-5-2", {
   [
    "What is the main safeguard of auto-publishing?",
    [
-    "A fast internet connection",
+    "A fast and stable internet connection",
     "Posting more often",
-    "Using one caption everywhere",
+    "One caption for every platform, so there are no differences between versions of the piece",
     "Only pieces with “approved” status from a person enter the queue"
    ],
    3,
@@ -136,9 +136,9 @@ Content.script("ai-content-5-2", {
   [
    "Why adapt a piece to each platform?",
    [
-    "To make more work",
+    "To give the team more work",
     "Platforms differ in aspect ratio, caption length and manner",
-    "To avoid links",
+    "To avoid links and not lead the audience away from a platform that penalises it",
     "It’s required by law"
    ],
    1,
@@ -148,7 +148,7 @@ Content.script("ai-content-5-2", {
    "Why is a pause button needed?",
    [
     "To save money",
-    "To test the queue",
+    "To test the publishing queue and check that the schedule fires on time on every platform",
     "Scheduled content doesn’t know what’s happening in the world and may become inappropriate",
     "Platforms require it"
    ],

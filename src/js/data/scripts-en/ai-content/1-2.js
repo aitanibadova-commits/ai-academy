@@ -108,9 +108,9 @@ Content.script("ai-content-1-2", {
   [
    "What is a content pillar?",
    [
-    "A single viral post",
+    "A single viral post that is then repeated in different formats on every platform",
     "A list of hashtags",
-    "A publishing schedule",
+    "A monthly publishing schedule",
     "A recurring type of material with a clear purpose and fixed form"
    ],
    3,
@@ -120,9 +120,9 @@ Content.script("ai-content-1-2", {
    "Where should pillars come from?",
    [
     "The audience’s questions, tasks and fears",
-    "Trending topics",
+    "From the week’s trending topics",
     "Competitors’ blogs",
-    "The model’s suggestions alone"
+    "From model suggestions and lists of popular queries"
    ],
    0,
    "Questions from comments and customers are more valuable than any collection of trends."
@@ -141,8 +141,8 @@ Content.script("ai-content-1-2", {
   [
    "How do you test whether a pillar is viable?",
    [
-    "Ask friends",
-    "Publish one post",
+    "Ask friends and colleagues whether the topic interests them",
+    "Publish one post in the pillar and see how many likes it collects in a day",
     "Ask the model for twenty topics and see whether it starts repeating",
     "Count the words"
    ],

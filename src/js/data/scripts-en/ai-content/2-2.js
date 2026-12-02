@@ -86,9 +86,9 @@ Content.script("ai-content-2-2", {
    "What should come before generating a post?",
    [
     "A thesis — one statement of what the reader should understand or do",
-    "Choosing a color scheme",
+    "Choosing a color scheme and illustration style",
     "Hashtags",
-    "A finished headline"
+    "A finished catchy headline that the content of the post is then fitted to"
    ],
    0,
    "If you can’t formulate the thesis, it’s too early to write."
@@ -96,7 +96,7 @@ Content.script("ai-content-2-2", {
   [
    "Why provide your own material in the prompt?",
    [
-    "To make the prompt longer",
+    "To make the prompt longer: models obey detailed requests with lots of context better",
     "It sets the text apart, and the model mustn’t invent it",
     "The model requires it",
     "To save time"
@@ -107,8 +107,8 @@ Content.script("ai-content-2-2", {
   [
    "Why ask for an outline before the text?",
    [
-    "Outlines are prettier",
-    "The model can’t write without one",
+    "Outlines look neater",
+    "Without a ready outline the model can’t write long texts coherently and in order",
     "An outline can be fixed in a minute, while rewriting a text takes long",
     "Platforms require it"
    ],
@@ -118,7 +118,7 @@ Content.script("ai-content-2-2", {
   [
    "How should a long article be generated?",
    [
-    "In one request",
+    "In one big request, so the model keeps the whole text in mind at once",
     "Only the conclusion",
     "Backward from the end",
     "Outline first, then each section separately with a reminder of the thesis"

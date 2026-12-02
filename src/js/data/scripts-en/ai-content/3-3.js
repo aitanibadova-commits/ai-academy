@@ -109,10 +109,10 @@ Content.script("ai-content-3-3", {
   [
    "Where is an avatar most appropriate?",
    [
-    "Personal stories",
+    "The founder’s personal stories",
     "Apologies",
     "Instructions, product updates and versions in other languages",
-    "Emotional appeals"
+    "Emotional appeals to the audience at difficult moments for the company"
    ],
    2,
    "An avatar is good where information matters, not personality."
@@ -120,8 +120,8 @@ Content.script("ai-content-3-3", {
   [
    "Why shouldn’t the avatar stay on screen for the whole video?",
    [
-    "It’s expensive",
-    "Platforms forbid it",
+    "It’s expensive: an avatar minute costs more than a shoot",
+    "Platforms forbid videos where an avatar takes up more than half of the running time",
     "The avatar gets tired",
     "A talking head tires viewers, and an avatar’s unnatural details are noticed faster"
    ],
@@ -132,9 +132,9 @@ Content.script("ai-content-3-3", {
    "Whose avatar or voice can you create?",
    [
     "Your own, or that of a person who has given explicit consent",
-    "Anyone’s",
+    "Anyone’s, if the video is non-commercial",
     "Only celebrities’",
-    "Colleagues’ without asking"
+    "Colleagues’ without asking, if the video stays internal and never leaves the company"
    ],
    0,
    "Never create an avatar of a real person without their explicit consent."
@@ -142,10 +142,10 @@ Content.script("ai-content-3-3", {
   [
    "What is an avatar’s main benefit for content?",
    [
-    "It replaces all live videos",
+    "It fully replaces all live videos",
     "Outdated blocks can be updated without reshooting",
     "It writes scripts",
-    "It increases followers"
+    "It noticeably increases followers and reach"
    ],
    1,
    "Store scripts with block markup and regenerate only what changed."

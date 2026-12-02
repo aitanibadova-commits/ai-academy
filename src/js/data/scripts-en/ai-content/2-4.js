@@ -85,7 +85,7 @@ Content.script("ai-content-2-4", {
   [
    "Why is “improve the text” a bad task for an editor?",
    [
-    "It’s too short",
+    "It’s too short, so the model doesn’t know what length of text to return",
     "Models can’t edit",
     "It’s too broad: the model rewrites everything and decides what an improvement is",
     "It’s impolite"
@@ -96,7 +96,7 @@ Content.script("ai-content-2-4", {
   [
    "What should you ask the model for during editing?",
    [
-    "A completely new text",
+    "A completely new text on the same topic in a better style",
     "Only a score",
     "A shorter title",
     "A list of edits: quote, problem, suggested alternative"
@@ -110,7 +110,7 @@ Content.script("ai-content-2-4", {
     "Otherwise you’ll polish what you later delete",
     "Style doesn’t matter",
     "The model requires it",
-    "Structure is easier"
+    "Structure is easier and quicker to fix than style"
    ],
    0,
    "If the retelling doesn’t match your intent, the problem is structure, not words."

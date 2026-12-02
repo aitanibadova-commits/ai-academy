@@ -89,7 +89,7 @@ Content.script("ai-content-4-1", {
   [
    "What is usually the weak spot of a synthesized voiceover?",
    [
-    "The voice itself",
+    "The voice itself: synthesis sounds flat and emotionless",
     "A text written for the eye rather than the ear",
     "The microphone",
     "The file format"
@@ -100,10 +100,10 @@ Content.script("ai-content-4-1", {
   [
    "How should numbers and abbreviations be written for voiceover?",
    [
-    "As digits and symbols",
+    "As digits and symbols, as usual in text",
     "In parentheses",
     "In words, the way they should sound",
-    "In capital letters"
+    "In capitals so the voice stresses them with intonation"
    ],
    2,
    "A synthesizer doesn’t always know how to read dates, ranges and symbols."
@@ -111,8 +111,8 @@ Content.script("ai-content-4-1", {
   [
    "Why voice a long text in fragments?",
    [
-    "It’s cheaper",
-    "Services require it",
+    "It’s cheaper: services charge less for short fragments",
+    "Speech services require it",
     "It sounds louder",
     "An error costs one short re-take, and long generations tend to drift"
    ],
@@ -123,7 +123,7 @@ Content.script("ai-content-4-1", {
    "Whose voice may you clone?",
    [
     "Your own, or a person’s who has given explicit consent with clear boundaries",
-    "Anyone’s whose recordings you have",
+    "Anyone’s whose recordings you have, if the voice is only for internal company videos",
     "Any celebrity’s",
     "A colleague’s without asking"
    ],
