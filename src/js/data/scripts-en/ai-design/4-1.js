@@ -109,7 +109,7 @@ Content.script("ai-design-4-1", {
    "Why do names generated without a brief sound like everyone else’s?",
    [
     "Knowing only the category, the model reaches for its most common words",
-    "The model is lazy",
+    "The model is lazy and gives the first options it finds without trying the others",
     "Names are always similar",
     "The prompt is too long"
    ],
@@ -119,7 +119,7 @@ Content.script("ai-design-4-1", {
   [
    "Why generate separately for each naming strategy?",
    [
-    "To get fewer options",
+    "To get fewer options and avoid overwhelming the client",
     "Descriptive, associative and invented names work differently and are easier to compare separately",
     "The model requires it",
     "To save time"
@@ -130,8 +130,8 @@ Content.script("ai-design-4-1", {
   [
    "What should you check yourself rather than trust the model on?",
    [
-    "The number of syllables",
-    "The name’s length",
+    "The number of syllables and how it sounds",
+    "The name’s length and how easy it is to pronounce in other languages",
     "Domain, social handle and trademark availability",
     "Alphabetical order"
    ],
@@ -141,7 +141,7 @@ Content.script("ai-design-4-1", {
   [
    "How should names be presented to a client?",
    [
-    "As a long list",
+    "As a long list of fifty options, sorted by the model’s score from best to worst",
     "Only the favorite",
     "Without explanation",
     "Three to five names in context: idea, usage example, sketched sign"

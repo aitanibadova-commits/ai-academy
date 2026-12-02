@@ -108,7 +108,7 @@ Content.script("ai-design-2-1", {
   [
    "What should you formulate before generating a screen?",
    [
-    "The color scheme",
+    "The color scheme, fonts and icon style, so the screen looks finished right away",
     "The font",
     "The user’s task: who came, from where, what they want and where they’ll go next",
     "The number of buttons"
@@ -121,7 +121,7 @@ Content.script("ai-design-2-1", {
    [
     "To make the prompt longer",
     "Tools require it",
-    "To speed up generation",
+    "To speed up generation: with a ready list the model spends less time looking for elements",
     "Otherwise it adds typical elements from other products that you don’t have"
    ],
    3,
@@ -141,9 +141,9 @@ Content.script("ai-design-2-1", {
   [
    "Why should a wireframe stay gray and schematic?",
    [
-    "To save ink",
+    "To save time on drawing",
     "So the team discusses structure rather than colors and fonts",
-    "Tools can’t do color",
+    "Wireframing tools don’t support color or custom fonts at all",
     "Clients prefer gray"
    ],
    1,

@@ -118,7 +118,7 @@ Content.script("ai-design-5-2", {
     "An empty timeline",
     "The longest clips",
     "The approved animatic, replacing frames with finished clips",
-    "The order clips were generated in"
+    "The order in which the clips were generated, from first to last with no reshuffling"
    ],
    2,
    "The running time is set by the story, not by the generator."
@@ -128,7 +128,7 @@ Content.script("ai-design-5-2", {
    [
     "They make files smaller",
     "Platforms require them",
-    "They replace color correction",
+    "They replace color correction: with frequent cuts the tone difference between clips is invisible",
     "Clips often drift toward the end, and short shots and cuts hide small discrepancies"
    ],
    3,
@@ -138,8 +138,8 @@ Content.script("ai-design-5-2", {
    "Where should titles and taglines be added?",
    [
     "In editing, in the brand’s font",
-    "Generated inside the clip",
-    "Only in the description",
+    "Generate them inside the clip",
+    "Only in the description below",
     "Nowhere"
    ],
    0,
@@ -148,9 +148,9 @@ Content.script("ai-design-5-2", {
   [
    "What should you check in an auto-reframed vertical version?",
    [
-    "Nothing, it’s automatic",
+    "Nothing, automation takes every platform format into account",
     "That the product stays in frame and titles are within safe zones",
-    "Only the file size",
+    "Only the file size and bitrate",
     "Only the music"
    ],
    1,

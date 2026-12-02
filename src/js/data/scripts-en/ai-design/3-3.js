@@ -114,7 +114,7 @@ Content.script("ai-design-3-3", {
    [
     "The generator is broken",
     "Each generation starts from randomness, and unspecified details are decided anew",
-    "The prompt is too short",
+    "The prompt is too short, so the model fills in the scene from recent pictures in the feed",
     "The scenes are too different"
    ],
    1,
@@ -123,7 +123,7 @@ Content.script("ai-design-3-3", {
   [
    "What is a style anchor?",
    [
-    "The first picture of the series",
+    "The first picture of the series, uploaded into every next request as the sample",
     "A logo",
     "A short unchanging text block describing the series’ visual language, copied verbatim",
     "A color code"
@@ -134,7 +134,7 @@ Content.script("ai-design-3-3", {
   [
    "What can be used as a style reference?",
    [
-    "Any illustration from the internet",
+    "Any illustration from the internet, as long as it fits the mood and colors",
     "A competitor’s artwork",
     "A random photo",
     "Your own or licensed work, such as the best picture of the series"
@@ -146,7 +146,7 @@ Content.script("ai-design-3-3", {
    "How should a series be checked?",
    [
     "All pictures together on one canvas, shrunk down, against a checklist",
-    "Each picture separately at full size",
+    "Each picture separately at full size, carefully and one at a time, comparing every detail",
     "Only the first and last",
     "By asking the model"
    ],

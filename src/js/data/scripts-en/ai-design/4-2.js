@@ -110,7 +110,7 @@ Content.script("ai-design-4-2", {
   [
    "What is the right role of an image generator in logo design?",
    [
-    "Producing the final logo file",
+    "Producing the final logo file in vector form",
     "Sketches and mood boards for finding directions",
     "Choosing fonts",
     "Registering the trademark"
@@ -121,7 +121,7 @@ Content.script("ai-design-4-2", {
   [
    "What should a prompt for mark sketches ask for?",
    [
-    "3D, gold and the brand name",
+    "3D, gold, highlights and the brand name in large letters under the mark in the centre",
     "As many details as possible",
     "A simple flat shape, one color, white background, no text or effects",
     "A photorealistic image"
@@ -133,7 +133,7 @@ Content.script("ai-design-4-2", {
    "Why not simply auto-trace a generated sketch for the final logo?",
    [
     "It’s too slow",
-    "Vector files are too big",
+    "Vector files after tracing are too big for the website and for printing on merchandise",
     "Clients don’t like vector",
     "Auto-tracing gives uneven curves and extra nodes without precise geometry"
    ],

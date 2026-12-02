@@ -103,7 +103,7 @@ Content.script("ai-design-1-3", {
    "How does an insight differ from an observation?",
    [
     "It’s longer",
-    "It’s the team’s opinion",
+    "It’s the team’s shared opinion about what users think of the product overall",
     "It’s a quote",
     "It’s a non-obvious understanding of the cause and motive behind behavior"
    ],
@@ -114,8 +114,8 @@ Content.script("ai-design-1-3", {
    "Where do strong insights often hide?",
    [
     "In tensions: people say one thing and do another",
-    "In the largest group only",
-    "In competitors’ apps",
+    "Only in the largest group of respondents",
+    "In competitors’ apps that have already solved a similar problem",
     "In the model’s suggestions"
    ],
    0,
@@ -124,9 +124,9 @@ Content.script("ai-design-1-3", {
   [
    "What makes a good “how might we” question?",
    [
-    "It’s as broad as possible",
+    "As broad as possible, so the team’s imagination isn’t limited",
     "It opens many solutions but keeps the focus on the problem",
-    "It already contains the solution",
+    "It already contains the solution, so the team doesn’t waste time searching",
     "It’s a yes/no question"
    ],
    1,
@@ -136,7 +136,7 @@ Content.script("ai-design-1-3", {
    "By which criteria should a concept be selected?",
    [
     "Impressiveness",
-    "Which one the model liked",
+    "Which one the model liked most when it compared all the concepts on a ten-point scale",
     "How directly it solves the problem, its value, feasibility and difference from existing solutions",
     "The number of features"
    ],

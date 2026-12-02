@@ -114,7 +114,7 @@ Content.script("ai-design-1-1", {
   [
    "Where does a designer’s work start?",
    [
-    "With generating screens",
+    "With generating several screen options to show the client a direction straight away, before anything else",
     "With understanding people: who they are, what they’re trying to do, what gets in their way",
     "With choosing colors",
     "With a logo"
@@ -136,8 +136,8 @@ Content.script("ai-design-1-1", {
   [
    "Why is a too-detailed early prototype dangerous?",
    [
-    "It’s expensive",
-    "AI can’t make one",
+    "It’s expensive and slow to make",
+    "AI can’t make detailed prototypes, so they have to be assembled entirely by hand",
     "It loads slowly",
     "It’s harder to throw away, and users discuss colors instead of logic"
    ],
@@ -148,7 +148,7 @@ Content.script("ai-design-1-1", {
    "What is the pretty-picture trap?",
    [
     "Getting a beautiful result right away and skipping the stages of understanding",
-    "Using too many colors",
+    "Using too many colors and effects on a single interface screen at the same time",
     "Generating too few options",
     "Hiring an illustrator"
    ],

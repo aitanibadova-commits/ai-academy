@@ -113,7 +113,7 @@ Content.script("ai-design-6-2", {
   [
    "How many options should you show a client?",
    [
-    "As many as AI can generate",
+    "As many as AI can generate, so the client can pick the one they like",
     "Exactly ten",
     "Only sketches",
     "One recommended concept or two or three fundamentally different ones"
@@ -137,7 +137,7 @@ Content.script("ai-design-6-2", {
    [
     "Hidden completely",
     "As “AI option → your decision” pairs showing selection and craft",
-    "As the main character of the case",
+    "Make AI the main character of the case, showing how it came up with everything itself",
     "As a list of prompts"
    ],
    1,
@@ -147,7 +147,7 @@ Content.script("ai-design-6-2", {
    "What should a learning project’s results be?",
    [
     "Invented sales growth",
-    "Round impact figures",
+    "Round impact figures that look good on a slide",
     "The system itself: what it can do and where it works",
     "Nothing at all"
    ],

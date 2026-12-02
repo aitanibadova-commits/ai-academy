@@ -110,7 +110,7 @@ Content.script("ai-design-2-2", {
    "What should you give the model before asking for UX copy?",
    [
     "Only the word to rewrite",
-    "The brand’s history",
+    "The brand’s history, mission, values and examples of advertising campaigns from recent years",
     "A list of competitors",
     "The screen, what the user just did, their state, available actions and a length limit"
    ],
@@ -123,7 +123,7 @@ Content.script("ai-design-2-2", {
     "What will happen when it’s pressed: verb plus object",
     "“OK” or “Next”",
     "A joke",
-    "The product name"
+    "The product name with a short tagline next to it"
    ],
    0,
    "For dangerous actions, the confirmation button repeats the action instead of saying “Yes.”"
@@ -131,7 +131,7 @@ Content.script("ai-design-2-2", {
   [
    "What should a good error message contain?",
    [
-    "An error code",
+    "An error code and a link to technical documentation for developers",
     "What happened and what to do now, without blaming the user",
     "An apology only",
     "Exclamation marks"
@@ -143,7 +143,7 @@ Content.script("ai-design-2-2", {
    "Where is a joking tone inappropriate?",
    [
     "In an empty state",
-    "After a completed action",
+    "After a completed action, when the user has successfully placed an order",
     "In messages about money, security and deleting data",
     "In small hints"
    ],

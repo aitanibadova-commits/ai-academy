@@ -116,8 +116,8 @@ Content.script("ai-design-3-2", {
    "How should a style be described?",
    [
     "Through concrete traits: technique, era, material, palette, level of detail",
-    "With the word “stylish”",
-    "With a famous artist’s name",
+    "With the word “stylish” or “premium”",
+    "With a famous artist’s name and the title of their best-known series of works",
     "With a brand name"
    ],
    0,
@@ -126,9 +126,9 @@ Content.script("ai-design-3-2", {
   [
    "Why avoid living artists’ names in prompts?",
    [
-    "Generators don’t know them",
+    "Generators don’t know them and ignore them",
     "Copying a recognizable manner for a commercial project can lead to a claim",
-    "It makes pictures darker",
+    "Pictures get darker and lose detail when the prompt names a specific person",
     "It’s too long"
    ],
    1,
@@ -137,7 +137,7 @@ Content.script("ai-design-3-2", {
   [
    "What does soft diffused light give?",
    [
-    "Sharp shadows and tension",
+    "Sharp shadows, drama and a sense of tension",
     "Neon effects",
     "Calm and understated luxury",
     "High contrast"
@@ -148,9 +148,9 @@ Content.script("ai-design-3-2", {
   [
    "How should color be set?",
    [
-    "With one word like “bright”",
+    "With one word like “bright” or “pastel”",
     "Randomly",
-    "Only in the editor",
+    "Only later, in a graphics editor, after generation is finished",
     "With a scheme: two or three main colors and an accent"
    ],
    3,

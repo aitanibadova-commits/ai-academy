@@ -108,7 +108,7 @@ Content.script("ai-design-6-1", {
   [
    "What should come before generating any logo?",
    [
-    "Choosing a generator",
+    "Choosing a generator and its subscription plan",
     "A color palette",
     "A brand platform: audience, problem, difference and character",
     "A mockup"
@@ -119,7 +119,7 @@ Content.script("ai-design-6-1", {
   [
    "Why write brand character as contrasts like “friendly but not childish”?",
    [
-    "It sounds more professional",
+    "It sounds more professional and solid in a presentation",
     "Generators require it",
     "To make the brief longer",
     "It’s easier to translate into concrete visual decisions"
@@ -132,7 +132,7 @@ Content.script("ai-design-6-1", {
    [
     "Cover the logo and check whether the brand is still recognizable",
     "Make the logo bigger",
-    "Generate more variations",
+    "Generate more variations of each item and pick the best one",
     "Ask the generator"
    ],
    0,
@@ -141,7 +141,7 @@ Content.script("ai-design-6-1", {
   [
    "Why keep a decision log?",
    [
-    "For bureaucratic reporting",
+    "For bureaucratic reporting to the studio’s management",
     "It becomes the basis of the client presentation and portfolio case study",
     "Generators need it",
     "To slow the project down"

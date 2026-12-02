@@ -119,7 +119,7 @@ Content.script("ai-design-4-3", {
   [
    "Which rule is checkable?",
    [
-    "Use the logo carefully",
+    "Use the logo carefully and always with respect for the brand’s visual identity",
     "Make it look good",
     "Leave enough space",
     "Minimum logo width is 24 px on screen, clear space equals the letter height"
@@ -133,7 +133,7 @@ Content.script("ai-design-4-3", {
     "A style anchor, prompt template, reference images and prohibitions",
     "Only a list of generators",
     "The logo generation prompt",
-    "Artists’ names to imitate"
+    "Artists’ names to imitate and links to their best-known works online"
    ],
    0,
    "Without rules, a team’s generated style drifts within a week."
@@ -141,7 +141,7 @@ Content.script("ai-design-4-3", {
   [
    "Why review the prompts section periodically?",
    [
-    "Prompts expire legally",
+    "Prompts expire legally after a year and must be re-registered together with the trademark",
     "Wording that worked in one generator version may give a different result in the next",
     "To make the brand book longer",
     "Clients ask for it"

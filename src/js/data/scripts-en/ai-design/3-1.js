@@ -89,9 +89,9 @@ Content.script("ai-design-3-1", {
   [
    "Why does “cozy home office” give faceless pictures?",
    [
-    "The generator is weak",
+    "The generator is weak and doesn’t understand complex scenes",
     "The prompt is too long",
-    "Cozy scenes can’t be generated",
+    "Cozy scenes can’t be generated: content filters block them",
     "Abstract words turn into the most common clichés"
    ],
    3,
@@ -101,8 +101,8 @@ Content.script("ai-design-3-1", {
    "Why name the medium explicitly?",
    [
     "The same scene as a photo, gouache or vector illustration is a different picture",
-    "It’s required by the service",
-    "It makes generation faster",
+    "The generation service requires it",
+    "Generation runs faster that way and the pictures come out at a higher resolution",
     "It removes text"
    ],
    0,
@@ -111,9 +111,9 @@ Content.script("ai-design-3-1", {
   [
    "Why describe where the empty space is?",
    [
-    "For beauty",
+    "For beauty and breathing room",
     "A designer needs room for a headline in a specific placement",
-    "Generators prefer it",
+    "Generators work better when they know where to leave emptiness in the frame",
     "To reduce file size"
    ],
    1,

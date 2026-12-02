@@ -123,7 +123,7 @@ Content.script("ai-design-5-1", {
     "Generators require it",
     "Changing a storyboard frame takes a minute, redoing an edited video takes a day",
     "It makes the video longer",
-    "Storyboards are needed only for films"
+    "Storyboards are only needed for films and big commercials with a shooting budget"
    ],
    1,
    "A storyboard moves all decisions about plot and order to the cheap stage."
@@ -131,7 +131,7 @@ Content.script("ai-design-5-1", {
   [
    "What should a video prompt in image-to-video mode focus on?",
    [
-    "A detailed re-description of the picture",
+    "A detailed re-description of the picture, with all its objects and colors",
     "Quality keywords",
     "What changes over time: verbs, pace and camera behavior",
     "The brand name"
@@ -142,9 +142,9 @@ Content.script("ai-design-5-1", {
   [
    "What are the three layers of motion?",
    [
-    "Color, light and shadow",
+    "Color, light and shadow on screen",
     "Start, middle and end",
-    "Foreground, text and logo",
+    "Foreground, on-screen text and the logo",
     "Subject, camera and environment"
    ],
    3,

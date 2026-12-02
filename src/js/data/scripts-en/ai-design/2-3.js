@@ -115,7 +115,7 @@ Content.script("ai-design-2-3", {
    "What does a usability test observe?",
    [
     "Real behavior: where people hesitate, make mistakes and get lost",
-    "People’s opinions about the design",
+    "People’s opinions about the design, colors and overall impression of the screens",
     "Competitors’ products",
     "Only completion time"
    ],
@@ -125,7 +125,7 @@ Content.script("ai-design-2-3", {
   [
    "How should a test task be phrased?",
    [
-    "As step-by-step instructions with button names",
+    "As step-by-step instructions with the button and menu names",
     "As the user’s goal, without words from the interface",
     "As a yes/no question",
     "As a multiple-choice quiz"
@@ -136,10 +136,10 @@ Content.script("ai-design-2-3", {
   [
    "What should you do when a participant gets stuck?",
    [
-    "Show them the right button",
+    "Show them the right button so no time is lost",
     "End the test",
     "Not help, and ask a neutral question like “What do you expect to see here?”",
-    "Explain how it should be done"
+    "Explain how it should be done and ask them to redo the task from the start with the hint"
    ],
    2,
    "The moments when people get stuck are the most valuable."
@@ -147,7 +147,7 @@ Content.script("ai-design-2-3", {
   [
    "How should problems be prioritized?",
    [
-    "By how much the team dislikes them",
+    "By how much the team and the client dislike them",
     "Alphabetically",
     "By the model’s opinion",
     "By severity and by how many participants they appeared with"

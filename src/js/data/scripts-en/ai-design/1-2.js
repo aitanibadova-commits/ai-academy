@@ -100,7 +100,7 @@ Content.script("ai-design-1-2", {
   [
    "Why require a verbatim quote for every finding?",
    [
-    "To make the report longer",
+    "To make the report longer and more solid for the client who pays for the research",
     "The model requires it",
     "For design purposes",
     "It makes the material verifiable and catches invented claims"
@@ -112,9 +112,9 @@ Content.script("ai-design-1-2", {
    "Why does the number of respondents per theme matter?",
    [
     "A theme named by one person and by nine out of twelve carry different weight",
-    "It doesn’t",
+    "It doesn’t matter for qualitative interviews",
     "Only for reports",
-    "To impress management"
+    "To impress management with the scale of the research and the number of people interviewed"
    ],
    0,
    "The model tends to make all conclusions equally confident."
@@ -122,7 +122,7 @@ Content.script("ai-design-1-2", {
   [
    "How may synthetic user answers be used?",
    [
-    "As research data",
+    "As full research data, provided the synthetic sample is large enough",
     "Only as a warm-up to test question wording or sketch hypotheses",
     "Instead of interviews",
     "In final presentations"
