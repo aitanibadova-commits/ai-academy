@@ -111,7 +111,7 @@ Content.script("prompt-engineering-2-3", {
     "Strictly follow the 50-word limit",
     "Follow the examples and write longer",
     "Refuse to answer",
-    "Write exactly 75 words"
+    "Write exactly 75 words, averaging the two"
    ],
    1,
    "Models follow examples more strongly than words, so examples must match your requirements."
@@ -119,8 +119,8 @@ Content.script("prompt-engineering-2-3", {
   [
    "Why is a single example risky?",
    [
-    "Models ignore single examples",
-    "It takes too many tokens",
+    "Models ignore single examples and look only at the instruction",
+    "It takes too many tokens and pushes the instruction out of the model’s context during generation",
     "The model treats it as a template and copies it too closely",
     "It makes the model slower"
    ],
@@ -143,7 +143,7 @@ Content.script("prompt-engineering-2-3", {
    [
     "Mark them as samples of style and ask not to repeat their wording",
     "Remove all examples",
-    "Put the examples after the task",
+    "Put the examples after the task, at the very end, so they influence the start of the answer less",
     "Use only one example"
    ],
    0,

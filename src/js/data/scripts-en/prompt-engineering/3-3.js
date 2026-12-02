@@ -106,7 +106,7 @@ Content.script("prompt-engineering-3-3", {
    "The model recommended a program that isn’t in the catalog. Which block do you fix first?",
    [
     "Tone",
-    "The output format",
+    "The output format and field order",
     "The rules (and check the examples against them)",
     "The role description"
    ],
@@ -117,7 +117,7 @@ Content.script("prompt-engineering-3-3", {
    "Why restate the task after a long block of data?",
    [
     "To make the prompt longer",
-    "Models can’t read the start of a prompt",
+    "Models can’t read the start of a prompt when over a thousand words of data follow it",
     "It speeds up generation",
     "So the model doesn’t lose track of what exactly is needed in this request"
    ],
@@ -128,7 +128,7 @@ Content.script("prompt-engineering-3-3", {
    "What happens if your examples break your own rules?",
    [
     "The model follows the examples rather than the rules",
-    "The model ignores the examples",
+    "The model ignores the examples and relies only on the rules",
     "The model refuses to answer",
     "Nothing — rules always win"
    ],
@@ -140,7 +140,7 @@ Content.script("prompt-engineering-3-3", {
    [
     "Rewrite it from scratch after each error",
     "Change one block at a time and recheck on the whole set of inputs",
-    "Change all blocks at once to save time",
+    "Change all blocks at once to save time on runs and reach the result more quickly overall",
     "Test only on the input that failed"
    ],
    1,

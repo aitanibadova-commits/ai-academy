@@ -110,7 +110,7 @@ Content.script("prompt-engineering-2-2", {
    [
     "Otherwise the model invents its own wording and the data can’t be grouped",
     "It shortens the answer",
-    "JSON requires it",
+    "JSON requires it: without a list of values the field counts as invalid and is dropped",
     "It speeds up generation"
    ],
    0,
@@ -130,8 +130,8 @@ Content.script("prompt-engineering-2-2", {
   [
    "Why ask for “only JSON, no text before or after”?",
    [
-    "To save tokens on politeness",
-    "Models write better JSON that way",
+    "To save tokens on polite introductions",
+    "Models write better JSON that way: without surrounding text they get brackets and quotes wrong less",
     "Any extra text or wrapper can break the program that parses the answer",
     "It hides the reasoning"
    ],
@@ -141,8 +141,8 @@ Content.script("prompt-engineering-2-2", {
   [
    "What does structured output mode in the API guarantee?",
    [
-    "That every value is correct",
-    "That the model won’t hallucinate",
+    "That every value in the answer is correct",
+    "That the model won’t invent any value in any field",
     "That the answer is shorter",
     "That the answer matches the given schema in form"
    ],

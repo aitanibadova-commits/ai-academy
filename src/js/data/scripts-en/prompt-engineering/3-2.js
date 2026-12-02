@@ -111,7 +111,7 @@ Content.script("prompt-engineering-3-2", {
    [
     "They are designed to deceive",
     "When the fact is missing, the most plausible continuation is often a typical but false detail",
-    "They copy from the internet in real time",
+    "They copy details from the internet in real time without checking which document they belong to",
     "Only cheap models do it"
    ],
    1,
@@ -120,7 +120,7 @@ Content.script("prompt-engineering-3-2", {
   [
    "What is the strongest single technique against invention?",
    [
-    "Writing “don’t make things up” in capitals",
+    "Writing “don’t make things up” in capitals several times at the start and end of the prompt",
     "Raising the temperature",
     "Putting the relevant source text in the prompt and asking to answer only from it",
     "Asking for a longer answer"
@@ -133,7 +133,7 @@ Content.script("prompt-engineering-3-2", {
    [
     "Quotes make the answer look more scholarly",
     "It shortens the answer",
-    "Models can’t paraphrase",
+    "Models can’t paraphrase in their own words, and without quotes they confuse the source’s meaning",
     "Quotes are easy to verify by search, and the conclusion stays grounded in them"
    ],
    3,
@@ -144,7 +144,7 @@ Content.script("prompt-engineering-3-2", {
    [
     "The model can invent a reference too; it needs a quote that can be found at that place",
     "References are always wrong",
-    "Clause numbers change daily",
+    "Clause numbers in documents change daily, with every update of the company knowledge base",
     "References are only for lawyers"
    ],
    0,

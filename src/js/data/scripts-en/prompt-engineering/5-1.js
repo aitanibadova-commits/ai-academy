@@ -114,7 +114,7 @@ Content.script("prompt-engineering-5-1", {
    "What is the best sign that a task should become a chain?",
    [
     "The prompt is longer than three lines",
-    "You want a longer answer",
+    "You want a longer, more detailed answer than the model gives in one go",
     "It mixes several kinds of work and errors can’t be located",
     "The task is in English"
    ],
@@ -125,7 +125,7 @@ Content.script("prompt-engineering-5-1", {
    "In what format should intermediate results be requested?",
    [
     "Free prose",
-    "Whatever the model prefers",
+    "Whatever the model prefers: it will choose the format that best carries meaning to the next step",
     "Only a single sentence",
     "A clear format: a list, a fixed-column table, numbered items"
    ],
@@ -136,7 +136,7 @@ Content.script("prompt-engineering-5-1", {
    "Why paste the previous step’s result explicitly into the next prompt?",
    [
     "The next prompt doesn’t remember other chats, and each prompt must make sense on its own",
-    "Models remember previous chats anyway",
+    "Models remember previous chats anyway, but pasting explicitly speeds up generation and saves tokens",
     "It makes the answer shorter",
     "It is required by the API"
    ],
@@ -149,7 +149,7 @@ Content.script("prompt-engineering-5-1", {
     "Rerun the whole chain from scratch",
     "Find the first step whose output is wrong and fix only its prompt",
     "Add a new step at the end",
-    "Change all prompts at once"
+    "Change all prompts at once and compare the new output with the old one to see if it improved"
    ],
    1,
    "Fixing one step at a time on saved inputs shows exactly what solved the problem."

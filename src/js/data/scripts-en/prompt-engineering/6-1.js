@@ -118,7 +118,7 @@ Content.script("prompt-engineering-6-1", {
   [
    "Which task is the best candidate for a team’s prompt system?",
    [
-    "A rare task with varied documents and costly errors",
+    "A rare task with varied documents and costly errors, where savings per case are greatest",
     "Final decisions about discounts",
     "Any task the manager mentions",
     "A frequent, uniform task with a clear result and a checkable error"
@@ -131,7 +131,7 @@ Content.script("prompt-engineering-6-1", {
    [
     "It holds common rules, tone and boundaries so every scenario behaves consistently",
     "It replaces all task templates",
-    "It stores the test results",
+    "It stores test results and the history of all model answers for each scenario over the month",
     "It is only for the manager"
    ],
    0,
@@ -143,7 +143,7 @@ Content.script("prompt-engineering-6-1", {
     "“Look at the answer”",
     "Concretely, e.g. “check prices against the price list and dates against the order”",
     "“Trust the model”",
-    "It doesn’t need describing"
+    "It doesn’t need describing: the employee knows what to check in each answer"
    ],
    1,
    "A concrete check is a condensed rubric that people can actually apply."
@@ -151,7 +151,7 @@ Content.script("prompt-engineering-6-1", {
   [
    "Why start with a pilot of two or three people?",
    [
-    "Models can’t handle more users",
+    "Models can’t handle more users and will start mixing up their requests with each other",
     "Pilots are required by law",
     "To build a test set from real tasks, find errors and refine before a wider rollout",
     "To keep the system secret"

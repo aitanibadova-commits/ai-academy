@@ -88,7 +88,7 @@ Content.script("prompt-engineering-5-3", {
    "What belongs in a system prompt rather than a user message?",
    [
     "Rules that apply in every conversation: purpose, constraints, default format",
-    "The specific email to analyze today",
+    "The specific customer email to analyze that the user brought in today",
     "This week’s figures",
     "A one-off question"
    ],
@@ -100,7 +100,7 @@ Content.script("prompt-engineering-5-3", {
    [
     "It is always written in capitals",
     "The instruction arrives inside data the model reads, and the user may not know about it",
-    "It only affects old models",
+    "It only affects old models that can’t tell data apart from instructions and commands",
     "It requires API access"
    ],
    1,
@@ -109,7 +109,7 @@ Content.script("prompt-engineering-5-3", {
   [
    "Which measure most limits the damage if an injection succeeds?",
    [
-    "A longer system prompt",
+    "A longer, more detailed system prompt with a list of all forbidden actions",
     "Asking the model to be careful",
     "Giving the assistant only the permissions and tools its task needs",
     "Using a higher temperature"
@@ -120,8 +120,8 @@ Content.script("prompt-engineering-5-3", {
   [
    "Why shouldn’t secrets be stored in a system prompt?",
    [
-    "They make the prompt too long",
-    "Models can’t read secrets",
+    "They make the prompt too long and costly",
+    "Models can’t read secrets and confuse them with ordinary instruction text, breaking answers",
     "It slows down answers",
     "A persistent user may extract the prompt in part or in paraphrase"
    ],

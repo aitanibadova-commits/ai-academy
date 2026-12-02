@@ -128,7 +128,7 @@ Content.script("prompt-engineering-6-2", {
     "To make the prompt longer",
     "So nobody removes a rule that looks unnecessary and brings back the old error",
     "Models require reasons",
-    "To credit the author"
+    "To credit the rule’s author and the date it was added to the team’s prompt"
    ],
    1,
    "A rule without a reason is easy to mistake for superfluous."
@@ -136,7 +136,7 @@ Content.script("prompt-engineering-6-2", {
   [
    "Which inputs should a live demo include?",
    [
-    "Only the best hand-picked answers",
+    "Only the best answers, hand-picked and checked by the team in advance so the demo goes smoothly",
     "Only edge cases",
     "A typical input, a hard one and one where the system should decline or ask a question",
     "Random inputs from the internet"
@@ -147,7 +147,7 @@ Content.script("prompt-engineering-6-2", {
   [
    "How should you talk about the system’s risks in a presentation?",
    [
-    "Avoid the topic unless asked",
+    "Avoid the topic of risks unless directly asked about them",
     "Say it always works",
     "Blame the model for any errors",
     "Name the limitations and safeguards yourself, before the questions"

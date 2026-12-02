@@ -112,7 +112,7 @@ Content.script("prompt-engineering-5-2", {
   [
    "Why describe levels for each rubric criterion?",
    [
-    "To make the rubric look thorough",
+    "To make the rubric look thorough and detailed",
     "Models require levels",
     "To make scores higher",
     "So different people apply the scale the same way"
@@ -124,7 +124,7 @@ Content.script("prompt-engineering-5-2", {
    "Version B changed the role, added an example and rewrote the format. What is the problem?",
    [
     "Whatever the result, you can’t tell which change had the effect",
-    "Nothing — more changes are better",
+    "Nothing — the more changes at once, the faster the best prompt is found",
     "The prompt becomes too short",
     "Models can’t handle three changes"
    ],
@@ -137,7 +137,7 @@ Content.script("prompt-engineering-5-2", {
     "It is faster",
     "Knowing which version produced an answer biases your rating",
     "Models prefer it",
-    "It removes the need for a rubric"
+    "It removes the need for a rubric, since blind ratings are objective anyway"
    ],
    1,
    "Shuffle the answers and remove the A/B labels before rating."
@@ -145,7 +145,7 @@ Content.script("prompt-engineering-5-2", {
   [
    "Versions A and B score about the same. What should you do?",
    [
-    "Keep running until one wins",
+    "Keep running the test over and over until one wins",
     "Merge both prompts",
     "Keep the shorter, clearer prompt",
     "Choose randomly"

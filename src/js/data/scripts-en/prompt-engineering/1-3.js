@@ -106,8 +106,8 @@ Content.script("prompt-engineering-1-3", {
    [
     "A role shapes expertise and content; a persona shapes how the assistant sounds",
     "There is none",
-    "A persona is only used with images",
-    "A role is set by the user, a persona by the model"
+    "A persona is only used with images and voice",
+    "A role is set by the user in each message, while the model picks a persona from context"
    ],
    0,
    "The same expert can speak dryly or warmly: role is the what, persona is the how."
@@ -115,7 +115,7 @@ Content.script("prompt-engineering-1-3", {
   [
    "Which tone description is the most useful for the model?",
    [
-    "Be friendly and professional",
+    "Be friendly, professional, attentive and always polite with every single customer",
     "Short sentences, no emoji, one phrase of sympathy if the person is upset",
     "Sound modern",
     "Write in a pleasant style"
@@ -127,7 +127,7 @@ Content.script("prompt-engineering-1-3", {
    "Why should sample phrases differ in content?",
    [
     "So the prompt is longer",
-    "Models ignore similar examples",
+    "Models ignore similar examples and only take the first and last of the whole set into account",
     "So the model adopts the manner rather than copying the same words",
     "To test the model’s memory"
    ],
@@ -137,7 +137,7 @@ Content.script("prompt-engineering-1-3", {
   [
    "A user asks directly whether they are talking to a bot. What should the persona do?",
    [
-    "Insist it is a human employee",
+    "Insist it is a human support employee",
     "Change the subject",
     "Make a joke",
     "Answer honestly that it is an assistant"

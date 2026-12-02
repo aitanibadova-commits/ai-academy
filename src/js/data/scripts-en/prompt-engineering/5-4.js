@@ -110,7 +110,7 @@ Content.script("prompt-engineering-5-4", {
    [
     "A one-off prompt for a specific email",
     "A template for a recurring task that passed testing and works without the author",
-    "Any prompt that once gave a nice answer",
+    "Any prompt that gave a good answer at least once on a real task of the team",
     "A prompt only its author understands"
    ],
    1,
@@ -132,7 +132,7 @@ Content.script("prompt-engineering-5-4", {
    [
     "It is required by the model",
     "To make the card longer",
-    "To track who used it",
+    "To track who used the prompt and how often, and take it into account when assigning bonuses",
     "To know what changed, why and how it was tested — and to roll back if needed"
    ],
    3,
@@ -143,7 +143,7 @@ Content.script("prompt-engineering-5-4", {
    [
     "Someone must answer questions, accept edits and retest it as models and processes change",
     "To collect fees",
-    "Owners write all prompts",
+    "Owners write all the prompts themselves, while other staff only use them in their work",
     "It is a legal requirement"
    ],
    0,

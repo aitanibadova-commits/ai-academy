@@ -115,7 +115,7 @@ Content.script("prompt-engineering-3-1", {
    "Why does a conclusion given in the first line often go wrong on multi-step tasks?",
    [
     "It is formed before anything has been calculated or compared",
-    "Models write first lines carelessly",
+    "Models write first lines carelessly and work more carefully towards the end of an answer",
     "First lines are limited in length",
     "The model can’t see the question yet"
    ],
@@ -137,7 +137,7 @@ Content.script("prompt-engineering-3-1", {
    "What makes reasoning more useful than a bare “think step by step”?",
    [
     "Asking for a longer answer",
-    "Asking the model to think harder",
+    "Asking the model to think harder and check itself after every sentence of the answer",
     "Naming the steps and criteria yourself, including the ones that mustn’t be skipped",
     "Raising the temperature"
    ],
@@ -148,7 +148,7 @@ Content.script("prompt-engineering-3-1", {
    "You found an error at step 2 of the model’s reasoning. What is the most efficient fix?",
    [
     "Ask it to redo everything from scratch",
-    "Start a new chat with the same prompt",
+    "Start a new chat with the same prompt and compare the two resulting answers with each other",
     "Accept the answer anyway",
     "Point to the step and ask it to recalculate from there"
    ],

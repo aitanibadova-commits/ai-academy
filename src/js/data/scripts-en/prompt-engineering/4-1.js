@@ -105,7 +105,7 @@ Content.script("prompt-engineering-4-1", {
    [
     "Asking it to be shorter",
     "Saying who will read it and what decision they will make",
-    "Asking for a formal tone",
+    "Asking for a formal tone and a business style of writing",
     "Pasting the text twice"
    ],
    1,
@@ -126,7 +126,7 @@ Content.script("prompt-engineering-4-1", {
    "Why ask for a quote next to an important field such as the amount?",
    [
     "Quotes make the table prettier",
-    "It forces the model to write more",
+    "It forces the model to write more and fill in all the other fields more carefully",
     "Quotes are required by JSON",
     "The value can be checked in seconds, even automatically"
    ],
@@ -137,7 +137,7 @@ Content.script("prompt-engineering-4-1", {
    "How should you process a hundred customer emails?",
    [
     "One email per request (or small batches), then merge",
-    "All in one request to save time",
+    "All hundred in one request to save time and get the big picture at once",
     "Only the first ten",
     "Ask the model to skim them all"
    ],

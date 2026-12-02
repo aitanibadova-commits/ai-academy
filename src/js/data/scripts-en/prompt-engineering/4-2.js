@@ -108,7 +108,7 @@ Content.script("prompt-engineering-4-2", {
    "What is the main purpose of an “other” category?",
    [
     "To make the list look complete",
-    "To reduce the number of tokens",
+    "To reduce the tokens in the answer and avoid listing every rare review topic separately",
     "To stop texts being forced into the nearest unsuitable category",
     "To hide difficult reviews"
    ],
@@ -118,7 +118,7 @@ Content.script("prompt-engineering-4-2", {
   [
    "A review praises the product and criticizes the courier. What setup handles it best?",
    [
-    "One overall label: neutral",
+    "One overall label, neutral, since the pros and cons balance each other out in the review",
     "Always choose positive",
     "Discard mixed reviews",
     "Separate fields for product sentiment, service sentiment and a complaint flag"
@@ -132,7 +132,7 @@ Content.script("prompt-engineering-4-2", {
     "It improves accuracy on hard texts and shows why errors happen",
     "It makes the answer longer",
     "JSON requires it",
-    "It replaces the definitions"
+    "It replaces the category definitions, so they needn’t be written"
    ],
    0,
    "You can see which word the model latched onto and fix the definition or example."
@@ -142,7 +142,7 @@ Content.script("prompt-engineering-4-2", {
    [
     "Nothing — models classify reliably",
     "Label a sample by hand and compare with the model’s labels",
-    "Test only on obvious cases",
+    "Test only on obvious cases where everyone already knows the answer",
     "Ask the model how accurate it is"
    ],
    1,

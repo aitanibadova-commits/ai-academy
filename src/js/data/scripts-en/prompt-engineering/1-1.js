@@ -126,7 +126,7 @@ Content.script("prompt-engineering-1-1", {
     "So the model doesn’t mistake a phrase from the email for an instruction, or vice versa",
     "It makes the prompt shorter",
     "Models can’t read unmarked text",
-    "It lowers the cost of the request"
+    "It lowers the cost of the request, since tagged text is billed at a reduced token rate"
    ],
    0,
    "A clear boundary shows where the request ends and the material begins."
@@ -134,7 +134,7 @@ Content.script("prompt-engineering-1-1", {
   [
    "The answer contains invented facts. What is the first thing to fix?",
    [
-    "Make the tone more formal",
+    "Make the tone more formal and ask for restraint",
     "Add data and state that only it may be relied on",
     "Shorten the task",
     "Raise the temperature"
