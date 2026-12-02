@@ -105,8 +105,8 @@ Content.script("ai-agents-2-1", {
   [
    "What is the main advantage of putting gates between chain steps?",
    [
-    "The chain runs faster",
-    "Fewer tokens are used",
+    "The chain runs faster because all of its steps can run in parallel",
+    "Fewer tokens are spent at every single step",
     "A first-step error doesn’t quietly pass through the whole chain",
     "The model writes longer answers"
    ],
@@ -116,9 +116,9 @@ Content.script("ai-agents-2-1", {
   [
    "Where should a router send a task it isn’t sure about?",
    [
-    "To the most complex handler",
+    "To the most complex handler, since it can cope with anything",
     "Back to the user without an answer",
-    "To a random handler",
+    "To a random handler, so the load is spread evenly across all of them",
     "Where an error is cheapest: a person or the most general handler"
    ],
    3,
@@ -130,7 +130,7 @@ Content.script("ai-agents-2-1", {
     "When steps aren’t known in advance and differ from task to task",
     "When a draft must be written and then edited",
     "When data must be extracted and then formatted",
-    "When a translation must be checked"
+    "When a finished translation must be checked against the company glossary"
    ],
    0,
    "Then you need an agent with planning rather than fixed steps."
@@ -138,10 +138,10 @@ Content.script("ai-agents-2-1", {
   [
    "When is a separate routing path justified?",
    [
-    "When it differs only in tone",
+    "When the answer on that path differs only in tone and style",
     "When it has its own data, tools or safety rules",
     "Always — more paths are better",
-    "Never"
+    "Never: one shared path should handle every task"
    ],
    1,
    "Paths that differ only slightly are better merged into one with a parameter."

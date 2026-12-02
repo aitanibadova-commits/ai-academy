@@ -109,9 +109,9 @@ Content.script("ai-agents-3-3", {
   [
    "What usually consumes the most of an agent’s context?",
    [
-    "The system instructions",
+    "The system instructions that are repeated in every single request",
     "Tool results such as full API responses or page dumps",
-    "The user’s first message",
+    "The user’s first message describing the task",
     "The model’s name"
    ],
    1,
@@ -120,10 +120,10 @@ Content.script("ai-agents-3-3", {
   [
    "What must an instruction for compressing history specify?",
    [
-    "Only the desired length",
+    "Only the desired length of the summary in words",
     "That reasoning should be kept in full",
     "What to preserve: goal, decisions, agreements, facts with identifiers, open questions",
-    "Nothing — the model knows"
+    "Nothing: the model knows what matters in the history"
    ],
    2,
    "Without it, the model drops the very detail needed ten steps later."
@@ -131,9 +131,9 @@ Content.script("ai-agents-3-3", {
   [
    "Which approach to long-term memory retrieval should you start with?",
    [
-    "Vector search across everything",
+    "Vector search across the entire memory at once",
     "Loading the entire memory into context",
-    "Asking the model to remember",
+    "Asking the model to remember everything important itself",
     "Lookup by key, such as all notes about this customer"
    ],
    3,
@@ -143,8 +143,8 @@ Content.script("ai-agents-3-3", {
    "What should go into long-term memory?",
    [
     "Short, self-contained facts with a source and date",
-    "The full conversation transcript",
-    "Every tool response",
+    "The full conversation transcript, uncut",
+    "Every tool response in full, exactly in the form in which it came",
     "The model’s reasoning"
    ],
    0,

@@ -112,9 +112,9 @@ Content.script("ai-agents-2-2", {
   [
    "What distinguishes the orchestrator pattern from a parallel run?",
    [
-    "It uses more expensive models",
+    "The orchestrator uses a more expensive, smarter model than the workers",
     "It never runs in parallel",
-    "It doesn’t use tools",
+    "It has no tools, only model calls",
     "The model decides the number and content of subtasks while working"
    ],
    3,
@@ -124,8 +124,8 @@ Content.script("ai-agents-2-2", {
    "What is the main benefit of a worker?",
    [
     "A separate, clean context — only its compressed result reaches the orchestrator",
-    "It is always cheaper",
-    "It can talk to the user",
+    "A worker is always cheaper because it runs on a small model",
+    "It talks to the user while the orchestrator is busy planning the next subtasks",
     "It replaces the system prompt"
    ],
    0,
@@ -134,10 +134,10 @@ Content.script("ai-agents-2-2", {
   [
    "Why include “what couldn’t be established” in a worker’s report?",
    [
-    "To make reports longer",
+    "So the report looks fuller and the orchestrator trusts its conclusions",
     "Otherwise the orchestrator takes gaps for an absence of data",
     "It is required by JSON",
-    "To punish the worker"
+    "To grade the worker and penalise it for the gaps"
    ],
    1,
    "Explicit gaps prevent a result built on an incomplete picture without anyone knowing."
@@ -146,9 +146,9 @@ Content.script("ai-agents-2-2", {
    "When does a single agent usually work better than a multi-agent setup?",
    [
     "When the task is broad and divides into independent parts",
-    "When there are many companies to research",
+    "When many companies must be researched and compared with each other in detail by metrics",
     "When subtasks are tightly bound by a shared context, like editing one document",
-    "When parts can run in parallel"
+    "When parts of the task can run in parallel and independently"
    ],
    2,
    "Splitting tightly connected work loses the shared context it needs."

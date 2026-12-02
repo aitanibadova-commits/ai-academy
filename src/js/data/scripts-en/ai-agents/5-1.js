@@ -113,9 +113,9 @@ Content.script("ai-agents-5-1", {
   [
    "What is the most reliable way to check an agent that should create a ticket?",
    [
-    "Read its final message",
+    "Read the agent’s final message describing in detail the work it has done",
     "Check that the ticket exists in the system with the right fields",
-    "Ask the agent if it succeeded",
+    "Ask the agent whether it succeeded and record its answer",
     "Count the words in its answer"
    ],
    1,
@@ -124,10 +124,10 @@ Content.script("ai-agents-5-1", {
   [
    "Why check the trajectory, not just the answer?",
    [
-    "Trajectories are shorter",
+    "Trajectories are shorter than answers and quicker to review",
     "It is required by the API",
     "An error or forbidden step can hide behind a correct-looking answer",
-    "It replaces the task set"
+    "Checking the trajectory fully replaces the set of test tasks and their references"
    ],
    2,
    "Check mandatory and forbidden steps and a reasonable limit on their number."
@@ -136,8 +136,8 @@ Content.script("ai-agents-5-1", {
    "Why run each task several times?",
    [
     "To use up the budget",
-    "Models remember previous runs",
-    "To warm up the model",
+    "The model remembers previous runs and solves the task better each time",
+    "The first runs warm the model up, and only the last one should be scored",
     "An agent may pass once and fail the next time; reliability means passing every time"
    ],
    3,
@@ -147,9 +147,9 @@ Content.script("ai-agents-5-1", {
    "When the agent fails, what should you do first?",
    [
     "Find the step where things went wrong and fix the most frequent source of errors",
-    "Rewrite the whole system prompt",
+    "Rewrite the whole system prompt from scratch with more rules and examples",
     "Switch to a bigger model",
-    "Remove the failed tasks from the set"
+    "Remove the failed tasks from the set so the metrics reflect typical work"
    ],
    0,
    "Often the cause isn’t the model but, for example, a search returning the wrong documents."

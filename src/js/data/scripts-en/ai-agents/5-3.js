@@ -83,9 +83,9 @@ Content.script("ai-agents-5-3", {
   [
    "Why isn’t a ban in the system prompt enough?",
    [
-    "Prompts are too short",
+    "System prompts are too short to hold all the necessary restrictions",
     "Bans slow the model down",
-    "Providers ignore system prompts",
+    "Providers truncate the system prompt when it contains too many rules",
     "The model can err or follow a planted instruction; the real boundary is permissions and code"
    ],
    3,
@@ -105,9 +105,9 @@ Content.script("ai-agents-5-3", {
   [
    "Which action most needs a person’s confirmation?",
    [
-    "Reading an order",
+    "Reading a customer’s order from the database",
     "An irreversible payment to a new recipient",
-    "Writing a draft",
+    "Writing a draft reply to the customer",
     "Searching a knowledge base"
    ],
    1,
@@ -116,10 +116,10 @@ Content.script("ai-agents-5-3", {
   [
    "How should an agent wait for a decision?",
    [
-    "Keep the process running in memory for hours",
+    "Keep the agent process open in memory until the person answers",
     "Retry the tool until it succeeds",
     "Save the state in a database and resume when the answer arrives",
-    "Ask the model to decide itself"
+    "Ask the model to decide on its own if the person is slow to reply"
    ],
    2,
    "The task gets an “awaiting decision” status and the loop continues later."

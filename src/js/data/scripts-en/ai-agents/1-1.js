@@ -114,9 +114,9 @@ Content.script("ai-agents-1-1", {
   [
    "What most clearly distinguishes an agent from a chatbot or a fixed workflow?",
    [
-    "It uses a larger model",
+    "It runs on a larger and more expensive model",
     "The model itself chooses the next step as it works",
-    "It has a nicer interface",
+    "It has a nicer interface, more settings and a detailed chat history",
     "It never makes mistakes"
    ],
    1,
@@ -125,10 +125,10 @@ Content.script("ai-agents-1-1", {
   [
    "Which of these is NOT one of the five components of an agent?",
    [
-    "Tools",
+    "A set of tools",
     "State",
     "A marketing name",
-    "A stop condition"
+    "A condition for stopping"
    ],
    2,
    "Model, instructions, tools, state and stop condition describe any agent."
@@ -136,8 +136,8 @@ Content.script("ai-agents-1-1", {
   [
    "Why set a technical stop limit in code as well as in the instructions?",
    [
-    "Code is easier to read",
-    "Instructions are ignored by models",
+    "Code is easier to read than long model instructions",
+    "Models usually ignore any limits that are written into the instructions as text",
     "It makes the agent faster",
     "It fires even when the model is sure it just needs a bit more"
    ],
@@ -148,9 +148,9 @@ Content.script("ai-agents-1-1", {
    "Why does an agent’s quality depend on how informative its tool results are?",
    [
     "The agent adjusts its plan based on what it observes",
-    "Tools write the final answer",
+    "The tools themselves write the final answer to the user",
     "Results are shown to the customer",
-    "It doesn’t — only the prompt matters"
+    "It doesn’t: only the system prompt determines quality"
    ],
    0,
    "Observation is the key difference: unclear results lead to wrong next steps."

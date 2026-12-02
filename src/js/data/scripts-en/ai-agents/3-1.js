@@ -81,8 +81,8 @@ Content.script("ai-agents-3-1", {
   [
    "Who actually executes a tool call in tool use?",
    [
-    "The model itself",
-    "The API provider automatically",
+    "The model itself while it generates the answer",
+    "The API provider, automatically on its own servers, without your code",
     "The user",
     "Your program, which receives the model’s structured request"
    ],
@@ -93,8 +93,8 @@ Content.script("ai-agents-3-1", {
    "Which part of a tool definition does the model rely on most?",
    [
     "The description: what it does, when to use it and what it returns",
-    "The tool’s internal code",
-    "The order in the tools list",
+    "The tool’s internal code, which the model reads before every single call",
+    "The tool’s position in the overall list of tools",
     "The length of the name"
    ],
    0,
@@ -103,9 +103,9 @@ Content.script("ai-agents-3-1", {
   [
    "What should happen when the model’s arguments fail a permission check?",
    [
-    "Run the tool anyway",
+    "Run the tool anyway, since the model decided so",
     "Don’t run it; return an error result with a clear explanation",
-    "Silently skip the call",
+    "Silently skip the call and carry on as if it succeeded",
     "Restart the conversation"
    ],
    1,
@@ -115,9 +115,9 @@ Content.script("ai-agents-3-1", {
    "Why log every iteration of the loop?",
    [
     "It is required by the API",
-    "Logs make the agent faster",
+    "A log speeds the agent up on the next iterations",
     "Without a log, debugging an agent turns into guesswork",
-    "To show the user"
+    "To show the user a detailed account of the work right in the chat"
    ],
    2,
    "The log shows what the model decided, which tools ran and what came back."

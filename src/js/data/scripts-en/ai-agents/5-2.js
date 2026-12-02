@@ -105,8 +105,8 @@ Content.script("ai-agents-5-2", {
   [
    "Why does an agent task’s cost grow faster than its number of steps?",
    [
-    "Each step uses a more expensive model",
-    "Providers charge extra for long tasks",
+    "At each further step the agent switches to a more expensive model",
+    "Providers charge an extra fee for any task that lasts longer than a minute",
     "Each step resends the prompt, tool descriptions and the growing history",
     "Output tokens get cheaper over time"
    ],
@@ -116,9 +116,9 @@ Content.script("ai-agents-5-2", {
   [
    "What breaks prefix caching?",
    [
-    "Long tool descriptions",
+    "Long tool descriptions that don’t fit into the cache in full",
     "Using several tools",
-    "Using the Batch API",
+    "Sending some requests via the Batch API instead of a normal synchronous call",
     "Putting the current time or random IDs at the start of the system prompt"
    ],
    3,
@@ -128,8 +128,8 @@ Content.script("ai-agents-5-2", {
    "How should you respond to a 429 error?",
    [
     "Retry with increasing delay and jitter, and queue tasks under load",
-    "Retry immediately in a loop",
-    "Switch providers at once",
+    "Retry the request in a tight loop until the provider finally succeeds",
+    "Switch to another provider at once and never go back",
     "Drop the task silently"
    ],
    0,
@@ -138,9 +138,9 @@ Content.script("ai-agents-5-2", {
   [
    "When does the Batch API fit?",
    [
-    "For an interactive agent loop",
+    "For an interactive agent loop where each step waits for the last",
     "For independent calls whose results aren’t needed right away",
-    "When the answer is needed in seconds",
+    "When a user is waiting a few seconds for a reply in the chat",
     "Only for image models"
    ],
    1,

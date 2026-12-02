@@ -104,9 +104,9 @@ Content.script("ai-agents-6-2", {
   [
    "What should an agent project start with?",
    [
-    "The system prompt",
+    "A detailed system prompt for the future agent",
     "Choosing the biggest model",
-    "A demo for management",
+    "An impressive demo for management to secure a budget and a team",
     "A step-by-step description of the process and its exceptions"
    ],
    3,
@@ -126,10 +126,10 @@ Content.script("ai-agents-6-2", {
   [
    "What is shadow mode?",
    [
-    "The agent works only at night",
+    "The agent works only at night, when system load is at its lowest",
     "The agent processes real requests, but its results are only compared with people’s work",
     "The agent works without logs",
-    "The agent sends replies without review"
+    "The agent sends replies to customers itself, but people can recall them later"
    ],
    1,
    "Move to the next stage based on metrics, not the calendar."
@@ -137,10 +137,10 @@ Content.script("ai-agents-6-2", {
   [
    "Why agree on success metrics before launch?",
    [
-    "Providers require them",
+    "Model providers require it when an agent is connected to production",
     "To make the prompt shorter",
     "So the launch decision rests on results on a task set, not on demo impressions",
-    "Metrics are only needed for reporting"
+    "Metrics are only needed for management reports and don’t affect the launch decision"
    ],
    2,
    "Good metrics are tied to the process: edits, reply time, escalations."

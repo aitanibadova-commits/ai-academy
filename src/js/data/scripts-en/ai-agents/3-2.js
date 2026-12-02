@@ -109,9 +109,9 @@ Content.script("ai-agents-3-2", {
    "What problem does MCP primarily solve?",
    [
     "Each application integrating with each service separately",
-    "Models being too slow",
+    "Models answering complex requests too slowly",
     "The cost of tokens",
-    "Translation between languages"
+    "Translating requests between different programming languages and formats"
    ],
    0,
    "A service implements a server once, an application implements a client once, and they connect without custom work."
@@ -131,9 +131,9 @@ Content.script("ai-agents-3-2", {
    "What should you give a third-party MCP server?",
    [
     "An admin token so nothing fails",
-    "Your personal password",
+    "Your personal password, to avoid creating a key",
     "A key with the minimum permissions needed",
-    "No key, and hope it works"
+    "Nothing, and hope it all works by itself"
    ],
    2,
    "The agent gets all the server’s tools with the server’s permissions."
@@ -141,9 +141,9 @@ Content.script("ai-agents-3-2", {
   [
    "When is plain tool use simpler than building an MCP server?",
    [
-    "When many agents share the integration",
+    "When many agents and teams share the same integration",
     "When employees need access from Claude Desktop",
-    "When a reliable server already exists",
+    "When a reliable ready-made server already exists for the service",
     "When a single agent uses two tools inside one codebase"
    ],
    3,

@@ -109,9 +109,9 @@ Content.script("ai-agents-4-2", {
   [
    "Why reply to a webhook before doing heavy processing?",
    [
-    "Replies are free",
+    "A fast reply is free, while the webhook provider bills slow ones separately",
     "If the reply is slow, the sender may think delivery failed and resend the event",
-    "Models require it",
+    "The model requires it: without a reply it won’t start processing the incoming event",
     "It hides the data"
    ],
    1,
@@ -120,10 +120,10 @@ Content.script("ai-agents-4-2", {
   [
    "What does idempotency mean for an event-driven workflow?",
    [
-    "It runs faster each time",
+    "With each repeat of an event the workflow processes it faster",
     "It never calls a model",
     "The same event produces the same result however many times it arrives",
-    "It processes events in order"
+    "Events are always processed one at a time and strictly in the order they arrive"
    ],
    2,
    "Check the event’s unique identifier and skip repeats."
@@ -131,9 +131,9 @@ Content.script("ai-agents-4-2", {
   [
    "What is the minimum protection for a webhook address?",
    [
-    "Keeping the URL short",
+    "A short, inconspicuous URL that is hard to guess by chance",
     "Using a test address",
-    "Calling the model first",
+    "Passing the request to the model first so it can judge its safety",
     "A secret token or signature checked before any processing"
    ],
    3,
@@ -143,9 +143,9 @@ Content.script("ai-agents-4-2", {
    "What covers events lost while a workflow was down?",
    [
     "A scheduled reconciliation that catches up on missing events",
-    "A longer webhook timeout",
+    "A longer webhook timeout, so the sender waits for the reply",
     "A bigger model",
-    "Nothing can"
+    "Nothing: such events are lost and can’t be recovered"
    ],
    0,
    "The webhook gives speed; the reconciliation gives completeness."

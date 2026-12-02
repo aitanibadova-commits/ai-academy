@@ -109,8 +109,8 @@ Content.script("ai-agents-4-3", {
   [
    "Which error class should be retried with increasing pauses?",
    [
-    "An invalid API key",
-    "A wrong data format",
+    "An invalid API key or expired access rights",
+    "A wrong data format in the incoming request",
     "A timeout or a rate-limit error",
     "A missing record"
    ],
@@ -120,8 +120,8 @@ Content.script("ai-agents-4-3", {
   [
    "What should happen when the model’s JSON fails validation?",
    [
-    "Pass it on anyway",
-    "Retry forever",
+    "Pass it on anyway: the next step will sort out the format itself",
+    "Keep re-asking the model in a loop until the JSON eventually passes validation",
     "Delete the item",
     "One retry with the validation error, then manual review if it still fails"
    ],
@@ -132,9 +132,9 @@ Content.script("ai-agents-4-3", {
    "Why keep a queue of failed items?",
    [
     "So items can be rerun after the cause is fixed, losing nothing",
-    "To slow down the workflow",
+    "To slow the workflow down and stay under rate limits",
     "Platforms require it",
-    "To hide errors"
+    "So errors stay out of the log and don’t distract the team"
    ],
    0,
    "This is the dead letter queue idea; even a simple spreadsheet works."
@@ -142,10 +142,10 @@ Content.script("ai-agents-4-3", {
   [
    "What makes restarting a failed batch safe?",
    [
-    "Restarting at night",
+    "Restarting at night, when the systems have the fewest users",
     "Idempotent steps: look up existing records and mark items processed",
     "A larger model",
-    "Deleting the CRM first"
+    "Wiping all of the batch’s records from the CRM beforehand to start clean"
    ],
    1,
    "Already processed items are skipped; the rest get through."

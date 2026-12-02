@@ -104,8 +104,8 @@ Content.script("ai-agents-6-1", {
   [
    "When is an agent with planning justified?",
    [
-    "When the steps are fixed and known",
-    "Whenever you want to save money",
+    "When the steps are fixed and known in advance, but there are many",
+    "Whenever you need to save on model and tool calls",
     "When the steps aren’t known in advance and depend on what previous steps find",
     "For any single API call"
    ],
@@ -115,9 +115,9 @@ Content.script("ai-agents-6-1", {
   [
    "Why make the plan explicit?",
    [
-    "It makes the model faster",
+    "A model with an explicit plan runs faster and uses fewer tokens",
     "Providers require it",
-    "It removes the need for limits",
+    "With an explicit plan there’s no longer any need for step or budget limits",
     "It can be shown to a person, checked for risks and saved as task state"
    ],
    3,
@@ -137,10 +137,10 @@ Content.script("ai-agents-6-1", {
   [
    "What should an autonomous agent do when it hits its budget limit?",
    [
-    "Keep going quietly",
+    "Keep working quietly so the task still gets finished in the end",
     "Stop and return partial results with an honest note",
     "Delete its work",
-    "Raise its own limit"
+    "Raise its own limit if the task is almost finished"
    ],
    1,
    "Limits are checked in code at every step."

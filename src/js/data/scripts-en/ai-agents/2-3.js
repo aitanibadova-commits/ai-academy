@@ -114,9 +114,9 @@ Content.script("ai-agents-2-3", {
   [
    "Why give the critic a “no remarks” option?",
    [
-    "To save tokens",
+    "To save tokens when the text is already short",
     "Otherwise it finds something to change even in good text and spoils it",
-    "Critics can’t answer otherwise",
+    "Otherwise the critic can’t produce an answer in the required format and the loop stops",
     "It makes the loop longer"
    ],
    1,
@@ -125,10 +125,10 @@ Content.script("ai-agents-2-3", {
   [
    "Which signal makes reflection on code most reliable?",
    [
-    "The model’s confidence",
+    "How confidently and in how much detail the model describes its own code",
     "The length of the code",
     "The results of running tests and the error messages",
-    "A request to “check your code”"
+    "Asking the model to “carefully check your code”"
    ],
    2,
    "Facts from tools are harder to ignore than the model’s own impression."
@@ -137,8 +137,8 @@ Content.script("ai-agents-2-3", {
    "What should happen if violations remain after the iteration limit?",
    [
     "Keep iterating until they disappear",
-    "Publish anyway",
-    "Delete the draft",
+    "Publish anyway, since the limit has been reached",
+    "Delete the draft and restart the loop from scratch",
     "Send the task to a person with the list of remarks"
    ],
    3,

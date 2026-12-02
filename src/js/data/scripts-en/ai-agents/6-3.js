@@ -108,9 +108,9 @@ Content.script("ai-agents-6-3", {
    "What is a task trace?",
    [
     "A full record of one task: every model and tool call with inputs, outputs and time, linked by a task ID",
-    "A chart of average response time",
+    "A chart of the agent’s average response time by day and hour over the past month",
     "A list of API errors only",
-    "The system prompt history"
+    "The history of system prompt changes with the date, author and text of each version"
    ],
    0,
    "With a trace, analyzing a complaint takes minutes."
@@ -118,9 +118,9 @@ Content.script("ai-agents-6-3", {
   [
    "Why put events into a queue at high volume?",
    [
-    "To make the model smarter",
+    "So the model gets events in batches and understands context better",
     "To smooth peaks, stay within limits and not lose tasks on failures",
-    "To skip logging",
+    "To skip logging: the queue itself keeps the full event history",
     "Queues make calls free"
    ],
    1,
@@ -130,9 +130,9 @@ Content.script("ai-agents-6-3", {
    "What protects against a customer getting two emails after a retry?",
    [
     "A bigger model",
-    "A longer timeout",
+    "A longer timeout, so the first email goes out before the retry",
     "An idempotency key checked before each external action",
-    "Disabling retries entirely"
+    "Disabling retries entirely for every step of the workflow"
    ],
    2,
    "The system checks whether the action has already been done."
@@ -140,9 +140,9 @@ Content.script("ai-agents-6-3", {
   [
    "How should a new agent version be rolled out?",
    [
-    "To everyone at once on Friday",
+    "To all users at once, to gather feedback faster and fix the errors quickly",
     "Only after a month without changes",
-    "Without recording the version in traces",
+    "Swap it in quietly without recording the version in traces, so analytics aren’t confused",
     "Gradually: task set, a small share of traffic, metric comparison, then everyone, with fast rollback"
    ],
    3,

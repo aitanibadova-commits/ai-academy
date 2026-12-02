@@ -110,8 +110,8 @@ Content.script("ai-agents-1-3", {
   [
    "What is the most reliable way to find all the steps of a process?",
    [
-    "Ask the model to guess them",
-    "Copy a template from the internet",
+    "Ask the model to list the typical steps for this kind of work",
+    "Copy a ready-made process map from a similar company",
     "Start building and see what breaks",
     "Watch an experienced employee do it aloud on a real example"
    ],
@@ -132,10 +132,10 @@ Content.script("ai-agents-1-3", {
   [
    "What is a sign that a step is too vague?",
    [
-    "It uses a fast model",
+    "It uses a fast and inexpensive model",
     "You can’t describe its output in one clear sentence",
     "It runs in parallel",
-    "It has a checkpoint"
+    "It is followed by a mandatory human checkpoint step"
    ],
    1,
    "A good step has a clear input and output that can be checked."
@@ -143,8 +143,8 @@ Content.script("ai-agents-1-3", {
   [
    "Which step should you automate first?",
    [
-    "The rarest and most complex one",
-    "All steps at once",
+    "The rarest and most complex one, where errors cost the most",
+    "All steps at once, so the work isn’t done twice",
     "A frequent, time-consuming step that is easy to check",
     "The step that needs human approval"
    ],

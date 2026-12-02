@@ -109,8 +109,8 @@ Content.script("ai-agents-1-2", {
   [
    "What is the main criterion for choosing a workflow over an agent?",
    [
-    "The workflow uses less code",
-    "The model is very large",
+    "The workflow has less code and a simpler interface",
+    "The model is too large to work freely",
     "You can draw the task’s path in advance",
     "The task involves text"
    ],
@@ -120,9 +120,9 @@ Content.script("ai-agents-1-2", {
   [
    "Which step inside a workflow should be given to the model?",
    [
-    "Comparing two dates",
+    "Comparing two dates in the request",
     "Routing by a field value",
-    "Checking a JSON format",
+    "Checking that the output is valid JSON with all the fields",
     "Understanding the meaning of a customer’s email"
    ],
    3,
@@ -132,9 +132,9 @@ Content.script("ai-agents-1-2", {
    "Why do long chains of free model decisions need more checks?",
    [
     "Each decision may be inaccurate, and an early error derails the rest",
-    "Models get tired",
+    "Models get tired and slow down towards the end of a chain",
     "Long chains are illegal",
-    "Checks make agents faster"
+    "Checks speed the agent up and save tokens at every step of a long chain"
    ],
    0,
    "Errors add up: each free step adds variability."
@@ -142,10 +142,10 @@ Content.script("ai-agents-1-2", {
   [
    "Which task is a good fit for an agent?",
    [
-    "A templated email mailing",
+    "Sending customers emails from a ready template",
     "Investigating an unusual incident from logs",
     "Moving data between two systems",
-    "Calculating a total from a table"
+    "Calculating the grand total from a ready table"
    ],
    1,
    "Agents pay off when the path is unknown and the result can be checked."

@@ -109,8 +109,8 @@ Content.script("ai-agents-4-1", {
    "What should come right after a model node in a workflow?",
    [
     "A check: does the JSON parse, are fields present, is the category allowed",
-    "The final write to the CRM",
-    "Another model call",
+    "The final write of the result to the CRM, without delay, so nothing is lost",
+    "Another model call that double-checks the first answer",
     "Nothing — models return valid JSON"
    ],
    0,
@@ -119,9 +119,9 @@ Content.script("ai-agents-4-1", {
   [
    "Why give nodes meaningful names?",
    [
-    "Platforms require it",
+    "The platforms require it when you save a workflow",
     "Expressions referring to them stay readable as the workflow grows",
-    "It makes the workflow faster",
+    "A workflow with clear names runs noticeably faster",
     "It hides the model"
    ],
    1,
@@ -130,8 +130,8 @@ Content.script("ai-agents-4-1", {
   [
    "Where should API keys live in n8n or Make?",
    [
-    "Written into the node",
-    "In the model prompt",
+    "Written directly into the node settings",
+    "In the model’s system prompt",
     "In the platform’s credentials store",
     "In the workflow’s name"
    ],
@@ -141,9 +141,9 @@ Content.script("ai-agents-4-1", {
   [
    "What is the right way to test a workflow?",
    [
-    "Run it on live emails at every edit",
+    "Run it on live customer emails after every edit to see real results straight away",
     "Test only the model node",
-    "Check only the first example",
+    "Check the first example and assume the rest will behave the same way",
     "Run a set of saved test inputs, including empty and unusual ones, through to the end"
    ],
    3,
