@@ -113,9 +113,9 @@ Content.script("ai-analytics-1-2", {
    "What distinguishes a KPI from an ordinary metric?",
    [
     "It has a target and an owner attached",
-    "It’s always a percentage",
+    "It is always expressed as a percentage of plan",
     "It’s calculated by AI",
-    "It’s shown in red"
+    "It is shown on the dashboard’s main screen"
    ],
    0,
    "A company has hundreds of metrics; a team should have a few KPIs."
@@ -123,9 +123,9 @@ Content.script("ai-analytics-1-2", {
   [
    "How should conversion be calculated across several days?",
    [
-    "Average the daily conversions",
+    "Average the daily conversions so that every day carries equal weight",
     "Divide the sum of numerators by the sum of denominators",
-    "Take the median day",
+    "Take the conversion of the median day",
     "Use the best day"
    ],
    1,
@@ -135,9 +135,9 @@ Content.script("ai-analytics-1-2", {
    "What is a guardrail metric for?",
    [
     "To replace the KPI",
-    "To make the dashboard longer",
+    "To replace the main KPI once it stops growing and the team loses its motivation",
     "To signal that the KPI’s growth was achieved to the business’s detriment",
-    "To track AI usage"
+    "To track how much the department spends on AI tools"
    ],
    2,
    "A guardrail is a boundary, not a target."
@@ -145,8 +145,8 @@ Content.script("ai-analytics-1-2", {
   [
    "How can AI help with a metric passport?",
    [
-    "By choosing the definition for the team",
-    "By inventing industry benchmarks",
+    "By choosing the final definition of the metric for the team to avoid wasting time on debates",
+    "By inventing industry benchmarks that are handy to compare with",
     "By deleting old metrics",
     "By asking questions the passport doesn’t answer, like returns or time zones"
    ],

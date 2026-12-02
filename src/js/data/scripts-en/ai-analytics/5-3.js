@@ -114,10 +114,10 @@ Content.script("ai-analytics-5-3", {
   [
    "What should you give the model before asking for a report script?",
    [
-    "Just the deadline",
+    "Just the report’s deadline",
     "A step-by-step description of the manual process, including implicit steps",
     "The database password",
-    "A screenshot of the final report only"
+    "Only a screenshot of the finished report so the model can copy its look exactly"
    ],
    1,
    "Implicit steps like removing test orders often surface here."
@@ -125,8 +125,8 @@ Content.script("ai-analytics-5-3", {
   [
    "Why make the period a parameter?",
    [
-    "It looks professional",
-    "Dates can’t be in code",
+    "It makes the code look professional",
+    "Dates can’t be stored directly in script code because it causes errors at runtime",
     "So the report can be rebuilt for any past period with the same result",
     "It speeds up loading"
    ],
@@ -136,9 +136,9 @@ Content.script("ai-analytics-5-3", {
   [
    "What should a script do if revenue jumps far beyond last week?",
    [
-    "Send the report anyway",
+    "Send the report anyway with a warning attached",
     "Delete the data",
-    "Average the numbers",
+    "Average the numbers with last week",
     "Stop with a clear message before sending"
    ],
    3,
@@ -148,8 +148,8 @@ Content.script("ai-analytics-5-3", {
    "Where should the database password live?",
    [
     "In environment variables or a settings file outside the repository",
-    "In the code",
-    "In the chat with the model",
+    "Directly in the script code, but encoded with base64",
+    "In the chat with the model so it can connect to the database itself",
     "In the report file"
    ],
    0,

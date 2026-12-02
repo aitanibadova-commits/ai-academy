@@ -94,8 +94,8 @@ Content.script("ai-analytics-6-2", {
   [
    "What is the “situation — complication — resolution” frame?",
    [
-    "A chart type",
-    "A data-cleaning method",
+    "A chart type for comparing three metrics",
+    "A data-cleaning method: find the missing-value situation, duplicate complication and fix",
     "A story order: what everyone agrees on, what changed, what you propose",
     "A color scheme"
    ],
@@ -105,8 +105,8 @@ Content.script("ai-analytics-6-2", {
   [
    "How do you direct attention to one series on a chart?",
    [
-    "Make every line a different bright color",
-    "Add a 3D effect",
+    "Make every line a different bright color so that each series is clearly visible",
+    "Add a 3D effect to the key line",
     "Remove the title",
     "Make all series gray and the key one a contrasting color with a label"
    ],
@@ -117,8 +117,8 @@ Content.script("ai-analytics-6-2", {
    "Why ask AI to mark each claim as data, hypothesis or speculation?",
    [
     "The model can add plausible causes that aren’t in the data",
-    "To make the text longer",
-    "It’s required by slides",
+    "To make the text longer and look more thorough",
+    "The slide template requires it and won’t accept text without labels",
     "To save time"
    ],
    0,

@@ -105,8 +105,8 @@ Content.script("ai-analytics-3-2", {
   [
    "What should you do before opening the pivot builder?",
    [
-    "Drag fields until it looks right",
-    "Add every column",
+    "Drag fields around in the builder until the result looks like the report you need",
+    "Add every column to the pivot so nothing is missed",
     "Phrase the question in one sentence and break it into rows, columns, values and filters",
     "Sort the data"
    ],
@@ -116,8 +116,8 @@ Content.script("ai-analytics-3-2", {
   [
    "A row in the data is an order line. What does “count” in a pivot show?",
    [
-    "The number of orders",
-    "The number of customers",
+    "The number of unique orders in the period",
+    "The number of customers who placed orders",
     "Revenue",
     "The number of lines, not orders"
    ],
@@ -128,8 +128,8 @@ Content.script("ai-analytics-3-2", {
    "How should a chain’s average order value be calculated?",
    [
     "Divide total revenue by total number of orders",
-    "Average the stores’ average order values",
-    "Take the largest store’s value",
+    "Average the average order values of all the chain’s stores",
+    "Take the value of the largest store",
     "Sum the averages"
    ],
    0,
@@ -138,9 +138,9 @@ Content.script("ai-analytics-3-2", {
   [
    "The pivot total doesn’t match the source sum. What’s a likely cause?",
    [
-    "The pivot is too big",
+    "The pivot is too big, so the program rounds the intermediate subtotals by row",
     "A filter, empty values, text instead of numbers or an outdated source range",
-    "The chart type",
+    "An unsuitable chart type was chosen",
     "The font"
    ],
    1,

@@ -90,7 +90,7 @@ Content.script("ai-analytics-6-1", {
    "What should you ask the requester first?",
    [
     "Which decision they’ll make looking at the screen, and how often",
-    "Which charts and colors they want",
+    "Which charts, colors and fonts they want on the main screen",
     "Which BI tool to use",
     "How many filters to add"
    ],
@@ -100,9 +100,9 @@ Content.script("ai-analytics-6-1", {
   [
    "Why store numerators and denominators in the data mart instead of finished shares?",
    [
-    "Shares take more space",
+    "Shares take up more storage space and slow down the nightly refresh of the data mart",
     "So shares are recalculated correctly for any grouping instead of averaging percentages",
-    "BI tools can’t show percentages",
+    "BI tools can’t display percentages",
     "It’s faster to type"
    ],
    1,
@@ -111,10 +111,10 @@ Content.script("ai-analytics-6-1", {
   [
    "What makes a KPI card meaningful?",
    [
-    "A large font",
+    "A large font and a number visible from anywhere",
     "An animation",
     "A comparison with a comparable previous period or the plan",
-    "A bright color"
+    "A bright color that draws attention to the figure on the screen"
    ],
    2,
    "Label the comparison period explicitly."
@@ -122,9 +122,9 @@ Content.script("ai-analytics-6-1", {
   [
    "What should be checked before showing a dashboard?",
    [
-    "Only the colors",
+    "Only the colors, fonts and labels on the charts",
     "Nothing",
-    "The tool’s version",
+    "The BI tool’s version and the dashboard’s compatibility with the client’s mobile app",
     "Reconciliation with the source, extreme filters, empty values and division by zero"
    ],
    3,

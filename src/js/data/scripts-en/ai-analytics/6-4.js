@@ -83,7 +83,7 @@ Content.script("ai-analytics-6-4", {
   [
    "Which of these is a recommendation rather than a fact or a conclusion?",
    [
-    "The repeat-purchase share in the partner channel fell",
+    "The repeat-purchase share in the partner channel fell by five points last quarter",
     "The overall drop is explained by one channel",
     "Other channels didn’t change",
     "Revisit the partner program terms and test the change on some partners"
@@ -95,8 +95,8 @@ Content.script("ai-analytics-6-4", {
    "Customers with long delivery buy again less often. What follows?",
    [
     "It may be a confounder such as region, so check within segments or run an experiment",
-    "Delivery definitely scares customers off",
-    "Delivery has no effect",
+    "Long delivery definitely scares customers off, so it must be cut everywhere at once",
+    "Delivery has no effect at all",
     "The data is wrong"
    ],
    0,
@@ -105,9 +105,9 @@ Content.script("ai-analytics-6-4", {
   [
    "How should a project defense begin?",
    [
-    "With the project history",
+    "With the history of the project and how the team arrived at it",
     "With the answer to the client’s question and the proposal",
-    "With the methodology",
+    "With the detailed methodology",
     "With the data audit"
    ],
    1,
@@ -116,7 +116,7 @@ Content.script("ai-analytics-6-4", {
   [
    "What should you do if you don’t know the answer to a question at the defense?",
    [
-    "Name a plausible figure",
+    "Name a plausible figure and send the correction by email after the meeting",
     "Ask AI right during the meeting",
     "Honestly say it wasn’t checked, why it matters and how to check it",
     "Change the subject"

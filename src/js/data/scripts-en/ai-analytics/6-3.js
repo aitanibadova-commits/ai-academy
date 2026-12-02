@@ -113,7 +113,7 @@ Content.script("ai-analytics-6-3", {
   [
    "Where does an analytical study begin?",
    [
-    "With exporting all available data",
+    "With exporting all available data, so something interesting can be found in it later",
     "With choosing attractive charts",
     "With a precise question: metric, period, comparison and the decision at stake",
     "With training a model"
@@ -124,9 +124,9 @@ Content.script("ai-analytics-6-3", {
   [
    "Why write down in advance what will confirm a hypothesis?",
    [
-    "To make the report longer",
+    "To make the report longer, with a methodology section for the manager",
     "pandas requires it",
-    "To avoid doing an audit",
+    "To avoid doing a data audit",
     "To guard against fitting an explanation to whatever chart comes out"
    ],
    3,
@@ -136,8 +136,8 @@ Content.script("ai-analytics-6-3", {
    "What can look like a metric drop even though customer behavior didn’t change?",
    [
     "A switch of accounting system or data recording logic",
-    "A seasonal promotion",
-    "A new report design",
+    "A seasonal promotion run by competitors",
+    "A new report design with different colors and block order",
     "Growth in headcount"
    ],
    0,
@@ -146,10 +146,10 @@ Content.script("ai-analytics-6-3", {
   [
    "What is the mix effect?",
    [
-    "A change in the metric within each segment",
+    "The same change in the metric within each segment taken separately",
     "A change in the overall metric due to shifting segment weights",
     "A bug in the code",
-    "A seasonal fluctuation"
+    "A seasonal fluctuation of the metric"
    ],
    1,
    "The overall share can fall just because a weak segment’s share grew, while everything within segments is stable."

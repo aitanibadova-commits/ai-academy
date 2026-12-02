@@ -111,9 +111,9 @@ Content.script("ai-analytics-5-2", {
    "What should you formulate before asking for a chart?",
    [
     "The one-sentence conclusion the chart should show",
-    "The color scheme",
+    "The color scheme and fonts to be used on the chart",
     "The file name",
-    "The number of bars"
+    "The number of bars on the chart"
    ],
    0,
    "If you can’t state the conclusion, it’s too early for a chart."
@@ -132,8 +132,8 @@ Content.script("ai-analytics-5-2", {
   [
    "Why must a bar chart’s value axis start at zero?",
    [
-    "It’s a library default",
-    "It saves space",
+    "It’s the library’s default, and the settings don’t allow changing it at all",
+    "It saves space on the slide",
     "A bar’s length must be proportional to the value, or differences look bigger",
     "It looks modern"
    ],
@@ -143,8 +143,8 @@ Content.script("ai-analytics-5-2", {
   [
    "Why build a chart from a separate aggregated table?",
    [
-    "It’s faster to draw",
-    "Charts can’t use raw data",
+    "The chart draws faster that way and puts less load on the computer when shown",
+    "Charts can’t be built from raw data",
     "To use more memory",
     "You see exactly which numbers are drawn and can reconcile them"
    ],

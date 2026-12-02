@@ -118,10 +118,10 @@ Content.script("ai-analytics-2-1", {
   [
    "Why check whether the record ID is unique?",
    [
-    "To sort faster",
+    "To sort and filter the table by its key more quickly",
     "One record counted twice inflates every total",
     "It’s required by Excel",
-    "To find the newest record"
+    "To find the newest record for every customer"
    ],
    1,
    "Duplicates are one of the most common and insidious problems."
@@ -129,8 +129,8 @@ Content.script("ai-analytics-2-1", {
   [
    "What’s a reliable quality test?",
    [
-    "Staring at the table for an hour",
-    "Asking the model if the data is fine",
+    "Spend an hour carefully looking through the table row by row by eye",
+    "Ask the model whether the data looks fine",
     "Reconciling a total with a figure known from another source",
     "Counting the columns"
    ],
@@ -140,9 +140,9 @@ Content.script("ai-analytics-2-1", {
   [
    "How should the model’s guesses about field meanings be treated?",
    [
-    "Accepted as fact",
+    "Accepted as fact if they sound plausible",
     "Ignored entirely",
-    "Used only for charts",
+    "Used only to label the charts",
     "Confirmed with the data owner"
    ],
    3,

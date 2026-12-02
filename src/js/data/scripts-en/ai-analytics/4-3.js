@@ -86,8 +86,8 @@ Content.script("ai-analytics-4-3", {
    "What’s the main way to check a query?",
    [
     "Check properties of the result on data: granularity, completeness, an independent total",
-    "Read it carefully once more",
-    "Ask the model if it’s sure",
+    "Read the query carefully once more, line by line, checking the syntax of every join it contains",
+    "Ask the model whether it’s sure about the result",
     "Run it twice"
    ],
    0,
@@ -96,10 +96,10 @@ Content.script("ai-analytics-4-3", {
   [
    "How do you find customers who got lost from a report?",
    [
-    "Sort the report",
+    "Sort the report by customer and scroll through it looking for gaps in the alphabet",
     "Compare with the source using NOT EXISTS or a LEFT JOIN with a NULL check",
     "Count the columns",
-    "Look at the chart"
+    "Look at the chart by customer"
    ],
    1,
    "Often they’re customers without orders or with a date on the boundary."
@@ -108,9 +108,9 @@ Content.script("ai-analytics-4-3", {
    "Why review a query in a new chat?",
    [
     "It’s cheaper",
-    "New chats are faster",
+    "New chats respond faster and don’t use up the limit",
     "In the same chat the model tends to defend its own version",
-    "Old chats lose the query"
+    "In old chats the model gradually loses the text of the query"
    ],
    2,
    "Ask for concrete risks and control queries, not a general verdict."
@@ -118,7 +118,7 @@ Content.script("ai-analytics-4-3", {
   [
    "What should you remember about EXPLAIN ANALYZE in PostgreSQL?",
    [
-    "It only reads the plan",
+    "It only reads the plan, never the data",
     "It deletes data",
     "It works only on small tables",
     "It actually executes the query"

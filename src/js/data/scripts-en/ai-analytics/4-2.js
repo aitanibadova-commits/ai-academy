@@ -105,8 +105,8 @@ Content.script("ai-analytics-4-2", {
   [
    "What is a table’s granularity?",
    [
-    "Its size in megabytes",
-    "The number of columns",
+    "Its size in megabytes on the server’s disk",
+    "The number of columns and their data types",
     "Its sort order",
     "What one row of the table means"
    ],
@@ -117,8 +117,8 @@ Content.script("ai-analytics-4-2", {
    "Why do totals inflate after joining orders with payments?",
    [
     "Orders with several payments repeat, and the sums add up the repeats",
-    "Payments are in another currency",
-    "The database is slow",
+    "Payments are stored in another currency and converted at the rate during the join",
+    "The database is slow to refresh aggregates",
     "NULLs are counted"
    ],
    0,
@@ -127,9 +127,9 @@ Content.script("ai-analytics-4-2", {
   [
    "A condition on the right table in WHERE after a LEFT JOIN does what?",
    [
-    "Speeds up the query",
+    "Speeds up the query because the filter is applied before the tables are joined",
     "Removes unmatched rows, effectively making it an INNER JOIN",
-    "Adds rows",
+    "Adds rows with NULLs on the left",
     "Nothing"
    ],
    1,

@@ -104,10 +104,10 @@ Content.script("ai-analytics-3-1", {
   [
    "What should a formula request always include?",
    [
-    "Only the function name",
+    "Only the name of the function you need and the desired result in one line",
     "The sheet and column layout, a few sample rows, the program version and language",
     "The whole workbook",
-    "Nothing — the model sees the table"
+    "Nothing extra — the model can see the open table in full, with all of its sheets"
    ],
    1,
    "The model doesn’t see your table and would otherwise guess."
@@ -115,10 +115,10 @@ Content.script("ai-analytics-3-1", {
   [
    "Why ask the model to list assumptions?",
    [
-    "To make the answer longer",
+    "To make the answer more detailed and convincing for colleagues who read it",
     "It’s required by Excel",
     "Each assumption, like “codes are unique,” tells you what to check",
-    "To skip testing"
+    "So the formula needn’t be tested on data"
    ],
    2,
    "If the model can’t explain part of the formula, simplify it."
@@ -126,8 +126,8 @@ Content.script("ai-analytics-3-1", {
   [
    "What’s the risk of wrapping everything in IFERROR?",
    [
-    "The formula gets slower",
-    "It doesn’t work in Sheets",
+    "The formula slows down noticeably on large tables with thousands of rows",
+    "This function doesn’t work in Google Sheets",
     "None",
     "Unexpected errors vanish along with expected ones"
    ],
@@ -138,8 +138,8 @@ Content.script("ai-analytics-3-1", {
    "When should a formula be filled down the whole column?",
    [
     "After it passes on a few control rows with known answers",
-    "Immediately",
-    "After the model says it’s correct",
+    "Straight away, to see results on every row and spot errors by eye",
+    "Once the model confirms that the formula is correct",
     "Never"
    ],
    0,
