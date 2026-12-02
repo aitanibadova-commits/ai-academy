@@ -94,7 +94,7 @@ Content.script("ai-analytics-6-2", {
   [
    "What is the “situation — complication — resolution” frame?",
    [
-    "A chart type for comparing three metrics",
+    "A chart type for comparing three metrics: the starting, intermediate and final values",
     "A data-cleaning method: find the missing-value situation, duplicate complication and fix",
     "A story order: what everyone agrees on, what changed, what you propose",
     "A color scheme"

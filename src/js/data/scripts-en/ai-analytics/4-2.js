@@ -118,7 +118,7 @@ Content.script("ai-analytics-4-2", {
    [
     "Orders with several payments repeat, and the sums add up the repeats",
     "Payments are stored in another currency and converted at the rate during the join",
-    "The database is slow to refresh aggregates",
+    "The database is slow to refresh aggregates, so old and new values get summed together",
     "NULLs are counted"
    ],
    0,

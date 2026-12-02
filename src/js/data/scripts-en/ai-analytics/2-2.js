@@ -112,7 +112,7 @@ Content.script("ai-analytics-2-2", {
     "To clean the whole file at once and return a finished table without notes",
     "A diagnosis: a list of problems with columns and example rows",
     "A dashboard",
-    "A short summary of what is in the data"
+    "A short summary of what is in the data and the conclusions that can be drawn"
    ],
    1,
    "The list of problems is the work plan."
@@ -144,7 +144,7 @@ Content.script("ai-analytics-2-2", {
    [
     "Some numbers were stored as text and weren’t counted before",
     "The sum formula is wrong and now counts some rows twice after the edit",
-    "Some rows were deleted during cleaning",
+    "Some rows with amounts were accidentally deleted while cleaning spaces",
     "Nothing"
    ],
    0,

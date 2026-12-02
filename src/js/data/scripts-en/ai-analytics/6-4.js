@@ -84,7 +84,7 @@ Content.script("ai-analytics-6-4", {
    "Which of these is a recommendation rather than a fact or a conclusion?",
    [
     "The repeat-purchase share in the partner channel fell by five points last quarter",
-    "The overall drop is explained by one channel",
+    "The overall drop in repeat purchases is explained by changes in one partner channel",
     "Other channels didn’t change",
     "Revisit the partner program terms and test the change on some partners"
    ],
@@ -117,7 +117,7 @@ Content.script("ai-analytics-6-4", {
    "What should you do if you don’t know the answer to a question at the defense?",
    [
     "Name a plausible figure and send the correction by email after the meeting",
-    "Ask AI right during the meeting",
+    "Ask AI right during the meeting and read out its answer, citing it as the source",
     "Honestly say it wasn’t checked, why it matters and how to check it",
     "Change the subject"
    ],

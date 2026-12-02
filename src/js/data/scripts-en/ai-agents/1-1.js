@@ -114,7 +114,7 @@ Content.script("ai-agents-1-1", {
   [
    "What most clearly distinguishes an agent from a chatbot or a fixed workflow?",
    [
-    "It runs on a larger and more expensive model",
+    "It runs on a larger, more expensive model with a bigger context window",
     "The model itself chooses the next step as it works",
     "It has a nicer interface, more settings and a detailed chat history",
     "It never makes mistakes"
@@ -136,7 +136,7 @@ Content.script("ai-agents-1-1", {
   [
    "Why set a technical stop limit in code as well as in the instructions?",
    [
-    "Code is easier to read than long model instructions",
+    "Code is easier to read and maintain than long model instructions in natural language",
     "Models usually ignore any limits that are written into the instructions as text",
     "It makes the agent faster",
     "It fires even when the model is sure it just needs a bit more"

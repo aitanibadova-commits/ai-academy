@@ -111,7 +111,7 @@ Content.script("ai-analytics-6-1", {
   [
    "What makes a KPI card meaningful?",
    [
-    "A large font and a number visible from anywhere",
+    "A large font and a number clearly visible from anywhere in the meeting room",
     "An animation",
     "A comparison with a comparable previous period or the plan",
     "A bright color that draws attention to the figure on the screen"

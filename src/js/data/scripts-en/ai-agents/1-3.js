@@ -111,7 +111,7 @@ Content.script("ai-agents-1-3", {
    "What is the most reliable way to find all the steps of a process?",
    [
     "Ask the model to list the typical steps for this kind of work",
-    "Copy a ready-made process map from a similar company",
+    "Copy a ready-made process map from a similar company and adapt its names",
     "Start building and see what breaks",
     "Watch an experienced employee do it aloud on a real example"
    ],

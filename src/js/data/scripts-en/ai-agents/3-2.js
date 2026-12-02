@@ -109,7 +109,7 @@ Content.script("ai-agents-3-2", {
    "What problem does MCP primarily solve?",
    [
     "Each application integrating with each service separately",
-    "Models answering complex requests too slowly",
+    "Models answering complex requests too slowly when the context is large",
     "The cost of tokens",
     "Translating requests between different programming languages and formats"
    ],

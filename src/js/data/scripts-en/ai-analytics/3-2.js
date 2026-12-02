@@ -129,7 +129,7 @@ Content.script("ai-analytics-3-2", {
    [
     "Divide total revenue by total number of orders",
     "Average the average order values of all the chain’s stores",
-    "Take the value of the largest store",
+    "Take the value of the largest store as the most representative",
     "Sum the averages"
    ],
    0,

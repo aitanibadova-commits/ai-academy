@@ -31,8 +31,8 @@ Content.lesson("От промпта к workflow и агентам", {
   },
   quiz: [
    ["Процесс всегда одинаков: письмо → извлечь поля → записать в таблицу. Что выбрать?",["Автономного агента","Простой workflow","Ничего не автоматизировать","Мультиагентную систему"],1,"Предсказуемые шаги — задача для workflow."],
-   ["Что главное в описании инструмента для агента?",["Красивое название","Точное описание назначения, параметров и условий использования","Длина описания","Эмодзи"],1,"Модель выбирает инструменты по описаниям."],
-   ["С чего начинать автоматизацию?",["С самого сложного процесса","С частого процесса с понятным входом, выходом и метрикой — по одному шагу","С покупки платформы","С найма разработчиков"],1,"Инкрементальный подход снижает риск."]
+   ["Что главное в описании инструмента для агента?",["Красивое понятное название","Точное описание назначения, параметров и условий использования","Длина описания: чем подробнее, тем чаще модель выбирает этот инструмент","Эмодзи"],1,"Модель выбирает инструменты по описаниям."],
+   ["С чего начинать автоматизацию?",["С самого сложного процесса","С частого процесса с понятным входом, выходом и метрикой — по одному шагу","С покупки платформы автоматизации и подключения к ней всех систем компании сразу","С найма разработчиков"],1,"Инкрементальный подход снижает риск."]
   ],
   lab: {
    title: "Проект автоматизации",
@@ -65,8 +65,8 @@ Content.lesson("От промпта к workflow и агентам", {
   },
   quiz: [
    ["The process is always the same: email → extract fields → write to a spreadsheet. What do you choose?",["An autonomous agent","A simple workflow","Don’t automate","A multi-agent system"],1,"Predictable steps are a job for a workflow."],
-   ["What matters most in a tool description for an agent?",["A nice name","A precise description of purpose, parameters and when to use it","Length","Emojis"],1,"The model chooses tools by their descriptions."],
-   ["Where do you start automating?",["With the hardest process","With a frequent process that has clear input, output and a metric — one step at a time","By buying a platform","By hiring developers"],1,"An incremental approach reduces risk."]
+   ["What matters most in a tool description for an agent?",["A nice, clear name","A precise description of purpose, parameters and when to use it","Length: the more detailed, the more often the model picks the tool","Emojis"],1,"The model chooses tools by their descriptions."],
+   ["Where do you start automating?",["With the hardest process","With a frequent process that has clear input, output and a metric — one step at a time","By buying an automation platform and connecting every company system to it at once","By hiring developers"],1,"An incremental approach reduces risk."]
   ],
   lab: {
    title: "An automation project",
@@ -107,8 +107,8 @@ Content.lesson("От промпта к workflow и агентам", {
   ],
   quiz2: [
    ["Финансовый аналитик делает ежемесячный разбор отклонений бюджета по 12 независимым статьям, в конце нужна общая сводка. Какой паттерн лучше?",["Параллелизация: 12 независимых разборов, затем шаг сводки","Автономный агент, который сам выберет, какие статьи смотреть","Один промпт со всеми 12 статьями сразу","Маршрутизация по типу статьи"],0,"Независимые подзадачи выполняют параллельно, а итог сводят отдельным шагом."],
-   ["HR-workflow рассылает кандидатам приглашения на интервью. Какая схема прав безопаснее?",["Доступ ко всей почте HR и календарям всех сотрудников","Отправка писем с любого адреса компании","Чтение и запись в ATS без ограничений","Отправка только с адреса рекрутинга по шаблону, чтение слотов только в календарях интервьюеров, первые 2 недели — отправка после подтверждения рекрутером"],3,"Минимальные права плюс поэтапное снятие подтверждения по метрике."],
-   ["Агент ИТ-поддержки иногда зацикливается на «поиск → поиск → поиск» и тратит 3 $ на тикет вместо 0,2 $. Первое исправление?",["Сменить модель на более мощную","Удалить инструмент поиска","Ввести лимит шагов и бюджета на тикет с передачей человеку и разобрать журнал зациклившихся запусков","Увеличить месячный бюджет"],2,"Лимиты сразу останавливают ущерб, а журнал показывает причину цикла."]
+   ["HR-workflow рассылает кандидатам приглашения на интервью. Какая схема прав безопаснее?",["Доступ ко всей почте HR и календарям всех сотрудников, чтобы агент сам находил свободные окна","Отправка писем с любого адреса компании","Чтение и запись в ATS без ограничений","Отправка только с адреса рекрутинга по шаблону, чтение слотов только в календарях интервьюеров, первые 2 недели — отправка после подтверждения рекрутером"],3,"Минимальные права плюс поэтапное снятие подтверждения по метрике."],
+   ["Агент ИТ-поддержки иногда зацикливается на «поиск → поиск → поиск» и тратит 3 $ на тикет вместо 0,2 $. Первое исправление?",["Сменить модель на более мощную","Удалить инструмент поиска","Ввести лимит шагов и бюджета на тикет с передачей человеку и разобрать журнал зациклившихся запусков","Увеличить месячный бюджет на агента, раз дорогие тикеты всё равно встречаются редко и в итоге решаются"],2,"Лимиты сразу останавливают ущерб, а журнал показывает причину цикла."]
   ],
   quizWhy: [
    {why:["Агент добавляет стоимость и непредсказуемость там, где шаги заранее известны.","","Частый предсказуемый процесс — лучший кандидат на автоматизацию.","Несколько агентов на три фиксированных шага — избыточная сложность."],sec:0},
@@ -206,9 +206,9 @@ Content.lesson("От промпта к workflow и агентам", {
    {title:"Launch readiness checklist",text:"[ ] Process described manually, “before” metric: {{time / errors}}\n[ ] For each step: empty input / invalid output / service down\n[ ] Least-privilege rights, a dedicated service account\n[ ] Human confirmation for: {{consequential actions}}\n[ ] Manual queue and its owner: {{who}}\n[ ] Limits: {{steps}} steps, {{budget}} per run\n[ ] Log: input, prompt version, answer, tools, cost\n[ ] Test set passed: {{result}}\n[ ] Alerts: {{conditions}} → {{to whom}}\n[ ] Rollback plan to the manual process: {{how}}"}
   ],
   quiz2: [
-   ["A financial analyst does a monthly variance review across 12 independent budget lines, with an overall summary at the end. Which pattern fits best?",["Parallelization: 12 independent reviews, then a summary step","An autonomous agent that decides which lines to look at","One prompt with all 12 lines at once","Routing by line type"],0,"Independent subtasks run in parallel, and a separate step merges the result."],
-   ["An HR workflow sends interview invitations to candidates. Which permission setup is safest?",["Access to all HR mail and every employee’s calendar","Sending from any company address","Unrestricted read and write in the ATS","Sending only from the recruiting address using a template, reading free slots only in interviewers’ calendars, and for the first 2 weeks sending only after a recruiter confirms"],3,"Least privilege plus staged removal of confirmation based on a metric."],
-   ["An IT support agent sometimes loops “search → search → search” and spends $3 per ticket instead of $0.20. First fix?",["Switch to a more powerful model","Remove the search tool","Add a per-ticket step and budget limit with handoff to a human, and review the logs of the looping runs","Raise the monthly budget"],2,"Limits stop the damage immediately, and the logs reveal why it loops."]
+   ["A financial analyst does a monthly variance review across 12 independent budget lines, with an overall summary at the end. Which pattern fits best?",["Parallelization: 12 independent reviews, then a summary step","An autonomous agent that decides which budget lines to look at and in what order","One prompt with all 12 lines at once","Routing by line type"],0,"Independent subtasks run in parallel, and a separate step merges the result."],
+   ["An HR workflow sends interview invitations to candidates. Which permission setup is safest?",["Access to all HR mail and every employee’s calendar, so the agent can find free slots on its own","Sending from any company address","Unrestricted read and write in the ATS","Sending only from the recruiting address using a template, reading free slots only in interviewers’ calendars, and for the first 2 weeks sending only after a recruiter confirms"],3,"Least privilege plus staged removal of confirmation based on a metric."],
+   ["An IT support agent sometimes loops “search → search → search” and spends $3 per ticket instead of $0.20. First fix?",["Switch to a more powerful model","Remove the search tool","Add a per-ticket step and budget limit with handoff to a human, and review the logs of the looping runs","Raise the agent’s monthly budget, since expensive tickets are rare and do get resolved in the end"],2,"Limits stop the damage immediately, and the logs reveal why it loops."]
   ],
   quizWhy: [
    {why:["An agent adds cost and unpredictability where the steps are known in advance.","","A frequent, predictable process is the best candidate for automation.","Several agents for three fixed steps is needless complexity."],sec:0},

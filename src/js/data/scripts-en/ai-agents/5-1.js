@@ -124,7 +124,7 @@ Content.script("ai-agents-5-1", {
   [
    "Why check the trajectory, not just the answer?",
    [
-    "Trajectories are shorter than answers and quicker to review",
+    "Trajectories are shorter than answers, quicker to review and easier to compare across versions",
     "It is required by the API",
     "An error or forbidden step can hide behind a correct-looking answer",
     "Checking the trajectory fully replaces the set of test tasks and their references"

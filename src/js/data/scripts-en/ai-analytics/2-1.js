@@ -130,7 +130,7 @@ Content.script("ai-analytics-2-1", {
    "What’s a reliable quality test?",
    [
     "Spend an hour carefully looking through the table row by row by eye",
-    "Ask the model whether the data looks fine",
+    "Ask the model whether the data looks fine and request a list of problems it found",
     "Reconciling a total with a figure known from another source",
     "Counting the columns"
    ],

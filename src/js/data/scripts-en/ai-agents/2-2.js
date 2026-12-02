@@ -137,7 +137,7 @@ Content.script("ai-agents-2-2", {
     "So the report looks fuller and the orchestrator trusts its conclusions",
     "Otherwise the orchestrator takes gaps for an absence of data",
     "It is required by JSON",
-    "To grade the worker and penalise it for the gaps"
+    "To grade the worker and penalise it for the gaps in its research"
    ],
    1,
    "Explicit gaps prevent a result built on an incomplete picture without anyone knowing."

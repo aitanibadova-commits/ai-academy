@@ -87,7 +87,7 @@ Content.script("ai-analytics-4-3", {
    [
     "Check properties of the result on data: granularity, completeness, an independent total",
     "Read the query carefully once more, line by line, checking the syntax of every join it contains",
-    "Ask the model whether it’s sure about the result",
+    "Ask the model whether it’s sure about the result and have it explain every line of the query in detail",
     "Run it twice"
    ],
    0,
@@ -108,7 +108,7 @@ Content.script("ai-analytics-4-3", {
    "Why review a query in a new chat?",
    [
     "It’s cheaper",
-    "New chats respond faster and don’t use up the limit",
+    "New chats respond faster and don’t use up the daily message limit",
     "In the same chat the model tends to defend its own version",
     "In old chats the model gradually loses the text of the query"
    ],

@@ -125,7 +125,7 @@ Content.script("ai-analytics-5-3", {
   [
    "Why make the period a parameter?",
    [
-    "It makes the code look professional",
+    "It makes the code look professional and easier to show colleagues at review or in a portfolio",
     "Dates can’t be stored directly in script code because it causes errors at runtime",
     "So the report can be rebuilt for any past period with the same result",
     "It speeds up loading"

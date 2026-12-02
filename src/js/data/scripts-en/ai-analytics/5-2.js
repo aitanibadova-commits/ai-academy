@@ -144,7 +144,7 @@ Content.script("ai-analytics-5-2", {
    "Why build a chart from a separate aggregated table?",
    [
     "The chart draws faster that way and puts less load on the computer when shown",
-    "Charts can’t be built from raw data",
+    "Charts can’t be built from raw data: libraries accept only summary tables",
     "To use more memory",
     "You see exactly which numbers are drawn and can reconcile them"
    ],

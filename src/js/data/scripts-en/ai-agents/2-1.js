@@ -106,7 +106,7 @@ Content.script("ai-agents-2-1", {
    "What is the main advantage of putting gates between chain steps?",
    [
     "The chain runs faster because all of its steps can run in parallel",
-    "Fewer tokens are spent at every single step",
+    "Fewer tokens are spent at every single step, since each model sees only its own fragment",
     "A first-step error doesn’t quietly pass through the whole chain",
     "The model writes longer answers"
    ],
@@ -141,7 +141,7 @@ Content.script("ai-agents-2-1", {
     "When the answer on that path differs only in tone and style",
     "When it has its own data, tools or safety rules",
     "Always — more paths are better",
-    "Never: one shared path should handle every task"
+    "Never: one shared path should handle every task with one prompt"
    ],
    1,
    "Paths that differ only slightly are better merged into one with a parameter."

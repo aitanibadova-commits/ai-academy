@@ -114,7 +114,7 @@ Content.script("ai-agents-2-3", {
   [
    "Why give the critic a “no remarks” option?",
    [
-    "To save tokens when the text is already short",
+    "To save tokens and time when the text is already short and nearly finished",
     "Otherwise it finds something to change even in good text and spoils it",
     "Otherwise the critic can’t produce an answer in the required format and the loop stops",
     "It makes the loop longer"

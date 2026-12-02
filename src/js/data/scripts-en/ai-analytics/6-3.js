@@ -114,7 +114,7 @@ Content.script("ai-analytics-6-3", {
    "Where does an analytical study begin?",
    [
     "With exporting all available data, so something interesting can be found in it later",
-    "With choosing attractive charts",
+    "With choosing attractive charts and a report template that the data will later fill in",
     "With a precise question: metric, period, comparison and the decision at stake",
     "With training a model"
    ],
@@ -136,7 +136,7 @@ Content.script("ai-analytics-6-3", {
    "What can look like a metric drop even though customer behavior didn’t change?",
    [
     "A switch of accounting system or data recording logic",
-    "A seasonal promotion run by competitors",
+    "A seasonal promotion run by competitors in the same month",
     "A new report design with different colors and block order",
     "Growth in headcount"
    ],

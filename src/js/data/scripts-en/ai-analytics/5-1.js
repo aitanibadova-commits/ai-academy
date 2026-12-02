@@ -115,7 +115,7 @@ Content.script("ai-analytics-5-1", {
     "Prints a message to the log if the condition is false and carries on running",
     "Speeds up the code",
     "Stops execution if a condition, like matching totals, is false",
-    "Saves an intermediate file"
+    "Saves an intermediate file with the check result to compare by hand later"
    ],
    2,
    "Silent errors become loud ones."

@@ -94,7 +94,7 @@ Content.script("ai-agents-3-1", {
    [
     "The description: what it does, when to use it and what it returns",
     "The tool’s internal code, which the model reads before every single call",
-    "The tool’s position in the overall list of tools",
+    "The tool’s position in the list: the model favours the first ones it sees",
     "The length of the name"
    ],
    0,

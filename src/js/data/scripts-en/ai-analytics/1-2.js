@@ -125,7 +125,7 @@ Content.script("ai-analytics-1-2", {
    [
     "Average the daily conversions so that every day carries equal weight",
     "Divide the sum of numerators by the sum of denominators",
-    "Take the conversion of the median day",
+    "Take the conversion of the median day so outliers don’t skew the total",
     "Use the best day"
    ],
    1,

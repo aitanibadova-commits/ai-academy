@@ -50,6 +50,15 @@ if (cmd === 'stats') {
     const ls = [['RU', x.ru.q], ['EN', x.en && x.en.q]].filter(([, q]) => q && longest(q)); if (!ls.length) return;
     console.log('#' + x.key); ls.forEach(([l, q]) => console.log(l, q[0], '|', q[1].map((o, i) => `${i === q[2] ? '✓' : ''}${i}(${String(o).length}):${o}`).join(' | ')));
   });
+} else if (cmd === 'second') {
+  // верный ответ — второй по длине: кандидаты, где ближайший более короткий неверный вариант легко удлинить
+  const rank = q => { const L = q[1].map(o => String(o).length); return L.filter(l => l > L[q[2]]).length; };
+  const near = q => { const L = q[1].map(o => String(o).length); let bi = -1; L.forEach((l, i) => { if (i !== q[2] && l <= L[q[2]] && (bi < 0 || l > L[bi])) bi = i; }); return bi; };
+  const lim = +process.argv[4] || 1e9; let n = 0;
+  load().filter(x => x.course === process.argv[3] && rank(x.ru.q) === 1 && x.en && rank(x.en.q) === 1).forEach(x => {
+    if (n++ >= lim) return; console.log('#' + x.key);
+    [['RU', x.ru.q], ['EN', x.en.q]].forEach(([l, q]) => { const i = near(q); console.log(l, q[0], '| ✓', String(q[1][q[2]]).length, q[1][q[2]], '| удлинить', i, `(${String(q[1][i]).length}):`, q[1][i]); });
+  });
 } else if (cmd === 'apply') {
   const edits = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')); const items = new Map(load().map(x => [x.key, x]));
   const texts = {}; const get = f => texts[f] ?? (texts[f] = fs.readFileSync(f, 'utf8'));

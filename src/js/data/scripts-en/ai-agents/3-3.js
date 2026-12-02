@@ -143,7 +143,7 @@ Content.script("ai-agents-3-3", {
    "What should go into long-term memory?",
    [
     "Short, self-contained facts with a source and date",
-    "The full conversation transcript, uncut",
+    "The full conversation transcript, uncut and word for word",
     "Every tool response in full, exactly in the form in which it came",
     "The model’s reasoning"
    ],

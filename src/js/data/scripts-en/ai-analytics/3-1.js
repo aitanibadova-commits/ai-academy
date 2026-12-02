@@ -127,7 +127,7 @@ Content.script("ai-analytics-3-1", {
    "What’s the risk of wrapping everything in IFERROR?",
    [
     "The formula slows down noticeably on large tables with thousands of rows",
-    "This function doesn’t work in Google Sheets",
+    "This function doesn’t work in Google Sheets and breaks the file when opened",
     "None",
     "Unexpected errors vanish along with expected ones"
    ],
