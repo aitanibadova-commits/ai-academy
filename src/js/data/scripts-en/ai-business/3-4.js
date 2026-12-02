@@ -111,7 +111,7 @@ Content.script("ai-business-3-4", {
    [
     "A planned handover of a case to a person when the cost of error is high or the model can’t cope",
     "A system failure",
-    "Increasing the model’s priority",
+    "Raising the model’s priority in the provider’s queue when a customer waits too long for a reply",
     "Sending the customer to the website"
    ],
    0,
@@ -120,7 +120,7 @@ Content.script("ai-business-3-4", {
   [
    "Which signal is more reliably checked by a workflow rule than by the model?",
    [
-    "The customer’s tone",
+    "The customer’s tone and how irritated their latest messages sound",
     "The number of repeated messages or a key-customer flag in the CRM",
     "Sarcasm",
     "The topic of the request"
@@ -132,7 +132,7 @@ Content.script("ai-business-3-4", {
    "Why does the operator need a summary on escalation?",
    [
     "For the report",
-    "To evaluate the model",
+    "To evaluate the model’s work on each case separately",
     "So the customer doesn’t have to explain everything again",
     "To speed up the model"
    ],
@@ -143,7 +143,7 @@ Content.script("ai-business-3-4", {
    "Why review a random sample of dialogues, not just complaints?",
    [
     "To spend time",
-    "Because complaints are rare",
+    "Because complaints are rare and you can’t build statistics across all channels from them",
     "The law requires it",
     "Missed escalations and wrong answers don’t always end in a complaint"
    ],

@@ -109,7 +109,7 @@ Content.script("ai-business-3-2", {
   [
    "Why check transcripts before a mass launch?",
    [
-    "To reduce cost",
+    "To lower the cost of processing each call and cut the bill for API usage overall",
     "The model can’t read transcripts",
     "If the manager’s and customer’s lines are mixed up, the conclusions will be wrong",
     "For legal reasons only"
@@ -121,8 +121,8 @@ Content.script("ai-business-3-2", {
    "What does the “not discussed” rule in a summary prompt do?",
    [
     "Shortens the summary",
-    "Speeds up processing",
-    "Hides sensitive data",
+    "Speeds up call processing",
+    "Hides the customer’s sensitive data from the final summary",
     "Protects against the model filling in what it expects"
    ],
    3,
@@ -132,7 +132,7 @@ Content.script("ai-business-3-2", {
    "How should a call be assessed for training?",
    [
     "By a checklist of actions, with yes/no/partly and a quote for each item",
-    "With the question “did it go well”",
+    "With the question “did the call go well” and an overall score from one to five",
     "By call length",
     "By the customer’s tone"
    ],
@@ -142,7 +142,7 @@ Content.script("ai-business-3-2", {
   [
    "Who should count how often each objection occurs?",
    [
-    "The model, by eye",
+    "The model by eye, after reading all of the month’s transcripts in one big request",
     "A spreadsheet, after the model has extracted the objections in a single format",
     "The manager from memory",
     "No one — it doesn’t matter"

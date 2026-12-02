@@ -102,10 +102,10 @@ Content.script("ai-business-2-2", {
   [
    "What is the main mistake of most pilots?",
    [
-    "Too few participants",
+    "Too few participants for the result to be statistically significant at all",
     "Not measuring how things were before, so there’s nothing to compare with",
     "Using a new model",
-    "Too short a timeframe"
+    "Too short a timeframe for the pilot"
    ],
    1,
    "Without a baseline, any final numbers hang in the air and turn into impressions."
@@ -113,8 +113,8 @@ Content.script("ai-business-2-2", {
   [
    "Why are risk metrics needed alongside result metrics?",
    [
-    "To make the report longer",
-    "Management requires it",
+    "To make the report more detailed and convincing for management",
+    "Management requires it; without risk metrics the pilot won’t be approved",
     "Speeding up is worthless if the number of errors grows",
     "To slow down the pilot"
    ],
@@ -136,9 +136,9 @@ Content.script("ai-business-2-2", {
    "What does a control group give you?",
    [
     "It removes the influence of season, workload and other external factors",
-    "Faster results",
+    "Faster results than a regular pilot",
     "Cheaper licenses",
-    "More enthusiastic participants"
+    "More enthusiastic participants who are keener to try new things and give more feedback"
    ],
    0,
    "A group working the old way in the same period shows what would have happened without AI."

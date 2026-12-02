@@ -115,7 +115,7 @@ Content.script("ai-business-1-2", {
    "Where does finding a place for AI in a business start?",
    [
     "With a map of a specific process broken into steps",
-    "With choosing the most powerful model",
+    "With choosing the most powerful model on the market and testing it",
     "With a chatbot on the website",
     "With buying licenses for the whole company"
    ],
@@ -125,7 +125,7 @@ Content.script("ai-business-1-2", {
   [
    "Which step is the best candidate for a first pilot?",
    [
-    "Analyzing rare supply contracts",
+    "Analyzing rare supply contracts with non-standard terms, penalties and exceptions",
     "Extracting fields from frequent, uniform incoming requests with quick checking",
     "Calculating warehouse balances",
     "Choosing a supplier"
@@ -136,10 +136,10 @@ Content.script("ai-business-1-2", {
   [
    "Why shouldn’t a model be the source of precise figures?",
    [
-    "Models can’t read numbers",
+    "Models can’t read numbers and mix up digits whatever the length of the answer is",
     "It’s forbidden by law",
     "Calculations and reconciliations are done more reliably by a database, formula or script",
-    "Numbers make answers longer"
+    "Numbers make the answers longer"
    ],
    2,
    "The model can help write a formula, but it phrases its own errors just as smoothly."
@@ -147,9 +147,9 @@ Content.script("ai-business-1-2", {
   [
    "When does automating a step save little?",
    [
-    "When the step is frequent",
+    "When the step is frequent and repeated many times a day",
     "When the input is uniform",
-    "When the cost of error is low",
+    "When the cost of an error at this step is low",
     "When checking the result takes as long as doing the work"
    ],
    3,

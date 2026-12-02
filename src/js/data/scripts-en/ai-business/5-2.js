@@ -103,7 +103,7 @@ Content.script("ai-business-5-2", {
    "Why isn’t buying licenses enough for AI to deliver an effect?",
    [
     "People need training, rules and support to use the tool well and safely",
-    "Licenses are too expensive",
+    "Licenses are too expensive, so companies buy them for only some employees",
     "Models are too slow",
     "Licenses expire quickly"
    ],
@@ -113,7 +113,7 @@ Content.script("ai-business-5-2", {
   [
    "What makes AI usage rules work?",
    [
-    "A long, detailed policy",
+    "A long, detailed policy that spells out every possible case and the sanctions for violations",
     "One page with concrete examples of what’s allowed, not allowed and what to check",
     "Strict penalties",
     "Approval by lawyers only"
@@ -124,8 +124,8 @@ Content.script("ai-business-5-2", {
   [
    "Who is responsible for a result prepared with AI?",
    [
-    "The AI vendor",
-    "The IT department",
+    "The AI service vendor",
+    "The IT department that set up the tool",
     "The person who sent it",
     "No one"
    ],
@@ -135,7 +135,7 @@ Content.script("ai-business-5-2", {
   [
    "Why review AI mistakes openly instead of punishing them?",
    [
-    "To save time",
+    "To save time on internal investigations",
     "Mistakes don’t matter",
     "The law requires it",
     "Punishment makes people hide AI use, and risks go underground"

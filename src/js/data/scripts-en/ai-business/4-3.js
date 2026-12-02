@@ -86,7 +86,7 @@ Content.script("ai-business-4-3", {
    "What is the best source for an SOP?",
    [
     "How the expert does the work today, shown on a real case",
-    "An old instruction",
+    "An old instruction approved several years ago by the department’s management",
     "A template from the internet",
     "The model’s general knowledge"
    ],
@@ -107,10 +107,10 @@ Content.script("ai-business-4-3", {
   [
    "What is usually missing from procedures?",
    [
-    "Titles",
+    "Titles and a clear structure of sections",
     "Step numbers",
     "Exceptions: what to do when something goes off the main path",
-    "The company logo"
+    "The company logo, owner contacts and the date of the last review"
    ],
    2,
    "Everyday caveats like “usually” and “sometimes” point to unwritten exceptions."
@@ -118,9 +118,9 @@ Content.script("ai-business-4-3", {
   [
    "When is an SOP ready?",
    [
-    "When the expert approved it",
+    "When the expert has read and approved it without remarks",
     "When it’s longer than five pages",
-    "When the model wrote it",
+    "When the model wrote it from the expert interview transcript and checked it itself",
     "When someone who has never done the process can work from it"
    ],
    3,

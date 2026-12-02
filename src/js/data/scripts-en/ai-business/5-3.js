@@ -123,9 +123,9 @@ Content.script("ai-business-5-3", {
    "What should happen when the model’s answer fails validation?",
    [
     "The case is quietly skipped",
-    "Accept the answer as is",
+    "Accept the answer as is and flag it in the log",
     "Retry once, then send the case to a person",
-    "Stop the whole workflow forever"
+    "Stop the whole workflow until a developer fixes the prompt and restarts it"
    ],
    2,
    "The main rule: no case should disappear silently."
@@ -133,7 +133,7 @@ Content.script("ai-business-5-3", {
   [
    "What is shadow mode?",
    [
-    "Running the workflow at night",
+    "Running the workflow at night, when load on systems and staff is lowest",
     "Hiding the workflow from management",
     "Running without a log",
     "The workflow processes the real flow in parallel with people, and its results are only compared, not used"
@@ -145,8 +145,8 @@ Content.script("ai-business-5-3", {
    "Why does a workflow need an owner?",
    [
     "Someone must receive error notifications, review disputed cases and update prompts",
-    "For the report",
-    "To approve every case",
+    "For reporting to management",
+    "To manually approve every case before the workflow passes it on",
     "The law requires it"
    ],
    0,

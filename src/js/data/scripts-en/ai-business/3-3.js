@@ -84,8 +84,8 @@ Content.script("ai-business-3-3", {
    "Why is a long “All about delivery” document bad for AI?",
    [
     "It’s too expensive",
-    "Models can’t read long texts",
-    "It has no title",
+    "Models can’t read long texts and cut them off entirely after the first page or so",
+    "It has no clear title",
     "A retrieved fragment can contain timelines without the conditions they apply to"
    ],
    3,
@@ -105,10 +105,10 @@ Content.script("ai-business-3-3", {
   [
    "What should a draft do if the base has no answer?",
    [
-    "Answer from general knowledge",
+    "Answer from the model’s general knowledge",
     "Not write an answer and tell the operator what’s missing",
     "Invent a plausible rule",
-    "Send the customer a link to the site"
+    "Send the customer a link to the site and close the request without an operator"
    ],
    1,
    "The answer must rely only on base articles, with a reference the operator can check."
@@ -117,7 +117,7 @@ Content.script("ai-business-3-3", {
    "What do operators’ edits to drafts give you?",
    [
     "Nothing useful",
-    "A reason for penalties",
+    "Grounds for penalising operators who edit too often",
     "Free quality labeling for improving the base and the prompt",
     "A way to shorten replies"
    ],

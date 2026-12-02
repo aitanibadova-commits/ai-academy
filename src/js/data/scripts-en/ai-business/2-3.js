@@ -109,8 +109,8 @@ Content.script("ai-business-2-3", {
   [
    "How can you reduce the risk of the model inventing missing data?",
    [
-    "Ask it to answer more confidently",
-    "Use longer prompts",
+    "Ask the model to answer more confidently and never leave fields empty",
+    "Use longer, more detailed prompts with examples for every field",
     "Forbid guessing and allow it to return null when a field is absent",
     "Turn off the log"
    ],
@@ -120,9 +120,9 @@ Content.script("ai-business-2-3", {
   [
    "What is prompt injection?",
    [
-    "A fast way to write prompts",
+    "A fast way to write prompts from ready-made templates in a library",
     "A type of model update",
-    "A way to save tokens",
+    "A way to save tokens by compressing the prompt",
     "Text in the input data that looks like a command to the model"
    ],
    3,
@@ -132,8 +132,8 @@ Content.script("ai-business-2-3", {
    "Why do you need a reference set of examples?",
    [
     "To check every new prompt version against known correct answers",
-    "To train the model from scratch",
-    "To show customers",
+    "To train the model from scratch on company data",
+    "To show customers how well the system works using its best answers",
     "To replace the log"
    ],
    0,
@@ -142,10 +142,10 @@ Content.script("ai-business-2-3", {
   [
    "Why is sampled review needed even after a successful launch?",
    [
-    "The law requires it",
+    "The law requires it for any AI system",
     "Quality can drift: inputs change, the provider updates the model",
     "To slow down the process",
-    "To train new employees"
+    "To train newcomers on real examples of the model’s answers and mistakes"
    ],
    1,
    "A growing share of corrections in the sample is the first signal that the process needs revisiting."

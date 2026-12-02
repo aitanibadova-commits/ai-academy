@@ -110,7 +110,7 @@ Content.script("ai-business-4-2", {
   [
    "What is AI’s role in building a financial model?",
    [
-    "Calculating the final numbers in a chat",
+    "Calculating the final numbers right in the chat, with no spreadsheet, as a yearly forecast",
     "Replacing the CFO",
     "Forecasting the market without data",
     "Designing the structure, writing and checking formulas, while the spreadsheet calculates"
@@ -122,7 +122,7 @@ Content.script("ai-business-4-2", {
    "What is a hard-coded value?",
    [
     "A bare number inside a formula that won’t change when the scenario changes",
-    "A number on the assumptions sheet",
+    "A number on the assumptions sheet that feeds several formulas at once",
     "A cell-protection password",
     "A chart"
    ],
@@ -132,7 +132,7 @@ Content.script("ai-business-4-2", {
   [
    "Why can a profitable project end up without money?",
    [
-    "Because of a formula error",
+    "Because of an error in the profit formula that leaves out part of the costs",
     "Profit and cash flow differ: payment delays, advances, equipment purchases",
     "Because of taxes only",
     "This can’t happen"
@@ -143,8 +143,8 @@ Content.script("ai-business-4-2", {
   [
    "What does sensitivity analysis show?",
    [
-    "The model’s color scheme",
-    "Who owns the model",
+    "The model’s color scheme and sheet formatting",
+    "Who owns the model and who last edited each formula",
     "How much the output depends on each key driver",
     "How many sheets there are"
    ],

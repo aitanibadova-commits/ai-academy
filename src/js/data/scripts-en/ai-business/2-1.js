@@ -111,7 +111,7 @@ Content.script("ai-business-2-1", {
    "What is the main trap when calculating automation savings?",
    [
     "Counting from the model’s speed and forgetting human checking and edit time",
-    "Forgetting about service fees",
+    "Forgetting the monthly service fee and the cost of tokens under heavy load on the system",
     "Using a spreadsheet",
     "Measuring the baseline"
    ],
@@ -133,7 +133,7 @@ Content.script("ai-business-2-1", {
    "Why measure the baseline before the pilot?",
    [
     "It’s a legal requirement",
-    "To train the model",
+    "To give the model example data so it can be trained on it",
     "Without it, it’s impossible to prove that things got better",
     "To reduce API costs"
    ],
@@ -143,9 +143,9 @@ Content.script("ai-business-2-1", {
   [
    "What makes a pilot an experiment rather than a demo?",
    [
-    "A beautiful presentation",
+    "A beautiful presentation of results for management",
     "Using the newest model",
-    "Running it on the best examples",
+    "Running it on the most successful and illustrative examples, picked by the project team in advance",
     "A metric, success threshold and timeframe set in advance, ideally with a control group"
    ],
    3,

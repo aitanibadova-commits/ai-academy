@@ -136,7 +136,7 @@ Content.script("ai-business-5-1", {
    [
     "To slow down projects",
     "Many initiatives rely on the same services, data rules and training",
-    "To replace business owners",
+    "To replace business owners with a centralised artificial intelligence team",
     "To justify the budget"
    ],
    1,
@@ -145,7 +145,7 @@ Content.script("ai-business-5-1", {
   [
    "How often should the roadmap be revised?",
    [
-    "Never — it’s approved once",
+    "Never: it is approved once for the whole period",
     "Every day",
     "About once a quarter, based on results",
     "Only when management changes"

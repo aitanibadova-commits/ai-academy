@@ -87,7 +87,7 @@ Content.script("ai-business-4-1", {
   [
    "Who should do the calculations in P&L analysis?",
    [
-    "The model, in the text of its answer",
+    "The model, right in the text of its answer",
     "The executive",
     "Code or a spreadsheet; the model explains",
     "No one — estimates are enough"
@@ -99,7 +99,7 @@ Content.script("ai-business-4-1", {
    "What is the first check before analyzing variances?",
    [
     "Choosing a chart color",
-    "Writing the conclusion",
+    "Writing the conclusion for management on variances right away",
     "Sending the report",
     "Reconciling the model’s totals with the report"
    ],
@@ -120,7 +120,7 @@ Content.script("ai-business-4-1", {
   [
    "What does the materiality threshold do?",
    [
-    "Hides bad news",
+    "Hides bad news from management in the final report",
     "Makes the model comment only on significant variances",
     "Speeds up the calculation",
     "Replaces the number check"

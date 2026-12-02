@@ -108,7 +108,7 @@ Content.script("ai-business-3-1", {
   [
    "Why is a “1 to 10” rating without definitions a bad idea?",
    [
-    "Models can’t count",
+    "Models can’t count and mix up the order of numbers on a one-to-ten scale",
     "Without descriptions of the levels, the numbers come out random",
     "It’s too short",
     "The CRM doesn’t support numbers"
@@ -119,7 +119,7 @@ Content.script("ai-business-3-1", {
   [
    "Why ask the model for quotes from the lead?",
    [
-    "To make the answer longer",
+    "To make the answer longer and look better justified to the head of the sales team",
     "For SEO",
     "So a manager can verify the conclusion in seconds and catch invented signs",
     "So the customer sees them"
@@ -130,9 +130,9 @@ Content.script("ai-business-3-1", {
   [
    "What makes an email personal?",
    [
-    "A compliment to the company",
+    "A compliment to the company and its successes",
     "The recipient’s name in the subject line",
-    "A long description of the product",
+    "A detailed description of the product and all its features",
     "A specific reason and facts from the customer card"
    ],
    3,
@@ -142,9 +142,9 @@ Content.script("ai-business-3-1", {
    "What should the model do if there are few facts in the card?",
    [
     "Write shorter and not mention what isn’t in the card",
-    "Make up plausible details",
+    "Make up plausible details so the email sounds personal",
     "Refuse to write",
-    "Search the internet without links"
+    "Search the internet for data and not cite any links"
    ],
    0,
    "One invented detail undermines trust in the whole email and the sender."

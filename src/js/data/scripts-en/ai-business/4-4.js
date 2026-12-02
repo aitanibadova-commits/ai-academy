@@ -108,10 +108,10 @@ Content.script("ai-business-4-4", {
   [
    "Who should determine who approves a request?",
    [
-    "The model, based on the request text",
+    "The model, from the request text and amount",
     "Explicit workflow rules and an authority matrix",
     "The requester",
-    "Whoever answers first in the chat"
+    "Whoever answers first in the approvers’ shared chat"
    ],
    1,
    "Rules are predictable and easy to audit; the model may decide differently on identical requests."
@@ -119,7 +119,7 @@ Content.script("ai-business-4-4", {
   [
    "What should the model do if a field is missing from the request?",
    [
-    "Guess a plausible value",
+    "Fill in a plausible value from similar requests",
     "Reject the request",
     "Return null so the workflow asks the requester",
     "Approve the request"
@@ -130,7 +130,7 @@ Content.script("ai-business-4-4", {
   [
    "Why phrase policy flags as “possible non-compliance”?",
    [
-    "To sound polite",
+    "To sound polite towards the person who submitted it",
     "It’s required by n8n",
     "To hide problems",
     "The flag is a hint for the approver, not a verdict"
@@ -142,7 +142,7 @@ Content.script("ai-business-4-4", {
    "What protects an approval workflow from instructions hidden in documents?",
    [
     "The model has no right to approve and outputs only fields and flags in a rigid schema",
-    "A longer prompt",
+    "A longer prompt that explicitly forbids the model from obeying any text found in documents",
     "Faster processing",
     "Turning off the log"
    ],
