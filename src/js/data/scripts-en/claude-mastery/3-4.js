@@ -89,7 +89,7 @@ Content.script("claude-mastery-3-4", {
   [
    "What should a review request focus on?",
    [
-    "Variable names and comments",
+    "Variable names, comments and consistent code style",
     "Behavior bugs: logic, edge cases, error handling, security",
     "Making the code shorter",
     "Formatting"
@@ -101,7 +101,7 @@ Content.script("claude-mastery-3-4", {
    "What makes a finding verifiable?",
    [
     "The word “critical”",
-    "A long explanation",
+    "A long, detailed explanation of why the code is bad and how it should be rewritten",
     "A concrete failure scenario: what input leads to what wrong result",
     "A link to documentation"
    ],
@@ -111,7 +111,7 @@ Content.script("claude-mastery-3-4", {
   [
    "Why review in a new session?",
    [
-    "New sessions use a better model",
+    "New sessions use a better model that loads fresh updates and code-review rules",
     "It’s cheaper",
     "Old sessions expire",
     "The model in the same session sees its own reasoning and tends to defend the solution"
@@ -123,9 +123,9 @@ Content.script("claude-mastery-3-4", {
    "How do you confirm a serious finding?",
    [
     "Ask for a test that reproduces the failure",
-    "Ask Claude if it’s sure",
+    "Ask Claude whether it’s really sure",
     "Ignore it",
-    "Re-run the review until it disappears"
+    "Re-run the review until the finding disappears"
    ],
    0,
    "If the test fails, the problem is real, and the test stays as protection."

@@ -91,7 +91,7 @@ Content.script("claude-mastery-2-3", {
    [
     "Asking for a shorter answer",
     "Uploading the files as images",
-    "Asking for a recommendation first",
+    "Asking for a recommendation first, and only then an explanation of why that option was chosen",
     "Criteria set in advance and a table with options in columns"
    ],
    3,
@@ -102,7 +102,7 @@ Content.script("claude-mastery-2-3", {
    [
     "To see its assumptions and correct them if needed",
     "To make the answer longer",
-    "Because it can’t calculate otherwise",
+    "Otherwise it can’t calculate and gives random numbers instead of totals",
     "To save tokens"
    ],
    0,
@@ -111,9 +111,9 @@ Content.script("claude-mastery-2-3", {
   [
    "How should numbers in a large table be calculated?",
    [
-    "By eye in the answer",
+    "By eye, right in the answer text",
     "With code execution, when available",
-    "By asking twice and averaging",
+    "By asking twice and averaging the two results",
     "By rounding everything"
    ],
    1,
@@ -123,7 +123,7 @@ Content.script("claude-mastery-2-3", {
    "You asked “why is option B better.” What’s the risk?",
    [
     "The answer will be too short",
-    "The model will refuse",
+    "The model will refuse a leading question and ask you to rephrase it neutrally",
     "The model will tend to confirm your framing and argue for B",
     "Nothing"
    ],

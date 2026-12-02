@@ -92,7 +92,7 @@ Content.script("claude-mastery-3-1", {
     "Large refactors",
     "Deleting unused files",
     "Questions about how the project is structured, without changes",
-    "Updating all dependencies"
+    "Updating all dependencies to their latest versions"
    ],
    2,
    "It’s safe and shows whether the agent understands the code."
@@ -102,7 +102,7 @@ Content.script("claude-mastery-3-1", {
    [
     "Executes changes faster",
     "Turns off permissions",
-    "Deletes the session history",
+    "Deletes the session history and starts working on the task with a clean context",
     "Explores code and proposes a plan without changing anything until you approve"
    ],
    3,
@@ -112,7 +112,7 @@ Content.script("claude-mastery-3-1", {
    "How do you make the agent confirm its result?",
    [
     "Include a check in the task, such as running the relevant tests",
-    "Ask it whether it’s sure",
+    "Ask it whether it’s sure and has checked everything",
     "Use a longer prompt",
     "Turn off confirmations"
    ],

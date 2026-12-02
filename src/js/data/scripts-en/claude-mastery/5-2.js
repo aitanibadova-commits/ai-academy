@@ -112,7 +112,7 @@ Content.script("claude-mastery-5-2", {
   [
    "What should come before writing automation code?",
    [
-    "Choosing a server",
+    "Choosing the server and cloud provider the future automation will run on",
     "A short spec and a prompt that works reliably by hand on real examples",
     "Buying more tokens",
     "Writing the logs"
@@ -123,8 +123,8 @@ Content.script("claude-mastery-5-2", {
   [
    "How do you get reliably parseable output?",
    [
-    "Ask for a nice paragraph",
-    "Raise the temperature",
+    "Ask for a nice coherent paragraph",
+    "Raise the temperature so the model follows the format more closely",
     "Describe a tool with a field schema and require it via tool_choice",
     "Use streaming"
    ],
@@ -134,7 +134,7 @@ Content.script("claude-mastery-5-2", {
   [
    "An answer fails validation in code. What should the program do?",
    [
-    "Write it anyway",
+    "Write it anyway and add a flag for the month-end report",
     "Delete the request",
     "Stop working forever",
     "Retry or send the item to a manual review queue"
@@ -146,7 +146,7 @@ Content.script("claude-mastery-5-2", {
    "Why keep a test set of examples with correct answers?",
    [
     "To check every prompt change against a reference and catch regressions",
-    "To train the model",
+    "To train the model on your own data",
     "To save tokens",
     "It’s required by the API"
    ],

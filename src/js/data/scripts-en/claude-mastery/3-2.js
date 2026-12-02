@@ -90,7 +90,7 @@ Content.script("claude-mastery-3-2", {
    "What is CLAUDE.md for?",
    [
     "Storing passwords",
-    "A changelog for users",
+    "A changelog for users: what’s new in each version, with dates and ticket numbers",
     "Replacing tests",
     "Project memory the agent reads every session: commands, structure, rules, prohibitions"
    ],
@@ -114,7 +114,7 @@ Content.script("claude-mastery-3-2", {
     "Git requires it",
     "They are easy to read, review and roll back step by step",
     "They make the code faster",
-    "They save disk space"
+    "They save disk space and room in the repository history"
    ],
    1,
    "Only the failed step needs to be rolled back."

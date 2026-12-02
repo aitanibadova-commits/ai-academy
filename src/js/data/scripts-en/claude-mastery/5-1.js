@@ -119,7 +119,7 @@ Content.script("claude-mastery-5-1", {
    "What should building a personal process start with?",
    [
     "An audit of the real tasks of an ordinary week",
-    "Configuring all the tools",
+    "Configuring all the available tools and integrations",
     "Writing a long system prompt",
     "Buying a bigger plan"
    ],
@@ -132,7 +132,7 @@ Content.script("claude-mastery-5-1", {
     "Drafting a routine email",
     "One where checking takes as long as doing it yourself",
     "Summarizing a long document",
-    "Structuring meeting notes"
+    "Structuring meeting notes into a task list with owners and due dates"
    ],
    1,
    "Verification is a separate, mandatory step of every scenario."
@@ -140,7 +140,7 @@ Content.script("claude-mastery-5-1", {
   [
    "A task repeats with the same context every time. Which tool fits?",
    [
-    "A new chat each time",
+    "A new chat each time with the same paste",
     "The API only",
     "A project with instructions and knowledge",
     "None"
@@ -153,7 +153,7 @@ Content.script("claude-mastery-5-1", {
    [
     "In chat history",
     "In memory",
-    "Nowhere — write new ones each time",
+    "Nowhere — write new ones for each specific task",
     "In a library with names, usage notes and examples"
    ],
    3,

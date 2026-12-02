@@ -100,7 +100,7 @@ Content.script("claude-mastery-4-2", {
    [
     "An empty response",
     "stop_reason equal to tool_use and a tool_use block in content",
-    "A special HTTP header",
+    "A special X-Tool-Call HTTP header in the server response",
     "The word “tool” in the text"
    ],
    1,
@@ -112,7 +112,7 @@ Content.script("claude-mastery-4-2", {
     "Nothing — end the dialog",
     "A made-up order",
     "A tool_result with is_error true and a clear explanation",
-    "The raw stack trace only"
+    "Only the raw stack trace, so the model works out the cause itself"
    ],
    2,
    "The model will adjust or explain honestly instead of guessing."
@@ -122,7 +122,7 @@ Content.script("claude-mastery-4-2", {
    [
     "The API requires it",
     "To speed up the model",
-    "To save the tool descriptions",
+    "To keep the tool descriptions in cache between loop steps",
     "So a data error doesn’t turn into endless requests"
    ],
    3,

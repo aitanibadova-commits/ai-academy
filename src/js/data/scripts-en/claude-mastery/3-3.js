@@ -107,7 +107,7 @@ Content.script("claude-mastery-3-3", {
    "How does Claude decide to use a skill?",
    [
     "By matching the task to the skill’s description",
-    "It loads all skills in full every time",
+    "It loads every skill in full at the start of each task",
     "Only when you type its file path",
     "At random"
    ],
@@ -128,7 +128,7 @@ Content.script("claude-mastery-3-3", {
   [
    "When is a subagent a good fit?",
    [
-    "For a constant back-and-forth dialog with you",
+    "For a constant back-and-forth dialog with you, over the whole session",
     "For every small question",
     "For a well-defined task with lots of reading and a short result",
     "When it needs the full main conversation"
@@ -139,7 +139,7 @@ Content.script("claude-mastery-3-3", {
   [
    "What must a subagent’s task include?",
    [
-    "Nothing — it sees the whole conversation",
+    "Nothing — it sees the whole conversation and will work out what’s needed and in what form",
     "Only the file names",
     "Your account password",
     "Goal, boundaries and answer format, since it doesn’t see your conversation"

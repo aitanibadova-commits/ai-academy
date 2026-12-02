@@ -115,7 +115,7 @@ Content.script("claude-mastery-1-3", {
     "For any single question",
     "Only for team accounts",
     "When you’re uploading the same files for the third time for recurring tasks",
-    "When a chat gets longer than ten messages"
+    "When a chat gets longer than ten messages and the model starts forgetting the beginning"
    ],
    2,
    "Projects suit recurring work that relies on the same materials."
@@ -124,7 +124,7 @@ Content.script("claude-mastery-1-3", {
    "What belongs in project instructions?",
    [
     "Today’s specific task",
-    "The full text of every document",
+    "The full text of every project document, pasted straight into the instructions so the model sees it",
     "Passwords for services",
     "Role, goal, tone, default format and how to use the base"
    ],
@@ -135,8 +135,8 @@ Content.script("claude-mastery-1-3", {
    "Why ask Claude to name the source file?",
    [
     "You can see where a fact comes from and check it quickly",
-    "It makes answers longer",
-    "It is required for uploads",
+    "It makes answers longer and more detailed",
+    "It’s a mandatory condition for uploading files to a project",
     "It speeds up the model"
    ],
    0,
@@ -145,7 +145,7 @@ Content.script("claude-mastery-1-3", {
   [
    "A policy was updated. What should you do with the base?",
    [
-    "Add the new version next to the old one",
+    "Add the new version next to the old one, labelled with dates",
     "Replace the old version with the new one",
     "Leave both and hope",
     "Delete the whole project"

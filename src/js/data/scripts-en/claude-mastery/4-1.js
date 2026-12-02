@@ -104,7 +104,7 @@ Content.script("claude-mastery-4-1", {
    [
     "Directly in the code",
     "In the system prompt",
-    "In a chat message to a colleague",
+    "In a message to a colleague in the work chat so it isn’t lost",
     "In the ANTHROPIC_API_KEY environment variable"
    ],
    3,
@@ -124,7 +124,7 @@ Content.script("claude-mastery-4-1", {
   [
    "How do you continue a conversation via the API?",
    [
-    "The API remembers it automatically",
+    "The API remembers it automatically between requests",
     "Send the whole history of messages again with the new one",
     "Send only the last message",
     "Use the same request ID"
@@ -138,7 +138,7 @@ Content.script("claude-mastery-4-1", {
     "The answer finished naturally",
     "The API key is invalid",
     "The answer was cut off by your length limit",
-    "The model refused"
+    "The model refused to answer the request"
    ],
    2,
    "A truncated answer looks normal until you read to the end."

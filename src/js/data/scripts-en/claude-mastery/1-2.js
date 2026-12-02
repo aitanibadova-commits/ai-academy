@@ -108,7 +108,7 @@ Content.script("claude-mastery-1-2", {
   [
    "An answer went off track. What’s the better move?",
    [
-    "Write “no, redo it” several times",
+    "Write “no, redo it” several times in a row until the answer is the one you want",
     "Edit your original message, adding the missing context",
     "Start a new account",
     "Turn on web search"
@@ -120,7 +120,7 @@ Content.script("claude-mastery-1-2", {
    "Why start a new chat for a new task?",
    [
     "Old chats get deleted",
-    "New chats use a better model",
+    "New chats run a fresher and more accurate version of the model than old ones",
     "Everything in the chat affects the answer, and old topics add noise",
     "It’s required by the settings"
    ],
@@ -142,7 +142,7 @@ Content.script("claude-mastery-1-2", {
    "A long chat is getting confused. What helps?",
    [
     "Asking for a summary of goals and decisions and continuing in a new chat",
-    "Repeating the original instructions again",
+    "Repeat the original instructions again at the start of every next message, in capital letters",
     "Turning on thinking mode",
     "Uploading more files"
    ],

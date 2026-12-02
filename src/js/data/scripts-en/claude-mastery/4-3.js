@@ -91,7 +91,7 @@ Content.script("claude-mastery-4-3", {
    [
     "The model’s answer",
     "The exact prefix — the beginning of the request",
-    "Only the user’s question",
+    "Only the user’s question at the very end",
     "The time of the request"
    ],
    1,
@@ -100,7 +100,7 @@ Content.script("claude-mastery-4-3", {
   [
    "Where should the current date and request ID go?",
    [
-    "At the start of the system instruction",
+    "At the start of the system instruction so the model knows the context at once",
     "In the tool descriptions",
     "After the cache point, for example in the user message",
     "In the cache_control field"

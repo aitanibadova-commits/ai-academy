@@ -122,10 +122,10 @@ Content.script("claude-mastery-1-1", {
   [
    "When does extended thinking help most?",
    [
-    "Translating a short text",
+    "Translating a short text into another language",
     "Math, logic, planning and debugging",
     "Fixing typos",
-    "Writing a headline"
+    "Writing a headline for a blog post"
    ],
    1,
    "For writing and simple questions it mostly adds response time."
@@ -133,7 +133,7 @@ Content.script("claude-mastery-1-1", {
   [
    "How should you choose between two models?",
    [
-    "Read online rankings",
+    "Read online rankings and pick the model that leads on most of the public benchmarks",
     "Always take the newest",
     "Send the same prompt from your work to both and compare by your criteria",
     "Ask Claude which model is best"

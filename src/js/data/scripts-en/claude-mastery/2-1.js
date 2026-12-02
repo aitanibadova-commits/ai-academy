@@ -89,7 +89,7 @@ Content.script("claude-mastery-2-1", {
   [
    "In what order should a request to a long document be built?",
    [
-    "Question first, then the document",
+    "Question first, then the document, so the model reads the text with the goal in mind",
     "The document first, then instructions and the question at the end",
     "The question in the middle of the document",
     "The order doesn’t matter"
@@ -101,7 +101,7 @@ Content.script("claude-mastery-2-1", {
    "What makes conclusions from a long document more accurate?",
    [
     "Asking for a short answer",
-    "Uploading the document twice",
+    "Uploading the document twice, at the start and end of the request, so nothing important is missed",
     "Asking for verbatim quotes first, then a conclusion based on them",
     "Turning on web search"
    ],
@@ -113,7 +113,7 @@ Content.script("claude-mastery-2-1", {
    [
     "To make answers shorter",
     "The model requires it",
-    "To skip hard questions",
+    "So the model can skip hard questions and not waste time and tokens on them",
     "It reduces plausible fabrications when the information is missing"
    ],
    3,
@@ -124,8 +124,8 @@ Content.script("claude-mastery-2-1", {
    [
     "See whether all sections, including appendices, are present",
     "Count its lines",
-    "Ask the model if it is sure",
-    "Compare it with another model’s map"
+    "Ask the model whether it’s sure the document map is complete",
+    "Compare it with the map another model made"
    ],
    0,
    "Missing appendices mean the model didn’t see them or the file wasn’t fully recognized."

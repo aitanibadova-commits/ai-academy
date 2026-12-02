@@ -111,7 +111,7 @@ Content.script("claude-mastery-2-2", {
     "For a quick yes-or-no question",
     "For small talk",
     "For a self-contained result you’ll keep working with: a document, code, a page",
-    "Only for images"
+    "Only for images and diagrams"
    ],
    2,
    "An artifact opens next to the chat as a separate object."
@@ -121,7 +121,7 @@ Content.script("claude-mastery-2-2", {
    [
     "“Redo everything”",
     "Start a new chat each time",
-    "Copy the artifact and edit it by hand",
+    "Copy the artifact to your machine and keep editing it by hand without going back to the model",
     "Name the exact place to change and say what to leave untouched"
    ],
    3,
@@ -132,7 +132,7 @@ Content.script("claude-mastery-2-2", {
    [
     "Switch back to the good version and continue from it",
     "Start over from scratch",
-    "Keep editing until it improves",
+    "Keep editing until it improves, adding new clarifications to every request",
     "Delete the artifact"
    ],
    0,
@@ -144,7 +144,7 @@ Content.script("claude-mastery-2-2", {
     "Its color scheme",
     "That it contains no internal data, client names or confidential figures",
     "Its file size",
-    "Nothing — publishing is private"
+    "Nothing — only you can see a published artifact, even via the link"
    ],
    1,
    "Anyone with the link may be able to open it."
