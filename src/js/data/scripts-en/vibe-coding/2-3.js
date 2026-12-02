@@ -104,8 +104,8 @@ Content.script("vibe-coding-2-3", {
   [
    "Why might an app show a blank screen after publishing but work locally?",
    [
-    "The internet is slow",
-    "The browser is too new",
+    "Users have slow internet",
+    "The browser is too new to support code built for older versions of the hosting platform",
     "Environment variables from the local .env aren’t set on the hosting",
     "The code is too short"
    ],
@@ -117,7 +117,7 @@ Content.script("vibe-coding-2-3", {
    [
     "A server-only environment variable",
     "The hosting’s secret settings",
-    "A local .env that isn’t committed",
+    "A local .env that isn’t committed and only exists on your own computer",
     "A variable with a public prefix like VITE_ or NEXT_PUBLIC_"
    ],
    3,
@@ -127,7 +127,7 @@ Content.script("vibe-coding-2-3", {
    "How should you check a freshly published site?",
    [
     "In incognito and on a phone, through the main scenario and the console",
-    "Only in your usual browser",
+    "Only in your usual browser, where you’re already signed in to all the accounts and services",
     "By asking the assistant",
     "By looking at the code"
    ],
@@ -137,7 +137,7 @@ Content.script("vibe-coding-2-3", {
   [
    "A new version broke the live site. What first?",
    [
-    "Make quick fixes on the live site",
+    "Make quick fixes on the live site before users notice anything",
     "Roll back to the previous version, then investigate",
     "Delete the project",
     "Wait for it to fix itself"

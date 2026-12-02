@@ -85,8 +85,8 @@ Content.script("vibe-coding-5-1", {
   [
    "What’s the first step in debugging?",
    [
-    "Ask AI to rewrite the code",
-    "Reinstall dependencies",
+    "Ask AI to rewrite the code entirely",
+    "Reinstall all the project’s dependencies",
     "Switch frameworks",
     "Reproduce the bug with exact steps"
    ],
@@ -97,8 +97,8 @@ Content.script("vibe-coding-5-1", {
    "An API request returns 200, but the screen is empty. Where is the problem likely?",
    [
     "In the frontend: the data arrived but rendered wrong",
-    "On the server",
-    "In the database",
+    "On the server, in the request handler",
+    "In the database: the query returned an empty set without an error",
     "In the network cable"
    ],
    0,
@@ -109,7 +109,7 @@ Content.script("vibe-coding-5-1", {
    [
     "To hurry up",
     "For two or three hypotheses and how to check each",
-    "To rewrite all files",
+    "To rewrite all files related to the bug right away",
     "To add more features"
    ],
    1,
@@ -118,7 +118,7 @@ Content.script("vibe-coding-5-1", {
   [
    "Two fix attempts failed. What now?",
    [
-    "Keep fixing on top",
+    "Keep fixing on top, adding more details about the error and the logs to each new attempt",
     "Delete the project",
     "Roll back to a working state and start a new chat with the full bug description",
     "Turn off error messages"

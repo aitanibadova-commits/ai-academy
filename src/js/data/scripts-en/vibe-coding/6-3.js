@@ -112,7 +112,7 @@ Content.script("vibe-coding-6-3", {
     "Build the button right away",
     "Ignore the request",
     "Find out what they’re trying to do — there may be a simpler solution",
-    "Ask the assistant to add every export format"
+    "Ask the assistant to add every export format to be sure of pleasing every user"
    ],
    2,
    "Users often come with a solution rather than the problem."
@@ -122,7 +122,7 @@ Content.script("vibe-coding-6-3", {
    [
     "New feature requests",
     "Requests for a dark theme",
-    "The loudest single review",
+    "The loudest single review that got the most reactions",
     "Bugs, especially those affecting data and access"
    ],
    3,
@@ -142,7 +142,7 @@ Content.script("vibe-coding-6-3", {
   [
    "How do you improve the model’s answer quality safely?",
    [
-    "Edit the instruction based on one bad example",
+    "Edit the instruction based on one bad example as soon as a complaint comes in",
     "Add bad examples to the test set and compare answers on the whole set before and after",
     "Switch models every day",
     "Ask users to stop complaining"

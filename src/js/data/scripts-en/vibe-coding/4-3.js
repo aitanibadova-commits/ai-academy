@@ -109,7 +109,7 @@ Content.script("vibe-coding-4-3", {
    "How should the browser reach an AI model?",
    [
     "Through your backend, which holds the key and checks limits",
-    "Directly with the key in the page code",
+    "Directly, with the key in the page code, but compressed and minified",
     "Through a public proxy",
     "Via localStorage"
    ],
@@ -119,7 +119,7 @@ Content.script("vibe-coding-4-3", {
   [
    "Why validate the model’s JSON answer in code?",
    [
-    "JSON is always wrong",
+    "Model JSON always arrives with errors in quotes, brackets and field value types",
     "One non-standard answer can break the interface; check fields and values first",
     "To make it faster",
     "Providers require it"
@@ -130,8 +130,8 @@ Content.script("vibe-coding-4-3", {
   [
    "Which measure protects against an unexpected bill?",
    [
-    "A brighter button",
-    "Longer prompts",
+    "A brighter, more visible button",
+    "Longer prompts asking the model to answer more briefly and economically",
     "Limits on input length, answer tokens and requests per user",
     "Disabling the timeout"
    ],
@@ -143,7 +143,7 @@ Content.script("vibe-coding-4-3", {
    [
     "A faster model",
     "A database error",
-    "A caching technique",
+    "A provider-side prompt caching technique to save tokens",
     "User text trying to override your instructions"
    ],
    3,

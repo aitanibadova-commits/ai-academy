@@ -100,7 +100,7 @@ Content.script("vibe-coding-2-2", {
   [
    "Why is server-side validation mandatory?",
    [
-    "Browsers can’t validate",
+    "Browsers can’t validate form data; only servers can",
     "Browser checks are easy to bypass by sending data directly",
     "It makes the form prettier",
     "Hosting providers require it"
@@ -114,7 +114,7 @@ Content.script("vibe-coding-2-2", {
     "In the page’s HTML",
     "In a comment in the code",
     "On the server, in an environment variable",
-    "In the form’s hidden field"
+    "In the form’s hidden field that the user can’t see"
    ],
    2,
    "Anything sent to the browser can be read by any visitor."
@@ -122,8 +122,8 @@ Content.script("vibe-coding-2-2", {
   [
    "Which form states should a task describe besides the initial look?",
    [
-    "Only success",
-    "Only the dark theme",
+    "Only successful submission",
+    "Only the dark theme and the phone layout",
     "None",
     "Field error, submitting, success and failure"
    ],
@@ -134,7 +134,7 @@ Content.script("vibe-coding-2-2", {
    "What is a honeypot field?",
    [
     "A hidden field people don’t see but bots fill in",
-    "A required email field",
+    "A required email field the form won’t send without",
     "A field for passwords",
     "A captcha"
    ],

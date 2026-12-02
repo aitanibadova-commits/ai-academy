@@ -88,7 +88,7 @@ Content.script("vibe-coding-4-1", {
     "Browsers are too slow",
     "Databases don’t support JSON",
     "The backend must check permissions and validate data before touching the database",
-    "It’s just a convention with no reason"
+    "It’s just a developer convention with no technical reason behind it"
    ],
    2,
    "This boundary is the main place where your data is protected."
@@ -110,7 +110,7 @@ Content.script("vibe-coding-4-1", {
     "Use parameterized queries or an ORM instead of concatenating strings",
     "Hide the database address",
     "Use a longer password",
-    "Validate only in the browser"
+    "Validate only in the browser before the form is sent, so bad input never reaches the server"
    ],
    0,
    "Data must be passed separately from the query text."
@@ -120,7 +120,7 @@ Content.script("vibe-coding-4-1", {
    [
     "For speed",
     "Requests to the API can be sent bypassing the form",
-    "Forms can’t validate",
+    "Forms can’t validate complex rules like a date format",
     "It’s required by JSON"
    ],
    1,

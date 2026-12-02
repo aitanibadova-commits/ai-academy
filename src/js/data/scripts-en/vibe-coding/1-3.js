@@ -104,7 +104,7 @@ Content.script("vibe-coding-1-3", {
    [
     "Is the code pretty?",
     "Does everything that changed relate to the task?",
-    "How many lines were added?",
+    "How many lines were added and removed in each file?",
     "Which model wrote it?"
    ],
    1,
@@ -113,7 +113,7 @@ Content.script("vibe-coding-1-3", {
   [
    "How should you check an assistant’s explanation of code?",
    [
-    "Trust it if it sounds confident",
+    "Trust it if it sounds confident, detailed and has no caveats",
     "Ask the same question again",
     "Run the code on the inputs the explanation mentions",
     "Skip it"
@@ -124,7 +124,7 @@ Content.script("vibe-coding-1-3", {
   [
    "A key ended up in a public commit. What must you do?",
    [
-    "Delete it from the code — that’s enough",
+    "Delete it from the code with a new commit — that’s enough to stay protected",
     "Make the repository private later",
     "Nothing",
     "Revoke the key and issue a new one in the service’s dashboard"
@@ -136,8 +136,8 @@ Content.script("vibe-coding-1-3", {
    "Which change is a red flag?",
    [
     "A new dependency you didn’t ask for",
-    "A renamed CSS class",
-    "A fixed typo in a comment",
+    "A renamed CSS class in one file",
+    "A fixed typo in a comment on the payment function",
     "A new blank line"
    ],
    0,

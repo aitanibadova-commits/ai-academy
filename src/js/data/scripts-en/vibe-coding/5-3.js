@@ -121,9 +121,9 @@ Content.script("vibe-coding-5-3", {
    "Why write tests from requirements rather than from code?",
    [
     "It’s faster",
-    "Code can’t be tested",
+    "Code can’t be tested directly",
     "Tests written from code confirm what it does now, errors included",
-    "Requirements are shorter"
+    "Requirements are shorter and never change, so tests based on them never need rewriting"
    ],
    2,
    "You formulate the requirements; AI translates them into code."
@@ -131,7 +131,7 @@ Content.script("vibe-coding-5-3", {
   [
    "How do you check that a test actually protects anything?",
    [
-    "Run it once",
+    "Run it once and make sure it passes",
     "Count its lines",
     "Ask the assistant",
     "Deliberately break the code and see whether the test fails"
@@ -143,7 +143,7 @@ Content.script("vibe-coding-5-3", {
    "A test fails after an AI edit. What must the assistant not do on its own?",
    [
     "Change the test’s expected value to match the code",
-    "Explain why it fails",
+    "Explain why the test fails and suggest possible fixes",
     "Run the other tests",
     "Show the diff"
    ],

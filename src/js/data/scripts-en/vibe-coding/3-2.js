@@ -73,7 +73,7 @@ Content.script("vibe-coding-3-2", {
    "What does “mobile first” mean?",
    [
     "Building only for phones",
-    "Testing on a phone last",
+    "Testing on a phone last, once the desktop version is fully finished and approved by everyone",
     "Base styles for a narrow screen, with media queries adding rules for wider ones",
     "Using a mobile framework"
    ],
@@ -83,8 +83,8 @@ Content.script("vibe-coding-3-2", {
   [
    "A page scrolls sideways on a phone. What’s the usual cause?",
    [
-    "Too many fonts",
-    "The browser is outdated",
+    "Too many fonts loaded",
+    "An outdated browser that miscalculates the screen width on newer phones",
     "Too much text",
     "Some element is wider than the screen, often with a fixed width"
    ],
@@ -96,7 +96,7 @@ Content.script("vibe-coding-3-2", {
    [
     "It gets focus, works with Enter and Space and is announced as a button",
     "It looks nicer",
-    "It loads faster",
+    "A button loads faster and puts less load on the browser than a div with a click handler",
     "Divs can’t be styled"
    ],
    0,
@@ -107,7 +107,7 @@ Content.script("vibe-coding-3-2", {
    [
     "Accept it",
     "Restore it or replace it with another clearly visible style",
-    "Remove keyboard support",
+    "Remove keyboard support so the outline no longer appears",
     "Hide all buttons"
    ],
    1,

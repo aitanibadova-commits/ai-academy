@@ -110,7 +110,7 @@ Content.script("vibe-coding-5-2", {
    [
     "Removed lines — a vanished permission check or error handling is easy to miss",
     "Only added lines",
-    "Only comments",
+    "Only comments and new function names",
     "File names only"
    ],
    0,
@@ -119,7 +119,7 @@ Content.script("vibe-coding-5-2", {
   [
    "Why give the assistant small tasks?",
    [
-    "AI can’t handle big ones",
+    "AI can’t handle big tasks and cuts its answer off halfway",
     "A small change can be honestly checked; a huge one is accepted on faith",
     "To use fewer tokens",
     "Git requires it"
@@ -131,7 +131,7 @@ Content.script("vibe-coding-5-2", {
    "Why run the AI reviewer in a separate session?",
    [
     "It’s cheaper",
-    "It’s faster",
+    "It’s faster: a new session doesn’t load the history and replies several times faster",
     "Without the history of writing the code, it’s less inclined to justify its own decisions",
     "Sessions expire"
    ],
@@ -143,7 +143,7 @@ Content.script("vibe-coding-5-2", {
    [
     "Accept it",
     "Delete the project",
-    "Ignore it",
+    "Ignore it if the build passes and the tests stay green after the changes",
     "Ask why it’s needed and check the name against the official documentation"
    ],
    3,

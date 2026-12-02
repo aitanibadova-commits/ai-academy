@@ -108,7 +108,7 @@ Content.script("vibe-coding-6-2", {
   [
    "Why separate development and production environments?",
    [
-    "To use more servers",
+    "To use more servers and spread the load across them",
     "So experiments and test data never touch real users’ data",
     "Hosting requires it",
     "To make the app faster"
@@ -120,7 +120,7 @@ Content.script("vibe-coding-6-2", {
    "Where should secrets be set for a deployed app?",
    [
     "In the committed .env file",
-    "In public browser variables",
+    "In public browser variables, but with obscure names so they aren’t found",
     "In the hosting’s environment variable settings",
     "In the README"
    ],
@@ -131,7 +131,7 @@ Content.script("vibe-coding-6-2", {
    "What protects a public AI feature from runaway costs?",
    [
     "A nicer interface",
-    "A longer system prompt",
+    "A long system prompt asking the model to answer briefly and refuse suspicious users",
     "Turning off logs",
     "Sign-in only, limits on text and requests, and a spending cap at the provider"
    ],
@@ -142,7 +142,7 @@ Content.script("vibe-coding-6-2", {
    "A new version broke the app. What’s the plan?",
    [
     "Roll back to the previous deployment in minutes, then investigate",
-    "Fix it live while users wait",
+    "Fix it live while users wait, so no time is lost on a rollback",
     "Delete the database",
     "Wait for complaints"
    ],

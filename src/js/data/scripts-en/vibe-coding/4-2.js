@@ -107,7 +107,7 @@ Content.script("vibe-coding-4-2", {
    [
     "Who the user is",
     "How fast the server is",
-    "Which browser is used",
+    "Which browser and device are used to sign in",
     "What this user is allowed to do"
    ],
    3,
@@ -118,7 +118,7 @@ Content.script("vibe-coding-4-2", {
    [
     "No — the server must check ownership, since requests can bypass the interface",
     "Yes",
-    "Only on mobile",
+    "Yes, as long as it’s hidden in the mobile version as well",
     "Only with HTTPS"
    ],
    0,
@@ -129,7 +129,7 @@ Content.script("vibe-coding-4-2", {
    [
     "In plain text",
     "Only as a hash made with a password algorithm like bcrypt or Argon2",
-    "Encoded in Base64",
+    "Encoded in Base64 so they can’t be read at a casual glance at the database",
     "In localStorage"
    ],
    1,
@@ -139,7 +139,7 @@ Content.script("vibe-coding-4-2", {
    "What’s the quickest way to find access holes?",
    [
     "Read the CSS",
-    "Ask the assistant if it’s secure",
+    "Ask the assistant if it’s secure and have it list every place in the code it has checked",
     "Test with two accounts, trying to open and change one account’s records from the other",
     "Check the page speed"
    ],

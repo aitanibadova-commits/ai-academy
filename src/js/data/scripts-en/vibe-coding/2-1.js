@@ -119,9 +119,9 @@ Content.script("vibe-coding-2-1", {
   [
    "Why prepare texts before asking for code?",
    [
-    "AI can’t write texts",
+    "AI can’t write website copy",
     "Otherwise the model fills gaps with generic phrases and invented facts",
-    "To make the page longer",
+    "To make the page longer so it ranks better in search for the company’s key queries",
     "Texts load faster"
    ],
    1,
@@ -130,7 +130,7 @@ Content.script("vibe-coding-2-1", {
   [
    "Why add “don’t change the texts” to a styling request?",
    [
-    "It speeds up the model",
+    "It speeds up the model and shortens the time it takes to reply",
     "It’s required by HTML",
     "Otherwise the model often rewrites your wording along the way",
     "To save tokens"
@@ -141,9 +141,9 @@ Content.script("vibe-coding-2-1", {
   [
    "What’s a common reason a landing page opens slowly on a phone?",
    [
-    "Too few fonts",
+    "Too few fonts loaded",
     "A short headline",
-    "Too few buttons",
+    "Too few buttons and links on the first screen",
     "Heavy images on the first screen"
    ],
    3,

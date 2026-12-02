@@ -111,7 +111,7 @@ Content.script("vibe-coding-3-1", {
   [
    "Where should state needed by two sibling components live?",
    [
-    "In each of them separately",
+    "In each of them separately, synced with effects",
     "In a global variable",
     "In their nearest common parent",
     "In localStorage only"
@@ -123,7 +123,7 @@ Content.script("vibe-coding-3-1", {
    "Should a filtered list be kept in its own state?",
    [
     "Yes, always",
-    "Only with useEffect",
+    "Only with a useEffect that recalculates it whenever the main list changes",
     "Only in a separate file",
     "No — compute it from the main list during render"
    ],
@@ -135,7 +135,7 @@ Content.script("vibe-coding-3-1", {
    [
     "React may not notice an in-place change; a new array is needed",
     "push is too slow",
-    "Arrays can’t be in state",
+    "Arrays can’t be kept in state, only objects and simple values",
     "The browser blocks it"
    ],
    0,

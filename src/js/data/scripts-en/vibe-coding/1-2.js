@@ -84,7 +84,7 @@ Content.script("vibe-coding-1-2", {
    "Why write a PRD before asking for code?",
    [
     "To close the gaps the assistant would otherwise fill with typical solutions",
-    "Assistants refuse without one",
+    "Assistants refuse to work without one and ask you to describe the project point by point first",
     "To make the app bigger",
     "It’s required by app stores"
    ],
@@ -94,10 +94,10 @@ Content.script("vibe-coding-1-2", {
   [
    "Which PRD section is most often underrated?",
    [
-    "The title",
+    "The document’s title",
     "What’s out of scope for the first version",
     "The font choice",
-    "The author’s name"
+    "The author’s name and contact details at the top"
    ],
    1,
    "An explicit list keeps the first version small and working."
@@ -105,7 +105,7 @@ Content.script("vibe-coding-1-2", {
   [
    "What is a wireframe?",
    [
-    "The final visual design",
+    "The final visual design of the screens with colors and fonts",
     "A database schema",
     "A simple sketch of screens and transitions without design",
     "A marketing plan"
@@ -117,7 +117,7 @@ Content.script("vibe-coding-1-2", {
    "Why split the work into stages?",
    [
     "To make the project take longer",
-    "Because assistants can only write one file",
+    "Assistants can only write one file at a time and lose the earlier files when moving on to new ones",
     "To avoid writing a PRD",
     "So each stage can be built, checked and saved without breaking earlier ones"
    ],

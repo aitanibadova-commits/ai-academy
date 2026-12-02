@@ -86,7 +86,7 @@ Content.script("vibe-coding-6-1", {
    "What should a first AI-app MVP contain?",
    [
     "One main scenario that truly works end to end",
-    "As many features as possible",
+    "As many features as possible, to learn at once which ones users need",
     "Only the interface",
     "A payment system"
    ],
@@ -96,7 +96,7 @@ Content.script("vibe-coding-6-1", {
   [
    "What is a vertical slice?",
    [
-    "The whole interface built first",
+    "The complete interface of every app screen built first",
     "A small scenario that works from the button to the database",
     "A database table",
     "A CSS layout technique"
@@ -108,7 +108,7 @@ Content.script("vibe-coding-6-1", {
    "How should the model’s output be treated in the product?",
    [
     "As the final decision",
-    "As something to hide from the user",
+    "As something to hide from the user, showing only the result after moderator review",
     "As a suggestion the code validates and the user can edit",
     "As test data"
    ],
@@ -118,8 +118,8 @@ Content.script("vibe-coding-6-1", {
   [
    "Which task is better done with ordinary code rather than the model?",
    [
-    "Summarizing notes",
-    "Classifying feedback",
+    "Summarizing meeting notes",
+    "Classifying feedback by topic",
     "Suggesting wording",
     "Sorting and summing totals"
    ],

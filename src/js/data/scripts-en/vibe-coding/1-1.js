@@ -114,7 +114,7 @@ Content.script("vibe-coding-1-1", {
    "Why can an AI assistant write code with a nonexistent function?",
    [
     "It’s trying to trick you",
-    "Libraries hide their functions",
+    "Libraries hide some of their functions, and the assistant can see them while the docs can’t",
     "It only knows old languages",
     "It generates plausible code and doesn’t check it against reality without tools"
    ],
@@ -125,7 +125,7 @@ Content.script("vibe-coding-1-1", {
    "What does the assistant know about your project?",
    [
     "Only what has entered its context",
-    "Everything on your computer",
+    "Everything on your computer and in your open programs",
     "Everything on GitHub",
     "Whatever it guesses correctly"
    ],
@@ -135,10 +135,10 @@ Content.script("vibe-coding-1-1", {
   [
    "What makes the agent loop reliable?",
    [
-    "A longer prompt",
+    "A longer, more detailed prompt describing the project",
     "A way to check itself: a run command, a build or tests",
     "More freedom",
-    "Turning off confirmations"
+    "Turning off confirmations so the agent doesn’t stop at every step"
    ],
    1,
    "Feedback from a real run reduces invented errors."
