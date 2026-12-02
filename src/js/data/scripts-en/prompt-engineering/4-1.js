@@ -125,7 +125,7 @@ Content.script("prompt-engineering-4-1", {
   [
    "Why ask for a quote next to an important field such as the amount?",
    [
-    "Quotes make the table prettier",
+    "Quotes make the table look prettier and fuller for a manager",
     "It forces the model to write more and fill in all the other fields more carefully",
     "Quotes are required by JSON",
     "The value can be checked in seconds, even automatically"
@@ -139,7 +139,7 @@ Content.script("prompt-engineering-4-1", {
     "One email per request (or small batches), then merge",
     "All hundred in one request to save time and get the big picture at once",
     "Only the first ten",
-    "Ask the model to skim them all"
+    "Ask the model to skim them all and pick out the gist of each"
    ],
    0,
    "Processing in parts prevents lost details and makes each result checkable."

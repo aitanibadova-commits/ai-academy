@@ -106,7 +106,7 @@ Content.script("prompt-engineering-1-3", {
    [
     "A role shapes expertise and content; a persona shapes how the assistant sounds",
     "There is none",
-    "A persona is only used with images and voice",
+    "A persona is only used with images and voice; for text answers a role is always enough",
     "A role is set by the user in each message, while the model picks a persona from context"
    ],
    0,
@@ -129,7 +129,7 @@ Content.script("prompt-engineering-1-3", {
     "So the prompt is longer",
     "Models ignore similar examples and only take the first and last of the whole set into account",
     "So the model adopts the manner rather than copying the same words",
-    "To test the model’s memory"
+    "To test the model’s memory and its ability to tell similar phrases apart"
    ],
    2,
    "Varied samples convey style; identical ones invite copying."

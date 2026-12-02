@@ -112,7 +112,7 @@ Content.script("ai-marketing-3-3", {
    "How do you keep a series of creatives consistent?",
    [
     "Change every word in each prompt so the creatives never repeat or bore people",
-    "Use different generators",
+    "Use different generators so that each creative has its own recognizable manner and look",
     "Generate one image",
     "Fix the style part of the prompt and change only the subject and scene"
    ],

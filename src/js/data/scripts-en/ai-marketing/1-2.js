@@ -117,7 +117,7 @@ Content.script("ai-marketing-1-2", {
     "The model is lazy",
     "The prompt is too short, so the model fills the persona with data from industry-wide ad reports",
     "The model knows nothing about your customers and reproduces the most common template",
-    "Personas are always stereotypes"
+    "Personas are always stereotypes whoever writes them, so this is a normal, expected result of the method"
    ],
    2,
    "A persona without data is a hypothesis, and it’s more honest to call it that from the start."
@@ -139,7 +139,7 @@ Content.script("ai-marketing-1-2", {
     "Customers’ own words become headlines, keywords and arguments",
     "To make the persona longer and more convincing in a presentation for management",
     "For legal reasons",
-    "So the model works faster"
+    "So the model works faster and doesn’t spend tokens retelling reviews"
    ],
    0,
    "A customer says “stop living paycheck to paycheck,” not “optimize the budget.”"

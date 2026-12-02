@@ -111,7 +111,7 @@ Content.script("ai-marketing-5-1", {
     "It’s shorter",
     "It locates the stage where the problem arose instead of inviting a guess",
     "Models don’t understand a vague “what’s wrong” question and reply to it with a refusal",
-    "It’s required by ad accounts"
+    "It’s required by ad accounts when statistics are exported to a model for analysis"
    ],
    1,
    "If CTR is stable but site conversion fell, the problem is on the page, not in the creatives."

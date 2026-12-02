@@ -132,7 +132,7 @@ Content.script("prompt-engineering-2-3", {
    [
     "Another typical case the model already handles",
     "A very long example",
-    "An example from an unrelated task",
+    "An example from an unrelated task, for variety",
     "A borderline case with the correct label"
    ],
    3,
@@ -144,7 +144,7 @@ Content.script("prompt-engineering-2-3", {
     "Mark them as samples of style and ask not to repeat their wording",
     "Remove all examples",
     "Put the examples after the task, at the very end, so they influence the start of the answer less",
-    "Use only one example"
+    "Use only one example so there’s less for the model to repeat across samples"
    ],
    0,
    "Clear labeling plus an explicit request reduces verbatim copying."

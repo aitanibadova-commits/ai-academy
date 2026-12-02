@@ -113,7 +113,7 @@ Content.script("claude-mastery-1-1", {
    [
     "Classifying incoming emails by topic",
     "Analyzing a long contract with cross-references",
-    "Designing a program’s architecture",
+    "Designing a program’s architecture from scratch",
     "Planning with a dozen constraints"
    ],
    0,
@@ -136,7 +136,7 @@ Content.script("claude-mastery-1-1", {
     "Read online rankings and pick the model that leads on most of the public benchmarks",
     "Always take the newest",
     "Send the same prompt from your work to both and compare by your criteria",
-    "Ask Claude which model is best"
+    "Ask Claude which model is best and have it justify the answer with a table of pros and cons"
    ],
    2,
    "If there’s no difference, stay with the fast one."

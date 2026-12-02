@@ -131,7 +131,7 @@ Content.script("claude-mastery-5-1", {
    [
     "Drafting a routine email",
     "One where checking takes as long as doing it yourself",
-    "Summarizing a long document",
+    "Summarizing a long document for a manager before a meeting",
     "Structuring meeting notes into a task list with owners and due dates"
    ],
    1,

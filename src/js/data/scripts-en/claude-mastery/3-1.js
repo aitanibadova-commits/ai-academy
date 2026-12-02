@@ -100,7 +100,7 @@ Content.script("claude-mastery-3-1", {
   [
    "What does plan mode do?",
    [
-    "Executes changes faster",
+    "Executes changes faster because it doesn’t ask for permission at every step of the work",
     "Turns off permissions",
     "Deletes the session history and starts working on the task with a clean context",
     "Explores code and proposes a plan without changing anything until you approve"

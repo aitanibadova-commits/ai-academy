@@ -113,7 +113,7 @@ Content.script("prompt-engineering-5-1", {
   [
    "What is the best sign that a task should become a chain?",
    [
-    "The prompt is longer than three lines",
+    "The prompt is longer than three lines and won’t fit on screen",
     "You want a longer, more detailed answer than the model gives in one go",
     "It mixes several kinds of work and errors can’t be located",
     "The task is in English"
@@ -126,7 +126,7 @@ Content.script("prompt-engineering-5-1", {
    [
     "Free prose",
     "Whatever the model prefers: it will choose the format that best carries meaning to the next step",
-    "Only a single sentence",
+    "A single short sentence with the step’s main conclusion, keeping the next prompt compact",
     "A clear format: a list, a fixed-column table, numbered items"
    ],
    3,

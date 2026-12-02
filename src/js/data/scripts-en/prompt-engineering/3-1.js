@@ -136,7 +136,7 @@ Content.script("prompt-engineering-3-1", {
   [
    "What makes reasoning more useful than a bare “think step by step”?",
    [
-    "Asking for a longer answer",
+    "Asking for a longer answer that spells out every reasoning step in great detail",
     "Asking the model to think harder and check itself after every sentence of the answer",
     "Naming the steps and criteria yourself, including the ones that mustn’t be skipped",
     "Raising the temperature"
@@ -147,7 +147,7 @@ Content.script("prompt-engineering-3-1", {
   [
    "You found an error at step 2 of the model’s reasoning. What is the most efficient fix?",
    [
-    "Ask it to redo everything from scratch",
+    "Ask it to redo everything from scratch, starting at step one",
     "Start a new chat with the same prompt and compare the two resulting answers with each other",
     "Accept the answer anyway",
     "Point to the step and ask it to recalculate from there"

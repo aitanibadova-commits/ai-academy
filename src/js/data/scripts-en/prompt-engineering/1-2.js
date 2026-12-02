@@ -120,7 +120,7 @@ Content.script("prompt-engineering-1-2", {
    "Why pair a prohibition with an alternative?",
    [
     "Otherwise the model has to guess what to replace the forbidden thing with",
-    "Prohibitions don’t work at all; models don’t notice them",
+    "Prohibitions don’t work at all; models don’t notice them and do the opposite",
     "It makes the prompt shorter",
     "Models ignore negative words and read “don’t do X” as “do X” in most cases"
    ],
@@ -141,7 +141,7 @@ Content.script("prompt-engineering-1-2", {
   [
    "Two requirements conflict: 80 words and all five benefits. What should you do?",
    [
-    "Nothing — the model will figure it out",
+    "Nothing — the model will figure it out and pick whichever requirement matters more",
     "Write both requirements in capital letters and repeat them at the start and end of the prompt",
     "Name the priority explicitly, e.g. keep three main benefits within the limit",
     "Remove the length limit"

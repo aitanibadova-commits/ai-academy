@@ -96,7 +96,7 @@ Content.script("prompt-engineering-4-3", {
     "The model may drop provisos or soften obligations",
     "Models can’t write simply",
     "Friendly texts come out too long for a contract and don’t fit the template",
-    "Contracts can’t be rewritten"
+    "Contracts can’t be rewritten at all by law"
    ],
    0,
    "List what must be kept and ask for a final check against the original’s terms."
@@ -107,7 +107,7 @@ Content.script("prompt-engineering-4-3", {
     "Convert them at a plausible rate for the document’s date and show the new amount instead",
     "Keep the original values unless you give a rate and ask for conversion",
     "Round them",
-    "Remove them"
+    "Remove them from the text and list them separately in a table at the end of the document"
    ],
    1,
    "A plausible but wrong conversion is worse than the original value."

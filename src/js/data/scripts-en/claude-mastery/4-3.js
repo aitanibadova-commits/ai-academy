@@ -103,7 +103,7 @@ Content.script("claude-mastery-4-3", {
     "At the start of the system instruction so the model knows the context at once",
     "In the tool descriptions",
     "After the cache point, for example in the user message",
-    "In the cache_control field"
+    "In the cache_control field of the system block"
    ],
    2,
    "Order the request from permanent to changing."

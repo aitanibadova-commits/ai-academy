@@ -116,7 +116,7 @@ Content.script("prompt-engineering-3-3", {
   [
    "Why restate the task after a long block of data?",
    [
-    "To make the prompt longer",
+    "To make the prompt longer so the model gives the request more attention",
     "Models can’t read the start of a prompt when over a thousand words of data follow it",
     "It speeds up generation",
     "So the model doesn’t lose track of what exactly is needed in this request"
@@ -129,7 +129,7 @@ Content.script("prompt-engineering-3-3", {
    [
     "The model follows the examples rather than the rules",
     "The model ignores the examples and relies only on the rules",
-    "The model refuses to answer",
+    "The model refuses to answer until the conflict is fixed",
     "Nothing — rules always win"
    ],
    0,

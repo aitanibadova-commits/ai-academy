@@ -123,7 +123,7 @@ Content.script("ai-marketing-4-1", {
     "Too few images",
     "The audience is interested in its own problems, not the company",
     "The posts are too short and don’t show what the company is up to",
-    "There are no hashtags"
+    "There are no hashtags, so the algorithm can’t show the posts to anyone beyond followers"
    ],
    1,
    "Build rubrics around the audience’s problems, with sales as a smaller share."
@@ -144,7 +144,7 @@ Content.script("ai-marketing-4-1", {
    [
     "It’s too expensive",
     "AI writes reviews poorly: they come out far too polished",
-    "Reviews aren’t needed",
+    "Reviews aren’t needed once the product already has a platform rating",
     "It deceives the audience and violates platform rules"
    ],
    3,

@@ -119,7 +119,7 @@ Content.script("prompt-engineering-6-1", {
    "Which task is the best candidate for a team’s prompt system?",
    [
     "A rare task with varied documents and costly errors, where savings per case are greatest",
-    "Final decisions about discounts",
+    "Final decisions about discounts, since they take managers the most time every week",
     "Any task the manager mentions",
     "A frequent, uniform task with a clear result and a checkable error"
    ],
@@ -130,7 +130,7 @@ Content.script("prompt-engineering-6-1", {
    "What is the role of the shared system prompt in a team’s prompt system?",
    [
     "It holds common rules, tone and boundaries so every scenario behaves consistently",
-    "It replaces all task templates",
+    "It replaces all task templates, so separate scenario prompts are no longer needed at all",
     "It stores test results and the history of all model answers for each scenario over the month",
     "It is only for the manager"
    ],

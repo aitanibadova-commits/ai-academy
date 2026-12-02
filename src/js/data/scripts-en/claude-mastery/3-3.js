@@ -131,7 +131,7 @@ Content.script("claude-mastery-3-3", {
     "For a constant back-and-forth dialog with you, over the whole session",
     "For every small question",
     "For a well-defined task with lots of reading and a short result",
-    "When it needs the full main conversation"
+    "When it needs the full main conversation with all its decisions"
    ],
    2,
    "Everything it reads stays in its own context."
@@ -141,7 +141,7 @@ Content.script("claude-mastery-3-3", {
    [
     "Nothing — it sees the whole conversation and will work out what’s needed and in what form",
     "Only the file names",
-    "Your account password",
+    "Your account password, so it can sign in to the services the task requires on its own",
     "Goal, boundaries and answer format, since it doesn’t see your conversation"
    ],
    3,

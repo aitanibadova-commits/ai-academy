@@ -123,7 +123,7 @@ Content.script("prompt-engineering-3-2", {
     "Writing “don’t make things up” in capitals several times at the start and end of the prompt",
     "Raising the temperature",
     "Putting the relevant source text in the prompt and asking to answer only from it",
-    "Asking for a longer answer"
+    "Asking for a longer answer with more details, figures and clause numbers"
    ],
    2,
    "Working with text in front of it, the model errs far less than when reconstructing facts from memory."
@@ -131,7 +131,7 @@ Content.script("prompt-engineering-3-2", {
   [
    "Why ask for verbatim quotes before the conclusion?",
    [
-    "Quotes make the answer look more scholarly",
+    "Quotes make the answer look more scholarly and solid to readers",
     "It shortens the answer",
     "Models can’t paraphrase in their own words, and without quotes they confuse the source’s meaning",
     "Quotes are easy to verify by search, and the conclusion stays grounded in them"

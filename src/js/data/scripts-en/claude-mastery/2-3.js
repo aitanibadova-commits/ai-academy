@@ -101,7 +101,7 @@ Content.script("claude-mastery-2-3", {
    "Why ask the model to show its recalculations?",
    [
     "To see its assumptions and correct them if needed",
-    "To make the answer longer",
+    "To make the answer longer and look more thorough to the reader",
     "Otherwise it can’t calculate and gives random numbers instead of totals",
     "To save tokens"
    ],

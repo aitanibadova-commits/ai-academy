@@ -92,7 +92,7 @@ Content.script("ai-marketing-5-2", {
     "It’s longer",
     "It’s approved by management and included in the marketing team’s quarterly plan",
     "It states what changes, for whom, what result is expected and why",
-    "It always comes true"
+    "It always comes true if an experienced marketer with data has formulated it"
    ],
    2,
    "The reason ties the test to research and explains what was learned even if it fails."

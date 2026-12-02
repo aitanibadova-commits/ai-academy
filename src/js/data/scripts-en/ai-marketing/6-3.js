@@ -120,7 +120,7 @@ Content.script("ai-marketing-6-3", {
   [
    "Why add a slide with rejected alternatives?",
    [
-    "To make the deck longer",
+    "To make the deck longer and show how much work the team has done",
     "Audiences are persuaded by what you reject and why, too",
     "The corporate template requires it for any strategy presentation",
     "To confuse critics"
@@ -134,7 +134,7 @@ Content.script("ai-marketing-6-3", {
     "A beautiful report",
     "Lots of charts and a dashboard that refreshes every hour across all channels",
     "A measurement plan with goals and hypotheses written down before launch",
-    "Management’s opinion"
+    "Management’s opinion, voiced at the wrap-up meeting after the campaign ended"
    ],
    2,
    "Without a plan written in advance, any number can be declared a success after the fact."

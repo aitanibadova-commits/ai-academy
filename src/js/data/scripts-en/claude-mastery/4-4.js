@@ -127,7 +127,7 @@ Content.script("claude-mastery-4-4", {
     "Test it with an inspector: list tools, call each by hand, check errors",
     "Nothing",
     "Give it admin rights so all of its tools work without restrictions or access errors",
-    "Publish it online"
+    "Publish it online so other users can test it and leave reviews"
    ],
    0,
    "Make sure descriptions are clear and errors come back as clear messages."

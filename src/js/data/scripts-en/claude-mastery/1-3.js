@@ -112,7 +112,7 @@ Content.script("claude-mastery-1-3", {
   [
    "When is it time to create a project?",
    [
-    "For any single question",
+    "For any single question, even a one-off, so the history is all kept in one place",
     "Only for team accounts",
     "When you’re uploading the same files for the third time for recurring tasks",
     "When a chat gets longer than ten messages and the model starts forgetting the beginning"
@@ -125,7 +125,7 @@ Content.script("claude-mastery-1-3", {
    [
     "Today’s specific task",
     "The full text of every project document, pasted straight into the instructions so the model sees it",
-    "Passwords for services",
+    "Passwords for services the project needs to connect to",
     "Role, goal, tone, default format and how to use the base"
    ],
    3,

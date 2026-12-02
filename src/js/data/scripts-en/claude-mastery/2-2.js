@@ -120,7 +120,7 @@ Content.script("claude-mastery-2-2", {
    "How should you request a change to an artifact?",
    [
     "“Redo everything”",
-    "Start a new chat each time",
+    "Start a new chat each time and paste in the latest version of the artifact in full",
     "Copy the artifact to your machine and keep editing it by hand without going back to the model",
     "Name the exact place to change and say what to leave untouched"
    ],
@@ -131,7 +131,7 @@ Content.script("claude-mastery-2-2", {
    "An edit made the artifact worse. What should you do?",
    [
     "Switch back to the good version and continue from it",
-    "Start over from scratch",
+    "Start over from scratch in a new chat with the same prompt",
     "Keep editing until it improves, adding new clarifications to every request",
     "Delete the artifact"
    ],

@@ -108,7 +108,7 @@ Content.script("ai-marketing-2-1", {
     "The model is tired",
     "The prompt is too long, so the model loses the point among extra details about the company",
     "The model has nothing to rely on except the most popular advertising phrases",
-    "USPs are always templates"
+    "USPs always come out as templates whoever writes them, so only the delivery matters"
    ],
    2,
    "Results from the persona, competitor analysis and reviews push the model toward specifics."

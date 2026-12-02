@@ -88,7 +88,7 @@ Content.script("ai-marketing-3-1", {
    "What is search intent?",
    [
     "The number of searches per month for a keyword across the regions",
-    "A page’s position in search results",
+    "A page’s position in search results and how it changed last month",
     "A list of keywords",
     "The task behind the query: understand, compare or buy"
    ],

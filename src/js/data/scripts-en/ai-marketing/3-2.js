@@ -107,7 +107,7 @@ Content.script("ai-marketing-3-2", {
     "The model produces the most probable, typical copy — synonyms of one idea",
     "The model is lazy",
     "Ten is too many: after five variants the model starts repeating its first wordings",
-    "Headlines are always alike"
+    "Headlines are always alike when the product is the same, and that’s normal for advertising"
    ],
    0,
    "Angles such as pain, benefit, objection and proof give genuinely different hypotheses."
@@ -137,7 +137,7 @@ Content.script("ai-marketing-3-2", {
   [
    "What makes a set of ads suitable for a test?",
    [
-    "The ten most beautiful headlines",
+    "The ten most beautiful headlines picked by the team, with as many images to match for every pair",
     "As many variants as possible, launched at the same time with an equal budget for each of them",
     "Variants from different products",
     "A deliberate set by angle, with one change within a pair and a stated hypothesis"

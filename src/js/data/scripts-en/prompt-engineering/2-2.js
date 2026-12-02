@@ -141,7 +141,7 @@ Content.script("prompt-engineering-2-2", {
   [
    "What does structured output mode in the API guarantee?",
    [
-    "That every value in the answer is correct",
+    "That every value in the answer is correct and verified",
     "That the model won’t invent any value in any field",
     "That the answer is shorter",
     "That the answer matches the given schema in form"

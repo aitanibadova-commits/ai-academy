@@ -109,7 +109,7 @@ Content.script("claude-mastery-4-2", {
   [
    "A tool fails because the order doesn’t exist. What should you return?",
    [
-    "Nothing — end the dialog",
+    "Nothing — end the dialog and tell the user there was a server error",
     "A made-up order",
     "A tool_result with is_error true and a clear explanation",
     "Only the raw stack trace, so the model works out the cause itself"

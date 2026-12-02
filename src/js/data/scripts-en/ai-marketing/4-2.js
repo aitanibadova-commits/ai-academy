@@ -109,7 +109,7 @@ Content.script("ai-marketing-4-2", {
     "A purchased database",
     "Subscribers who agreed to receive emails themselves",
     "Addresses collected from websites and open company directories",
-    "Competitors’ customers"
+    "Competitors’ customers whose addresses come from public sources"
    ],
    1,
    "Without consent, emails go to spam and break the law in many countries."
@@ -141,7 +141,7 @@ Content.script("ai-marketing-4-2", {
    [
     "It improves deliverability for everyone else",
     "To free up storage space in the email service",
-    "They break the system",
+    "They break the system and slow down every send",
     "The law requires it"
    ],
    0,

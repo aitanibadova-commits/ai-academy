@@ -119,7 +119,7 @@ Content.script("prompt-engineering-4-2", {
    "A review praises the product and criticizes the courier. What setup handles it best?",
    [
     "One overall label, neutral, since the pros and cons balance each other out in the review",
-    "Always choose positive",
+    "Always choose positive, since praise for the product matters more than the delivery issue",
     "Discard mixed reviews",
     "Separate fields for product sentiment, service sentiment and a complaint flag"
    ],
@@ -140,7 +140,7 @@ Content.script("prompt-engineering-4-2", {
   [
    "What should you do before launching a classifier?",
    [
-    "Nothing — models classify reliably",
+    "Nothing — modern models classify texts reliably enough",
     "Label a sample by hand and compare with the model’s labels",
     "Test only on obvious cases where everyone already knows the answer",
     "Ask the model how accurate it is"

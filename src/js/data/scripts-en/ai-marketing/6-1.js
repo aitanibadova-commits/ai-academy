@@ -121,7 +121,7 @@ Content.script("ai-marketing-6-1", {
    [
     "Prices are too low",
     "They get too many emails from the company and unsubscribe from everything, purchases included",
-    "Competitors are always better",
+    "Competitors always offer new customers better terms, so people leave for them after the first purchase",
     "They didn’t get value the first time: didn’t figure it out or ran into a problem"
    ],
    3,

@@ -114,7 +114,7 @@ Content.script("claude-mastery-5-2", {
    [
     "Choosing the server and cloud provider the future automation will run on",
     "A short spec and a prompt that works reliably by hand on real examples",
-    "Buying more tokens",
+    "Buying a year’s worth of tokens up front so the automation never stops on a limit",
     "Writing the logs"
    ],
    1,

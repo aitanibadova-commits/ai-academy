@@ -91,7 +91,7 @@ Content.script("claude-mastery-2-1", {
    [
     "Question first, then the document, so the model reads the text with the goal in mind",
     "The document first, then instructions and the question at the end",
-    "The question in the middle of the document",
+    "The question in the middle of the document, next to the section it concerns",
     "The order doesn’t matter"
    ],
    1,
@@ -100,7 +100,7 @@ Content.script("claude-mastery-2-1", {
   [
    "What makes conclusions from a long document more accurate?",
    [
-    "Asking for a short answer",
+    "Asking for a short answer to the point, without quotes or page references",
     "Uploading the document twice, at the start and end of the request, so nothing important is missed",
     "Asking for verbatim quotes first, then a conclusion based on them",
     "Turning on web search"

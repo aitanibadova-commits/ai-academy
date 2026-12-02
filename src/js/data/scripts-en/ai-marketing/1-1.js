@@ -111,7 +111,7 @@ Content.script("ai-marketing-1-1", {
    [
     "More followers",
     "Increase repeat orders among customers who first bought in the last six months",
-    "Become recognizable",
+    "Become the most recognizable brand in our category in the region by the end of the year",
     "Post every day on every social network and reply to each comment within an hour of it appearing"
    ],
    1,
@@ -132,7 +132,7 @@ Content.script("ai-marketing-1-1", {
    "Where should marketing focus first?",
    [
     "On all funnel stages equally, so that none of them sags and growth stays balanced overall",
-    "On the cheapest channel",
+    "On the cheapest channel, where a lead costs the least, and move the whole budget there",
     "On the newest platform",
     "On the bottleneck — the stage with the greatest loss relative to expectations"
    ],

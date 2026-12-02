@@ -118,7 +118,7 @@ Content.script("ai-marketing-6-2", {
   [
    "Why do materials made in separate chats often not fit together?",
    [
-    "Models differ from chat to chat",
+    "Different chats run different models, and each writes in its own style that can’t be changed at all",
     "Chats are too short",
     "The images are too big to fit into the next chat’s context together with the texts",
     "In each new chat the model starts from scratch and fills gaps in its own way"

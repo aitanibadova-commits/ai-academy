@@ -79,7 +79,7 @@ Content.script("ai-marketing-5-3", {
    "What should a marketing report start with?",
    [
     "Methodology",
-    "A list of all charts",
+    "A list of all the report’s charts with descriptions",
     "The history of the campaign and how the idea came about",
     "The main conclusion in one sentence"
    ],

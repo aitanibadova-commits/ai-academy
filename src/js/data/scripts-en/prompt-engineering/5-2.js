@@ -126,7 +126,7 @@ Content.script("prompt-engineering-5-2", {
     "Whatever the result, you can’t tell which change had the effect",
     "Nothing — the more changes at once, the faster the best prompt is found",
     "The prompt becomes too short",
-    "Models can’t handle three changes"
+    "Models can’t handle three changes at once and will undo some of them"
    ],
    0,
    "Change one thing at a time, keeping each winner as the new baseline."
@@ -136,7 +136,7 @@ Content.script("prompt-engineering-5-2", {
    [
     "It is faster",
     "Knowing which version produced an answer biases your rating",
-    "Models prefer it",
+    "Models prefer it, and the resulting scores come out higher",
     "It removes the need for a rubric, since blind ratings are objective anyway"
    ],
    1,

@@ -141,7 +141,7 @@ Content.script("ai-marketing-2-2", {
     "They’re the same",
     "The tone is constant across all texts, while the voice changes from channel to channel",
     "The voice is constant, while the tone changes with the situation",
-    "The voice is only for audio"
+    "The voice is only for audio and video, while the tone covers all brand texts"
    ],
    2,
    "A reply to a complaint and an announcement sound different but are recognizable as one brand."

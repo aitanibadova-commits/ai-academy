@@ -102,7 +102,7 @@ Content.script("claude-mastery-4-1", {
   [
    "Where should the API key be stored?",
    [
-    "Directly in the code",
+    "Directly in the code, in a constant at the top of the main file",
     "In the system prompt",
     "In a message to a colleague in the work chat so it isn’t lost",
     "In the ANTHROPIC_API_KEY environment variable"

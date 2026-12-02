@@ -111,7 +111,7 @@ Content.script("ai-marketing-1-3", {
    [
     "An insight is longer and rests on more respondents than an ordinary observation does",
     "An insight explains what lies behind the behavior and suggests an action",
-    "An observation is always wrong",
+    "An observation is always wrong, because it relies on what customers say rather than on what they do",
     "There’s no difference"
    ],
    1,

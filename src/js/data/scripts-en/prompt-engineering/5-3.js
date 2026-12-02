@@ -110,7 +110,7 @@ Content.script("prompt-engineering-5-3", {
    "Which measure most limits the damage if an injection succeeds?",
    [
     "A longer, more detailed system prompt with a list of all forbidden actions",
-    "Asking the model to be careful",
+    "Asking the model to be careful and double-check every instruction in the data before acting",
     "Giving the assistant only the permissions and tools its task needs",
     "Using a higher temperature"
    ],
@@ -120,7 +120,7 @@ Content.script("prompt-engineering-5-3", {
   [
    "Why shouldn’t secrets be stored in a system prompt?",
    [
-    "They make the prompt too long and costly",
+    "They make the prompt too long and costly, since secrets take up tokens in every request",
     "Models can’t read secrets and confuse them with ordinary instruction text, breaking answers",
     "It slows down answers",
     "A persistent user may extract the prompt in part or in paraphrase"

@@ -122,7 +122,7 @@ Content.script("claude-mastery-1-2", {
     "Old chats get deleted",
     "New chats run a fresher and more accurate version of the model than old ones",
     "Everything in the chat affects the answer, and old topics add noise",
-    "It’s required by the settings"
+    "It’s required by the settings: one chat can’t hold two different tasks"
    ],
    2,
    "It’s free, fast and removes extra noise from the context."
@@ -130,7 +130,7 @@ Content.script("claude-mastery-1-2", {
   [
    "Where should a permanent instruction like “answer in English, conclusion first” go?",
    [
-    "Into every message",
+    "Into the start of every single message",
     "Into the file name",
     "Nowhere — Claude will guess",
     "Into personal preferences"
