@@ -106,7 +106,7 @@ Content.script("ai-marketing-2-1", {
    "Why does a USP requested without data come out as a template?",
    [
     "The model is tired",
-    "The prompt is too long",
+    "The prompt is too long, so the model loses the point among extra details about the company",
     "The model has nothing to rely on except the most popular advertising phrases",
     "USPs are always templates"
    ],
@@ -117,7 +117,7 @@ Content.script("ai-marketing-2-1", {
    "What is the competitor swap test?",
    [
     "Comparing prices",
-    "Copying a competitor’s USP",
+    "Copying a competitor’s USP and swapping their name for yours to see how it sounds",
     "Asking competitors for feedback",
     "Putting a competitor’s name into the wording: if it still sounds true, the USP isn’t unique"
    ],
@@ -129,7 +129,7 @@ Content.script("ai-marketing-2-1", {
    [
     "The main promise, three pillars and proof under each",
     "A logo, colors and a font",
-    "A list of all product features",
+    "A full list of all product features by importance",
     "Headlines for each channel"
    ],
    0,
@@ -138,7 +138,7 @@ Content.script("ai-marketing-2-1", {
   [
    "Why generate USP options from explicit angles?",
    [
-    "To get more text",
+    "To get more text and pick the longest and most detailed of the variants",
     "Otherwise the model produces rephrasings of one idea instead of real alternatives",
     "It’s required by the course",
     "To save tokens"

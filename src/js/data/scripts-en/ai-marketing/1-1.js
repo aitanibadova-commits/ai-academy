@@ -112,7 +112,7 @@ Content.script("ai-marketing-1-1", {
     "More followers",
     "Increase repeat orders among customers who first bought in the last six months",
     "Become recognizable",
-    "Post every day"
+    "Post every day on every social network and reply to each comment within an hour of it appearing"
    ],
    1,
    "A goal should be measurable and linked to money; followers and awareness are only means."
@@ -120,7 +120,7 @@ Content.script("ai-marketing-1-1", {
   [
    "What does the funnel show?",
    [
-    "The company’s org chart",
+    "The marketing department’s org chart and who is responsible for which channel",
     "The ad budget",
     "The stages a person goes through to become a customer, and where people drop out",
     "The list of products"
@@ -131,7 +131,7 @@ Content.script("ai-marketing-1-1", {
   [
    "Where should marketing focus first?",
    [
-    "On all stages equally",
+    "On all funnel stages equally, so that none of them sags and growth stays balanced overall",
     "On the cheapest channel",
     "On the newest platform",
     "On the bottleneck — the stage with the greatest loss relative to expectations"
@@ -143,7 +143,7 @@ Content.script("ai-marketing-1-1", {
    "What should AI do at the strategy stage?",
    [
     "Analyze data, propose hypotheses and find weak spots, while decisions stay with you",
-    "Choose the positioning on its own",
+    "Choose the positioning on its own and approve it without agreeing it with the team at all",
     "Invent customer data",
     "Replace customer research"
    ],

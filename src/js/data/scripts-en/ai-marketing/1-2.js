@@ -115,7 +115,7 @@ Content.script("ai-marketing-1-2", {
    "Why does a persona “off the top of the model’s head” come out as a stereotype?",
    [
     "The model is lazy",
-    "The prompt is too short",
+    "The prompt is too short, so the model fills the persona with data from industry-wide ad reports",
     "The model knows nothing about your customers and reproduces the most common template",
     "Personas are always stereotypes"
    ],
@@ -125,7 +125,7 @@ Content.script("ai-marketing-1-2", {
   [
    "What is more useful to segment customers by?",
    [
-    "Age and income",
+    "Age, gender, income and place of residence",
     "Their zodiac sign",
     "Their favorite social network",
     "The situation in which they came for the product"
@@ -137,7 +137,7 @@ Content.script("ai-marketing-1-2", {
    "Why ask the model for verbatim customer quotes?",
    [
     "Customers’ own words become headlines, keywords and arguments",
-    "To make the persona longer",
+    "To make the persona longer and more convincing in a presentation for management",
     "For legal reasons",
     "So the model works faster"
    ],
@@ -147,10 +147,10 @@ Content.script("ai-marketing-1-2", {
   [
    "Which interview questions yield facts?",
    [
-    "“Would you buy this?”",
+    "“Would you buy this if the price were lower?”",
     "Questions about what the person has already done in the past",
     "Leading questions",
-    "Questions about future plans"
+    "Questions about their future plans and wishes"
    ],
    1,
    "Questions about past experience give facts, while “would you buy” gives polite promises."

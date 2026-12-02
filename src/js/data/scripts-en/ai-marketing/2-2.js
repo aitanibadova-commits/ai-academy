@@ -106,7 +106,7 @@ Content.script("ai-marketing-2-2", {
    "Why doesn’t “friendly, expert, modern” in a prompt work?",
    [
     "The words are too long",
-    "Models ignore adjectives",
+    "Models ignore adjectives and rely only on nouns and verbs in the prompt",
     "It’s too few words",
     "Everyone, including the model, interprets such adjectives in their own way"
    ],
@@ -118,7 +118,7 @@ Content.script("ai-marketing-2-2", {
    [
     "It shows where the text mustn’t slide",
     "Nothing",
-    "A list of forbidden topics",
+    "A list of topics and words banned for the brand",
     "A word count limit"
    ],
    0,
@@ -127,7 +127,7 @@ Content.script("ai-marketing-2-2", {
   [
    "What controls a model’s style most reliably?",
    [
-    "A long description of values",
+    "A long description of the company’s values and mission",
     "Three to five reference texts of the same genre and channel",
     "The word “creative” in the prompt",
     "Capital letters"
@@ -139,7 +139,7 @@ Content.script("ai-marketing-2-2", {
    "How does the voice differ from the tone?",
    [
     "They’re the same",
-    "The tone is constant, the voice changes",
+    "The tone is constant across all texts, while the voice changes from channel to channel",
     "The voice is constant, while the tone changes with the situation",
     "The voice is only for audio"
    ],

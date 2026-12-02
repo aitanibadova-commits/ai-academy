@@ -108,7 +108,7 @@ Content.script("ai-marketing-4-2", {
    [
     "A purchased database",
     "Subscribers who agreed to receive emails themselves",
-    "Addresses collected from websites",
+    "Addresses collected from websites and open company directories",
     "Competitors’ customers"
    ],
    1,
@@ -117,7 +117,7 @@ Content.script("ai-marketing-4-2", {
   [
    "Why split the list into segments?",
    [
-    "To send more emails",
+    "To send more emails to each subscriber without spam complaints",
     "Email systems require it",
     "Each segment needs its own message for its situation",
     "To save money"
@@ -129,7 +129,7 @@ Content.script("ai-marketing-4-2", {
    "What must be checked in an AI-written email?",
    [
     "Only the font",
-    "Only the subject line",
+    "Only the subject line and preheader",
     "Nothing",
     "Prices, dates, promotion terms and names"
    ],
@@ -140,7 +140,7 @@ Content.script("ai-marketing-4-2", {
    "Why remove long-inactive subscribers from regular sends?",
    [
     "It improves deliverability for everyone else",
-    "To save disk space",
+    "To free up storage space in the email service",
     "They break the system",
     "The law requires it"
    ],

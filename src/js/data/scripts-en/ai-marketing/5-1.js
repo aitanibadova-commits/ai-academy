@@ -110,7 +110,7 @@ Content.script("ai-marketing-5-1", {
    [
     "It’s shorter",
     "It locates the stage where the problem arose instead of inviting a guess",
-    "Models don’t understand “what’s wrong”",
+    "Models don’t understand a vague “what’s wrong” question and reply to it with a refusal",
     "It’s required by ad accounts"
    ],
    1,
@@ -119,7 +119,7 @@ Content.script("ai-marketing-5-1", {
   [
    "How should calculations on large tables be done?",
    [
-    "Trust the model’s mental arithmetic",
+    "Trust the model’s mental arithmetic if it shows the intermediate steps of the calculation",
     "Round everything",
     "Use a data analysis mode with code or check formulas in your own spreadsheet",
     "Skip calculations"
@@ -130,7 +130,7 @@ Content.script("ai-marketing-5-1", {
   [
    "What is “the creatives are fatigued”?",
    [
-    "An established fact",
+    "An established fact that needs no checking",
     "A metric",
     "A bidding strategy",
     "A hypothesis that needs checking via frequency and CTR of old creatives"
@@ -144,7 +144,7 @@ Content.script("ai-marketing-5-1", {
     "With few events, chance easily looks like a trend",
     "They’re always wrong",
     "Ad accounts hide them",
-    "They’re too expensive to count"
+    "They’re expensive to count: ad accounts charge for detailed conversion statistics"
    ],
    0,
    "Five versus eight leads a week may well be noise."

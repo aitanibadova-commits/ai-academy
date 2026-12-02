@@ -110,9 +110,9 @@ Content.script("ai-marketing-6-3", {
    "What should a slide headline be?",
    [
     "A full sentence stating the slide’s conclusion",
-    "A one-word topic",
+    "A one- or two-word topic",
     "The company name",
-    "A question to the audience"
+    "A question to the audience that the slide answers"
    ],
    0,
    "From conclusion headlines alone, the strategy can be understood without opening the slides."
@@ -122,7 +122,7 @@ Content.script("ai-marketing-6-3", {
    [
     "To make the deck longer",
     "Audiences are persuaded by what you reject and why, too",
-    "It’s required by the template",
+    "The corporate template requires it for any strategy presentation",
     "To confuse critics"
    ],
    1,
@@ -132,7 +132,7 @@ Content.script("ai-marketing-6-3", {
    "What makes an honest results review possible?",
    [
     "A beautiful report",
-    "Lots of charts",
+    "Lots of charts and a dashboard that refreshes every hour across all channels",
     "A measurement plan with goals and hypotheses written down before launch",
     "Management’s opinion"
    ],

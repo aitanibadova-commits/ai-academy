@@ -89,7 +89,7 @@ Content.script("ai-marketing-3-3", {
   [
    "What should an ad visual start with?",
    [
-    "Opening the generator",
+    "Opening the generator and making a couple dozen test images to choose the best from",
     "One thought the person should grasp in a second, and a visual metaphor for it",
     "Choosing a font",
     "The logo"
@@ -100,7 +100,7 @@ Content.script("ai-marketing-3-3", {
   [
    "Why add text and the logo in an editor rather than in the generator?",
    [
-    "Generators can’t draw at all",
+    "Generators can’t draw letters or signs at all",
     "It’s cheaper",
     "Letters can be distorted, and the model won’t reproduce your logo",
     "Text isn’t needed"
@@ -111,7 +111,7 @@ Content.script("ai-marketing-3-3", {
   [
    "How do you keep a series of creatives consistent?",
    [
-    "Change every word in each prompt",
+    "Change every word in each prompt so the creatives never repeat or bore people",
     "Use different generators",
     "Generate one image",
     "Fix the style part of the prompt and change only the subject and scene"
@@ -124,7 +124,7 @@ Content.script("ai-marketing-3-3", {
    [
     "Feeds are often watched with the sound off",
     "Sound is expensive",
-    "Platforms ban sound",
+    "Platforms ban sound in feed ads by default",
     "Captions look nicer"
    ],
    0,

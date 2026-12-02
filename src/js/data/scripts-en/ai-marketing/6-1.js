@@ -108,8 +108,8 @@ Content.script("ai-marketing-6-1", {
   [
    "What is a cohort in retention analysis?",
    [
-    "All customers at once",
-    "Customers with the largest orders",
+    "All of the company’s customers at once",
+    "Customers with the largest orders over the whole time",
     "A group of customers who made their first purchase in the same month",
     "Customers from one city"
    ],
@@ -120,7 +120,7 @@ Content.script("ai-marketing-6-1", {
    "Why do many customers leave after the first purchase?",
    [
     "Prices are too low",
-    "They have too many emails",
+    "They get too many emails from the company and unsubscribe from everything, purchases included",
     "Competitors are always better",
     "They didn’t get value the first time: didn’t figure it out or ran into a problem"
    ],
@@ -132,7 +132,7 @@ Content.script("ai-marketing-6-1", {
    [
     "They bring customers back briefly and train them to wait for discounts",
     "They’re illegal",
-    "Customers don’t like discounts",
+    "Customers dislike discounts and see them as a sign of a poor product",
     "They’re hard to set up"
    ],
    0,
@@ -143,7 +143,7 @@ Content.script("ai-marketing-6-1", {
    [
     "The model’s guesses",
     "Reviews, support requests, cancellation surveys and conversations with customers",
-    "Competitors’ reports",
+    "Competitors’ reports and industry studies on customer churn in your niche",
     "Management’s opinion"
    ],
    1,

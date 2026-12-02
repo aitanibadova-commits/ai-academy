@@ -87,7 +87,7 @@ Content.script("ai-marketing-3-1", {
   [
    "What is search intent?",
    [
-    "The number of searches per month",
+    "The number of searches per month for a keyword across the regions",
     "A page’s position in search results",
     "A list of keywords",
     "The task behind the query: understand, compare or buy"
@@ -99,8 +99,8 @@ Content.script("ai-marketing-3-1", {
    "Where should query volumes come from?",
    [
     "From search engine statistics services and SEO tools",
-    "From the model’s answer",
-    "From competitors’ articles",
+    "From the model’s answer when asked to estimate demand",
+    "From competitors’ articles that already rank at the top",
     "From a guess"
    ],
    0,
@@ -109,7 +109,7 @@ Content.script("ai-marketing-3-1", {
   [
    "What is a query cluster?",
    [
-    "A random set of keywords",
+    "A random set of keywords collected in one go from search engine suggestions",
     "A group of queries with the same intent that one page answers",
     "All queries of a website",
     "Queries from one day"

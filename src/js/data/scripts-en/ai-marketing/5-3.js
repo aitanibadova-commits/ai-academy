@@ -80,7 +80,7 @@ Content.script("ai-marketing-5-3", {
    [
     "Methodology",
     "A list of all charts",
-    "The history of the campaign",
+    "The history of the campaign and how the idea came about",
     "The main conclusion in one sentence"
    ],
    3,
@@ -90,7 +90,7 @@ Content.script("ai-marketing-5-3", {
    "What is the marginal cost per lead?",
    [
     "What the next lead will cost if you add money to the channel",
-    "The average cost over a month",
+    "The average cost per lead over a month across all of the company’s channels",
     "The minimum possible cost",
     "The cost per click"
    ],
@@ -102,7 +102,7 @@ Content.script("ai-marketing-5-3", {
    [
     "To get more text",
     "You see the space of decisions, the assumptions and the cost of error",
-    "The model can’t optimize",
+    "The model can’t optimize and always splits the budget equally",
     "Managers like long reports"
    ],
    1,
@@ -112,7 +112,7 @@ Content.script("ai-marketing-5-3", {
    "How should bad news appear in a report?",
    [
     "In the appendix",
-    "Softened as much as possible",
+    "Softened as much as possible and surrounded by good news so the impression isn’t spoiled",
     "In the first lines: what happened, why, what we’re doing, when to expect results",
     "Not at all"
    ],

@@ -87,7 +87,7 @@ Content.script("ai-marketing-1-3", {
   [
    "Which of these counts as a competitor?",
    [
-    "Only companies with the same product",
+    "Only companies with the same product, price and audience that operate in your region",
     "Only market leaders",
     "Only companies in your city",
     "Anything a customer can choose instead of you, including “doing nothing” and “doing it yourself”"
@@ -99,7 +99,7 @@ Content.script("ai-marketing-1-3", {
    "What is the rule for facts in a competitor matrix?",
    [
     "No link to a primary source — the claim doesn’t go into the table",
-    "Take them from the model’s memory",
+    "Take facts from the model’s memory if it answers confidently and in detail",
     "Any plausible fact will do",
     "Only figures are needed"
    ],
@@ -109,7 +109,7 @@ Content.script("ai-marketing-1-3", {
   [
    "How does an insight differ from an observation?",
    [
-    "An insight is longer",
+    "An insight is longer and rests on more respondents than an ordinary observation does",
     "An insight explains what lies behind the behavior and suggests an action",
     "An observation is always wrong",
     "There’s no difference"
@@ -120,8 +120,8 @@ Content.script("ai-marketing-1-3", {
   [
    "When does a conclusion from reviews remain a hypothesis?",
    [
-    "When it’s backed by many quotes",
-    "When the model is sure",
+    "When it’s backed by many similar quotes",
+    "When the model is sure about it",
     "When it rests on a single vivid quote",
     "When the review is long"
    ],

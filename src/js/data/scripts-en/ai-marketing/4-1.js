@@ -122,7 +122,7 @@ Content.script("ai-marketing-4-1", {
    [
     "Too few images",
     "The audience is interested in its own problems, not the company",
-    "The posts are too short",
+    "The posts are too short and don’t show what the company is up to",
     "There are no hashtags"
    ],
    1,
@@ -132,7 +132,7 @@ Content.script("ai-marketing-4-1", {
    "What should a person add to an AI-written post?",
    [
     "More emoji",
-    "More keywords",
+    "More keywords and hashtags so the post shows up more often in recommendations",
     "Real stories, an expert’s opinion and concrete details of the work",
     "Nothing"
    ],
@@ -143,7 +143,7 @@ Content.script("ai-marketing-4-1", {
    "Why can’t AI write reviews on customers’ behalf?",
    [
     "It’s too expensive",
-    "AI writes poorly",
+    "AI writes reviews poorly: they come out far too polished",
     "Reviews aren’t needed",
     "It deceives the audience and violates platform rules"
    ],

@@ -106,7 +106,7 @@ Content.script("ai-marketing-3-2", {
    [
     "The model produces the most probable, typical copy — synonyms of one idea",
     "The model is lazy",
-    "Ten is too many",
+    "Ten is too many: after five variants the model starts repeating its first wordings",
     "Headlines are always alike"
    ],
    0,
@@ -115,7 +115,7 @@ Content.script("ai-marketing-3-2", {
   [
    "How should character limits be handled?",
    [
-    "Trust the model’s count",
+    "Trust the model’s count, since it knows a line’s exact length in characters",
     "Put the limits in the prompt, ask for the length and double-check with a formula",
     "Ignore them",
     "Cut the text mechanically"
@@ -126,10 +126,10 @@ Content.script("ai-marketing-3-2", {
   [
    "What does the rule “only facts from the brief” protect against?",
    [
-    "Long texts",
+    "Ad texts that are too long",
     "Typos",
     "Invented numbers, guarantees and promises",
-    "Platform moderation"
+    "Rejections by the ad platform’s moderation"
    ],
    2,
    "The model doesn’t know what your product can really do unless you tell it."
@@ -138,7 +138,7 @@ Content.script("ai-marketing-3-2", {
    "What makes a set of ads suitable for a test?",
    [
     "The ten most beautiful headlines",
-    "As many variants as possible",
+    "As many variants as possible, launched at the same time with an equal budget for each of them",
     "Variants from different products",
     "A deliberate set by angle, with one change within a pair and a stated hypothesis"
    ],

@@ -118,9 +118,9 @@ Content.script("ai-marketing-6-2", {
   [
    "Why do materials made in separate chats often not fit together?",
    [
-    "Models are different",
+    "Models differ from chat to chat",
     "Chats are too short",
-    "The images are too big",
+    "The images are too big to fit into the next chat’s context together with the texts",
     "In each new chat the model starts from scratch and fills gaps in its own way"
    ],
    3,
@@ -130,7 +130,7 @@ Content.script("ai-marketing-6-2", {
    "What is the big idea of a campaign?",
    [
     "One thought that ties together all of the campaign’s materials",
-    "The largest ad",
+    "The largest, most expensive ad of the campaign",
     "The biggest budget",
     "The main channel"
    ],

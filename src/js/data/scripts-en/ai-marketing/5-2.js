@@ -90,7 +90,7 @@ Content.script("ai-marketing-5-2", {
    "What makes a hypothesis different from an idea?",
    [
     "It’s longer",
-    "It’s approved by management",
+    "It’s approved by management and included in the marketing team’s quarterly plan",
     "It states what changes, for whom, what result is expected and why",
     "It always comes true"
    ],
@@ -100,7 +100,7 @@ Content.script("ai-marketing-5-2", {
   [
    "Why change only one element in an A/B test?",
    [
-    "To save time",
+    "To save time on preparing the variants for launch",
     "Platforms don’t allow more",
     "It’s cheaper",
     "Otherwise you won’t know what caused the difference"
@@ -112,7 +112,7 @@ Content.script("ai-marketing-5-2", {
    "Why not stop a test as soon as one variant pulls ahead?",
    [
     "Early on, the difference fluctuates due to chance, and the leader may be a fluke",
-    "It’s against platform rules",
+    "It’s against platform rules: a test can’t be stopped before the paid period ends",
     "The budget will be wasted",
     "The model forbids it"
    ],
@@ -122,7 +122,7 @@ Content.script("ai-marketing-5-2", {
   [
    "Can the model predict which headline will win?",
    [
-    "Yes, it knows marketing",
+    "Yes, it knows marketing and has seen millions of ad headlines",
     "No — it relies on texts, not your customers’ behavior",
     "Only for small audiences",
     "Only with a long prompt"
