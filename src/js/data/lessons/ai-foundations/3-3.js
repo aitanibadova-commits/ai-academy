@@ -31,8 +31,8 @@ Content.lesson("Таблицы и расчёты", {
   },
   quiz: [
    ["Нужно посчитать маржу по 2 000 строкам. Как надёжнее?",["Попросить модель посчитать в ответе и показать ход вычислений","Попросить формулу для таблицы или расчёт кодом с проверкой","Округлить вручную","Попросить среднее значение"],1,"Детерминированный расчёт инструментом надёжнее текстового."],
-   ["Модель пишет «продажи упали из-за погоды». Как это расценить?",["Как установленный факт","Как гипотезу, требующую проверки данными","Как ошибку, которую нужно удалить из отчёта","Как шутку"],1,"Причинные выводы из корреляций — гипотезы."],
-   ["Что сделать перед любым анализом таблицы?",["Построить общий график, чтобы увидеть тренд","Проверить качество данных: пропуски, дубли, типы, выбросы","Удалить половину строк","Сразу посчитать итог и сверить его с ожиданиями руководства"],1,"Грязные данные дают неверные выводы при правильных формулах."]
+   ["Модель пишет «продажи упали из-за погоды». Как это расценить?",["Как установленный факт, раз модель видела данные","Как гипотезу, требующую проверки данными","Как ошибку, которую нужно удалить из отчёта","Как шутку"],1,"Причинные выводы из корреляций — гипотезы."],
+   ["Что сделать перед любым анализом таблицы?",["Построить общий график по всем столбцам, чтобы сразу увидеть тренд","Проверить качество данных: пропуски, дубли, типы, выбросы","Удалить половину строк","Сразу посчитать итог и сверить его с ожиданиями руководства"],1,"Грязные данные дают неверные выводы при правильных формулах."]
   ],
   lab: {
    title: "Аналитический промпт для продаж",
@@ -65,8 +65,8 @@ Content.lesson("Таблицы и расчёты", {
   },
   quiz: [
    ["You need margin across 2,000 rows. The more reliable way?",["Ask the model to compute it in the answer and show its working","Ask for a spreadsheet formula or a code calculation with a check","Round by hand","Ask for an average"],1,"Deterministic calculation by a tool beats text-based math."],
-   ["The model writes “sales fell because of the weather.” How do you treat it?",["As an established fact","As a hypothesis to test with data","As an error to delete from the report","As a joke"],1,"Causal claims from correlations are hypotheses."],
-   ["What should you do before any table analysis?",["Build an overall chart to see the trend","Check data quality: missing values, duplicates, types, outliers","Delete half the rows","Compute the total right away and compare it with management’s expectations"],1,"Dirty data gives wrong conclusions even with correct formulas."]
+   ["The model writes “sales fell because of the weather.” How do you treat it?",["As an established fact, since the model saw the data","As a hypothesis to test with data","As an error to delete from the report","As a joke"],1,"Causal claims from correlations are hypotheses."],
+   ["What should you do before any table analysis?",["Build an overall chart of every column to see the trend straight away","Check data quality: missing values, duplicates, types, outliers","Delete half the rows","Compute the total right away and compare it with management’s expectations"],1,"Dirty data gives wrong conclusions even with correct formulas."]
   ],
   lab: {
    title: "An analytical prompt for sales",

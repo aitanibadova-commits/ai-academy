@@ -31,7 +31,7 @@ Content.lesson("Системные промпты и персональные а
   },
   quiz: [
    ["Почему в системном промпте полезно объяснять причины правил?",["Для длины","Модель лучше применяет правила к новым ситуациям, понимая их цель","Этого требует сервис","Чтобы модель не спорила с пользователем и не просила объяснить каждое ограничение"],1,"Понимание цели улучшает обобщение."],
-   ["Что обязательно сделать перед раздачей ассистента команде?",["Придумать имя","Прогнать тестовый набор запросов, включая сложные и выходящие за рамки","Добавить эмодзи","Сделать промпт максимально длинным и подробным, описав каждую возможную ситуацию в работе"],1,"Тестовый набор — основа контроля качества."],
+   ["Что обязательно сделать перед раздачей ассистента команде?",["Придумать имя","Прогнать тестовый набор запросов, включая сложные и выходящие за рамки","Добавить эмодзи и приветствие, чтобы ассистент казался дружелюбнее новым пользователям","Сделать промпт максимально длинным и подробным, описав каждую возможную ситуацию в работе"],1,"Тестовый набор — основа контроля качества."],
    ["Куда лучше вынести 40 страниц регламентов?",["В сам системный промпт целиком, чтобы модель всегда видела все правила","В базу знаний проекта, оставив в промпте правила работы с ней","Не использовать","В каждое сообщение"],1,"Инструкции — в промпте, справочные материалы — в базе знаний."]
   ],
   lab: {
@@ -65,7 +65,7 @@ Content.lesson("Системные промпты и персональные а
   },
   quiz: [
    ["Why explain the reasons behind rules in a system prompt?",["For length","The model applies rules to new situations better when it understands their purpose","The service requires it","So the model doesn’t argue with users or ask them to explain every single restriction"],1,"Understanding the goal improves generalization."],
-   ["What must you do before sharing an assistant with the team?",["Pick a name","Run a test set of requests, including hard and out-of-scope ones","Add emojis","Make the prompt as long and detailed as possible, describing every possible situation at work"],1,"A test set is the foundation of quality control."],
+   ["What must you do before sharing an assistant with the team?",["Pick a name and an avatar so the team recognizes the assistant","Run a test set of requests, including hard and out-of-scope ones","Add emojis","Make the prompt as long and detailed as possible, describing every possible situation at work"],1,"A test set is the foundation of quality control."],
    ["Where should 40 pages of policies go?",["Into the system prompt verbatim, so the model always sees every rule","Into the project’s knowledge base, keeping rules for using it in the prompt","Nowhere","Into every message"],1,"Instructions go in the prompt, reference material in the knowledge base."]
   ],
   lab: {
@@ -107,7 +107,7 @@ Content.lesson("Системные промпты и персональные а
   ],
   quiz2: [
    ["Ассистент продаж на вопрос о несуществующем тарифе уверенно придумывает цену. Что исправить в первую очередь?",["Добавить правило: цены — только из прайса в базе знаний; если тарифа нет — сказать об этом и предложить ближайшие","Попросить модель «не выдумывать» и отвечать увереннее только по известным тарифам","Сократить промпт","Сделать тон более формальным"],0,"Факты из базы плюс явное поведение при отсутствии данных устраняют причину выдумки."],
-   ["В промпте ассистента поддержки 60 запретов списком, и модель нарушает то одни, то другие. Лучший шаг?",["Добавить ещё 20 запретов на выявленные случаи и повторить важные запреты в начале и конце промпта","Написать запреты заглавными буквами","Сгруппировать правила по процедурам, объяснить причины, убрать дубли и задать приоритеты","Разбить ассистента на 60 маленьких"],2,"Структура, причины и приоритеты повышают следование лучше, чем количество правил и капслок."],
+   ["В промпте ассистента поддержки 60 запретов списком, и модель нарушает то одни, то другие. Лучший шаг?",["Добавить ещё 20 запретов на выявленные случаи и повторить важные запреты в начале и конце промпта","Написать запреты заглавными буквами и пронумеровать их по важности, начав с самых частых нарушений","Сгруппировать правила по процедурам, объяснить причины, убрать дубли и задать приоритеты","Разбить ассистента на 60 маленьких"],2,"Структура, причины и приоритеты повышают следование лучше, чем количество правил и капслок."],
    ["Кто должен быть владельцем ассистента для финансовой отчётности отдела?",["Разработчик, который его настроил","Провайдер модели","Тот, кто первым заметит ошибку в отчёте и сообщит о ней в общий чат финансового отдела","Сотрудник финансового отдела, отвечающий за процесс отчётности"],3,"Владелец понимает критерии качества процесса и отвечает за результат."]
   ],
   quizWhy: [
@@ -208,7 +208,7 @@ Content.lesson("Системные промпты и персональные а
   ],
   quiz2: [
    ["Asked about a non-existent plan, the sales assistant confidently invents a price. What do you fix first?",["Add a rule: prices only from the price list in the knowledge base; if the plan doesn’t exist, say so and suggest the closest ones","Ask the model “not to make things up” and only answer confidently about known plans","Shorten the prompt","Make the tone more formal"],0,"Facts from the base plus explicit behavior for missing data remove the cause of the invention."],
-   ["The support assistant’s prompt lists 60 prohibitions, and the model breaks different ones at different times. Best step?",["Add 20 more prohibitions for the new cases and repeat the important ones at the start and end of the prompt","Write the prohibitions in capital letters","Group rules into procedures, explain the reasons, remove duplicates and set priorities","Split the assistant into 60 small ones"],2,"Structure, reasons and priorities improve compliance more than rule count and caps lock."],
+   ["The support assistant’s prompt lists 60 prohibitions, and the model breaks different ones at different times. Best step?",["Add 20 more prohibitions for the new cases and repeat the important ones at the start and end of the prompt","Write the prohibitions in capital letters and number them by importance, starting with the most frequent ones","Group rules into procedures, explain the reasons, remove duplicates and set priorities","Split the assistant into 60 small ones"],2,"Structure, reasons and priorities improve compliance more than rule count and caps lock."],
    ["Who should own the assistant for the team’s financial reporting?",["The developer who set it up","The model provider","Whoever first notices an error in a report and posts it in the finance team’s shared chat","The finance team member responsible for the reporting process"],3,"The owner understands the process’s quality criteria and is accountable for the result."]
   ],
   quizWhy: [

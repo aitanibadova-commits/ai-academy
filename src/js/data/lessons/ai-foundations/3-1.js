@@ -31,8 +31,8 @@ Content.lesson("Длинные документы", {
   },
   quiz: [
    ["Первое действие после загрузки 80-страничного PDF?",["Сразу задать главный вопрос, пока документ свеж в контексте модели","Проверить, что модель правильно видит структуру документа","Попросить краткое содержание","Загрузить ещё один документ"],1,"Без проверки чтения все дальнейшие выводы под вопросом."],
-   ["Зачем требовать цитаты с номерами пунктов?",["Для объёма","Чтобы выводы опирались на текст и их можно было быстро проверить","Этого требует закон","Чтобы модель работала медленнее и тщательнее читала каждый раздел документа"],1,"Цитаты — основа проверяемости."],
-   ["Как эффективно работать с одним большим документом на протяжении недели?",["Каждый раз загружать документ заново и задавать все вопросы недели в одном и том же длинном чате подряд","Сделать карту документа и использовать её как компактный контекст, сверяясь с оригиналом","Попросить модель запомнить документ","Не использовать AI"],1,"Карта экономит контекст и время."]
+   ["Зачем требовать цитаты с номерами пунктов?",["Для объёма","Чтобы выводы опирались на текст и их можно было быстро проверить","Этого требует закон об электронном документообороте при анализе договоров","Чтобы модель работала медленнее и тщательнее читала каждый раздел документа"],1,"Цитаты — основа проверяемости."],
+   ["Как эффективно работать с одним большим документом на протяжении недели?",["Каждый раз загружать документ заново и задавать все вопросы недели в одном и том же длинном чате подряд","Сделать карту документа и использовать её как компактный контекст, сверяясь с оригиналом","Попросить модель запомнить документ в первый день и дальше ссылаться на её память в новых чатах","Не использовать AI"],1,"Карта экономит контекст и время."]
   ],
   lab: {
    title: "Протокол анализа договора",
@@ -65,8 +65,8 @@ Content.lesson("Длинные документы", {
   },
   quiz: [
    ["First move after uploading an 80-page PDF?",["Ask the main question right away while the document is fresh in context","Check that the model sees the document’s structure correctly","Ask for a summary","Upload another document"],1,"Without a read check, every later conclusion is questionable."],
-   ["Why require quotes with clause numbers?",["For volume","So conclusions rest on the text and can be checked quickly","The law requires it","To slow the model down so it reads each section more carefully"],1,"Quotes are the basis of verifiability."],
-   ["How do you work efficiently with one large document over a week?",["Re-upload it each time and ask all the week’s questions in one and the same long chat, one after another","Build a document map and use it as compact context, checking against the original","Ask the model to memorize it","Don’t use AI"],1,"A map saves context and time."]
+   ["Why require quotes with clause numbers?",["For volume","So conclusions rest on the text and can be checked quickly","The law requires it whenever contracts are analyzed with automated tools","To slow the model down so it reads each section more carefully"],1,"Quotes are the basis of verifiability."],
+   ["How do you work efficiently with one large document over a week?",["Re-upload it each time and ask all the week’s questions in one and the same long chat, one after another","Build a document map and use it as compact context, checking against the original","Ask the model to memorize it on day one and rely on its memory in new chats afterwards","Don’t use AI"],1,"A map saves context and time."]
   ],
   lab: {
    title: "A contract review protocol",

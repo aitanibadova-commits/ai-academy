@@ -30,7 +30,7 @@ Content.lesson("Факты, источники и RAG", {
    text: "Отвечай ТОЛЬКО на основе <источники>.\nПосле каждого утверждения укажи [номер источника, пункт].\nЕсли ответа нет в источниках — ответь: «В предоставленных документах нет ответа» и предложи, где его искать.\nНе используй общие знания для заполнения пробелов."
   },
   quiz: [
-   ["Главное преимущество RAG?",["Ответы короче","Ответы опираются на актуальные проверяемые источники","Модель становится умнее и запоминает документы компании","Дешевле генерация"],1,"Актуальность и проверяемость — ключевые свойства RAG."],
+   ["Главное преимущество RAG?",["Ответы короче","Ответы опираются на актуальные проверяемые источники","Модель становится умнее и запоминает документы компании","Генерация дешевле, потому что модели не нужно ничего вспоминать самой"],1,"Актуальность и проверяемость — ключевые свойства RAG."],
    ["Ответ RAG-системы неверен, хотя модель хорошая. Где искать причину в первую очередь?",["В температуре","В найденных фрагментах: попали ли в контекст нужные документы","В языке","В длине ответа и в том, что модель не успевает дописать вывод до лимита"],1,"Ошибка поиска — самая частая причина неверного ответа."],
    ["Без какой инструкции RAG-промпт опасен?",["Без роли","Без разрешения ответить «в документах нет ответа»","Без смайликов","Без нескольких примеров идеальных ответов на типичные вопросы"],1,"Иначе модель заполнит пробелы общими знаниями."]
   ],
@@ -64,7 +64,7 @@ Content.lesson("Факты, источники и RAG", {
    text: "Answer ONLY from <sources>.\nAfter each claim give [source number, clause].\nIf the answer is not in the sources, reply: “The provided documents don’t answer this” and suggest where to look.\nDo not use general knowledge to fill gaps."
   },
   quiz: [
-   ["The main advantage of RAG?",["Shorter answers","Answers rest on current, verifiable sources","The model gets smarter and memorizes company documents","Cheaper generation"],1,"Freshness and verifiability are RAG’s key properties."],
+   ["The main advantage of RAG?",["Shorter answers","Answers rest on current, verifiable sources","The model gets smarter and memorizes company documents","Cheaper generation, since the model needn’t recall anything"],1,"Freshness and verifiability are RAG’s key properties."],
    ["A RAG system answers wrongly though the model is good. Where do you look first?",["Temperature","The retrieved passages: did the right documents reach the context?","The language","Answer length, and the model not finishing before the token limit"],1,"Retrieval errors are the most common cause of wrong answers."],
    ["Without which instruction is a RAG prompt dangerous?",["A role","Permission to answer “the documents don’t cover this”","Emojis","A few examples of ideal answers to typical questions"],1,"Otherwise the model fills gaps with general knowledge."]
   ],
@@ -107,7 +107,7 @@ Content.lesson("Факты, источники и RAG", {
   ],
   quiz2: [
    ["В базе две редакции положения о премировании — 2023 и 2025 года. Ассистент процитировал старую. Лучшее системное решение?",["Попросить модель «думать внимательнее»","Перейти на более крупную модель","Добавить метаданные с датой вступления в силу и статусом, отфильтровать недействующие и прописать правило при противоречии","Раз в год вручную удалять все старые документы из базы, а до тех пор предупреждать сотрудников, что ответы могут устареть"],2,"Конфликт версий решается данными и правилами, а не силой модели."],
-   ["Ассистент дал ссылку [3, п. 4.1], но в источнике 3 такой фразы нет. Какой контроль ловит это автоматически?",["Дословная цитата к каждому утверждению и проверка её наличия в тексте источника поиском строки","Вопрос к той же модели «насколько ты уверен?» после каждого ответа со ссылками на пункты источников","Ограничение длины ответа","Температура 0"],0,"Совпадение строки — простая и надёжная проверка заземлённости."],
+   ["Ассистент дал ссылку [3, п. 4.1], но в источнике 3 такой фразы нет. Какой контроль ловит это автоматически?",["Дословная цитата к каждому утверждению и проверка её наличия в тексте источника поиском строки","Вопрос к той же модели «насколько ты уверен?» после каждого ответа со ссылками на пункты источников","Ограничение длины ответа, чтобы у модели не оставалось места на ссылки и придуманные детали","Температура 0"],0,"Совпадение строки — простая и надёжная проверка заземлённости."],
    ["Менеджер по продажам спрашивает: «Какую скидку дать клиенту X?» В базе есть прайс и политика скидок, но нет истории клиента. Правильное поведение ассистента?",["Назвать среднюю скидку по рынку","Полностью отказаться отвечать","Предложить скидку, исходя из предполагаемого размера клиента по названию компании и её отрасли, и пометить это как оценку модели","Ответить по политике (диапазоны и условия с цитатой) и явно указать, что данных о клиенте X в источниках нет"],3,"Полезно ответить в границах источников и честно назвать пробел."]
   ],
   quizWhy: [
@@ -208,7 +208,7 @@ Content.lesson("Факты, источники и RAG", {
   ],
   quiz2: [
    ["The base holds two editions of the bonus policy, from 2023 and 2025. The assistant quoted the old one. The best systemic fix?",["Ask the model to “think more carefully”","Switch to a larger model","Add metadata with effective date and status, filter out superseded documents and write a conflict rule","Manually delete all old documents once a year, and until then warn staff that answers may be out of date"],2,"Version conflicts are solved with data and rules, not model strength."],
-   ["The assistant cited [3, §4.1], but source 3 contains no such sentence. Which control catches this automatically?",["A verbatim quote for every claim plus a string search for it in the source text","Asking the same model “how confident are you?” after every answer that cites source clauses","Limiting answer length","Temperature 0"],0,"A string match is a simple, reliable groundedness check."],
+   ["The assistant cited [3, §4.1], but source 3 contains no such sentence. Which control catches this automatically?",["A verbatim quote for every claim plus a string search for it in the source text","Asking the same model “how confident are you?” after every answer that cites source clauses","Limiting answer length so the model has no room left for references and invented details","Temperature 0"],0,"A string match is a simple, reliable groundedness check."],
    ["A sales rep asks: “What discount should I give client X?” The base has the price list and discount policy but no client history. The right behavior?",["Quote the average market discount","Refuse to answer entirely","Suggest a discount based on the client’s presumed size from the company name and industry, and label it as the model’s estimate","Answer from the policy (ranges and conditions, with a quote) and state explicitly that the sources contain no data on client X"],3,"It’s useful to answer within the sources and name the gap honestly."]
   ],
   quizWhy: [

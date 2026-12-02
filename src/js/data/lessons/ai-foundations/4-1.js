@@ -31,8 +31,8 @@ Content.lesson("Выбор модели под задачу", {
   },
   quiz: [
    ["Самый надёжный способ выбрать модель для задач отдела?",["Рейтинг популярности моделей за месяц","Слепое сравнение на ваших реальных задачах","Самая дорогая модель","Совет коллеги"],1,"Только ваши задачи и слепая оценка дают объективный результат."],
-   ["Когда уместна маршрутизация между моделями?",["Никогда","При большом потоке задач разной сложности","Только для изображений и видео, где модели сильно различаются","Только в выходные"],1,"Простое — быстрой модели, сложное — сильной."],
-   ["Данные нельзя передавать внешнему провайдеру по политике компании. Какой вариант рассмотреть?",["Любую облачную модель с хорошим рейтингом","Открытую модель, развёрнутую в инфраструктуре компании, или корпоративный договор с гарантиями","Отказаться от AI навсегда","Обезличить данные вручную, заменив имена, и отправить в любой удобный сервис без согласования с юристами"],1,"Варианты: локальное развёртывание или корпоративные условия с нужными гарантиями."]
+   ["Когда уместна маршрутизация между моделями?",["Никогда","При большом потоке задач разной сложности","Только для изображений и видео, где модели сильно различаются","Только в выходные, когда нагрузка на модели минимальна"],1,"Простое — быстрой модели, сложное — сильной."],
+   ["Данные нельзя передавать внешнему провайдеру по политике компании. Какой вариант рассмотреть?",["Любую облачную модель с хорошим рейтингом, если не загружать в неё больше одного документа за раз и чистить историю","Открытую модель, развёрнутую в инфраструктуре компании, или корпоративный договор с гарантиями","Отказаться от AI навсегда","Обезличить данные вручную, заменив имена, и отправить в любой удобный сервис без согласования с юристами"],1,"Варианты: локальное развёртывание или корпоративные условия с нужными гарантиями."]
   ],
   lab: {
    title: "Дизайн бенчмарка",
@@ -65,8 +65,8 @@ Content.lesson("Выбор модели под задачу", {
   },
   quiz: [
    ["The most reliable way to choose a model for your team’s tasks?",["A popularity ranking of models this month","A blind comparison on your real tasks","The most expensive model","A colleague’s advice"],1,"Only your tasks and blind grading give an objective result."],
-   ["When is routing between models appropriate?",["Never","With a large flow of tasks of varying difficulty","Only for images and video, where models differ a lot in quality","Only on weekends"],1,"Simple cases to a fast model, hard ones to a strong model."],
-   ["Company policy forbids sending data to an external provider. What do you consider?",["Any cloud model with a good rating","An open model deployed in-house, or an enterprise agreement with the required guarantees","Giving up on AI forever","Anonymize the data by hand, replacing names, and send it to any convenient service without asking legal"],1,"Options: self-hosting or enterprise terms with the needed guarantees."]
+   ["When is routing between models appropriate?",["Never","With a large flow of tasks of varying difficulty","Only for images and video, where models differ a lot in quality","Only on weekends, when the load on the models is at its lowest"],1,"Simple cases to a fast model, hard ones to a strong model."],
+   ["Company policy forbids sending data to an external provider. What do you consider?",["Any cloud model with a good rating, as long as you upload no more than one document at a time and clear the history","An open model deployed in-house, or an enterprise agreement with the required guarantees","Giving up on AI forever","Anonymize the data by hand, replacing names, and send it to any convenient service without asking legal"],1,"Options: self-hosting or enterprise terms with the needed guarantees."]
   ],
   lab: {
    title: "Designing a benchmark",

@@ -31,8 +31,8 @@ Content.lesson("Capstone: AI-система для вашей работы", {
   },
   quiz: [
    ["Какой процесс лучше подходит для итогового проекта?",["Разовая задача","Повторяющийся процесс от 2 часов в неделю с понятным результатом","Самый сложный процесс компании, где эффект от автоматизации будет заметнее всего","Любой"],1,"Повторяемость и измеримость — основа для эффекта."],
-   ["Без чего проект нельзя считать завершённым?",["Без красивого оформления и единого стиля всех материалов","Без проверки на реальных данных и измерения эффекта","Без видео","Без презентации"],1,"Проверка и метрика отличают проект от идеи."],
-   ["Что показать работодателю в первую очередь?",["Длину и сложность своих промптов","Задачу, решение, контроль качества и измеренный эффект","Список прочитанных статей, пройденных курсов и полученных сертификатов","Скриншоты чатов"],1,"Бизнес-результат и методика — сильнейший аргумент."]
+   ["Без чего проект нельзя считать завершённым?",["Без красивого оформления и единого стиля всех материалов","Без проверки на реальных данных и измерения эффекта","Без видео","Без презентации со слайдами для руководства и коллег"],1,"Проверка и метрика отличают проект от идеи."],
+   ["Что показать работодателю в первую очередь?",["Длину и сложность своих промптов и число использованных инструментов","Задачу, решение, контроль качества и измеренный эффект","Список прочитанных статей, пройденных курсов и полученных сертификатов","Скриншоты чатов"],1,"Бизнес-результат и методика — сильнейший аргумент."]
   ],
   lab: {
    title: "Итоговый проект",
@@ -66,8 +66,8 @@ Content.lesson("Capstone: AI-система для вашей работы", {
   },
   quiz: [
    ["Which process fits the capstone best?",["A one-off task","A repeating process of 2+ hours a week with a clear result","The company’s most complex process, where the effect of automation will be most visible","Any"],1,"Repeatability and measurability are the basis for an effect."],
-   ["Without what can the project not be considered finished?",["Nice formatting and a consistent style across all materials","Testing on real data and measuring the effect","A video","A presentation"],1,"Testing and a metric separate a project from an idea."],
-   ["What should you show an employer first?",["The length and complexity of your prompts","The task, the solution, quality control and the measured effect","A list of articles read, courses completed and certificates earned","Chat screenshots"],1,"Business results and method are the strongest argument."]
+   ["Without what can the project not be considered finished?",["Nice formatting and a consistent style across all materials","Testing on real data and measuring the effect","A video","A slide presentation for management and colleagues"],1,"Testing and a metric separate a project from an idea."],
+   ["What should you show an employer first?",["The length and complexity of your prompts and how many tools you used","The task, the solution, quality control and the measured effect","A list of articles read, courses completed and certificates earned","Chat screenshots"],1,"Business results and method are the strongest argument."]
   ],
   lab: {
    title: "Capstone project",
@@ -109,7 +109,7 @@ Content.lesson("Capstone: AI-система для вашей работы", {
   ],
   quiz2: [
    ["Специалист поддержки защищает проект: время ответа на тикет 12 → 5 минут. Какой вопрос комиссии самый обоснованный?",["«Какой моделью пользовались?»","«Сколько токенов в промпте?»","«Почему не сделали полноценного агента, который отвечал бы на тикеты сам без участия специалиста поддержки?»","«Не упали ли оценка клиентов и доля решённых с первого раза?» — нужна метрика качества за тот же период"],3,"Ускорение без метрики качества не доказывает пользу."],
-   ["Рекрутер две недели мерил «после» в период, когда вакансий было втрое меньше обычного. Как корректно показать эффект?",["Считать время на одного кандидата и явно указать изменение нагрузки","Показать общие часы в неделю — они сильно снизились, и это главный аргумент в пользу проекта","Не показывать эффект вообще","Удвоить цифры для компенсации"],0,"Удельные метрики и прозрачная оговорка делают сравнение честным."],
+   ["Рекрутер две недели мерил «после» в период, когда вакансий было втрое меньше обычного. Как корректно показать эффект?",["Считать время на одного кандидата и явно указать изменение нагрузки","Показать общие часы в неделю — они сильно снизились, и это главный аргумент в пользу проекта","Не показывать эффект вообще","Удвоить цифры «после» для компенсации и сделать об этом сноску мелким шрифтом"],0,"Удельные метрики и прозрачная оговорка делают сравнение честным."],
    ["Проект финансового контролёра: сверка актов с учётной системой. На 40 тестах точность 95%, обе ошибки — в актах с НДС 0%. Что сделать до защиты?",["Убрать эти 2 теста из набора","Не упоминать их","Разобрать ошибки: исправить промпт или проверку кодом и перепрогнать, либо вывести акты с НДС 0% в ручной поток и показать это как ограничение","Сказать, что 95% — отличный результат для учётных задач, и закончить на этом, не отвлекая комиссию на частные случаи с НДС 0%"],2,"Найденная и обработанная ошибка — сильный аргумент на защите, скрытая — риск."]
   ],
   quizWhy: [
@@ -212,7 +212,7 @@ Content.lesson("Capstone: AI-система для вашей работы", {
   ],
   quiz2: [
    ["A support specialist presents a project: ticket reply time went from 12 to 5 minutes. Which panel question is most justified?",["“Which model did you use?”","“How many tokens are in the prompt?”","“Why didn’t you build a full agent that answers tickets on its own without a support specialist involved?”","“Did customer ratings and first-contact resolution drop?” — you need a quality metric for the same period"],3,"A speed-up without a quality metric doesn’t prove value."],
-   ["A recruiter measured “after” for two weeks when there were a third as many openings as usual. How do you show the effect correctly?",["Use time per candidate and state the change in volume explicitly","Show total hours per week — they dropped a lot, and that’s the main argument for the project","Don’t show the effect at all","Double the numbers to compensate"],0,"Per-unit metrics and a transparent caveat make the comparison fair."],
+   ["A recruiter measured “after” for two weeks when there were a third as many openings as usual. How do you show the effect correctly?",["Use time per candidate and state the change in volume explicitly","Show total hours per week — they dropped a lot, and that’s the main argument for the project","Don’t show the effect at all","Double the “after” numbers to compensate and add a footnote in small print"],0,"Per-unit metrics and a transparent caveat make the comparison fair."],
    ["A financial controller’s project reconciles statements against the accounting system. On 40 tests accuracy is 95%, and both errors are on zero-rated VAT documents. What should happen before the defense?",["Remove those 2 tests from the set","Don’t mention them","Analyze the errors: fix the prompt or add a code check and rerun, or route zero-rated documents to a manual flow and present that as a limitation","Say 95% is an excellent result for accounting tasks and stop there, without distracting the panel with zero-rated VAT edge cases"],2,"A found and handled error is a strong argument at a defense; a hidden one is a risk."]
   ],
   quizWhy: [
