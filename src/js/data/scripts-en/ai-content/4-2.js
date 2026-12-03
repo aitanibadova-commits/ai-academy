@@ -10,7 +10,7 @@ Content.script("ai-content-4-2", {
  "s": [
   [
    "Format first",
-   "A podcast can be solo, a dialogue between two hosts or an interview with a guest. The solo format is the easiest to synthesize: it’s the same voiceover, just longer and more conversational. A dialogue needs drama: the speakers must hold different positions. An interview is almost always recorded live, with AI helping in preparation and post-production. Choose the format before writing a single line: everything else depends on it."
+   "A podcast can be solo, a dialogue between two hosts or an interview with a guest. The solo format is the easiest to synthesize: it’s the same voiceover, just longer and more conversational. A dialogue needs drama: the speakers must hold different positions. If a model writes and voices it, give the hosts roles, ban mutual praise and empty agreement in the prompt, and pick clearly different voices so the listener always knows who is speaking. An interview is almost always recorded live, with AI helping in preparation and post-production. Choose the format before writing a single line: everything else depends on it."
   ],
   [
    "Episode structure",
