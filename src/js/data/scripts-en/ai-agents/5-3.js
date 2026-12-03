@@ -69,7 +69,7 @@ Content.script("ai-agents-5-3", {
  "cs": {
   "title": "Example: an online store’s support agent",
   "before": "The agent worked with a CRM admin key and a single record-update tool. Restrictions were described only in the system prompt.",
-  "after": "A service account with read access was created, the general tool was replaced with three narrow ones, the customer is now taken from the session, and refunds above the limit go for confirmation.",
+  "after": "A service account with read access and two narrow write permissions was created, the general tool was replaced with three narrow ones, the customer is now taken from the session, and refunds above the limit go for confirmation.",
   "result": "Even with a misunderstood request, the agent can only add a note or unsubscribe this customer from the newsletter, and a large refund won’t go through without a person."
  },
  "err": [
