@@ -9,7 +9,9 @@ PAGES = ['#/', '#/courses', '#/course/ai-foundations', '#/models', '#/prompts', 
 USER = ['#/dashboard', '#/progress', '#/account?tab=settings', '#/account?tab=data', '#/lesson/ai-foundations-1-1?p=intro', '#/lesson/ai-foundations-1-1?p=theory', '#/lesson/ai-foundations-1-1?p=quiz']
 async def shoot(p, out, mobile):
     b = await p.chromium.launch(); ctx = await (b.new_context(**p.devices['Pixel 7'], reduced_motion='reduce') if mobile else b.new_context(viewport={'width': 1366, 'height': 900}, reduced_motion='reduce'))
-    pg = await ctx.new_page(); await pg.route('**/fonts.g*/**', lambda r: r.abort()); await pg.route('**/pwnedpasswords.com/**', lambda r: r.fulfill(status=200, body=''))
+    pg = await ctx.new_page(); await pg.route('**/fonts.g*/**', lambda r: r.abort())
+    if os.environ.get('NOFONTS'): await pg.route('**/fonts/*.woff2*', lambda r: r.abort())   # сравнение со сборками, где шрифты шли с Google (в тестах — заблокирован)
+    await pg.route('**/pwnedpasswords.com/**', lambda r: r.fulfill(status=200, body=''))
     await pg.clock.set_fixed_time('2026-12-01T10:00:00Z')   # даты и «сегодня» одинаковы при каждом запуске
     await pg.add_init_script("Math.random=(()=>{let s=1;return()=>((s=s*16807%2147483647)/2147483647)})()")
     await pg.goto(U); await pg.wait_for_timeout(1500); await pg.evaluate("Store.set({tours:{home:1,dashboard:1,course:1,lesson2:1,account:1},lessonMode:'advanced',noPhysics:true})")
