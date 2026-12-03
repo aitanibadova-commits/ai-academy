@@ -67,7 +67,7 @@ Content.ext("prompt-engineering-5-2", {
   ],
   [
    "A version is better on one criterion and worse on another. What then?",
-   "The order of importance you agreed before the test decides. If it lost on a mandatory criterion, the version isn’t accepted, however good it is on the rest. If both criteria are desirable, decide which matters more to the reader. Often the best way out is a third version that keeps the gain and closes the loss, as in our walkthrough."
+   "The order of importance you agreed before the test decides. If it lost on a mandatory criterion, the version isn’t accepted, however good it is on the rest. If both criteria are desirable, decide which matters more to the reader. Often the best way out is a third version that keeps the gain and closes the loss."
   ]
  ]
 }, "en");

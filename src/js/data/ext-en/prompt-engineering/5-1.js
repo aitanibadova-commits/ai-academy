@@ -63,7 +63,7 @@ Content.ext("prompt-engineering-5-1", {
   ],
   [
    "What if an intermediate result doesn’t fit into the next prompt?",
-   "Split it into parts, process each with a separate prompt from the same template, then merge the results in a separate step. This is the same idea of parallel steps discussed in the lesson. The other way is to compress the data passed on to what the next step really needs, keeping item numbers so the full versions can be found later."
+   "Split it into parts, process each with a separate prompt from the same template, then merge the results in a separate step. The parts are independent, so they can be processed in parallel. The other way is to compress the data passed on to what the next step really needs, keeping item numbers so the full versions can be found later."
   ]
  ]
 }, "en");

@@ -30,7 +30,7 @@ Content.script("prompt-engineering-2-3", {
   ],
   [
    "Separate examples from the task",
-   "The model must understand that examples are illustrations, not material to process. Mark them clearly: with an “Examples” heading or with tags, discussed in the third module. And add a sentence: “these are samples of style; don’t repeat their wording verbatim.” This reduces the risk of the same good phrase from an example turning up in every new answer."
+   "The model must understand that examples are illustrations, not material to process. Mark them clearly: with an “Examples” heading or with tags from the first lesson of this module. And add a sentence: “these are samples of style; don’t repeat their wording verbatim.” This reduces the risk of the same good phrase from an example turning up in every new answer."
   ],
   [
    "Borderline cases",

@@ -22,7 +22,7 @@ Content.script("prompt-engineering-3-1", {
   ],
   [
    "Reasoning separate from the answer",
-   "If you need the reasoning for checking but the reader needs only the result, separate them. Ask: “first write the reasoning in an Analysis block, then in a Summary block give only the recommendation in two sentences.” You keep the benefit of step-by-step thinking and can easily take the final part. In the third module we learn to make such blocks more reliable with tags."
+   "If you need the reasoning for checking but the reader needs only the result, separate them. Ask: “first write the reasoning in an Analysis block, then in a Summary block give only the recommendation in two sentences.” You keep the benefit of step-by-step thinking and can easily take the final part. Tags from the second module make such blocks even more reliable."
   ],
   [
    "When it isn’t needed",

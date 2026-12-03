@@ -18,7 +18,7 @@ Content.script("prompt-engineering-1-1", {
   ],
   [
    "User and assistant",
-   "A user message carries the task for this step and the data for it. An assistant message is the model’s reply. Through the API you can put assistant turns into the list in advance: for example, show how it answered before, or start its reply with the first words to set the format. The conversation becomes a tool: you control not only the question but also what the model considers already said."
+   "A user message carries the task for this step and the data for it. An assistant message is the model’s reply. Through the API you can put assistant turns into the list in advance: for example, show how it answered before, or, where the model supports it, start its reply with the first words to set the format. The conversation becomes a tool: you control not only the question but also what the model considers already said."
   ],
   [
    "The four parts of a prompt",

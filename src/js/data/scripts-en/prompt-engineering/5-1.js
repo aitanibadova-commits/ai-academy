@@ -10,7 +10,7 @@ Content.script("prompt-engineering-5-1", {
  "s": [
   [
    "When one prompt isn’t enough",
-   "Signs that a task should be split: the prompt contains several different kinds of work, such as find, group and write; the answer is uneven; when there is an error, it is unclear where it arose. In the lesson on tasks we talked about numbering subtasks within one prompt. A chain goes further: each subtask gets its own prompt and its own check."
+   "Signs that a task should be split: the prompt contains several different kinds of work, such as find, group and write; the answer is uneven; when there is an error, it is unclear where it arose. Subtasks can be numbered inside one prompt too, but then they share the model’s attention and a single check. A chain goes further: each subtask gets its own prompt and its own check."
   ],
   [
    "A step is one operation",

@@ -34,7 +34,7 @@ Content.script("ai-analytics-6-3", {
   ],
   [
    "The research log",
-   "Keep a short log: date, hypothesis, what you did, what the result was, and the conclusion — confirmed, refuted or not enough data. Keep the code in a notebook or scripts that can be rerun from scratch to get the same numbers. You’ll need the log in the next lessons: from it you’ll assemble conclusions and recommendations, and at the defense you’ll show how you arrived at each fact."
+   "Keep a short log: date, hypothesis, what you did, what the result was, and the conclusion — confirmed, refuted or not enough data. Keep the code in a notebook or scripts that can be rerun from scratch to get the same numbers. You’ll need the log in the next steps of the project: from it you’ll assemble conclusions and recommendations, and at the defense you’ll show how you arrived at each fact."
   ],
   [
    "When to stop",

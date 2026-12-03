@@ -10,7 +10,7 @@ Content.script("prompt-engineering-1-3", {
  "s": [
   [
    "Persona and role",
-   "In the first lesson a role set the point of view and expertise: who is solving the task. A persona answers a different question: how that someone sounds. The same lawyer can speak dryly and officially or calmly and humanly. The role shapes the content of the answer, the persona shapes the voice. An assistant that talks to people needs both."
+   "A role sets the point of view and expertise: who is solving the task. A persona answers a different question: how that someone sounds. The same lawyer can speak dryly and officially or calmly and humanly. The role shapes the content of the answer, the persona shapes the voice. An assistant that talks to people needs both."
   ],
   [
    "Adjectives don’t work",

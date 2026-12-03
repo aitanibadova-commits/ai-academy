@@ -7,7 +7,7 @@ Content.ext("ai-agents-3-3", {
   ],
   [
    "A clean context for a subtask",
-   "Another way to keep context from bloating is to move bulky subtasks into a separate call. The main agent formulates a subtask, such as “study these five documents and list the contract termination terms.” A separate model call receives only that task and the needed data, works in a clean context and returns a short result. The main agent sees only the result. This is a step toward multi-agent systems, covered in the next module."
+   "Another way to keep context from bloating is to move bulky subtasks into a separate call. The main agent formulates a subtask, such as “study these five documents and list the contract termination terms.” A separate model call receives only that task and the needed data, works in a clean context and returns a short result. The main agent sees only the result. This is a step toward multi-agent systems, covered in the sixth module."
   ],
   [
    "How a memory record is structured",

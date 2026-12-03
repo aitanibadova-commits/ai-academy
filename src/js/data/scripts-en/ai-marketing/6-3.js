@@ -38,7 +38,7 @@ Content.script("ai-marketing-6-3", {
   ],
   [
    "The next cycle’s backlog",
-   "A review ends not with a report but with a list of actions. Gather ideas from every block: hypotheses worth retesting on more data, new hypotheses from analyzing materials, process improvements from the retrospective. Ask the model to score each idea with ICE — impact, confidence and ease, as in the second module — and suggest the first three steps. The team makes the final prioritization."
+   "A review ends not with a report but with a list of actions. Gather ideas from every block: hypotheses worth retesting on more data, new hypotheses from analyzing materials, process improvements from the retrospective. Ask the model to score each idea with ICE — impact, confidence and ease, as in the lesson on A/B tests and hypotheses — and suggest the first three steps. The team makes the final prioritization."
   ]
  ],
  "viz": [

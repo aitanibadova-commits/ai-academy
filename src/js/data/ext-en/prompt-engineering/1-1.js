@@ -11,7 +11,7 @@ Content.ext("prompt-engineering-1-1", {
   ],
   [
    "The opening of the answer sets the form",
-   "Through the API you can put an assistant message with the first words of the reply at the end of the list, and the model will continue from them. For example, start with an opening curly brace to get JSON without a preamble, or with the heading “Summary:” so the answer begins with the conclusion. In an ordinary chat the same effect comes from a line in the requirements: “Start straight with the summary, no introduction.” It is a simple lever worth remembering."
+   "Through the API you can put an assistant message with the first words of the reply at the end of the list, and the model will continue from them. For example, start with an opening curly brace to get JSON without a preamble, or with the heading “Summary:” so the answer begins with the conclusion. But not every model supports it: newer Claude models, starting with the 4.6 generation, reject such a request with an error. There you use structured output mode for JSON and a direct requirement for the shape of the answer. In an ordinary chat you do the same: “Start straight with the summary, no introduction.” Check your model’s documentation."
   ],
   [
    "The order of parts in a long prompt",

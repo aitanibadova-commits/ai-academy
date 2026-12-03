@@ -23,7 +23,7 @@ Content.ext("prompt-engineering-5-3", {
   ],
   [
    "A strict format as a filter",
-   "The freer the model’s output, the more room it has for someone else’s instructions. If a classification step must return a topic from a list, check this outside the model: only values from the list are allowed, the order number matches the pattern, the field length is limited. Anything that fails the check goes to a person. This is the same JSON work from the third module, but here it acts as a protective filter."
+   "The freer the model’s output, the more room it has for someone else’s instructions. If a classification step must return a topic from a list, check this outside the model: only values from the list are allowed, the order number matches the pattern, the field length is limited. Anything that fails the check goes to a person. This is the same JSON work from the second module, but here it acts as a protective filter."
   ]
  ],
  "walk": {
