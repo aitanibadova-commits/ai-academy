@@ -1433,3 +1433,13 @@ img,video,iframe{max-width:100%}
   .module summary{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px}
   .module summary>.badge{grid-column:2;justify-self:start}
 }
+
+/* ===================== узкие экраны: длинные слова не распирают колонки =====================
+   Крупные заголовки набраны Unbounded — широким шрифтом. На экране 320 px слова «Восстановление», «сертификаты»,
+   «видеоуроков» шире колонки, и колонка с минимальной шириной «по содержимому» вылезала за экран вместе с текстом.
+   Тот же приём, что уже сделан для шапки курса (.c-hero): колонке разрешено сжиматься, слово переносится только
+   если иначе не помещается (по слогам — где браузер умеет переносить русский, иначе по букве). На экранах, где всё помещалось, вид не меняется. */
+.page-head>*{min-width:0}.page-head .h1{overflow-wrap:anywhere;hyphens:auto}
+.cat-row{grid-template-columns:44px minmax(0,1.2fr) minmax(0,2fr) auto}.cat-row h3{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:760px){.cat-row{grid-template-columns:32px minmax(0,1fr) auto}}
+@media (max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.auth-form .h2{overflow-wrap:anywhere;hyphens:auto}}

@@ -11,20 +11,20 @@
    "requests": 500,
    "errors": 0,
    "error_rate": 0,
-   "wall_s": 0.3,
-   "req_per_s": 1458,
-   "sessions_per_s": 291.6,
+   "wall_s": 0.4,
+   "req_per_s": 1184,
+   "sessions_per_s": 236.8,
    "boot_docs_reused_from_device": 0,
    "boot_docs_sent": 0,
-   "server_cpu_ms_per_request": 0.68,
-   "server_peak_rss_mb": 311,
+   "server_cpu_ms_per_request": 0.82,
+   "server_peak_rss_mb": 312,
    "by_kind": {
     "GET boot": {
      "n": 100,
      "err": 0,
-     "p50": 84,
-     "p95": 119,
-     "p99": 119,
+     "p50": 101,
+     "p95": 134,
+     "p99": 139,
      "codes": {
       "200": 100
      }
@@ -32,9 +32,9 @@
     "POST db/batch": {
      "n": 300,
      "err": 0,
-     "p50": 67,
-     "p95": 109,
-     "p99": 123,
+     "p50": 65,
+     "p95": 137,
+     "p99": 175,
      "codes": {
       "200": 300
      }
@@ -42,9 +42,9 @@
     "GET db?doc": {
      "n": 100,
      "err": 0,
-     "p50": 28,
-     "p95": 79,
-     "p99": 85,
+     "p50": 55,
+     "p95": 82,
+     "p99": 119,
      "codes": {
       "200": 100
      }
@@ -58,20 +58,20 @@
    "requests": 5000,
    "errors": 0,
    "error_rate": 0,
-   "wall_s": 2.5,
-   "req_per_s": 1963,
-   "sessions_per_s": 392.6,
+   "wall_s": 2.8,
+   "req_per_s": 1802,
+   "sessions_per_s": 360.4,
    "boot_docs_reused_from_device": 600,
    "boot_docs_sent": 0,
-   "server_cpu_ms_per_request": 0.55,
-   "server_peak_rss_mb": 355,
+   "server_cpu_ms_per_request": 0.6,
+   "server_peak_rss_mb": 357,
    "by_kind": {
     "GET boot": {
      "n": 1000,
      "err": 0,
-     "p50": 91,
-     "p95": 186,
-     "p99": 204,
+     "p50": 90,
+     "p95": 235,
+     "p99": 280,
      "codes": {
       "200": 1000
      }
@@ -79,9 +79,9 @@
     "POST db/batch": {
      "n": 3000,
      "err": 0,
-     "p50": 102,
-     "p95": 185,
-     "p99": 213,
+     "p50": 103,
+     "p95": 210,
+     "p99": 281,
      "codes": {
       "200": 3000
      }
@@ -89,9 +89,9 @@
     "GET db?doc": {
      "n": 1000,
      "err": 0,
-     "p50": 74,
-     "p95": 142,
-     "p99": 184,
+     "p50": 86,
+     "p95": 169,
+     "p99": 270,
      "codes": {
       "200": 1000
      }
@@ -101,14 +101,14 @@
  ],
  "signup": {
   "created": 1000,
-  "wall_s": 21.8,
-  "per_s": 45.9,
-  "p50": 169,
-  "p95": 236,
+  "wall_s": 25.8,
+  "per_s": 38.8,
+  "p50": 203,
+  "p95": 288,
   "errors": 0,
   "codes": {
    "200": 1000
   },
-  "server_cpu_ms_per_signup": 42
+  "server_cpu_ms_per_signup": 49
  }
 }
