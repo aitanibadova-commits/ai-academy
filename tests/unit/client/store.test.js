@@ -11,3 +11,7 @@ test('после перезагрузки состояния (как при но
   const u=Object.keys(localStorage).find(k=>/^aia:state:.*:user$/.test(k)).split(':')[2]; Store.switchUser('__other__'); ok(Store.get().name!==nm,'другой пользователь не видит чужих данных'); Store.switchUser(u); eq(Store.get().name,nm); eq(Store.get().xp,77) });
 test('повреждённый слайс в localStorage не роняет загрузку', async()=>{ const k=Object.keys(localStorage).find(k=>/^aia:state:.*:content$/.test(k)); if(!k) return ok(true); const was=localStorage.getItem(k);
   const u=k.split(':')[2]; try{ localStorage.setItem(k,'{испорчено'); Store.switchUser('__x__'); Store.switchUser(u); ok(typeof Store.get()==='object'&&Array.isArray(Store.get().bookmarks)) } finally{ localStorage.setItem(k,was); Store.switchUser('__x__'); Store.switchUser(u) } });
+test('повреждённый слайс: исходный текст откладывается в aia:corrupt до перезаписи', async()=>{ const k=Object.keys(localStorage).find(k=>/^aia:state:.*:content$/.test(k)); if(!k) return ok(true); const was=localStorage.getItem(k);
+  const u=k.split(':')[2]; try{ localStorage.removeItem('aia:corrupt:'+k); localStorage.setItem(k,'{испорчено-123'); Store.switchUser('__y__'); Store.switchUser(u);
+    const c=JSON.parse(localStorage.getItem('aia:corrupt:'+k)||'null'); ok(c&&c.raw==='{испорчено-123','копия сохранена'); ok(ErrorLog.list().some(r=>/повреждённые данные/.test(r.message)),'запись в журнале') }
+  finally{ localStorage.setItem(k,was); localStorage.removeItem('aia:corrupt:'+k); Store.switchUser('__y__'); Store.switchUser(u) } });

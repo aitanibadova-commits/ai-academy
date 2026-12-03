@@ -44,9 +44,14 @@ const initial=()=>({name:'',xp:0,done:{},quiz:{},notes:{},bookmarks:[],savedProm
   const MARK='{"__idb":1}', inIdb=new Set(), unhydrated=new Set();   /* unhydrated — вынесенные слайсы, ещё не дочитанные: их не перезаписываем */
   const wr=(k,v)=>{ mem[k]=v; try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); if(inIdb.has(k)){ inIdb.delete(k); if(typeof IDB!=='undefined') IDB.put('__store',k,null) } }
     catch(e){ if(v!=null&&typeof IDB!=='undefined'&&IDB.ok!==undefined){ try{ localStorage.setItem(k,MARK); inIdb.add(k); IDB.put('__store',k,v) }catch(e2){ /* хранилище браузера недоступно — данные остаются в памяти */ } } } };
+  /* Испорченный слайс (не читается как JSON) раньше молча заменялся значениями по умолчанию при следующей записи —
+     данные пропадали без следа. Теперь исходный текст сначала откладывается в aia:corrupt:<ключ> (одна копия на ключ,
+     последняя): его можно вручную восстановить или передать в поддержку. Нет места — только запись в журнал. */
+  function keepBroken(k,v,e){ let kept=false; try{ localStorage.setItem('aia:corrupt:'+k,JSON.stringify({at:Date.now(),raw:String(v).slice(0,2e6)})); kept=true }catch(x){ /* нет места или хранилище недоступно */ }
+    ErrorLog.add('store','повреждённые данные «'+k.split(':').pop()+'»'+(kept?' — копия сохранена в aia:corrupt':' — копию сохранить не удалось'),{warn:true}) }
   /** peek(id) — сохранённое состояние пользователя без загрузки (слайсы или старый формат); null, если ничего нет */
   function peek(id){ const b=base(id); let found=false, out={};
-    for(const n of NAMES){ const v=rd(b+':'+n); if(v!=null){ found=true; if(v===MARK){ inIdb.add(b+':'+n); unhydrated.add(b+':'+n); continue } try{ Object.assign(out,JSON.parse(v)) }catch(e){ ErrorLog.add('store',e,{warn:true}) } } }
+    for(const n of NAMES){ const v=rd(b+':'+n); if(v!=null){ found=true; if(v===MARK){ inIdb.add(b+':'+n); unhydrated.add(b+':'+n); continue } try{ Object.assign(out,JSON.parse(v)) }catch(e){ keepBroken(b+':'+n,v,e) } } }
     if(found) return out; const old=rd(b); if(old!=null){ try{ return JSON.parse(old) }catch(e){ ErrorLog.add('store',e,{warn:true}) } } return null }
   function writeSlices(id,state,names){ const b=base(id); const parts={}; names.forEach(n=>parts[n]={});
     for(const [k,v] of Object.entries(state)){ const n=slice(k); if(parts[n]) parts[n][k]=v }

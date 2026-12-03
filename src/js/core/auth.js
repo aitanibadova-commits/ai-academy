@@ -150,7 +150,7 @@ const Auth=(()=>{
   api.account=()=>!cur?null:cur.provider==='cloud'?platform.account:reg()[cur.id];
   api.saveAccount=async a=>cur.provider==='cloud'?await cloudSave(a):await localSave(cur.id)(a);
   api.endSessions=async()=>{ if(HOSTED) await Hosted.endOthers(); const a=api.account(); const tok=typeof Sec!=='undefined'?(Sec.tok||readSess()?.tok):null; const dev=typeof Sec!=='undefined'?Sec.device():null; await api.saveAccount({...a,sessAll:1,sess:tok&&dev?{[dev]:tok}:{}}) };
-  api.deleteAccount=async()=>{ const was=cur; Store.flush(); /* отложенные записи — до удаления, чтобы они не вернули данные */ await Vault.flushNow().catch(()=>{}); await Vault.removeAll(); try{ const pre=['aia:state:'+was.id]; Object.keys(localStorage).filter(k=>pre.some(p=>k.startsWith(p))).forEach(k=>localStorage.removeItem(k)) }catch(e){ ErrorLog.add('auth',e,{warn:true}) }
+  api.deleteAccount=async()=>{ const was=cur; Store.flush(); /* отложенные записи — до удаления, чтобы они не вернули данные */ await Vault.flushNow().catch(()=>{}); await Vault.removeAll(); try{ const pre=['aia:state:'+was.id,'aia:corrupt:aia:state:'+was.id];   /* + отложенные копии испорченных данных (core/store.js) */ Object.keys(localStorage).filter(k=>pre.some(p=>k.startsWith(p))).forEach(k=>localStorage.removeItem(k)) }catch(e){ ErrorLog.add('auth',e,{warn:true}) }
     if(was.provider==='cloud'){ try{ await platform.db.doc(`data/users/${platform.id}/account`).delete() }catch(e){ ErrorLog.add('auth',e,{warn:true}) }
       /* свой хостинг: сервер удаляет учётную запись, все сеансы и всё, что осталось в разделе; без связи — не делаем вид, что удалили */
       if(HOSTED){ try{ await Hosted.remove() }catch(e){ throw new Error($t('host.delete_failed')) } }
