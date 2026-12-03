@@ -146,6 +146,15 @@ def build(quiet=False):
     # сторонние библиотеки — со своего же сайта (three.js для 3D-заставки): скрипты только с 'self', без внешних CDN в CSP
     vend = os.path.join(SRC, 'vendor')
     if os.path.isdir(vend): shutil.copytree(vend, os.path.join(web, 'js', 'vendor'), dirs_exist_ok=True)
+    # шрифты — свои копии (src/fonts, SIL OFL): в адресе отпечаток содержимого, @font-face встраивается в стили страницы
+    fonts_css = ''; fsrc = os.path.join(SRC, 'fonts')
+    if os.path.isdir(fsrc):
+        fdst = os.path.join(web, 'fonts'); os.makedirs(fdst, exist_ok=True); fh7 = {}
+        for f in sorted(os.listdir(fsrc)):
+            if f.endswith('.woff2') or f.startswith('OFL-'): shutil.copy(os.path.join(fsrc, f), os.path.join(fdst, f))
+            if f.endswith('.woff2'): fh7[f] = hashlib.sha1(open(os.path.join(fsrc, f), 'rb').read()).hexdigest()[:7]
+        fonts_css = re.sub(r'url\(FILE:([^)]+)\)', lambda m: 'url(fonts/%s?h=%s)' % (m.group(1), fh7[m.group(1)]), rd('fonts/fonts.css'))
+        fonts_css = '\n'.join(l for l in fonts_css.split('\n') if l.startswith('@font-face')) + '\n'
     # __MEDIA: звуковые файлы озвучки лежат рядом (media/) — только в многофайловой версии и на хостинге
     media = os.path.join(SRC, 'media')
     if os.path.isdir(media): shutil.copytree(media, os.path.join(web, 'media'))
@@ -170,7 +179,8 @@ def build(quiet=False):
     hd, ha = hashes['data.js'], hashes['app.js']
     lazy_tag = '<script>window.__LAZY=%s;window.__INLINE=false;window.__MEDIA=true</script>' % json.dumps(lazy_map)
     # стили встраиваются в index.html (минус один запрос до первой отрисовки), скрипты подсказываются заранее через preload
-    html = (shell.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js?h=%s">\n<link rel="preload" as="script" href="js/app.js?h=%s">\n<style>\n%s</style>' % (hd, ha, styles_min()))
+    shell_web = re.sub(r'<!--FONTS:.*?<!--/FONTS-->\n', '', shell, flags=re.S) if fonts_css else shell
+    html = (shell_web.replace('<!--STYLES-->', '<link rel="preload" as="script" href="js/data.js?h=%s">\n<link rel="preload" as="script" href="js/app.js?h=%s">\n<style>\n%s%s</style>' % (hd, ha, fonts_css, styles_min()))
                  .replace('<!--SCRIPTS-->', lazy_tag + '\n<script src="js/data.js?h=%s"></script>\n<script src="js/app.js?h=%s"></script>' % (hd, ha))
                  .replace('<!--ASSETS-->', ''))
     # PWA: манифест, иконки и service worker в корне сайта; версия — хэш всех отпечатков (любое изменение → новый service worker)
@@ -195,7 +205,8 @@ def build(quiet=False):
         parts.append(sleep('groups/%s.js' % g, bundle(v['files']) + extra + 'Lazy.mark(%s);\n' % json.dumps(g)))
     parts += [sleep(f, rd('js/' + f)) for f in content if not f.startswith('data/voice/')]  # озвучки в одном файле нет — таблицы фраз не нужны
     lazy1 = '<script>window.__LAZY=%s;window.__INLINE=false</script>' % json.dumps({g: {'deps': v['deps']} for g, v in lazy_map.items()})
-    html1 = (shell.replace('<!--STYLES-->', '<style>\n%s</style>' % styles_min())
+    shell1 = re.sub(r'<!--FONTS:[^>]*-->\n|<!--/FONTS-->\n', '', shell)   # один файл: шрифты — с Google (рядом с файлом папки fonts нет)
+    html1 = (shell1.replace('<!--STYLES-->', '<style>\n%s</style>' % styles_min())
                   .replace('<!--SCRIPTS-->', lazy1 + '\n' + '\n'.join(parts)).replace('<!--ASSETS-->', '').replace('<!--DEVICE-->', DEV_SINGLE).replace('<!--PWA-->', ''))
     wr(os.path.join(DIST, 'ai-academy.html'), html1)
     build_hosted(web, html)

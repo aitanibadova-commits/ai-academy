@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Проверка итоговой сборки dist/web (запускается после tools/build.py; входит в tests/run_tests.sh).
-   1. Пути: каждый скрипт из index.html, каждая ленивая группа (__LAZY) и каждый файл из карт data.js (LESSON_FILES,
+   1. Пути: каждый скрипт и файл шрифта из index.html, каждая ленивая группа (__LAZY) и каждый файл из карт data.js (LESSON_FILES,
       SCRIPT_FILES, VOICE_FILES…) существует, а его ?h= совпадает с хэшем содержимого — иначе пользователь получит 404
       или устаревший файл из кэша.
    2. Бюджеты размера после gzip: первый экран и каждая группа. Превышение — ошибка (код выхода 1): рост размера
@@ -25,6 +25,7 @@ html = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
 refs = re.findall(r'src="(js/[^"?]+)\?h=(\w+)"', html)
 lazy = json.loads(re.search(r'window\.__LAZY=(\{.*?\});', html).group(1))
 refs += [('js/groups/%s.js' % g, v.get('h', '')) for g, v in lazy.items()]
+refs += [(path, h) for path, h in re.findall(r'url\((fonts/[^?)]+)\?h=(\w+)\)', html)]   # свои шрифты (src/fonts)
 data = open(os.path.join(WEB, 'js', 'data.js'), encoding='utf-8').read()
 refs += [('js/' + p, h) for p, h in re.findall(r'"(data/[A-Za-z0-9_\-./]+\.js)\?h=(\w+)"', data)]
 for path, h in refs:

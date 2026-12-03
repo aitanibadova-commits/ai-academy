@@ -11,7 +11,7 @@ const VER='41d2c0b6cc', RUN='aia-run-'+VER, OFF='aia-offline', IMM='aia-imm', IM
 const SHELL=['./','index.html','m.html','manifest.webmanifest','icon-192.png','icon-512.png'], SHELL_JS=["js/data.js?h=93f0d7e", "js/app.js?h=529a6b6"];
 self.addEventListener('install',e=>{ e.waitUntil(Promise.all([caches.open(RUN).then(c=>c.addAll(SHELL)),caches.open(IMM).then(c=>Promise.all(SHELL_JS.map(u=>c.match(u).then(r=>r||c.add(u)))))]).then(()=>self.skipWaiting())) });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('aia-run-')&&k!==RUN).map(k=>caches.delete(k)))).then(()=>self.clients.claim())) });
-const immutable=u=>u.searchParams.has('h')&&u.pathname.includes('/js/');
+const immutable=u=>u.searchParams.has('h')&&(u.pathname.includes('/js/')||u.pathname.includes('/fonts/'));
 async function trim(c){ const ks=await c.keys(); if(ks.length>IMM_MAX) await Promise.all(ks.slice(0,ks.length-IMM_MAX).map(k=>c.delete(k))) }
 async function cacheFirst(req){ const c=await caches.open(IMM); const hit=await c.match(req.url); if(hit) return hit;
   const off=await (await caches.open(OFF)).match(req.url); if(off) return off;
