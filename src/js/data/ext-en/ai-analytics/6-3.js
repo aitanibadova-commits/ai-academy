@@ -15,7 +15,7 @@ Content.ext("ai-analytics-6-3", {
   ],
   [
    "Small segments",
-   "The most striking changes are usually in the smallest segments: there, a couple of customers move the share noticeably. So next to every share, print the number of observations, as in the lesson’s code, and agree in advance on a minimum segment size for conclusions. Combine small segments into an “other” group. If an important change does turn up in a small segment, check it with a statistical test: ask the model to choose a test for your data and explain what the result means, and confirm the conclusion with an analyst."
+   "The most striking changes are usually in the smallest segments: there, a couple of customers move the share noticeably. So next to every share, print the number of observations, following the “share and volume side by side” rule from the metrics lesson, and agree in advance on a minimum segment size for conclusions. Combine small segments into an “other” group. If an important change does turn up in a small segment, check it with a statistical test: ask the model to choose a test for your data and explain what the result means, and show the conclusion to a colleague who knows statistics well."
   ],
   [
    "A research brief for AI",

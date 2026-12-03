@@ -11,7 +11,7 @@ Content.ext("ai-analytics-1-2", {
   ],
   [
    "Immature periods",
-   "Recall the conversion passport with a thirty-day window. For leads from the last few weeks the window hasn’t closed yet: some customers will pay later. On a chart this looks like a drop at the end, even though nothing happened. Such periods are called immature. Mark them in the passport and on the chart: show them dashed, label them or exclude them from comparison. Ask the model to add a flag to the SQL showing whether the window has closed for each week."
+   "Imagine a lead-to-payment conversion passport in which a payment counts if it arrives within thirty days of the lead. For leads from the last few weeks the window hasn’t closed yet: some customers will pay later. On a chart this looks like a drop at the end, even though nothing happened. Such periods are called immature. Mark them in the passport and on the chart: show them dashed, label them or exclude them from comparison. Ask the model to add a flag to the SQL showing whether the window has closed for each week."
   ],
   [
    "Share and volume side by side",
