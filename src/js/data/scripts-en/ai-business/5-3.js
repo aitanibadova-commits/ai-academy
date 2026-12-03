@@ -14,7 +14,7 @@ Content.script("ai-business-5-3", {
   ],
   [
    "As is and to be",
-   "First describe the process as it is now, using the SOP template from the start of the module: steps, performers, inputs, results, exceptions. Then draw the target scheme and for each step mark who performs it: a rule, code, the model or a person. The model gets what requires understanding text. Rules get everything that can be expressed as a condition. A person gets decisions and checking. This table is the project’s specification."
+   "First describe the process as it is now, using the SOP template from the lesson on procedures: steps, performers, inputs, results, exceptions. Then draw the target scheme and for each step mark who performs it: a rule, code, the model or a person. The model gets what requires understanding text. Rules get everything that can be expressed as a condition. A person gets decisions and checking. This table is the project’s specification."
   ],
   [
    "Building in n8n",

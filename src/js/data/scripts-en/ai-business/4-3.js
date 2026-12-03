@@ -40,7 +40,7 @@ Content.script("ai-business-4-3", {
  "sx": [
   [
    "The SOP as a basis for automation",
-   "A clear SOP is already a half-designed workflow. Steps with a performer and a result show which can be handed to automation, where a model is needed and where a human decision is required. In the module’s next lessons we’ll build automation on top of a described process: automating what isn’t written down means locking in chaos."
+   "A clear SOP is already a half-designed workflow. Steps with a performer and a result show which can be handed to automation, where a model is needed and where a human decision is required. In the next lesson and in the course’s final project we’ll build automation on top of a described process: automating what isn’t written down means locking in chaos."
   ]
  ],
  "viz": [

@@ -1,6 +1,6 @@
 /* English lesson script and theory: ai-business-3-3 (translation of data/scripts/ai-business/3-3.js; q — check questions). */
 Content.script("ai-business-3-3", {
- "lead": "AI in support is exactly as good as the knowledge base it answers from. In this lesson you’ll first put the base in order — one topic, one article, a date and an owner — and then set up draft replies that an operator checks and sends, while the model learns from the operator’s edits.",
+ "lead": "AI in support is exactly as good as the knowledge base it answers from. In this lesson you’ll first put the base in order — one topic, one article, a date and an owner — and then set up draft replies that an operator checks and sends, while the operator’s edits show what to improve in the base and the prompt.",
  "hook": "You connected a model to the support knowledge base, and it confidently told a customer about the return period. Only it used the rules from two years ago: the old article sat next to the new one, and no one knew which was in force.",
  "learn": [
   "Prepare a knowledge base for AI: one topic per article, a date, an owner and no contradictions",
