@@ -2,7 +2,7 @@
 # Единый запуск автотестов AI Academy. Перед запуском: python3 tools/build.py (тесты проверяют собранный dist/web).
 #   bash tests/run_tests.sh            — быстрый набор: модульные + интеграция + основные сквозные (≈ 10–15 мин)
 #   bash tests/run_tests.sh full       — всё: + регрессия интерфейса, совместимость, визуальная, безопасность на 3 серверах, нагрузка-лайт
-#   bash tests/run_tests.sh unit       — только модульные (≈ 1 мин)
+#   bash tests/run_tests.sh unit       — модульные + проверка сборки (≈ 1–2 мин)
 # Итог — таблица PASS/FAIL по наборам и код выхода 1, если что-то упало. Журналы — tests/out/run_*.log
 cd "$(dirname "$0")/.." || exit 1
 MODE=${1:-quick}; mkdir -p tests/out; rm -f tests/out/run_*.log*; export APP=${APP:-file://$PWD/dist/web/index.html}
@@ -13,11 +13,12 @@ N=0
 run(){ local name=$1; shift; N=$((N+1)); local log; log=$(printf 'tests/out/run_%02d.log' $N); local t0=$SECONDS
   echo "$name" > "$log.name"
   echo "▶ $name"; timeout ${TMO:-1800} "$@" > "$log" 2>&1; local rc=$?
-  local tail; tail=$(grep -E "ALL PASS|SOME FAILED|# pass|# fail|PASS ни|ИТОГО" "$log" | tail -2 | tr '\n' ' ')
+  local tail; tail=$(grep -E "ALL PASS|SOME FAILED|# pass|# fail|PASS ни|ИТОГО|СБОРКА" "$log" | tail -2 | tr '\n' ' ')
   NAMES+=("$name"); RESULTS+=("$([ $rc -eq 0 ] && echo PASS || echo "FAIL($rc)") $((SECONDS-t0))с  $tail"); }
 # --- модульные ---
 run "unit: сервер (node --test)"          node --test tests/unit/server.test.mjs
 run "unit: клиент"                         python3 tests/unit/run_client.py
+run "сборка: пути, отпечатки, бюджеты"      python3 tools/check_build.py $([ "$MODE" = full ] && echo --repro)
 [ "$MODE" = unit ] && { :; } || {
 # --- интеграция: сервер + браузеры ---
 run "интеграция: синхронизация (Netlify-эмулятор)"  sh tests/scale/t_sync.sh
