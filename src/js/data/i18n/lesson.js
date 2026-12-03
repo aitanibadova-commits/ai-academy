@@ -116,6 +116,7 @@ I18N.add({
  "lessophase.step_done_everything":["Этап пройден — всё, что вы сделали, сохранено в уроке.","Step done — everything you did is saved in the lesson."],
  "lessophase.questions_you_missed":["Вопросы с ошибками вернутся в интервальном повторении.","Questions you missed will come back in spaced review."],
  "lessophase.your_prompt_draft":["Черновик промпта сохранён — его можно взять в лабораторную одной кнопкой.","Your prompt draft is saved — pull it into the lab with one click."],
+ "deck.demo_data":["Условные цифры для иллюстрации, не замер","Illustrative figures, not measurements"],
  "deck.weak":["Плохо","Weak"],
  "deck.strong":["Хорошо","Strong"],
  "deck.example_on_the":["Пример на слайде.","Example on the slide."],
