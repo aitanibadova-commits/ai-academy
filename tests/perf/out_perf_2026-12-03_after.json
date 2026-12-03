@@ -1,0 +1,158 @@
+{
+ "cold_desktop": {
+  "ready_s": 0.36,
+  "dcl": 217,
+  "load": 258,
+  "fcp": 136,
+  "requests": 17,
+  "kb": 883
+ },
+ "cold_phone_cpu4x_3g": {
+  "ready_s": 5.6,
+  "dcl": 4395,
+  "load": 5233,
+  "fcp": 1868,
+  "requests": 17,
+  "kb": 883
+ },
+ "session": {
+  "snap_start": {
+   "heap_mb": 3.6,
+   "listeners_doc": 13,
+   "listeners_win": 32,
+   "nodes": 233,
+   "intervals": 2,
+   "lsWrites": 23,
+   "lsKB": 3,
+   "lsTotalKB": 2,
+   "longN": 1
+  },
+  "after_90_nav": {
+   "heap_mb": 6.9,
+   "listeners_doc": 15,
+   "listeners_win": 32,
+   "nodes": 201,
+   "intervals": 2,
+   "lsWrites": 23,
+   "lsKB": 3,
+   "lsTotalKB": 2,
+   "longN": 9
+  },
+  "after_80_lesson_phases": {
+   "heap_mb": 10.3,
+   "listeners_doc": 37,
+   "listeners_win": 34,
+   "nodes": 558,
+   "intervals": 2,
+   "lsWrites": 108,
+   "lsKB": 14,
+   "lsTotalKB": 2,
+   "longN": 11
+  },
+  "after_240_nav": {
+   "heap_mb": 10.5,
+   "listeners_doc": 37,
+   "listeners_win": 32,
+   "nodes": 627,
+   "intervals": 2,
+   "lsWrites": 108,
+   "lsKB": 14,
+   "lsTotalKB": 2,
+   "longN": 21
+  },
+  "nav_ms": {
+   "median": 135,
+   "p95": 238,
+   "slowest_routes_median": [
+    [
+     290,
+     "#/prompts"
+    ],
+    [
+     208,
+     "#/course/ai-foundations"
+    ],
+    [
+     195,
+     "#/tools"
+    ],
+    [
+     172,
+     "#/projects"
+    ],
+    [
+     166,
+     "#/simulator"
+    ],
+    [
+     159,
+     "#/plan"
+    ],
+    [
+     156,
+     "#/portfolio"
+    ],
+    [
+     152,
+     "#/account?tab=storage"
+    ]
+   ]
+  },
+  "lesson_phase_ms": {
+   "median": 74,
+   "p95": 213,
+   "max": 255
+  },
+  "longest_tasks": [
+   [
+    247,
+    "#/projects"
+   ],
+   [
+    220,
+    "#/projects"
+   ],
+   [
+    146,
+    "#/projects"
+   ],
+   [
+    140,
+    "#/prompts"
+   ],
+   [
+    123,
+    "#/projects"
+   ],
+   [
+    93,
+    ""
+   ],
+   [
+    93,
+    "#/lesson/ai-foundations-1-1"
+   ],
+   [
+    91,
+    "#/prompts"
+   ],
+   [
+    76,
+    "#/lesson/ai-foundations-1-1"
+   ],
+   [
+    75,
+    "#/account?tab=files"
+   ],
+   [
+    65,
+    "#/course/ai-foundations/program"
+   ],
+   [
+    65,
+    "#/community"
+   ]
+  ],
+  "page_errors": []
+ }
+}

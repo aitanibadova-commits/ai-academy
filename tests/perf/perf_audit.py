@@ -37,6 +37,7 @@ async def cold(p, mobile):
     b = await p.chromium.launch(); ctx = await (b.new_context(**p.devices['Pixel 5'], bypass_csp=True) if mobile else b.new_context(viewport={'width': 1366, 'height': 800}, bypass_csp=True))
     pg = await ctx.new_page(); cdp = await ctx.new_cdp_session(pg)
     await pg.route('**/fonts.g*/**', lambda r: r.abort())
+    if os.environ.get('NOFONTS'): await pg.route('**/fonts/*.woff2*', lambda r: r.abort())   # как в сборках со шрифтами Google (в тестовой среде Google недоступен)
     if mobile:
         await cdp.send('Emulation.setCPUThrottlingRate', {'rate': 4})
         await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 150, 'downloadThroughput': 1.6e6 / 8, 'uploadThroughput': 750e3 / 8})

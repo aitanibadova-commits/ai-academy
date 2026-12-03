@@ -1,0 +1,158 @@
+{
+ "cold_desktop": {
+  "ready_s": 0.29,
+  "dcl": 255,
+  "load": 257,
+  "fcp": 152,
+  "requests": 17,
+  "kb": 708
+ },
+ "cold_phone_cpu4x_3g": {
+  "ready_s": 4.85,
+  "dcl": 4181,
+  "load": 4430,
+  "fcp": 1988,
+  "requests": 17,
+  "kb": 708
+ },
+ "session": {
+  "snap_start": {
+   "heap_mb": 3.6,
+   "listeners_doc": 13,
+   "listeners_win": 32,
+   "nodes": 233,
+   "intervals": 2,
+   "lsWrites": 23,
+   "lsKB": 3,
+   "lsTotalKB": 2,
+   "longN": 1
+  },
+  "after_90_nav": {
+   "heap_mb": 6.9,
+   "listeners_doc": 15,
+   "listeners_win": 32,
+   "nodes": 201,
+   "intervals": 2,
+   "lsWrites": 23,
+   "lsKB": 3,
+   "lsTotalKB": 2,
+   "longN": 10
+  },
+  "after_80_lesson_phases": {
+   "heap_mb": 10.4,
+   "listeners_doc": 37,
+   "listeners_win": 34,
+   "nodes": 558,
+   "intervals": 2,
+   "lsWrites": 108,
+   "lsKB": 14,
+   "lsTotalKB": 2,
+   "longN": 13
+  },
+  "after_240_nav": {
+   "heap_mb": 10.5,
+   "listeners_doc": 37,
+   "listeners_win": 32,
+   "nodes": 627,
+   "intervals": 2,
+   "lsWrites": 108,
+   "lsKB": 14,
+   "lsTotalKB": 2,
+   "longN": 20
+  },
+  "nav_ms": {
+   "median": 118,
+   "p95": 261,
+   "slowest_routes_median": [
+    [
+     370,
+     "#/prompts"
+    ],
+    [
+     216,
+     "#/tools"
+    ],
+    [
+     169,
+     "#/simulator"
+    ],
+    [
+     169,
+     "#/models"
+    ],
+    [
+     151,
+     "#/dashboard"
+    ],
+    [
+     150,
+     "#/courses"
+    ],
+    [
+     144,
+     "#/signals"
+    ],
+    [
+     143,
+     "#/progress"
+    ]
+   ]
+  },
+  "lesson_phase_ms": {
+   "median": 84,
+   "p95": 192,
+   "max": 328
+  },
+  "longest_tasks": [
+   [
+    215,
+    "#/projects"
+   ],
+   [
+    162,
+    "#/prompts"
+   ],
+   [
+    132,
+    ""
+   ],
+   [
+    126,
+    "#/projects"
+   ],
+   [
+    124,
+    "#/prompts"
+   ],
+   [
+    124,
+    "#/projects"
+   ],
+   [
+    109,
+    "#/prompts"
+   ],
+   [
+    105,
+    "#/lesson/ai-foundations-1-1"
+   ],
+   [
+    96,
+    "#/projects"
+   ],
+   [
+    95,
+    "#/projects"
+   ],
+   [
+    93,
+    "#/projects"
+   ],
+   [
+    72,
+    "#/prompts"
+   ]
+  ],
+  "page_errors": []
+ }
+}
