@@ -34,9 +34,13 @@ const Content=(()=>{
   const wait=t=>has(t)?Promise.resolve():new Promise(r=>{ if(!waiters.has(t)) waiters.set(t,[]); waiters.get(t).push(r) });
   /** ensure(titles) — догрузить контент этих уроков; Promise выполняется, когда все зарегистрированы. */
   function ensure(titles){ const need=[...new Set(titles||[])].filter(t=>!has(t)); if(!need.length) return Promise.resolve();
-    return Promise.all(need.map(t=>Lazy.script(fileOf(t)).then(()=>wait(t)))) }
+    /* файл выполнился, но урок не зарегистрировался (испорченный или чужой файл) — ошибка, а не вечное ожидание;
+       в однофайловой версии контент встроен и регистрируется сам — там ждём */
+    return Promise.all(need.map(t=>{ const t0=performance.now(); return Lazy.script(fileOf(t)).then(()=>{ if(window.__INLINE) return wait(t);
+      if(!has(t)){ const e=new Error('контент «'+t+'» не найден в '+fileOf(t)); ErrorLog.add('content',e); throw e } stats.push({t,ms:Math.round(performance.now()-t0)}); if(stats.length>100) stats.shift() }) })) }
+  const stats=[];
   const all=()=>Object.keys(LESSON_FILES);
-  return { lesson, script, ext, has, ensure, ensureAll:()=>ensure(all()), allLoaded:()=>all().every(has), get ver(){ return ver }, on(f){ subs.add(f); return ()=>subs.delete(f) } };
+  return { lesson, script, ext, has, ensure, stats:()=>stats.slice(), ensureAll:()=>ensure(all()), allLoaded:()=>all().every(has), get ver(){ return ver }, on(f){ subs.add(f); return ()=>subs.delete(f) } };
 })();
 /* сценарий и продолжение урока на языке урока (английских может не быть — тогда null) */
 const scriptOf=L=>L?(lessonLang(L)==='en'?SCRIPTS_EN[L.id]:SCRIPTS[L.id])||null:null;

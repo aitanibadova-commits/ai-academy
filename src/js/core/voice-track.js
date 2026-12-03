@@ -17,10 +17,15 @@ const VoiceTrack=(()=>{
   const has=id=>!!(window.__MEDIA&&!broken&&fileOf(id));
   function add(id,d){ const idx={}; d.segs.forEach(([k,j,a,b,h])=>{ idx[k+':'+j]={start:a,end:b,h} }); T[id]={...d,idx}; (wait[id]||[]).forEach(f=>f(T[id])); delete wait[id] }
   function ensure(id){ if(!has(id)) return Promise.resolve(null); if(T[id]) return Promise.resolve(T[id]);
-    return Lazy.script(fileOf(id)).then(()=>T[id]||new Promise(r=>{ (wait[id]=wait[id]||[]).push(r) })).catch(e=>{ ErrorLog.add('voice-track',e,{warn:true}); return null }) }
+    return Lazy.script(fileOf(id)).then(()=>T[id]||(window.__INLINE?new Promise(r=>{ (wait[id]=wait[id]||[]).push(r) }):null)).catch(e=>{ ErrorLog.add('voice-track',e,{warn:true}); return null }) }
   function seg(id,k,j,text){ const t=T[id]; if(!t||broken) return null; const s=t.idx[k+':'+j]; return s&&s.h===fnv(text)?s:null }
-  const audios={};
-  function audio(id){ if(!audios[id]){ const a=new Audio(); a.preload='auto'; a.src=mediaURL(T[id].file); audios[id]=a } return audios[id] }
+  /* Звук урока — один файл на урок (~4 МБ). Держим не больше двух последних: раньше каждый открытый урок оставался в памяти
+     со своим буфером до перезагрузки страницы. При экономии трафика или медленной сети заранее грузится только начало файла. */
+  const audios={}, order=[];
+  const slowNet=()=>{ try{ const c=navigator.connection; return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))) }catch(e){ return false } };
+  function audio(id){ if(!audios[id]){ const a=new Audio(); a.preload=slowNet()?'metadata':'auto'; a.src=mediaURL(T[id].file); audios[id]=a; order.push(id);
+      while(order.length>2){ const old=order.shift(), o=audios[old]; delete audios[old]; try{ o.onerror=o.onended=o.ontimeupdate=o.onloadedmetadata=null; o.pause(); o.removeAttribute('src'); o.load() }catch(e){ /* уже освобождён */ } } }
+    return audios[id] }
   function chosen(lg,id){ if(!has(id)||!T[id]) return false; const want=(Store.get().vVoice||{})[lg]; return want==null||want==='__course' }
   /* файл не загрузился (нет сети, старая версия сайта) — до перезагрузки страницы озвучка идёт другими голосами */
   function fail(e){ broken=true; ErrorLog.add('voice-track',e||'audio error',{warn:true}) }

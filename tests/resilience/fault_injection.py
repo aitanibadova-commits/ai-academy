@@ -65,6 +65,20 @@ async def main():
         await pg.evaluate("location.hash='#/lesson/ai-foundations-1-2?p=theory'"); await pg.wait_for_timeout(6000)
         st = await pg.evaluate("({busy:!!document.querySelector('#main [aria-busy=true]'), text:(document.querySelector('#main')||{}).innerText?.trim().length})")
         check('контент урока недоступен → не вечная загрузка, страница с текстом', not st['busy'] and st['text'] > 20, st); await b.close()
+        # 6а. файл группы загрузился, но её код упал при запуске (до Lazy.mark) → ошибка с «Повторить», а не вечный скелет
+        b, pg, errs = await page(p)
+        await pg.goto(U); await pg.wait_for_timeout(1500)
+        await pg.route('**/js/groups/practice*.js*', lambda r: r.fulfill(status=200, content_type='text/javascript', body='throw new Error("сбой запуска группы")'))
+        await pg.evaluate("location.hash='#/practice'"); await pg.wait_for_timeout(5000)
+        st = await pg.evaluate("({busy:!!document.querySelector('#main [aria-busy=true]'), alert:!!document.querySelector('#main [role=alert]'), logged:ErrorLog.list().some(r=>/не запустилась/.test(r.message))})")
+        check('код модуля упал при запуске → экран ошибки и запись в журнале, не вечная загрузка', st['alert'] and not st['busy'] and st['logged'], st); await b.close()
+        # 6б. файл урока загрузился, но урок в нём не зарегистрирован (испорченный файл) → не вечная загрузка
+        b, pg, errs = await page(p)
+        await pg.goto(U); await pg.wait_for_timeout(1500); await signup(pg)
+        await pg.route('**/js/data/lessons/**', lambda r: r.fulfill(status=200, content_type='text/javascript', body='/* пусто */'))
+        await pg.evaluate("location.hash='#/lesson/ai-foundations-1-3?p=theory'"); await pg.wait_for_timeout(6000)
+        st = await pg.evaluate("({busy:!!document.querySelector('#main [aria-busy=true]'), logged:ErrorLog.list().some(r=>/не найден/.test(r.message)), text:(document.querySelector('#main')||{}).innerText?.trim().length})")
+        check('файл урока без урока внутри → не вечная загрузка, ошибка в журнале', not st['busy'] and st['logged'] and st['text'] > 20, st); await b.close()
         # 7. медленная сеть для модуля страницы → виден индикатор загрузки, потом страница
         async def slow(pg):
             async def h(r): await asyncio.sleep(3); await r.continue_()
