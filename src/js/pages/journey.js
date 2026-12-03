@@ -1,4 +1,7 @@
 /* ---------- My AI Journey: просторный хаб ---------- */
+/* Точки расширения дашборда: другие модули добавляют сюда свою разметку (resume-widgets.js — заметку «где остановились»
+   и плитку «Медиа»), а не ищут место вставки в готовом HTML по тексту заголовка. */
+const DashExt={ resume:cur=>'', aiTiles:()=>'' };
 Pages.dashboard=()=>{ const s=Store.get(); const lv=levelOf(s.xp); const doneN=Object.keys(s.done).length; const total=Object.keys(LESSONS).length; const pct=Math.round(doneN/total*100);
   const cur=s.lastLesson&&LESSONS[s.lastLesson]; const cc=cur&&findCourse(cur.course); const p=s.plan; const t=p?planToday():null; const wi=p?planWeekIndex(p):null;
   const ad=adaptations(); const inProg=COURSES.filter(c=>courseProgress(c)>0||isEnrolled(c.slug)); const exams=Object.values(s.exams||{}).filter(e=>e.passed).length; const labs=Object.values(s.labs||{}).filter(x=>x&&x.best>=70).length;
@@ -10,7 +13,7 @@ Pages.dashboard=()=>{ const s=Store.get(); const lv=levelOf(s.xp); const doneN=O
     <div>${cur?`<div class="xs muted">${$t('journ.prodolzhit_s_togo')}</div><h2 class="h2" style="margin:8px 0 6px;font-size:clamp(1.5rem,2.6vw,2.2rem)">${esc(lTitle(cur))}</h2><p class="t2">${esc(cTitle(cc))} ${$t('journ.proydeno')} ${courseProgress(cc)}%</p>`
       :`<div class="xs muted">${$t('store.pervyy_shag')}</div><h2 class="h2" style="margin:8px 0 6px;font-size:clamp(1.5rem,2.6vw,2.2rem)">${p?$t('journ.nachnite_pervyy_urok'):$t('journ.vyberite_pervyy_kurs')}</h2><p class="t2">${p?$t('journ.plan_uzhe_sobran'):$t('journ.ili_proydite_opros')}</p>`}
       ${t?`<p class="small t2" style="margin-top:14px">${t.study?`${$t('journ.segodnya')}${t.dn}${$t('journ.po_planu')} ${t.budget} ${$t('cours.min')}`:`${$t('journ.segodnya')}${t.dn}${$t('journ.den_otdyha_po')}`}${t.behind?` · <b style="color:var(--sun)">${$t('journ.otstavanie')} ${t.behind} ${$t('autom.shag')}</b>`:''}</p>`:''}</div>
-    <div class="stack" style="min-width:220px">${cur?`<a class="btn primary lg magnetic" href="#/lesson/${cur.id}">${$t('journ.prodolzhit_urok')}</a>`:`<a class="btn primary lg magnetic" href="${p&&nextPlanItem()?itemHref(nextPlanItem()):'#/courses'}">${p?$t('journ.nachat'):$t('catal.katalog_kursov')}</a>`}${p?'':$t('journ.a_class_btn')}</div>
+    <div class="stack" style="min-width:220px">${cur?`${DashExt.resume(cur)}<a class="btn primary lg magnetic" href="#/lesson/${cur.id}">${$t('journ.prodolzhit_urok')}</a>`:`<a class="btn primary lg magnetic" href="${p&&nextPlanItem()?itemHref(nextPlanItem()):'#/courses'}">${p?$t('journ.nachat'):$t('catal.katalog_kursov')}</a>`}${p?'':$t('journ.a_class_btn')}</div>
   </section>
   ${ad.length?`<div class="panel pad row between" style="margin-top:var(--s5)"><div class="row" style="gap:16px;flex-wrap:nowrap"><span class="brand-mark" style="width:38px;height:38px;flex:none"></span><div><b>${$t('journ.metodolog_predlagaet')} ${esc(ad[0].title.toLowerCase())}</b><p class="small t2" style="margin-top:4px">${$t('journ.potomu_chto')} ${esc(ad[0].why)}.</p></div></div><div class="row"><button class="btn primary" data-act="adapt" data-a="${ad[0].act}" data-t="${esc(ad[0].title)}" data-w="${esc(ad[0].why)}">${$t('journ.primenit')}</button><a class="btn" href="#/mentor">${$t('journ.obsudit')}</a></div></div>`:''}
 
@@ -28,7 +31,7 @@ Pages.dashboard=()=>{ const s=Store.get(); const lv=levelOf(s.xp); const doneN=O
     ${hubTile('#/portfolio','❖',$t('journ.portfolio_i_sertifikat'),$t('journ.proekty_kotorye_mozhno'),(s.portfolio||[]).length,`${$t('journ.proektov')} ${certs} ${$t('journ.sert')}`,'#3BB8FF','#B46BFF')}
   </div></div>
 
-  <div class="hub-sec"><h2 class="h2">${$t('journ.personalnyy_ai')}</h2><div class="hub hub-2" style="margin-top:0">
+  <div class="hub-sec"><h2 class="h2">${$t('journ.personalnyy_ai')}</h2><div class="hub hub-2" style="margin-top:0">${DashExt.aiTiles()}
     ${hubTile('#/mentor','☾',$t('chat.ai_metodolog'),$t('journ.otdelnyy_agent_pro'),ad.length||'✓',ad.length?$t('journ.predlozheniy'):$t('journ.vse_po_planu'),'#B46BFF','#6C7CFF')}
     ${hubTile('#/signals','∿',$t('journ.signaly_obucheniya'),$t('journ.35_signalov_temp'),Signals.compute().length,$t('journ.signalov'),'#2DD4BF','#6C7CFF')}
     ${hubTile('#/account?tab=memory','◎',$t('journ.chto_ai_znaet'),$t('journ.fakty_na_kotorye'),mem,$t('journ.faktov'),'#FF8FD0','#B46BFF')}

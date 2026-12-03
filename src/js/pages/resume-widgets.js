@@ -1,9 +1,7 @@
 /* дашборд: точка возврата и плитка «Медиа» */
-const _dash7=Pages.dashboard;
-Pages.dashboard=(...a)=>{ let h=_dash7(...a); const s=Store.get(); const cur=s.lastLesson&&LESSONS[s.lastLesson]; const rb=cur?resumeBits(cur):'';
-  if(rb) h=h.replace('<a class="btn primary lg magnetic" href="#/lesson/',`<span class="xs muted resume-note">↺ ${esc(rb)}</span><a class="btn primary lg magnetic" href="#/lesson/`);
-  const nNotes=Object.values(Work.cache).reduce((a,w)=>a+(w.tsn||[]).length,0)+(s.library||[]).length;
-  return h.replace(/(<div class="hub-sec"><h2 class="h2">(Персональный AI|Personal AI)<\/h2><div class="hub hub-2" style="margin-top:0">)/,`$1${hubTile('#/account?tab=media','◉',$t('resumwidge.media_notes'),$t('resumwidge.video_slides_and'),nNotes,$t('resumwidge.notes_clips'),'#22D3EE','#B46BFF')}`) };
+DashExt.resume=cur=>{ const rb=resumeBits(cur); return rb?`<span class="xs muted resume-note">↺ ${esc(rb)}</span>`:'' };
+DashExt.aiTiles=()=>{ const s=Store.get(); const nNotes=Object.values(Work.cache).reduce((a,w)=>a+(w.tsn||[]).length,0)+(s.library||[]).length;
+  return hubTile('#/account?tab=media','◉',$t('resumwidge.media_notes'),$t('resumwidge.video_slides_and'),nNotes,$t('resumwidge.notes_clips'),'#22D3EE','#B46BFF') };
 
 /* главная: виджет «Продолжить» */
 const _homeA7=Pages.home.after;

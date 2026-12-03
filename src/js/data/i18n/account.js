@@ -369,5 +369,5 @@ I18N.add({
  "accousecur.udalyaem":["Удаляем…"],
  "accousecur.akkaunt_i_vse":["Аккаунт и все данные удалены"],
  "accousecur.ne_udalos_udalit":["Не удалось удалить: "],
- "accousecur.1dannye_i_privatnost":["$1Данные и приватность<"]
+ "accousecur.dannye_i_privatnost":["Данные и приватность","Data & privacy"]
 });

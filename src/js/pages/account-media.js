@@ -17,8 +17,5 @@ function bindMediaTab(){ $$('[data-mtd]').forEach(b=>b.onclick=()=>{ const [lid,
   const box=$('#localMedia'); if(box) MediaStore.listLocal().then(list=>{ if(!document.body.contains(box)) return; box.innerHTML=list.length?list.map(x=>{ const m=x.k.match(/^media_(.+)_(video|audio)$/)||[]; const L=LESSONS[m[1]]; return `<div class="tsn"><span class="small">${m[2]==='video'?'▶':'◉'} ${esc(x.name||'')}</span><span class="xs muted">${L?esc(lTitle(L)):''} · ${Math.round((x.size||0)/1048576*10)/10} ${$t('accoumedia.mb')} · ${$t('accoumedia.on_this_device')}</span><button class="btn sm ghost" data-lmd="${m[1]}|${m[2]}" style="color:var(--err)">${$t('accoumedia.delete')}</button></div>` }).join(''):`<p class="small muted">${$t('accoumedia.no_uploads_yet')}</p>`;
     $$('[data-lmd]',box).forEach(b=>b.onclick=async()=>{ if(!await Dialog.confirm({title:$t('accoumedia.delete_this_recording'),text:$t('accoumedia.the_recording_is'),ok:$t('accoumedia.delete'),danger:true})) return; const [lid,kind]=b.dataset.lmd.split('|'); await MediaStore.removeLocal(lid,kind); toast($t('accoumedia.recording_deleted')); Router.render.keepScroll=true; Router.render() }) }) }
 
-/* вкладка «Медиа» в кабинете (без переписывания страницы) */
-const _acc7=Pages.account, _accA7=Pages.account.after;
-Pages.account=q=>{ let h=_acc7(q); h=h.replace(`<button class="chip" data-go="#/account?tab=files"`,`<button class="chip" data-go="#/account?tab=media" aria-pressed="${q.get('tab')==='media'}">${$t('accoumedia.media_notes')}</button><button class="chip" data-go="#/account?tab=files"`);
-  if(q.get('tab')==='media') h=h.replace('<div class="panel pad"></div></div>',`<div class="panel pad">${mediaTab()}</div></div>`); return h };
-Pages.account.after=q=>{ _accA7&&_accA7(q); if(q.get('tab')==='media') bindMediaTab() };
+/* вкладка «Медиа и заметки» в кабинете — перед «Файлами» */
+AccountTabs.add({id:'media',label:()=>$t('accoumedia.media_notes'),render:()=>mediaTab(),bind:()=>bindMediaTab()},'files');
