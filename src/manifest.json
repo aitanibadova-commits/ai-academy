@@ -3,6 +3,7 @@
   "core/i18n-base.js",
   "data/i18n/core.js",
   "core/errors.js",
+  "core/perf.js",
   "core/hosted.js",
   "core/palette.js",
   "data/courses.js",

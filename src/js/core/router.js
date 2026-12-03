@@ -15,7 +15,7 @@ const Router=(()=>{
   const scrollMem=new Map(); let lastHash=null;
   addEventListener('popstate',()=>{ render.popped=true });
   const render=()=>{ if(lastHash&&lastHash!==location.hash) scrollMem.set(lastHash,window.scrollY); try{ draw() }catch(e){ ErrorLog.crash('render:'+(document.body.dataset.page||'?')+' '+(location.hash||'').split('?')[0],e); try{ closeAll() }catch(x){ /* необязательная возможность браузера — без неё всё работает */ } } };
-  const draw=()=>{
+  const draw=()=>{ const t0=performance.now();
     leave.forEach(f=>{try{f()}catch(e){ ErrorLog.add('route-leave',e) }}); leave=[];
     const raw=location.hash.slice(1)||'/'; const [path,qs]=raw.split('?'); const q=new URLSearchParams(qs||'');
     let page='home',arg,arg2;
@@ -57,6 +57,7 @@ const Router=(()=>{
     render.keepScroll=false; render.popped=false; lastHash=location.hash;
     if(render.focus) main.focus({preventScroll:true}); render.focus=true;
     closeAll();
+    Perf.page(matched?page:'notfound',performance.now()-t0);   /* замер перехода — core/perf.js */
   };
   return {render,go(h,keepScroll){ render.keepScroll=!!keepScroll; if(location.hash===h) render(); else location.hash=h },onLeave(f){leave.push(f)}};
 })();

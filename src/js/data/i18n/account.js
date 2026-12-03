@@ -369,5 +369,18 @@ I18N.add({
  "accousecur.udalyaem":["Удаляем…"],
  "accousecur.akkaunt_i_vse":["Аккаунт и все данные удалены"],
  "accousecur.ne_udalos_udalit":["Не удалось удалить: "],
+ "accoudiagn.perf_title":["Скорость на этом устройстве","Speed on this device"],
+ "accoudiagn.perf_load":["Загрузка","Loading"],
+ "accoudiagn.perf_ready":["готово","ready"],
+ "accoudiagn.perf_long":["Долгие задачи (>50 мс)","Long tasks (>50 ms)"],
+ "accoudiagn.perf_max":["макс.","max"],
+ "accoudiagn.perf_input":["Отклик на действия","Input response"],
+ "accoudiagn.perf_nav":["Переходы","Page changes"],
+ "accoudiagn.perf_draw":["отрисовка","render"],
+ "accoudiagn.perf_mods":["Загружено модулей","Modules loaded"],
+ "accoudiagn.perf_failed":["ошибок","failed"],
+ "accoudiagn.perf_mem":["Память JS","JS memory"],
+ "accoudiagn.perf_na":["браузер не сообщает","not reported by browser"],
+ "accoudiagn.ms":["мс","ms"],
  "accousecur.dannye_i_privatnost":["Данные и приватность","Data & privacy"]
 });

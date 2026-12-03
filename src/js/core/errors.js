@@ -79,7 +79,7 @@ const ErrorLog=(()=>{
       return {domReadyMs:Math.round(nv.domContentLoadedEventEnd||0), loadMs:Math.round(nv.loadEventEnd||0), fcpMs:fcp?Math.round(fcp.startTime):null, resources:res.length,
         transferKB:Math.round(res.reduce((a,r)=>a+(r.transferSize||0),0)/1024), domNodes:document.getElementsByTagName('*').length, mem} }catch(e){ return null } }
   function storageSummary(){ try{ let n=0,b=0; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); n++; b+=k.length+(localStorage.getItem(k)||'').length } return {localStorageKeys:n, localStorageKB:Math.round(b/512)} }catch(e){ return {localStorage:'недоступно'} } }
-  async function report(){ const r={app:'AI Academy', env:env(), perf:perfSummary(), storage:storageSummary(), errors:list.slice()};
+  async function report(){ const r={app:'AI Academy', env:env(), perf:perfSummary(), metrics:typeof Perf!=='undefined'?Perf.summary():null, storage:storageSummary(), errors:list.slice()};
     try{ if(navigator.storage&&navigator.storage.estimate){ const q=await navigator.storage.estimate(); r.storage.usedMB=+(q.usage/1048576).toFixed(1); r.storage.quotaMB=Math.round(q.quota/1048576) } }catch(e){ /* необязательно */ }
     const by={}; list.forEach(x=>{ by[x.cat||catOf(x.where)]=(by[x.cat||catOf(x.where)]||0)+(x.n||1) }); r.summary=by; return r }
   addEventListener('unhandledrejection',e=>{ add('promise',e.reason,{notify:true}) });
