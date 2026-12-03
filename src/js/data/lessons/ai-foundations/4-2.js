@@ -173,7 +173,7 @@ Content.lesson("Экономика: подписки и API", {
    ["От промпта к workflow и агентам","покажет, как устроены автоматизации, стоимость которых вы теперь умеете считать"]
   ],
   see: [
-   ["ai-business","Оценка ROI автоматизации","подробный разбор расчёта окупаемости по процессам компании"],
+   ["ai-business","Выбор проекта и ROI","подробный разбор расчёта окупаемости по процессам компании"],
    ["claude-mastery","Промпт-кэширование","практическая настройка кэша, который снижает стоимость повторяющегося входа"]
   ]
  },
@@ -274,7 +274,7 @@ Content.lesson("Экономика: подписки и API", {
    ["От промпта к workflow и агентам","shows how the automations whose cost you can now calculate are built"]
   ],
   see: [
-   ["ai-business","Оценка ROI автоматизации","a detailed walkthrough of payback calculations across company processes"],
+   ["ai-business","Выбор проекта и ROI","a detailed walkthrough of payback calculations across company processes"],
    ["claude-mastery","Промпт-кэширование","hands-on setup of caching that cuts the cost of repeated input"]
   ]
  },

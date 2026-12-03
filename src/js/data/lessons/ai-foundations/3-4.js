@@ -174,7 +174,7 @@ Content.lesson("Факты, источники и RAG", {
    ["Оценка качества: evals","Превращает тестовые вопросы к базе в регулярную систему проверки."]
   ],
   see: [
-   ["ai-business","База знаний для AI","Как собрать и поддерживать базу знаний для поддержки клиентов."],
+   ["ai-business","Поддержка: база знаний и ответы","Как собрать и поддерживать базу знаний для поддержки клиентов."],
    ["ai-agents","Память и контекст","Как агенты хранят и извлекают знания между шагами и сессиями."]
   ]
  },
@@ -275,7 +275,7 @@ Content.lesson("Факты, источники и RAG", {
    ["Оценка качества: evals","Turns test questions for your knowledge base into a regular checking system."]
   ],
   see: [
-   ["ai-business","База знаний для AI","How to build and maintain a knowledge base for customer support."],
+   ["ai-business","Поддержка: база знаний и ответы","How to build and maintain a knowledge base for customer support."],
    ["ai-agents","Память и контекст","How agents store and retrieve knowledge across steps and sessions."]
   ]
  },
