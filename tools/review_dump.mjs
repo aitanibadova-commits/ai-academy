@@ -17,6 +17,7 @@ if (fs.existsSync(sd)) for (const f of fs.readdirSync(sd).sort((a, b) => a.local
   console.log(`\n================ ${course}-${f.replace('.js', '')} ================`);
   for (const k of ['lead', 'hook', 'learn']) if (d[k]) console.log(`[${k}] ${fmt(d[k])}`);
   (d.s || []).forEach(([t, b]) => console.log(`\n## ${t}\n${b}`));
+  (d.sx || []).forEach(([t, b]) => console.log(`\n## (sx) ${t}\n${b}`));
   if (d.viz) console.log(`\n[viz] ${JSON.stringify(d.viz)}`);
   if (d.cs) console.log(`\n[кейс] ${d.cs.title}\n  до: ${d.cs.before}\n  после: ${d.cs.after}${d.cs.result ? '\n  итог: ' + d.cs.result : ''}`);
   if (d.err) console.log(`\n[ошибки]\n  - ${fmt(d.err)}`);

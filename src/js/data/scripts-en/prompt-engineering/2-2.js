@@ -44,7 +44,7 @@ Content.script("prompt-engineering-2-2", {
  "sx": [
   [
    "A field for reasoning",
-   "If extraction requires thought, for example determining priority from the tone of an email, you can add a reasoning field to the schema before the field with the decision. The model first justifies briefly, then picks the value — the same step-by-step technique from the previous module, built into the structure. Field order matters: the justification must come before the conclusion."
+   "If extraction requires thought, for example determining priority from the tone of an email, you can add a reasoning field to the schema before the field with the decision. The model first justifies briefly, then picks the value — the step-by-step technique covered in detail in the next module, built into the structure. Field order matters: the justification must come before the conclusion."
   ]
  ],
  "viz": [

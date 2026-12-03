@@ -34,7 +34,7 @@ Content.script("claude-mastery-1-1", {
   ],
   [
    "The model changes as you work",
-   "Choosing a model isn’t a decision for the whole day. A convenient scheme: do rough research and simple steps on a fast or all-round model, and give the final complex step — reconciliation, conclusions, an architecture decision — to the top-tier one. In the app you can change the model for a new chat, while in Claude Code and via the API it is set separately, which we’ll cover in later modules of the course."
+   "Choosing a model isn’t a decision for the whole day. A convenient scheme: do rough research and simple steps on a fast or all-round model, and give the final complex step — reconciliation, conclusions, an architecture decision — to the top-tier one. In the app you pick the model in the chat window and can switch it mid-conversation, while in Claude Code and via the API it is set separately, which we’ll cover in later modules of the course."
   ]
  ],
  "sx": [

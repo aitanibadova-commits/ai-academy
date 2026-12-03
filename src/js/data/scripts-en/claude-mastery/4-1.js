@@ -38,7 +38,7 @@ Content.script("claude-mastery-4-1", {
   ],
   [
    "Errors are normal",
-   "The network sometimes fails, the service is sometimes overloaded, and when your account’s limits are exceeded the API returns a too-many-requests error. A program must survive this: retry the request with a pause that grows from attempt to attempt and write a clear message to the log. The official SDKs, the libraries for Python and TypeScript, already handle some retries themselves — one more reason to use them instead of manual HTTP requests."
+   "The network sometimes fails, the service is sometimes overloaded, and when your account’s limits are exceeded the API returns a too-many-requests error. A program must survive this: retry the request with a pause that grows from attempt to attempt and write a clear message to the log. The official SDKs — libraries for Python, TypeScript and other languages — already handle some retries themselves — one more reason to use them instead of manual HTTP requests."
   ]
  ],
  "sx": [
