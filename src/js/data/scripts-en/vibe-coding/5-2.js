@@ -111,7 +111,7 @@ Content.script("vibe-coding-5-2", {
     "Removed lines — a vanished permission check or error handling is easy to miss",
     "Only added lines",
     "Only comments and new function names",
-    "File names only"
+    "On the order of the changed files"
    ],
    0,
    "Edits outside the task often hide in deletions."
@@ -121,8 +121,8 @@ Content.script("vibe-coding-5-2", {
    [
     "AI can’t handle big tasks and cuts its answer off halfway",
     "A small change can be honestly checked; a huge one is accepted on faith",
-    "To use fewer tokens",
-    "Git requires it"
+    "That way the assistant uses fewer tokens",
+    "Small tasks build faster"
    ],
    1,
    "Commit after each checked portion."
@@ -130,10 +130,10 @@ Content.script("vibe-coding-5-2", {
   [
    "Why run the AI reviewer in a separate session?",
    [
-    "It’s cheaper",
+    "A separate session costs less",
     "It’s faster: a new session doesn’t load the history and replies several times faster",
     "Without the history of writing the code, it’s less inclined to justify its own decisions",
-    "Sessions expire"
+    "The old session can no longer see the changed files"
    ],
    2,
    "Check every reviewer comment yourself."
@@ -141,8 +141,8 @@ Content.script("vibe-coding-5-2", {
   [
    "A new library appeared in the changes. What should you do?",
    [
-    "Accept it",
-    "Delete the project",
+    "Accept it if it’s popular",
+    "Remove it and ask for a version without libraries",
     "Ignore it if the build passes and the tests stay green after the changes",
     "Ask why it’s needed and check the name against the official documentation"
    ],

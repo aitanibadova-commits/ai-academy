@@ -102,10 +102,10 @@ Content.script("vibe-coding-1-3", {
   [
    "What’s the main question to ask of a diff?",
    [
-    "Is the code pretty?",
+    "Is the code nicely written?",
     "Does everything that changed relate to the task?",
     "How many lines were added and removed in each file?",
-    "Which model wrote it, and which version of it was used?"
+    "Did the build pass without warnings?"
    ],
    1,
    "If five files changed for a button fix, find out why before accepting."
@@ -114,9 +114,9 @@ Content.script("vibe-coding-1-3", {
    "How should you check an assistant’s explanation of code?",
    [
     "Trust it if it sounds confident, detailed and has no caveats",
-    "Ask the same question again",
+    "Ask the same question in a new chat and compare",
     "Run the code on the inputs the explanation mentions",
-    "Skip it"
+    "Ask the assistant to comment every line"
    ],
    2,
    "The explanation can be wrong too."
@@ -126,7 +126,7 @@ Content.script("vibe-coding-1-3", {
    [
     "Delete it from the code with a new commit — that’s enough to stay protected",
     "Make the repository private later",
-    "Nothing",
+    "Rewrite history so the commit disappears",
     "Revoke the key and issue a new one in the service’s dashboard"
    ],
    3,
@@ -138,7 +138,7 @@ Content.script("vibe-coding-1-3", {
     "A new dependency you didn’t ask for",
     "A renamed CSS class in one file of the project",
     "A fixed typo in a comment on the payment function",
-    "A new blank line"
+    "A changed import order in one file"
    ],
    0,
    "Check that the package exists and is widely used — the model can invent names."

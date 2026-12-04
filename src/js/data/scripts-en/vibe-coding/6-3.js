@@ -109,7 +109,7 @@ Content.script("vibe-coding-6-3", {
   [
    "A user asks to “add an export button.” What should you do first?",
    [
-    "Build the button right away and ask for feedback once it’s live in the next release",
+    "Build the button right away since it was asked for",
     "Ignore the request",
     "Find out what they’re trying to do — there may be a simpler solution",
     "Ask the assistant to add every export format to be sure of pleasing every user"
@@ -121,7 +121,7 @@ Content.script("vibe-coding-6-3", {
    "Which reviews should be handled first?",
    [
     "New feature requests",
-    "Requests for a dark theme and other visual improvements",
+    "Requests about styling and a dark theme",
     "The loudest single review that got the most reactions",
     "Bugs, especially those affecting data and access"
    ],
@@ -132,9 +132,9 @@ Content.script("vibe-coding-6-3", {
    "How many tasks should one iteration take?",
    [
     "One to three",
-    "All of them at once",
-    "Exactly ten",
-    "None — just observe"
+    "Everything that piled up during the week",
+    "As many as the assistant can handle",
+    "One big one, to finish it completely"
    ],
    0,
    "A small release is easy to check and roll back."
@@ -144,8 +144,8 @@ Content.script("vibe-coding-6-3", {
    [
     "Edit the instruction based on one bad example as soon as a complaint comes in",
     "Add bad examples to the test set and compare answers on the whole set before and after",
-    "Switch models every day",
-    "Ask users to stop complaining"
+    "Switch to a stronger model",
+    "Add “answer better” to the instructions"
    ],
    1,
    "That way you see whether you spoiled what worked well."

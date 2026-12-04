@@ -113,7 +113,7 @@ Content.script("vibe-coding-1-1", {
   [
    "Why can an AI assistant write code with a nonexistent function?",
    [
-    "It’s trying to trick you",
+    "It deliberately invents functions so the code looks shorter",
     "Libraries hide some of their functions, and the assistant can see them while the docs can’t",
     "It only knows old versions of languages and libraries, so it confuses modern functions with obsolete ones",
     "It generates plausible code and doesn’t check it against reality without tools"
@@ -126,8 +126,8 @@ Content.script("vibe-coding-1-1", {
    [
     "Only what has entered its context",
     "Everything on your computer and in your open programs",
-    "Everything on GitHub",
-    "Whatever it guesses correctly from the project name"
+    "Everything in your GitHub account",
+    "Whatever it remembers from past sessions"
    ],
    0,
    "If it hasn’t seen the settings file, it will invent its own."
@@ -137,7 +137,7 @@ Content.script("vibe-coding-1-1", {
    [
     "A longer, more detailed prompt describing the project",
     "A way to check itself: a run command, a build or tests",
-    "More freedom",
+    "More freedom in choosing an approach",
     "Turning off confirmations so the agent doesn’t stop at every step"
    ],
    1,
@@ -146,10 +146,10 @@ Content.script("vibe-coding-1-1", {
   [
    "Which mode sees files, runs commands and reads errors?",
    [
-    "Chat",
-    "AI editor only",
+    "A chat with the assistant",
+    "Autocomplete in the editor",
     "Agent",
-    "None of them"
+    "Planning mode"
    ],
    2,
    "The more independent the tool, the more carefully you check its changes."

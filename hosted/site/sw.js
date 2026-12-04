@@ -7,8 +7,8 @@
      новую страницу, а она ссылается на новые адреса изменившихся файлов (старые и новые части не смешиваются);
    • звук (mp3) плеер запрашивает кусками (Range) — из кэша такой запрос собирается вручную (ответ 206);
    • /api/* не трогаем никогда. Курсы, скачанные кнопкой «Скачать для офлайна», лежат в кэше aia-offline. */
-const VER='6723a6c36e', RUN='aia-run-'+VER, OFF='aia-offline', IMM='aia-imm', IMM_MAX=800;
-const SHELL=['./','index.html','m.html','manifest.webmanifest','icon-192.png','icon-512.png'], SHELL_JS=["js/data.js?h=36798c4", "js/app.js?h=13febef"];
+const VER='4738596ad6', RUN='aia-run-'+VER, OFF='aia-offline', IMM='aia-imm', IMM_MAX=800;
+const SHELL=['./','index.html','m.html','manifest.webmanifest','icon-192.png','icon-512.png'], SHELL_JS=["js/data.js?h=b6e391b", "js/app.js?h=13febef"];
 self.addEventListener('install',e=>{ e.waitUntil(Promise.all([caches.open(RUN).then(c=>c.addAll(SHELL)),caches.open(IMM).then(c=>Promise.all(SHELL_JS.map(u=>c.match(u).then(r=>r||c.add(u)))))]).then(()=>self.skipWaiting())) });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('aia-run-')&&k!==RUN).map(k=>caches.delete(k)))).then(()=>self.clients.claim())) });
 const immutable=u=>u.searchParams.has('h')&&(u.pathname.includes('/js/')||u.pathname.includes('/fonts/'));

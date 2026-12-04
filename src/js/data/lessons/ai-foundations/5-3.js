@@ -30,9 +30,9 @@ Content.lesson("От промпта к workflow и агентам", {
    text: "Триггер: ___\nВход: ___\nШаги (вручную сейчас): 1. ___ 2. ___ 3. ___\nГде нужен AI: ___\nИнструменты и права: ___\nГде подтверждение человека: ___\nМетрика успеха: ___\nМониторинг: ___"
   },
   quiz: [
-   ["Процесс всегда одинаков: письмо → извлечь поля → записать в таблицу. Что выбрать?",["Автономного агента","Простой workflow","Ничего не автоматизировать","Мультиагентную систему"],1,"Предсказуемые шаги — задача для workflow."],
-   ["Что главное в описании инструмента для агента?",["Красивое понятное название, по которому модель сама поймёт, что делает инструмент","Точное описание назначения, параметров и условий использования","Длина описания: чем подробнее, тем чаще модель выбирает этот инструмент","Эмодзи"],1,"Модель выбирает инструменты по описаниям."],
-   ["С чего начинать автоматизацию?",["С самого сложного процесса","С частого процесса с понятным входом, выходом и метрикой — по одному шагу","С покупки платформы автоматизации и подключения к ней всех систем компании сразу","С найма разработчиков"],1,"Инкрементальный подход снижает риск."]
+   ["Процесс всегда одинаков: письмо → извлечь поля → записать в таблицу. Что выбрать?",["Автономного агента","Простой workflow","Оставить процесс ручным","Мультиагентную систему"],1,"Предсказуемые шаги — задача для workflow."],
+   ["Что главное в описании инструмента для агента?",["Красивое понятное название, по которому модель сама поймёт, что делает инструмент","Точное описание назначения, параметров и условий использования","Длина описания: чем подробнее, тем чаще модель выбирает этот инструмент","Примеры вызовов в названии инструмента"],1,"Модель выбирает инструменты по описаниям."],
+   ["С чего начинать автоматизацию?",["С самого сложного процесса","С частого процесса с понятным входом, выходом и метрикой — по одному шагу","С покупки платформы автоматизации и подключения к ней всех систем компании сразу","С найма команды разработчиков"],1,"Инкрементальный подход снижает риск."]
   ],
   lab: {
    title: "Проект автоматизации",
@@ -64,9 +64,9 @@ Content.lesson("От промпта к workflow и агентам", {
    text: "Trigger: ___\nInput: ___\nSteps (done manually today): 1. ___ 2. ___ 3. ___\nWhere AI is needed: ___\nTools and rights: ___\nHuman confirmation points: ___\nSuccess metric: ___\nMonitoring: ___"
   },
   quiz: [
-   ["The process is always the same: email → extract fields → write to a spreadsheet. What do you choose?",["An autonomous agent","A simple workflow","Don’t automate","A multi-agent system"],1,"Predictable steps are a job for a workflow."],
-   ["What matters most in a tool description for an agent?",["A nice, clear name from which the model will work out what the tool does","A precise description of purpose, parameters and when to use it","Length: the more detailed, the more often the model picks the tool","Emojis"],1,"The model chooses tools by their descriptions."],
-   ["Where do you start automating?",["With the hardest process","With a frequent process that has clear input, output and a metric — one step at a time","By buying an automation platform and connecting every company system to it at once","By hiring developers"],1,"An incremental approach reduces risk."]
+   ["The process is always the same: email → extract fields → write to a spreadsheet. What do you choose?",["An autonomous agent","A simple workflow","Keep the process manual","A multi-agent system"],1,"Predictable steps are a job for a workflow."],
+   ["What matters most in a tool description for an agent?",["A nice, clear name from which the model will work out what the tool does","A precise description of purpose, parameters and when to use it","Length: the more detailed, the more often the model picks the tool","Call examples in the tool name"],1,"The model chooses tools by their descriptions."],
+   ["Where do you start automating?",["With the hardest process","With a frequent process that has clear input, output and a metric — one step at a time","By buying an automation platform and connecting every company system to it at once","With hiring a development team"],1,"An incremental approach reduces risk."]
   ],
   lab: {
    title: "An automation project",
@@ -112,7 +112,7 @@ Content.lesson("От промпта к workflow и агентам", {
   ],
   quizWhy: [
    {why:["Агент добавляет стоимость и непредсказуемость там, где шаги заранее известны.","","Частый предсказуемый процесс — лучший кандидат на автоматизацию.","Несколько агентов на три фиксированных шага — избыточная сложность."],sec:0},
-   {why:["Название помогает мало: модель выбирает инструмент по описанию назначения и условий.","","Длинное, но размытое описание хуже короткого и точного.","Эмодзи не несут информации о назначении инструмента."],sec:1},
+   {why:["Название помогает мало: модель выбирает инструмент по описанию назначения и условий.","","Длинное, но размытое описание хуже короткого и точного.","Название должно быть коротким; примеры и условия вызова пишут в описании инструмента."],sec:1},
    {why:["Сложный процесс на старте повышает риск и не даёт быстро измерить эффект.","","Платформа без описанного процесса не отвечает на вопрос, что автоматизировать.","Разработчики понадобятся позже; сначала — описание процесса и метрика."],sec:3},
    {why:["","Агент добавляет непредсказуемость, хотя список статей известен заранее.","Один промпт на 12 статей теряет детали и хуже проверяется.","Маршрутизация нужна при разных типах входа, а здесь все статьи обрабатываются одинаково."],sec:4},
    {why:["Доступ ко всей почте и чужим календарям многократно превышает задачу.","Отправка с любого адреса открывает путь к подмене и ошибкам.","Неограниченная запись в ATS позволяет испортить данные кандидатов.",""],sec:1},
@@ -212,7 +212,7 @@ Content.lesson("От промпта к workflow и агентам", {
   ],
   quizWhy: [
    {why:["An agent adds cost and unpredictability where the steps are known in advance.","","A frequent, predictable process is the best candidate for automation.","Several agents for three fixed steps is needless complexity."],sec:0},
-   {why:["A name helps little: the model picks a tool by its description of purpose and conditions.","","A long but vague description is worse than a short, precise one.","Emojis carry no information about what the tool is for."],sec:1},
+   {why:["A name helps little: the model picks a tool by its description of purpose and conditions.","","A long but vague description is worse than a short, precise one.","The name should be short; call examples and conditions go in the tool description."],sec:1},
    {why:["A complex process at the start raises risk and delays measuring the effect.","","A platform without a described process doesn’t tell you what to automate.","Developers come later; first a process description and a metric."],sec:3},
    {why:["","An agent adds unpredictability even though the list of lines is known in advance.","One prompt for 12 lines loses detail and is harder to check.","Routing is for different input types; here every line is processed the same way."],sec:4},
    {why:["Access to all mail and other people’s calendars far exceeds the task.","Sending from any address opens the door to spoofing and mistakes.","Unrestricted ATS writes let it corrupt candidate data.",""],sec:1},

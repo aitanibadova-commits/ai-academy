@@ -28,9 +28,9 @@ Content.lesson("Оценка качества: evals", {
    text: "Критерий 1: {{название}} — 1: не выполнено … 5: выполнено полностью\nКритерий 2: …\nКритерий 3: …\nОценщик: для каждого критерия балл + одно предложение обоснования с цитатой из ответа."
   },
   quiz: [
-   ["Почему попарное сравнение часто надёжнее оценки по шкале?",["Быстрее","Людям и моделям проще сказать, какой из двух ответов лучше, чем поставить абсолютный балл","Дешевле","Так принято в научных исследованиях, и рецензенты требуют именно этот формат оценки ответов"],1,"Относительные суждения стабильнее абсолютных."],
-   ["Что нужно сделать перед использованием модели-оценщика?",["Ничего","Откалибровать: сравнить её оценки с оценками людей на выборке","Увеличить её температуру, чтобы оценки были разнообразнее и точнее отражали качество","Дать ей инструкцию на другом языке, чтобы она не узнавала собственные ответы"],1,"Калибровка подтверждает, что оценщик согласуется с людьми."],
-   ["Вы улучшили промпт для сложных случаев. Что обязательно?",["Сразу отправить в работу и следить за жалобами пользователей","Прогнать весь тестовый набор, проверив отсутствие регрессий","Удалить старые тесты, которые больше не отражают новую версию промпта","Сменить модель"],1,"Регрессионный прогон защищает от поломок."]
+   ["Почему попарное сравнение часто надёжнее оценки по шкале?",["Так оценка занимает меньше времени","Людям и моделям проще сказать, какой из двух ответов лучше, чем поставить абсолютный балл","Парное сравнение дешевле по токенам","Так принято в научных исследованиях, и рецензенты требуют именно этот формат оценки ответов"],1,"Относительные суждения стабильнее абсолютных."],
+   ["Что нужно сделать перед использованием модели-оценщика?",["Ничего: модель-судья объективна по умолчанию","Откалибровать: сравнить её оценки с оценками людей на выборке","Увеличить её температуру, чтобы оценки были разнообразнее и точнее отражали качество","Дать ей инструкцию на другом языке, чтобы она не узнавала собственные ответы"],1,"Калибровка подтверждает, что оценщик согласуется с людьми."],
+   ["Вы улучшили промпт для сложных случаев. Что обязательно?",["Сразу отправить в работу и следить за жалобами пользователей","Прогнать весь тестовый набор, проверив отсутствие регрессий","Удалить старые тесты, которые больше не отражают новую версию промпта","Сменить модель на новую и сравнить первые ответы"],1,"Регрессионный прогон защищает от поломок."]
   ],
   lab: {
    title: "Эval для вашего процесса",
@@ -62,9 +62,9 @@ Content.lesson("Оценка качества: evals", {
    text: "Criterion 1: {{name}} — 1: not met … 5: fully met\nCriterion 2: …\nCriterion 3: …\nGrader: for each criterion a score + one sentence of justification quoting the answer."
   },
   quiz: [
-   ["Why is pairwise comparison often more reliable than scoring on a scale?",["It is faster","People and models find it easier to say which of two answers is better than to assign an absolute score","It is cheaper","It’s the norm in research, and reviewers require exactly this format for rating answers"],1,"Relative judgments are more stable than absolute ones."],
-   ["What must you do before using a model grader?",["Nothing","Calibrate it: compare its scores with human scores on a sample","Raise its temperature so scores vary more and reflect quality more precisely","Give it instructions in another language so it doesn’t recognize its own answers"],1,"Calibration confirms the grader agrees with people."],
-   ["You improved the prompt for hard cases. What is mandatory?",["Ship it right away and watch for user complaints","Rerun the full test set and check for regressions","Delete old tests that no longer reflect the new prompt","Switch models"],1,"A regression run guards against breakage."]
+   ["Why is pairwise comparison often more reliable than scoring on a scale?",["It takes less time to score","People and models find it easier to say which of two answers is better than to assign an absolute score","Pairwise comparison is cheaper in tokens","It’s the norm in research, and reviewers require exactly this format for rating answers"],1,"Relative judgments are more stable than absolute ones."],
+   ["What must you do before using a model grader?",["Nothing: a judge model is objective by default","Calibrate it: compare its scores with human scores on a sample","Raise its temperature so scores vary more and reflect quality more precisely","Give it instructions in another language so it doesn’t recognize its own answers"],1,"Calibration confirms the grader agrees with people."],
+   ["You improved the prompt for hard cases. What is mandatory?",["Ship it right away and watch for user complaints","Rerun the full test set and check for regressions","Delete old tests that no longer reflect the new prompt","Switch to the new model and compare the first answers"],1,"A regression run guards against breakage."]
   ],
   lab: {
    title: "An eval for your process",

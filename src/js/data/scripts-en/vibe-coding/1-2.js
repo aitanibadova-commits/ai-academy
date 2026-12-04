@@ -85,7 +85,7 @@ Content.script("vibe-coding-1-2", {
    [
     "To close the gaps the assistant would otherwise fill with typical solutions",
     "Assistants refuse to work without one and ask you to describe the project point by point first",
-    "To make the app bigger",
+    "So the assistant writes code faster",
     "App stores require it at publication, and without the document the app won’t pass their review"
    ],
    0,
@@ -94,10 +94,10 @@ Content.script("vibe-coding-1-2", {
   [
    "Which PRD section is most often underrated?",
    [
-    "The document’s title and version number at the top",
+    "The target audience description",
     "What’s out of scope for the first version",
     "The font choice",
-    "The author’s name and contact details at the top"
+    "Timeline and milestones"
    ],
    1,
    "An explicit list keeps the first version small and working."
@@ -106,9 +106,9 @@ Content.script("vibe-coding-1-2", {
    "What is a wireframe?",
    [
     "The final visual design of the screens with colors and fonts",
-    "A database schema",
+    "A diagram of the database tables",
     "A simple sketch of screens and transitions without design",
-    "A marketing plan"
+    "A user journey map with emotions at each step"
    ],
    2,
    "Structure matters now; beauty comes later."
@@ -118,7 +118,7 @@ Content.script("vibe-coding-1-2", {
    [
     "To make the project take longer and give the client more points for approval and payment",
     "Assistants can only write one file at a time and lose the earlier files when moving on to new ones",
-    "To avoid writing a PRD",
+    "So the assistant doesn’t need a PRD",
     "So each stage can be built, checked and saved without breaking earlier ones"
    ],
    3,

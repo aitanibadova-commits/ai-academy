@@ -30,9 +30,9 @@ Content.lesson("Выбор модели под задачу", {
    text: "1. 15 реальных задач + критерии оценки (1–5).\n2. Одинаковый промпт для всех моделей.\n3. Ответы перемешать и обезличить.\n4. Оценить 2 экспертам независимо.\n5. Итог: средний балл, стоимость, скорость, удобство интеграции."
   },
   quiz: [
-   ["Самый надёжный способ выбрать модель для задач отдела?",["Рейтинг популярности моделей за месяц","Слепое сравнение на ваших реальных задачах","Самая дорогая модель","Совет коллеги"],1,"Только ваши задачи и слепая оценка дают объективный результат."],
-   ["Когда уместна маршрутизация между моделями?",["Никогда","При большом потоке задач разной сложности","Только для изображений и видео, где модели сильно различаются","Только в выходные, когда нагрузка на модели минимальна"],1,"Простое — быстрой модели, сложное — сильной."],
-   ["Данные нельзя передавать внешнему провайдеру по политике компании. Какой вариант рассмотреть?",["Любую облачную модель с хорошим рейтингом, если не загружать в неё больше одного документа за раз и чистить историю","Открытую модель, развёрнутую в инфраструктуре компании, или корпоративный договор с гарантиями","Отказаться от AI навсегда","Обезличить данные вручную, заменив имена, и отправить в любой удобный сервис без согласования с юристами"],1,"Варианты: локальное развёртывание или корпоративные условия с нужными гарантиями."]
+   ["Самый надёжный способ выбрать модель для задач отдела?",["Рейтинг популярности моделей за месяц","Слепое сравнение на ваших реальных задачах","Самая дорогая модель из доступных","Рекомендация коллеги, который уже пользуется"],1,"Только ваши задачи и слепая оценка дают объективный результат."],
+   ["Когда уместна маршрутизация между моделями?",["Никогда: одна модель для всего проще в поддержке","При большом потоке задач разной сложности","Только для изображений и видео, где модели сильно различаются","Только когда основная модель недоступна"],1,"Простое — быстрой модели, сложное — сильной."],
+   ["Данные нельзя передавать внешнему провайдеру по политике компании. Какой вариант рассмотреть?",["Любую облачную модель с хорошим рейтингом, если не загружать в неё больше одного документа за раз и чистить историю","Открытую модель, развёрнутую в инфраструктуре компании, или корпоративный договор с гарантиями","Не использовать AI для таких документов вообще","Обезличить данные вручную, заменив имена, и отправить в любой удобный сервис без согласования с юристами"],1,"Варианты: локальное развёртывание или корпоративные условия с нужными гарантиями."]
   ],
   lab: {
    title: "Дизайн бенчмарка",
@@ -64,9 +64,9 @@ Content.lesson("Выбор модели под задачу", {
    text: "1. 15 real tasks + grading criteria (1–5).\n2. The same prompt for every model.\n3. Shuffle and anonymize the answers.\n4. Two experts grade independently.\n5. Result: average score, cost, speed, ease of integration."
   },
   quiz: [
-   ["The most reliable way to choose a model for your team’s tasks?",["A popularity ranking of models this month","A blind comparison on your real tasks","The most expensive model","A colleague’s advice"],1,"Only your tasks and blind grading give an objective result."],
-   ["When is routing between models appropriate?",["Never","With a large flow of tasks of varying difficulty","Only for images and video, where models differ a lot in quality","Only on weekends, when the load on the models is at its lowest"],1,"Simple cases to a fast model, hard ones to a strong model."],
-   ["Company policy forbids sending data to an external provider. What do you consider?",["Any cloud model with a good rating, as long as you upload no more than one document at a time and clear the history","An open model deployed in-house, or an enterprise agreement with the required guarantees","Giving up on AI forever","Anonymize the data by hand, replacing names, and send it to any convenient service without asking legal"],1,"Options: self-hosting or enterprise terms with the needed guarantees."]
+   ["The most reliable way to choose a model for your team’s tasks?",["A popularity ranking of models this month","A blind comparison on your real tasks","The most expensive model available","A recommendation from a colleague who already uses it"],1,"Only your tasks and blind grading give an objective result."],
+   ["When is routing between models appropriate?",["Never: one model for everything is easier to maintain","With a large flow of tasks of varying difficulty","Only for images and video, where models differ a lot in quality","Only when the main model is unavailable"],1,"Simple cases to a fast model, hard ones to a strong model."],
+   ["Company policy forbids sending data to an external provider. What do you consider?",["Any cloud model with a good rating, as long as you upload no more than one document at a time and clear the history","An open model deployed in-house, or an enterprise agreement with the required guarantees","Not use AI for such documents at all","Anonymize the data by hand, replacing names, and send it to any convenient service without asking legal"],1,"Options: self-hosting or enterprise terms with the needed guarantees."]
   ],
   lab: {
    title: "Designing a benchmark",
@@ -112,7 +112,7 @@ Content.lesson("Выбор модели под задачу", {
   ],
   quizWhy: [
    {why:["Популярность отражает чужие задачи и маркетинг, а не ваши требования.","","Цена не гарантирует лучшего результата именно на ваших задачах.","Совет коллеги основан на его задачах и его опыте."],sec:2},
-   {why:["При разнородном потоке одна модель либо переплачивает, либо теряет качество.","","Маршрутизация применима к любым типам задач, не только к изображениям.","День недели не влияет на выбор архитектуры."],sec:3},
+   {why:["При разнородном потоке одна модель либо переплачивает, либо теряет качество.","","Маршрутизация применима к любым типам задач, не только к изображениям.","Резерв на случай сбоя — другая задача; маршрутизация нужна постоянно, когда задачи разные по сложности."],sec:3},
    {why:["Именно это и запрещает политика компании.","","Отказ от AI — избыточная мера, когда есть допустимые варианты.","Обезличивание не всегда достаточно и не отменяет требований политики."],sec:0},
    {why:["Флагман может быть избыточен по стоимости, а решение без теста — догадка.","","Объём не отменяет проверку качества: ошибки скрининга дорогие.","Модели не могут объективно оценить себя на ваших данных."],sec:4},
    {why:["Миграция без проверки может ухудшить качество и стоит усилий.","Отказ от пересмотра означает переплату или отставание через полгода.","Задачи других отделов не совпадают с вашими.",""],sec:2},
@@ -211,7 +211,7 @@ Content.lesson("Выбор модели под задачу", {
   ],
   quizWhy: [
    {why:["Popularity reflects other people’s tasks and marketing, not your requirements.","","Price doesn’t guarantee the best result on your specific tasks.","A colleague’s advice rests on their tasks and experience."],sec:2},
-   {why:["With a mixed flow, one model either overpays or loses quality.","","Routing applies to any task type, not just images.","The day of the week has nothing to do with architecture."],sec:3},
+   {why:["With a mixed flow, one model either overpays or loses quality.","","Routing applies to any task type, not just images.","Failover is a different job; routing is needed all the time when tasks vary in difficulty."],sec:3},
    {why:["That’s exactly what company policy forbids.","","Giving up on AI is overkill when compliant options exist.","Anonymization isn’t always sufficient and doesn’t override policy."],sec:0},
    {why:["A flagship may be overkill on cost, and a decision without testing is a guess.","","Volume doesn’t cancel quality checks: screening errors are costly.","Models can’t objectively evaluate themselves on your data."],sec:4},
    {why:["Migrating without testing can reduce quality and takes effort.","Never revisiting means overpaying or falling behind within six months.","Other departments’ tasks don’t match yours.",""],sec:2},

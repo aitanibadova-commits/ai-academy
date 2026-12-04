@@ -29,9 +29,9 @@ Content.lesson("Экономика: подписки и API", {
    text: "Задача: ___\nБазовая метрика до: ___\nУчастники: ___ человек, срок ___ недель\nСтоимость: инструменты ___ + время на обучение ___\nМетрика после: ___\nЭффект в месяц: ___ ч × ___ ₽ = ___\nОкупаемость: ___ месяцев"
   },
   quiz: [
-   ["Когда уместнее API, а не подписка?",["Сотрудник пишет письма клиентам каждый день и хочет, чтобы черновики появлялись сами в почте","Нужно автоматически обрабатывать 10 000 заявок в месяц без участия человека","Для мозгового штурма","Для чтения длинной статьи и обсуждения её выводов с моделью в течение рабочего дня"],1,"API — для автоматизации в масштабе."],
-   ["Что усилит обоснование бюджета перед финансовым директором?",["Ссылка на тренды","Результаты пилота с базовой метрикой до и после","Большое число желающих пользователей во всех отделах","Демонстрация красивого ответа"],1,"Измеренный эффект — лучший аргумент."],
-   ["Какую статью затрат чаще всего забывают?",["Подписку","Время на обучение и изменение процессов","Налоги","Электричество и оборудование"],1,"Внедрение требует времени людей."]
+   ["Когда уместнее API, а не подписка?",["Сотрудник пишет письма клиентам каждый день и хочет, чтобы черновики появлялись сами в почте","Нужно автоматически обрабатывать 10 000 заявок в месяц без участия человека","Для мозгового штурма идей к совещанию","Для чтения длинной статьи и обсуждения её выводов с моделью в течение рабочего дня"],1,"API — для автоматизации в масштабе."],
+   ["Что усилит обоснование бюджета перед финансовым директором?",["Ссылки на исследования трендов рынка","Результаты пилота с базовой метрикой до и после","Большое число желающих пользователей во всех отделах","Демонстрация красивого ответа"],1,"Измеренный эффект — лучший аргумент."],
+   ["Какую статью затрат чаще всего забывают?",["Стоимость подписки","Время на обучение и изменение процессов","Стоимость токенов по API","Оборудование для сотрудников"],1,"Внедрение требует времени людей."]
   ],
   lab: {
    title: "Бизнес-кейс для руководства",
@@ -63,9 +63,9 @@ Content.lesson("Экономика: подписки и API", {
    text: "Task: ___\nBaseline metric: ___\nParticipants: ___ people, duration ___ weeks\nCost: tools ___ + training time ___\nMetric after: ___\nMonthly effect: ___ h × $___ = ___\nPayback: ___ months"
   },
   quiz: [
-   ["When is an API more appropriate than a subscription?",["An employee writes emails to customers every day and wants drafts to appear in the mailbox automatically","You need to process 10,000 requests a month automatically with no human involved","For brainstorming","For reading a long article and discussing its conclusions with the model during the working day"],1,"APIs are for automation at scale."],
-   ["What strengthens a budget request to the CFO?",["A reference to trends","Pilot results with a baseline metric before and after","A large number of eager users across all departments","A demo of a nice answer"],1,"A measured effect is the strongest argument."],
-   ["Which cost is most often forgotten?",["The subscription","Time for training and changing processes","Taxes","Electricity and hardware"],1,"Rollout takes people’s time."]
+   ["When is an API more appropriate than a subscription?",["An employee writes emails to customers every day and wants drafts to appear in the mailbox automatically","You need to process 10,000 requests a month automatically with no human involved","For brainstorming ideas before a meeting","For reading a long article and discussing its conclusions with the model during the working day"],1,"APIs are for automation at scale."],
+   ["What strengthens a budget request to the CFO?",["Links to market trend research","Pilot results with a baseline metric before and after","A large number of eager users across all departments","A demo of a nice answer"],1,"A measured effect is the strongest argument."],
+   ["Which cost is most often forgotten?",["The subscription cost","Time for training and changing processes","API token costs","Hardware for staff"],1,"Rollout takes people’s time."]
   ],
   lab: {
    title: "A business case for leadership",
@@ -106,15 +106,15 @@ Content.lesson("Экономика: подписки и API", {
   ],
   quiz2: [
    ["Бот отвечает на 30 000 вопросов в месяц; вход — 9 000 токенов (из них 7 000 — одинаковые инструкции и база), выход — 300. Что даст наибольшую экономию?",["Сократить ответы до 150 токенов и попросить модель отвечать максимально кратко на любые вопросы","Перевести бота на подписку","Кэшировать повторяющийся префикс и отправлять простые вопросы на дешёвую модель","Полностью отключить историю диалога и отвечать на каждый вопрос как на первый, без контекста"],2,"Основные деньги — во входе, а он на 78% повторяется; кэш и маршрутизация бьют именно туда."],
-   ["Отдел аналитики из 6 человек: каждый вечер приходит 2 000 отзывов, утром нужна сводка, днём — разбор с руководителями. Что оптимально?",["Пакетный API по расписанию для ночной обработки + подписки аналитикам для разбора","Шесть подписок, отзывы копируются вручную в чат каждым аналитиком по очереди, а сводку собирают в общем документе","Только API в реальном времени","Читать отзывы вручную"],0,"Смешанная модель: массовая ночная обработка — пакетный API со скидкой, интерактивный анализ — подписка."],
+   ["Отдел аналитики из 6 человек: каждый вечер приходит 2 000 отзывов, утром нужна сводка, днём — разбор с руководителями. Что оптимально?",["Пакетный API по расписанию для ночной обработки + подписки аналитикам для разбора","Шесть подписок, отзывы копируются вручную в чат каждым аналитиком по очереди, а сводку собирают в общем документе","Только API в реальном времени","Одна общая подписка на отдел и разбор отзывов в одном длинном чате"],0,"Смешанная модель: массовая ночная обработка — пакетный API со скидкой, интерактивный анализ — подписка."],
    ["В бизнес-кейсе: «экономия 8 ч/нед × 20 человек × 2 000 ₽/ч ≈ 1,4 млн ₽ в месяц». Что финансовый директор спросит первым?",["Какую модель вы выбрали и почему именно её, а не более дешёвую","Сколько стоит подписка на 20 человек в год с учётом скидки за объём и обучения","Почему не 10 часов","Как измерены 8 часов и во что превратится высвобожденное время"],3,"Главные уязвимости кейса — источник цифры и конверсия времени в деньги."]
   ],
   quizWhy: [
    {why:["Письма — интерактивная работа человека, её закрывает подписка.","","Мозговой штурм — диалоговый сценарий, интеграция через API тут избыточна.","Чтение статьи — разовая задача в чате."],sec:1},
    {why:["Тренды ничего не говорят о вашем процессе и его экономике.","","Число пользователей — это затраты, а не эффект.","Демо показывает возможность, но не измеряет результат."],sec:3},
-   {why:["Подписку видят все — это первая строка любой сметы.","","Налоги заложены в цену тарифа и не являются специфической статьёй AI-кейса.","Электричество не относится к затратам на облачный AI для клиента."],sec:5},
+   {why:["Подписку видят все — это первая строка любой сметы.","","Токены считают первыми — это самая заметная статья расходов.","Облачный AI обычно не требует нового оборудования — эта статья почти не возникает."],sec:5},
    {why:["Выход — малая доля счёта: 300 токенов против 9 000 на входе.","Подписка рассчитана на людей в интерфейсе, для бота она неприменима.","","Без истории бот потеряет нить диалога, а экономия будет меньше, чем от кэша."],sec:4},
-   {why:["","Ручное копирование 2 000 отзывов съест больше времени, чем сэкономит.","Режим реального времени не нужен, если сводка нужна утром, — вы теряете скидку пакетной обработки.","Ручное чтение 2 000 отзывов в день — это несколько ставок."],sec:1},
+   {why:["","Ручное копирование 2 000 отзывов съест больше времени, чем сэкономит.","Режим реального времени не нужен, если сводка нужна утром, — вы теряете скидку пакетной обработки.","Один длинный чат на 2 000 отзывов перегрузит контекст, и ночную обработку всё равно придётся делать вручную."],sec:1},
    {why:["Выбор модели вторичен, пока не доказан эффект.","Стоимость подписки мала на фоне заявленной экономии и легко проверяется.","Скептик ищет завышение, а не повод увеличить цифру.",""],sec:2}
   ],
   slow: {
@@ -207,15 +207,15 @@ Content.lesson("Экономика: подписки и API", {
   ],
   quiz2: [
    ["A bot answers 30,000 questions a month; input is 9,000 tokens (7,000 of them identical instructions and knowledge base), output is 300. What saves the most?",["Cut answers to 150 tokens","Move the bot to a subscription plan, which has no per-token cost","Cache the repeated prefix and route simple questions to a cheaper model","Turn off conversation history entirely and answer each question as the first, with no context"],2,"The money is in the input, and 78% of it repeats; caching and routing target exactly that."],
-   ["A 6-person analytics team: 2,000 reviews arrive every evening, a summary is needed in the morning, and a discussion with managers during the day. What’s optimal?",["A scheduled batch API for overnight processing + subscriptions for the analysts’ discussion work","Six subscriptions, with each analyst pasting reviews into chat by hand in turn and the summary assembled in a shared document","Real-time API only","Read the reviews manually"],0,"A mixed model: bulk overnight processing on the discounted batch API, interactive analysis on subscriptions."],
+   ["A 6-person analytics team: 2,000 reviews arrive every evening, a summary is needed in the morning, and a discussion with managers during the day. What’s optimal?",["A scheduled batch API for overnight processing + subscriptions for the analysts’ discussion work","Six subscriptions, with each analyst pasting reviews into chat by hand in turn and the summary assembled in a shared document","Real-time API only","One shared subscription for the department and reviews analysed in one long chat"],0,"A mixed model: bulk overnight processing on the discounted batch API, interactive analysis on subscriptions."],
    ["The business case says: “savings of 8 h/week × 20 people × $40/h ≈ $27,500 a month.” What will the CFO ask first?",["Which model you chose and why that one rather than a cheaper alternative","How much a subscription for 20 people costs per year, with volume discounts and training","Why not 10 hours","How the 8 hours were measured and what the freed time turns into"],3,"The case’s main weaknesses are the source of the number and converting time into money."]
   ],
   quizWhy: [
    {why:["Emails are interactive human work — a subscription covers it.","","Brainstorming is a dialogue scenario; an API integration is overkill.","Reading an article is a one-off chat task."],sec:1},
    {why:["Trends say nothing about your process and its economics.","","The number of users is a cost, not an effect.","A demo shows possibility but measures no outcome."],sec:3},
-   {why:["Everyone sees the subscription — it’s the first line of any budget.","","Taxes are built into the plan price and aren’t specific to an AI case.","Electricity isn’t a cost of cloud AI for the customer."],sec:5},
+   {why:["Everyone sees the subscription — it’s the first line of any budget.","","Tokens are counted first — they’re the most visible cost line.","Cloud AI usually needs no new hardware — this line rarely comes up."],sec:5},
    {why:["Output is a small share of the bill: 300 tokens versus 9,000 of input.","Subscriptions are for people in an interface; they don’t apply to a bot.","","Without history the bot loses the thread, and the savings are smaller than from caching."],sec:4},
-   {why:["","Pasting 2,000 reviews by hand eats more time than it saves.","Real time isn’t needed if the summary is due in the morning — you lose the batch discount.","Reading 2,000 reviews a day by hand takes several full-time people."],sec:1},
+   {why:["","Pasting 2,000 reviews by hand eats more time than it saves.","Real time isn’t needed if the summary is due in the morning — you lose the batch discount.","One long chat for 2,000 reviews overloads the context, and the overnight processing still has to be done by hand."],sec:1},
    {why:["The choice of model is secondary until the effect is proven.","The subscription cost is small next to the claimed savings and easy to check.","A skeptic looks for inflation, not a reason to raise the number.",""],sec:2}
   ],
   slow: {

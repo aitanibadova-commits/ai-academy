@@ -110,8 +110,8 @@ Content.script("vibe-coding-6-2", {
    [
     "To use more servers and spread the load across them",
     "So experiments and test data never touch real users’ data",
-    "Hosting requires it",
-    "To make the app faster"
+    "Without separation the host won’t issue a domain",
+    "So production loads faster"
    ],
    1,
    "They need different databases and different keys."
@@ -122,7 +122,7 @@ Content.script("vibe-coding-6-2", {
     "In the committed .env file, in a private repository",
     "In public browser variables, but with obscure names so they aren’t found",
     "In the hosting’s environment variable settings",
-    "In the README"
+    "In the README marked “do not publish”"
    ],
    2,
    "Keep a .env.example with names but no values in the repository."
@@ -130,9 +130,9 @@ Content.script("vibe-coding-6-2", {
   [
    "What protects a public AI feature from runaway costs?",
    [
-    "A nicer interface",
+    "A cost warning in the interface",
     "A long system prompt asking the model to answer briefly and refuse suspicious users",
-    "Turning off logs",
+    "Caching model answers in the browser",
     "Sign-in only, limits on text and requests, and a spending cap at the provider"
    ],
    3,
@@ -143,8 +143,8 @@ Content.script("vibe-coding-6-2", {
    [
     "Roll back to the previous deployment in minutes, then investigate",
     "Fix it live while users wait, so no time is lost on a rollback",
-    "Delete the database",
-    "Wait for complaints"
+    "Restore the database from backup",
+    "Wait: it might be a temporary glitch"
    ],
    0,
    "Each version should correspond to a commit in git."

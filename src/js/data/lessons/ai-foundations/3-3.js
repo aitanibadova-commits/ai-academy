@@ -30,9 +30,9 @@ Content.lesson("Таблицы и расчёты", {
    text: "Данные: {{описание файла}}.\n1. Профиль: строки, колонки, типы, пропуски, дубли, выбросы.\n2. Предложи план очистки и выполни его кодом.\n3. Посчитай: {{метрики}} — покажи код.\n4. Раздели вывод: «Факты из данных» и «Гипотезы (требуют проверки)»."
   },
   quiz: [
-   ["Нужно посчитать маржу по 2 000 строкам. Как надёжнее?",["Попросить модель посчитать в ответе и показать ход вычислений","Попросить формулу для таблицы или расчёт кодом с проверкой","Округлить вручную","Попросить среднее значение"],1,"Детерминированный расчёт инструментом надёжнее текстового."],
-   ["Модель пишет «продажи упали из-за погоды». Как это расценить?",["Как установленный факт, раз модель видела данные","Как гипотезу, требующую проверки данными","Как ошибку, которую нужно удалить из отчёта","Как шутку"],1,"Причинные выводы из корреляций — гипотезы."],
-   ["Что сделать перед любым анализом таблицы?",["Построить общий график по всем столбцам, чтобы сразу увидеть тренд","Проверить качество данных: пропуски, дубли, типы, выбросы","Удалить половину строк","Сразу посчитать итог и сверить его с ожиданиями руководства"],1,"Грязные данные дают неверные выводы при правильных формулах."]
+   ["Нужно посчитать маржу по 2 000 строкам. Как надёжнее?",["Попросить модель посчитать в ответе и показать ход вычислений","Попросить формулу для таблицы или расчёт кодом с проверкой","Округлить исходные данные, чтобы модели было проще","Попросить модель пересчитать ещё раз"],1,"Детерминированный расчёт инструментом надёжнее текстового."],
+   ["Модель пишет «продажи упали из-за погоды». Как это расценить?",["Как установленный факт, раз модель видела данные","Как гипотезу, требующую проверки данными","Как ошибку, которую надо удалить из отчёта","Как вывод, если модель привела цифры"],1,"Причинные выводы из корреляций — гипотезы."],
+   ["Что сделать перед любым анализом таблицы?",["Построить общий график по всем столбцам, чтобы сразу увидеть тренд","Проверить качество данных: пропуски, дубли, типы, выбросы","Удалить строки с пропусками","Сразу посчитать итог и сверить его с ожиданиями руководства"],1,"Грязные данные дают неверные выводы при правильных формулах."]
   ],
   lab: {
    title: "Аналитический промпт для продаж",
@@ -64,9 +64,9 @@ Content.lesson("Таблицы и расчёты", {
    text: "Data: {{file description}}.\n1. Profile: rows, columns, types, missing values, duplicates, outliers.\n2. Propose a cleaning plan and execute it in code.\n3. Compute: {{metrics}} — show the code.\n4. Split the conclusion: “Facts from the data” and “Hypotheses (need testing)”."
   },
   quiz: [
-   ["You need margin across 2,000 rows. The more reliable way?",["Ask the model to compute it in the answer and show its working","Ask for a spreadsheet formula or a code calculation with a check","Round by hand","Ask for an average"],1,"Deterministic calculation by a tool beats text-based math."],
-   ["The model writes “sales fell because of the weather.” How do you treat it?",["As an established fact, since the model saw the data","As a hypothesis to test with data","As an error to delete from the report","As a joke"],1,"Causal claims from correlations are hypotheses."],
-   ["What should you do before any table analysis?",["Build an overall chart of every column to see the trend straight away","Check data quality: missing values, duplicates, types, outliers","Delete half the rows","Compute the total right away and compare it with management’s expectations"],1,"Dirty data gives wrong conclusions even with correct formulas."]
+   ["You need margin across 2,000 rows. The more reliable way?",["Ask the model to compute it in the answer and show its working","Ask for a spreadsheet formula or a code calculation with a check","Round the source data so it’s easier for the model","Ask the model to recalculate"],1,"Deterministic calculation by a tool beats text-based math."],
+   ["The model writes “sales fell because of the weather.” How do you treat it?",["As an established fact, since the model saw the data","As a hypothesis to test with data","As an error to remove from the report","As a conclusion, if the model cited figures"],1,"Causal claims from correlations are hypotheses."],
+   ["What should you do before any table analysis?",["Build an overall chart of every column to see the trend straight away","Check data quality: missing values, duplicates, types, outliers","Delete rows with missing values","Compute the total right away and compare it with management’s expectations"],1,"Dirty data gives wrong conclusions even with correct formulas."]
   ],
   lab: {
    title: "An analytical prompt for sales",
@@ -111,7 +111,7 @@ Content.lesson("Таблицы и расчёты", {
    ["Модель нашла корреляцию 0,71 между числом звонков менеджера и его выручкой и предлагает поднять норму звонков на 30%. Как профессионально оформить этот вывод?",["Как рекомендацию к внедрению со следующего месяца","Как ошибку модели — корреляция ничего не значит","Как доказанную причинно-следственную связь, раз коэффициент корреляции выше 0,7 и выборка охватывает всю команду продаж","Как гипотезу: указать возможную обратную причинность (крупные клиенты требуют больше звонков) и предложить пилот на части команды"],3,"Корреляция — повод для проверки; пилот с контрольной группой отвечает на вопрос о причине."]
   ],
   quizWhy: [
-   {why:["В тексте модель считает вероятностно, и на 2 000 строк ошибка очень вероятна.","","Ручное округление добавляет ошибку и не решает задачу расчёта.","Среднее — другая метрика; маржа по строкам им не заменяется."],sec:4},
+   {why:["В тексте модель считает вероятностно, и на 2 000 строк ошибка очень вероятна.","","Ручное округление добавляет ошибку и не решает задачу расчёта.","Повторный расчёт той же моделью может дать другую, но не более надёжную цифру — считать нужно кодом или формулой."],sec:4},
    {why:["Причина не доказана данными — это предположение модели.","","Это не обязательно ошибка: гипотеза может оказаться верной после проверки.","Вывод серьёзный и требует проверки, а не отмахивания."],sec:3},
    {why:["График по грязным данным красиво покажет неверную картину.","","Удаление строк без анализа искажает результат.","Итог по непроверенным данным может включать дубли и ошибки ввода."],sec:2},
    {why:["Среднее двух чисел, одно из которых наверняка неверно, — тоже неверное число.","Модель могла прочитать файл частично или ошибиться в арифметике.","","Три вероятностных ответа не превращаются в один точный."],sec:5},
@@ -212,7 +212,7 @@ Content.lesson("Таблицы и расчёты", {
    ["The model found a 0.71 correlation between a rep’s number of calls and their revenue and suggests raising the call quota by 30%. How do you frame this professionally?",["As a recommendation to roll out next month","As a model error — correlation means nothing","As a proven cause-and-effect relationship, since the correlation is above 0.7 and the sample covers the whole sales team","As a hypothesis: note possible reverse causality (big clients require more calls) and propose a pilot with part of the team"],3,"Correlation is a reason to test; a pilot with a control group answers the causal question."]
   ],
   quizWhy: [
-   {why:["In text the model calculates probabilistically, and across 2,000 rows an error is very likely.","","Rounding by hand adds error and doesn’t solve the calculation.","An average is a different metric; it can’t replace row-level margin."],sec:4},
+   {why:["In text the model calculates probabilistically, and across 2,000 rows an error is very likely.","","Rounding by hand adds error and doesn’t solve the calculation.","A recalculation by the same model may give a different but no more reliable number — compute with code or a formula."],sec:4},
    {why:["The cause isn’t proven by the data — it’s the model’s assumption.","","It’s not necessarily wrong: the hypothesis may hold up after testing.","The claim is serious and needs testing, not dismissal."],sec:3},
    {why:["A chart of dirty data will nicely show the wrong picture.","","Deleting rows without analysis distorts the result.","A total over unchecked data may include duplicates and entry errors."],sec:2},
    {why:["The average of two numbers, one of which is almost certainly wrong, is also wrong.","The model may have read the file partially or slipped in the arithmetic.","","Three probabilistic answers don’t add up to one exact one."],sec:5},

@@ -30,9 +30,9 @@ Content.lesson("Факты, источники и RAG", {
    text: "Отвечай ТОЛЬКО на основе <источники>.\nПосле каждого утверждения укажи [номер источника, пункт].\nЕсли ответа нет в источниках — ответь: «В предоставленных документах нет ответа» и предложи, где его искать.\nНе используй общие знания для заполнения пробелов."
   },
   quiz: [
-   ["Главное преимущество RAG?",["Ответы короче","Ответы опираются на актуальные проверяемые источники","Модель становится умнее и запоминает документы компании","Генерация дешевле, потому что модели не нужно ничего вспоминать самой"],1,"Актуальность и проверяемость — ключевые свойства RAG."],
-   ["Ответ RAG-системы неверен, хотя модель хорошая. Где искать причину в первую очередь?",["В температуре","В найденных фрагментах: попали ли в контекст нужные документы","В языке","В длине ответа и в том, что модель не успевает дописать вывод до лимита"],1,"Ошибка поиска — самая частая причина неверного ответа."],
-   ["Без какой инструкции RAG-промпт опасен?",["Без роли","Без разрешения ответить «в документах нет ответа»","Без смайликов","Без нескольких примеров идеальных ответов на типичные вопросы"],1,"Иначе модель заполнит пробелы общими знаниями."]
+   ["Главное преимущество RAG?",["Ответы становятся короче","Ответы опираются на актуальные проверяемые источники","Модель становится умнее и запоминает документы компании","Генерация дешевле, потому что модели не нужно ничего вспоминать самой"],1,"Актуальность и проверяемость — ключевые свойства RAG."],
+   ["Ответ RAG-системы неверен, хотя модель хорошая. Где искать причину в первую очередь?",["В температуре генерации","В найденных фрагментах: попали ли в контекст нужные документы","В модели, которая плохо понимает русский","В длине ответа и в том, что модель не успевает дописать вывод до лимита"],1,"Ошибка поиска — самая частая причина неверного ответа."],
+   ["Без какой инструкции RAG-промпт опасен?",["Без роли эксперта в системном промпте","Без разрешения ответить «в документах нет ответа»","Без ограничения на длину ответа","Без нескольких примеров идеальных ответов на типичные вопросы"],1,"Иначе модель заполнит пробелы общими знаниями."]
   ],
   lab: {
    title: "Ассистент по внутренней политике",
@@ -64,9 +64,9 @@ Content.lesson("Факты, источники и RAG", {
    text: "Answer ONLY from <sources>.\nAfter each claim give [source number, clause].\nIf the answer is not in the sources, reply: “The provided documents don’t answer this” and suggest where to look.\nDo not use general knowledge to fill gaps."
   },
   quiz: [
-   ["The main advantage of RAG?",["Shorter answers","Answers rest on current, verifiable sources","The model gets smarter and memorizes company documents","Cheaper generation, since the model needn’t recall anything"],1,"Freshness and verifiability are RAG’s key properties."],
-   ["A RAG system answers wrongly though the model is good. Where do you look first?",["Temperature","The retrieved passages: did the right documents reach the context?","The language","Answer length, and the model not finishing before the token limit"],1,"Retrieval errors are the most common cause of wrong answers."],
-   ["Without which instruction is a RAG prompt dangerous?",["A role","Permission to answer “the documents don’t cover this”","Emojis","A few examples of ideal answers to typical questions"],1,"Otherwise the model fills gaps with general knowledge."]
+   ["The main advantage of RAG?",["Answers get shorter","Answers rest on current, verifiable sources","The model gets smarter and memorizes company documents","Cheaper generation, since the model needn’t recall anything"],1,"Freshness and verifiability are RAG’s key properties."],
+   ["A RAG system answers wrongly though the model is good. Where do you look first?",["In the generation temperature","The retrieved passages: did the right documents reach the context?","In a model that understands Russian poorly","Answer length, and the model not finishing before the token limit"],1,"Retrieval errors are the most common cause of wrong answers."],
+   ["Without which instruction is a RAG prompt dangerous?",["Without an expert role in the system prompt","Permission to answer “the documents don’t cover this”","Without a limit on answer length","A few examples of ideal answers to typical questions"],1,"Otherwise the model fills gaps with general knowledge."]
   ],
   lab: {
    title: "An internal policy assistant",
@@ -113,7 +113,7 @@ Content.lesson("Факты, источники и RAG", {
   quizWhy: [
    {why:["Длина ответа не связана с подходом RAG.","","Модель не меняется — меняется информация в контексте.","RAG добавляет в контекст фрагменты, это скорее дороже."],sec:0},
    {why:["Температура влияет на вариативность, но не создаёт знаний, которых нет в контексте.","","Язык редко является причиной, если документы и вопрос на одном языке.","Длина ответа не исправит отсутствие нужного фрагмента."],sec:2},
-   {why:["Роль не мешает модели заполнять пробелы общими знаниями.","","Эмодзи не влияют на достоверность.","Примеры полезны, но без разрешения отказаться модель всё равно будет выдумывать."],sec:3},
+   {why:["Роль не мешает модели заполнять пробелы общими знаниями.","","Длина ответа не влияет на то, откуда модель берёт факты.","Примеры полезны, но без разрешения отказаться модель всё равно будет выдумывать."],sec:3},
    {why:["Призыв «думать внимательнее» не помогает выбрать между двумя равноправными в контексте документами.","Более сильная модель так же процитирует то, что ей подали.","","Ручная чистка раз в год оставляет окна, когда в базе лежат обе версии."],sec:5},
    {why:["","Модель может уверенно подтвердить собственную ошибку.","Короткий ответ может содержать ту же ложную ссылку.","Температура 0 даёт повторяемость, а не достоверность."],sec:5},
    {why:["Среднее по рынку не относится к политике компании.","Отказ лишает менеджера полезной информации из политики, которая в базе есть.","Это выдумка на основе предположений, а не источников.",""],sec:3}
@@ -214,7 +214,7 @@ Content.lesson("Факты, источники и RAG", {
   quizWhy: [
    {why:["Answer length has nothing to do with the RAG approach.","","The model doesn’t change — the information in its context does.","RAG adds passages to the context, so it’s usually more expensive, not cheaper."],sec:0},
    {why:["Temperature affects variability but can’t create knowledge that isn’t in the context.","","Language is rarely the cause when documents and question share a language.","Answer length won’t fix a missing passage."],sec:2},
-   {why:["A role doesn’t stop the model from filling gaps with general knowledge.","","Emojis don’t affect accuracy.","Examples help, but without permission to decline the model still invents."],sec:3},
+   {why:["A role doesn’t stop the model from filling gaps with general knowledge.","","Answer length doesn’t affect where the model gets its facts.","Examples help, but without permission to decline the model still invents."],sec:3},
    {why:["“Think harder” doesn’t help choose between two documents that look equally valid in context.","A stronger model will quote whatever it’s given just the same.","","A yearly manual cleanup leaves windows when both versions sit in the base."],sec:5},
    {why:["","The model may confidently confirm its own mistake.","A short answer can carry the same false citation.","Temperature 0 gives repeatability, not accuracy."],sec:5},
    {why:["A market average isn’t the company’s policy.","Refusing withholds useful policy information that is in the base.","That’s invention based on assumptions, not sources.",""],sec:3}

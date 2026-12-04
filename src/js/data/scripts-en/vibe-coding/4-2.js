@@ -117,9 +117,9 @@ Content.script("vibe-coding-4-2", {
    "Is hiding the Delete button from other users enough protection?",
    [
     "No — the server must check ownership, since requests can bypass the interface",
-    "Yes",
+    "Yes, if the button isn’t in the interface",
     "Yes, as long as it’s hidden in the mobile version as well",
-    "Only with HTTPS"
+    "Yes, if the site uses HTTPS"
    ],
    0,
    "Every endpoint checks permissions itself."
@@ -130,7 +130,7 @@ Content.script("vibe-coding-4-2", {
     "In plain text",
     "Only as a hash made with a password algorithm like bcrypt or Argon2",
     "Encoded in Base64 so they can’t be read at a casual glance at the database",
-    "In localStorage on the user’s device, so the server never stores any passwords at all"
+    "As an MD5 hash for fast checks at login"
    ],
    1,
    "A plain-text password in the database is unacceptable in any prototype."
@@ -138,10 +138,10 @@ Content.script("vibe-coding-4-2", {
   [
    "What’s the quickest way to find access holes?",
    [
-    "Read the CSS",
+    "Read the code of the login pages",
     "Ask the assistant if it’s secure and have it list every place in the code it has checked",
     "Test with two accounts, trying to open and change one account’s records from the other",
-    "Check the page speed"
+    "Check that pages don’t open without logging in"
    ],
    2,
    "Any response other than a refusal is a hole."

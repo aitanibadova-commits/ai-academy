@@ -120,7 +120,7 @@ Content.script("vibe-coding-5-3", {
   [
    "Why write tests from requirements rather than from code?",
    [
-    "It’s faster",
+    "Requirement-based tests are faster to write",
     "Code can’t be tested directly, so tests are only ever written from requirements and mockups",
     "Tests written from code confirm what it does now, errors included",
     "Requirements are shorter and never change, so tests based on them never need rewriting"
@@ -132,8 +132,8 @@ Content.script("vibe-coding-5-3", {
    "How do you check that a test actually protects anything?",
    [
     "Run it once and make sure it passes",
-    "Count its lines",
-    "Ask the assistant",
+    "Check that it covers many lines of code",
+    "Ask the assistant to evaluate the test",
     "Deliberately break the code and see whether the test fails"
    ],
    3,
@@ -145,7 +145,7 @@ Content.script("vibe-coding-5-3", {
     "Change the test’s expected value to match the code",
     "Explain why the test fails and suggest possible fixes",
     "Run the other tests to see whether anything else broke",
-    "Show the diff"
+    "Add new tests next to the failing one"
    ],
    0,
    "Whether a test is outdated is your decision."

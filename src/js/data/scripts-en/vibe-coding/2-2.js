@@ -102,8 +102,8 @@ Content.script("vibe-coding-2-2", {
    [
     "Browsers can’t validate form data; only servers can",
     "Browser checks are easy to bypass by sending data directly",
-    "It makes the form prettier",
-    "Hosting providers require it"
+    "The server checks data more accurately than the browser",
+    "Without server-side checks the form won’t submit"
    ],
    1,
    "Don’t trust data from the browser."
@@ -111,8 +111,8 @@ Content.script("vibe-coding-2-2", {
   [
    "Where should a mailing-service key live?",
    [
-    "In the page’s HTML",
-    "In a comment in the code so it isn’t lost",
+    "In the page code, but in a separate script file",
+    "In a config file committed to the repo",
     "On the server, in an environment variable",
     "In the form’s hidden field that the user can’t see"
    ],
@@ -124,7 +124,7 @@ Content.script("vibe-coding-2-2", {
    [
     "Only successful submission",
     "Only the dark theme and the phone layout",
-    "None",
+    "Only the loading state",
     "Field error, submitting, success and failure"
    ],
    3,
@@ -135,8 +135,8 @@ Content.script("vibe-coding-2-2", {
    [
     "A hidden field people don’t see but bots fill in",
     "A required email field the form won’t send without",
-    "A field for passwords",
-    "A captcha"
+    "A field for re-entering the email",
+    "A check through an external service that a human sent the form"
    ],
    0,
    "It’s a simple, invisible anti-spam measure."

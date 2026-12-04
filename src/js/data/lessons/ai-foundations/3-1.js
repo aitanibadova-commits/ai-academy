@@ -30,9 +30,9 @@ Content.lesson("Длинные документы", {
    text: "<документ>…</документ>\n\n1. Перечисли разделы документа (проверка чтения).\n2. По теме «{{тема}}» выпиши дословные цитаты с номером пункта.\n3. На основе только этих цитат ответь на вопрос: {{вопрос}}.\n4. Если цитат нет — так и скажи."
   },
   quiz: [
-   ["Первое действие после загрузки 80-страничного PDF?",["Сразу задать главный вопрос, пока документ свеж в контексте модели","Проверить, что модель правильно видит структуру документа","Попросить краткое содержание","Загрузить ещё один документ"],1,"Без проверки чтения все дальнейшие выводы под вопросом."],
-   ["Зачем требовать цитаты с номерами пунктов?",["Для объёма","Чтобы выводы опирались на текст и их можно было быстро проверить","Этого требует закон об электронном документообороте при анализе договоров","Чтобы модель работала медленнее и тщательнее читала каждый раздел документа"],1,"Цитаты — основа проверяемости."],
-   ["Как эффективно работать с одним большим документом на протяжении недели?",["Каждый раз загружать документ заново и задавать все вопросы недели в одном и том же длинном чате подряд","Сделать карту документа и использовать её как компактный контекст, сверяясь с оригиналом","Попросить модель запомнить документ в первый день и дальше ссылаться на её память в новых чатах","Не использовать AI"],1,"Карта экономит контекст и время."]
+   ["Первое действие после загрузки 80-страничного PDF?",["Сразу задать главный вопрос, пока документ свеж в контексте модели","Проверить, что модель правильно видит структуру документа","Попросить краткое содержание документа","Загрузить сопутствующие документы для контекста"],1,"Без проверки чтения все дальнейшие выводы под вопросом."],
+   ["Зачем требовать цитаты с номерами пунктов?",["Чтобы ответ был подробнее","Чтобы выводы опирались на текст и их можно было быстро проверить","Этого требует закон об электронном документообороте при анализе договоров","Чтобы модель работала медленнее и тщательнее читала каждый раздел документа"],1,"Цитаты — основа проверяемости."],
+   ["Как эффективно работать с одним большим документом на протяжении недели?",["Каждый раз загружать документ заново и задавать все вопросы недели в одном и том же длинном чате подряд","Сделать карту документа и использовать её как компактный контекст, сверяясь с оригиналом","Попросить модель запомнить документ в первый день и дальше ссылаться на её память в новых чатах","Каждый день загружать документ в новый чат и задавать вопросы с нуля"],1,"Карта экономит контекст и время."]
   ],
   lab: {
    title: "Протокол анализа договора",
@@ -64,9 +64,9 @@ Content.lesson("Длинные документы", {
    text: "<document>…</document>\n\n1. List the document’s sections (read check).\n2. On the topic “{{topic}}”, extract verbatim quotes with clause numbers.\n3. Based only on those quotes, answer: {{question}}.\n4. If there are no quotes, say so."
   },
   quiz: [
-   ["First move after uploading an 80-page PDF?",["Ask the main question right away while the document is fresh in context","Check that the model sees the document’s structure correctly","Ask for a summary","Upload another document"],1,"Without a read check, every later conclusion is questionable."],
-   ["Why require quotes with clause numbers?",["For volume","So conclusions rest on the text and can be checked quickly","The law requires it whenever contracts are analyzed with automated tools","To slow the model down so it reads each section more carefully"],1,"Quotes are the basis of verifiability."],
-   ["How do you work efficiently with one large document over a week?",["Re-upload it each time and ask all the week’s questions in one and the same long chat, one after another","Build a document map and use it as compact context, checking against the original","Ask the model to memorize it on day one and rely on its memory in new chats afterwards","Don’t use AI"],1,"A map saves context and time."]
+   ["First move after uploading an 80-page PDF?",["Ask the main question right away while the document is fresh in context","Check that the model sees the document’s structure correctly","Ask for a short summary of the document","Upload related documents for context"],1,"Without a read check, every later conclusion is questionable."],
+   ["Why require quotes with clause numbers?",["So the answer is more detailed","So conclusions rest on the text and can be checked quickly","The law requires it whenever contracts are analyzed with automated tools","To slow the model down so it reads each section more carefully"],1,"Quotes are the basis of verifiability."],
+   ["How do you work efficiently with one large document over a week?",["Re-upload it each time and ask all the week’s questions in one and the same long chat, one after another","Build a document map and use it as compact context, checking against the original","Ask the model to memorize it on day one and rely on its memory in new chats afterwards","Upload the document to a new chat each day and start from scratch"],1,"A map saves context and time."]
   ],
   lab: {
    title: "A contract review protocol",
@@ -113,7 +113,7 @@ Content.lesson("Длинные документы", {
   quizWhy: [
    {why:["Вопрос без проверки чтения даёт ответ по тексту, который мог прочитаться с потерями.","","Краткое содержание по ошибочно прочитанному тексту наследует ошибки.","Второй документ только увеличит объём непроверенного контекста."],sec:0},
    {why:["Объём не повышает надёжность выводов.","","Дело не в законе, а в проверяемости выводов.","Цитаты нужны не для замедления и заметно его не дают."],sec:1},
-   {why:["Длинный чат накапливает шум, и детали теряются.","","Модель не «запоминает» документ между чатами.","Отказ от AI лишает экономии времени без причины."],sec:2},
+   {why:["Длинный чат накапливает шум, и детали теряются.","","Модель не «запоминает» документ между чатами.","Новый чат каждый день не исправляет ошибки чтения документа и не добавляет проверки."],sec:2},
    {why:["Тот же запрос в том же контексте, скорее всего, даст те же 3 ковенанта.","","Просьба «внимательнее» не меняет распределение внимания по документу.","Краткое содержание теряет детали, а ковенанты — как раз детали."],sec:4},
    {why:["Согласование без таблицы изменений — риск пропустить важную правку.","","Повторное подтверждение ничего не проверяет.","Объём ничего не говорит о смысле изменений."],sec:3},
    {why:["Отсутствие в распознанном тексте не означает отсутствия в документе.","","Типичные штрафы — догадка, а не условия этого договора.","Раздел 12 вместе с приложением как раз содержит нужное."],sec:5}
@@ -215,7 +215,7 @@ Content.lesson("Длинные документы", {
   quizWhy: [
    {why:["A question without a read check gets an answer based on text that may have been read with losses.","","A summary of misread text inherits the errors.","A second document only adds more unverified context."],sec:0},
    {why:["Volume doesn’t make conclusions more reliable.","","It’s not about the law, it’s about verifiability.","Quotes aren’t there to slow anything down and barely do."],sec:1},
-   {why:["A long chat accumulates noise and details get lost.","","The model doesn’t “remember” a document between chats.","Dropping AI gives up the time savings for no reason."],sec:2},
+   {why:["A long chat accumulates noise and details get lost.","","The model doesn’t “remember” a document between chats.","A new chat every day doesn’t fix reading errors in the document or add any checks."],sec:2},
    {why:["The same request in the same context will likely return the same 3 covenants.","","“Think harder” doesn’t change how attention is spread across the document.","A summary loses details, and covenants are exactly details."],sec:4},
    {why:["Approving without a change table risks missing an important edit.","","Re-confirmation checks nothing.","Length says nothing about what the changes mean."],sec:3},
    {why:["Absence in the recognized text isn’t absence in the document.","","Typical penalties are a guess, not this contract’s terms.","Section 12 together with the schedule holds exactly what you need."],sec:5}

@@ -100,10 +100,10 @@ Content.script("vibe-coding-3-1", {
   [
    "What should every piece of data in state have?",
    [
-    "Two backups",
+    "A backup copy in localStorage",
     "One source of truth",
-    "Its own effect",
-    "A separate component"
+    "Its own effect for syncing",
+    "A separate component to display it"
    ],
    1,
    "If data is stored in two places, the copies will eventually diverge."
@@ -122,9 +122,9 @@ Content.script("vibe-coding-3-1", {
   [
    "Should a filtered list be kept in its own state?",
    [
-    "Yes, always",
+    "Yes, to avoid recalculating it every time",
     "Only with a useEffect that recalculates it whenever the main list changes",
-    "Only in a separate file",
+    "Yes, but in a separate context",
     "No — compute it from the main list during render"
    ],
    3,
@@ -134,9 +134,9 @@ Content.script("vibe-coding-3-1", {
    "Why might the screen not update after push into a state array?",
    [
     "React may not notice an in-place change; a new array is needed",
-    "push is too slow",
+    "push only takes effect after the next click",
     "Arrays can’t be kept in state, only objects and simple values",
-    "The browser blocks it"
+    "State only updates once per second"
    ],
    0,
    "State is updated by creating a new value."

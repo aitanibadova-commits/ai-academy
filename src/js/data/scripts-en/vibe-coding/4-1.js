@@ -85,8 +85,8 @@ Content.script("vibe-coding-4-1", {
   [
    "Why doesn’t the browser access the database directly?",
    [
-    "Browsers are too slow",
-    "Databases don’t support JSON",
+    "The browser is too slow to work with a database",
+    "Databases don’t accept requests over HTTPS",
     "The backend must check permissions and validate data before touching the database",
     "It’s just a developer convention with no technical reason behind it"
    ],
@@ -97,7 +97,7 @@ Content.script("vibe-coding-4-1", {
    "Which HTTP method creates a new record by REST convention?",
    [
     "GET",
-    "DELETE",
+    "PATCH",
     "HEAD",
     "POST"
    ],
@@ -108,7 +108,7 @@ Content.script("vibe-coding-4-1", {
    "How do you prevent SQL injection?",
    [
     "Use parameterized queries or an ORM instead of concatenating strings",
-    "Hide the database address and change the default port so attackers can’t find the server",
+    "Hide the database address from users",
     "Use a longer password",
     "Validate only in the browser before the form is sent, so bad input never reaches the server"
    ],
@@ -118,10 +118,10 @@ Content.script("vibe-coding-4-1", {
   [
    "Why repeat validation on the server if the form already checks input?",
    [
-    "For speed",
+    "Re-checking speeds up the server’s response",
     "Requests to the API can be sent bypassing the form",
     "Forms can’t validate complex rules like a date format",
-    "It’s required by JSON"
+    "Without server checks the API won’t accept JSON"
    ],
    1,
    "The backend re-checks everything that arrives."

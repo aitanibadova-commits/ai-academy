@@ -31,9 +31,9 @@ Content.lesson("Анатомия сильного промпта", {
    text: "Роль: Ты — {{роль}} с опытом в {{область}}.\nЗадача: {{глагол + результат}}.\nКонтекст: {{для кого, зачем, какие данные}}.\nКритерии качества: хороший результат — это {{критерий}}.\nОграничения: {{объём, тон, чего избегать}}.\nФормат: {{структура ответа}}.\nЕсли данных не хватает — сначала задай до 3 вопросов."
   },
   quiz: [
-   ["Какая часть промпта чаще всего отсутствует и сильнее всего влияет на качество?",["Роль эксперта и его опыт в отрасли","Цель и контекст — зачем нужен результат","Вежливость","Длина"],1,"Цель позволяет модели правильно решать множество неявных вопросов."],
-   ["Какая инструкция эффективнее?",["«Не пиши скучно, не используй штампы, канцелярит и длинные вступления — читатель должен дочитать до конца»","«Пиши живо: начинай с конкретного примера, используй короткие предложения»","«Избегай воды»","«Будь креативным, оригинальным и живым, удиви читателя с первой строки и до последней»"],1,"Позитивная конкретная инструкция задаёт поведение, а не только запрет."],
-   ["Зачем добавлять критерии качества?",["Чтобы промпт был длиннее: подробные промпты модель воспринимает как более важные задачи","Чтобы модель могла сама оценить соответствие, а вы — точно указать, что исправить","Этого требует API","Для вежливости"],1,"Критерии делают результат проверяемым."]
+   ["Какая часть промпта чаще всего отсутствует и сильнее всего влияет на качество?",["Роль эксперта и его опыт в отрасли","Цель и контекст — зачем нужен результат","Вежливые формулировки и «пожалуйста»","Ограничение длины ответа"],1,"Цель позволяет модели правильно решать множество неявных вопросов."],
+   ["Какая инструкция эффективнее?",["«Не пиши скучно, не используй штампы, канцелярит и длинные вступления — читатель должен дочитать до конца»","«Пиши живо: начинай с конкретного примера, используй короткие предложения»","«Избегай воды и общих слов»","«Будь креативным, оригинальным и живым, удиви читателя с первой строки и до последней»"],1,"Позитивная конкретная инструкция задаёт поведение, а не только запрет."],
+   ["Зачем добавлять критерии качества?",["Чтобы промпт был длиннее: подробные промпты модель воспринимает как более важные задачи","Чтобы модель могла сама оценить соответствие, а вы — точно указать, что исправить","Без критериев модель не сможет выбрать формат","Чтобы модель отвечала короче"],1,"Критерии делают результат проверяемым."]
   ],
   lab: {
    title: "Промпт уровня ТЗ",
@@ -66,9 +66,9 @@ Content.lesson("Анатомия сильного промпта", {
    text: "Role: You are a {{role}} with experience in {{field}}.\nTask: {{verb + result}}.\nContext: {{for whom, why, what data}}.\nQuality criteria: a good result is {{criterion}}.\nConstraints: {{length, tone, what to avoid}}.\nFormat: {{answer structure}}.\nIf data is missing, first ask up to 3 questions."
   },
   quiz: [
-   ["Which part of a prompt is most often missing and affects quality the most?",["The expert role and their industry experience","The goal and context — why the result is needed","Politeness","Length"],1,"The goal lets the model resolve many implicit decisions correctly."],
-   ["Which instruction is more effective?",["“Don’t be boring, don’t use clichés, jargon or long intros — the reader must make it to the end”","“Write vividly: open with a concrete example, use short sentences”","“Avoid fluff”","“Be creative, original and lively, and surprise the reader from the first line to the last”"],1,"A concrete positive instruction sets behavior instead of only forbidding."],
-   ["Why add quality criteria?",["To make the prompt longer: models treat detailed prompts as more important tasks","So the model can check itself and you can point to exactly what to fix","The API requires it","For politeness"],1,"Criteria make the result testable."]
+   ["Which part of a prompt is most often missing and affects quality the most?",["The expert role and their industry experience","The goal and context — why the result is needed","Polite phrasing and “please”","A limit on answer length"],1,"The goal lets the model resolve many implicit decisions correctly."],
+   ["Which instruction is more effective?",["“Don’t be boring, don’t use clichés, jargon or long intros — the reader must make it to the end”","“Write vividly: open with a concrete example, use short sentences”","“Avoid fluff and vague words”","“Be creative, original and lively, and surprise the reader from the first line to the last”"],1,"A concrete positive instruction sets behavior instead of only forbidding."],
+   ["Why add quality criteria?",["To make the prompt longer: models treat detailed prompts as more important tasks","So the model can check itself and you can point to exactly what to fix","Without criteria the model can’t choose a format","So the model answers more briefly"],1,"Criteria make the result testable."]
   ],
   lab: {
    title: "A brief-quality prompt",
@@ -113,9 +113,9 @@ Content.lesson("Анатомия сильного промпта", {
    ["Промпт поддержки: «Не используй канцелярит. Не будь сухим. Не обещай сроки. Не пиши длинно». Лучшая переработка?",["Добавить ещё запретов для надёжности","Позитивные указания («пиши коротко, 3–4 предложения, начинай с решения проблемы клиента») + один критичный запрет с причиной: «Не называй сроки возврата — их подтверждает только менеджер»","Убрать все инструкции и оставить только роль: «Ты опытный, вежливый и внимательный специалист поддержки, который всегда помогает клиенту, отвечает понятно, по делу и без канцелярита»","Написать все запреты заглавными буквами"],1,"Позитивные указания задают поведение, а обоснованный критичный запрет модель соблюдает точнее и применяет к похожим случаям."]
   ],
   quizWhy: [
-   {why:["Роль полезна, но без цели не объясняет, какие решения принимать.","","Вежливость не меняет содержание результата.","Длина промпта сама по себе не определяет качество."],sec:1},
+   {why:["Роль полезна, но без цели не объясняет, какие решения принимать.","","Вежливость не меняет содержание результата.","Ограничение длины не говорит модели, что именно нужно получить."],sec:1},
    {why:["Запрет не говорит, что делать вместо скучного.","","«Избегай воды» — снова запрет без описания нужного поведения.","«Будь креативным» слишком расплывчато, чтобы задать поведение."],sec:3},
-   {why:["Длина — не цель; лишний текст без критериев не помогает.","","API не требует критериев — это инструмент качества, а не формальность.","Критерии нужны для проверяемости, а не для тона."],sec:2},
+   {why:["Длина — не цель; лишний текст без критериев не помогает.","","Формат модель выберет и без критериев; критерии нужны, чтобы проверить результат.","Критерии нужны для проверяемости, а не для краткости."],sec:2},
    {why:["","Повтор вопроса не устраняет смешение версий.","Общий призыв к внимательности не даёт модели способа различить версии.","Краткость не решает проблему путаницы документов."],sec:4},
    {why:["Новая версия с новыми изменениями повторит ту же проблему неизвестности причин.","Модель не причина: ухудшение произошло после изменения промпта.","Отказ от итераций лишает шанса найти улучшение.",""],sec:5},
    {why:["Больше запретов — больше неопределённости о том, как писать.","","Одна роль не задаёт ни длину, ни критичные ограничения.","Капс не делает запрет понятнее и не объясняет, что делать вместо."],sec:3}
@@ -213,9 +213,9 @@ Content.lesson("Анатомия сильного промпта", {
    ["Support prompt: “Don’t use jargon. Don’t be dry. Don’t promise timelines. Don’t write long.” The best rewrite?",["Add more prohibitions to be safe","Positive directions (“write briefly, 3–4 sentences, open with the fix for the customer’s problem”) + one critical prohibition with its reason: “Don’t state refund timelines — only a manager confirms them”","Remove all instructions and keep only the role: “You are an experienced, polite and attentive support specialist who always helps the customer and answers clearly, to the point and without jargon”","Write all prohibitions in capital letters"],1,"Positive directions set behavior, and a critical prohibition with a reason is followed more precisely and generalized to similar cases."]
   ],
   quizWhy: [
-   {why:["A role helps, but without a goal it doesn’t explain which decisions to make.","","Politeness doesn’t change the content of the result.","Prompt length by itself doesn’t determine quality."],sec:1},
+   {why:["A role helps, but without a goal it doesn’t explain which decisions to make.","","Politeness doesn’t change the content of the result.","A length limit doesn’t tell the model what exactly you need."],sec:1},
    {why:["A prohibition doesn’t say what to do instead of being boring.","","“Avoid fluff” is again a prohibition without the desired behavior.","“Be creative” is too vague to set behavior."],sec:3},
-   {why:["Length isn’t the goal; extra text without criteria doesn’t help.","","The API doesn’t require criteria — they are a quality tool, not a formality.","Criteria exist for testability, not for tone."],sec:2},
+   {why:["Length isn’t the goal; extra text without criteria doesn’t help.","","The model will pick a format without criteria; criteria are there to check the result.","Criteria are for verifiability, not brevity."],sec:2},
    {why:["","Repeating the question doesn’t fix the version mixing.","A general call for care gives the model no way to tell the versions apart.","Brevity doesn’t solve document confusion."],sec:4},
    {why:["A new version with new changes repeats the same problem of unknown causes.","The model isn’t the cause: quality fell after the prompt changed.","Giving up on iteration forfeits the chance to find an improvement.",""],sec:5},
    {why:["More prohibitions mean more uncertainty about how to write.","","A role alone sets neither length nor critical constraints.","Caps don’t make a prohibition clearer or say what to do instead."],sec:3}

@@ -107,7 +107,7 @@ Content.script("vibe-coding-2-3", {
     "Users have slow internet, so the scripts don’t manage to load before the page times out",
     "The browser is too new to support code built for older versions of the hosting platform",
     "Environment variables from the local .env aren’t set on the hosting",
-    "The code is too short"
+    "The host doesn’t support the chosen framework"
    ],
    2,
    "The .env file isn’t committed, so variables must be set in the hosting settings."
@@ -128,8 +128,8 @@ Content.script("vibe-coding-2-3", {
    [
     "In incognito and on a phone, through the main scenario and the console",
     "Only in your usual browser, where you’re already signed in to all the accounts and services",
-    "By asking the assistant",
-    "By looking at the code"
+    "Ask the assistant to check the site from the link",
+    "Check that the build on the host finished without errors"
    ],
    0,
    "Cache and saved logins can hide problems."
@@ -139,7 +139,7 @@ Content.script("vibe-coding-2-3", {
    [
     "Make quick fixes on the live site before users notice anything",
     "Roll back to the previous version, then investigate",
-    "Delete the project",
+    "Take the site offline until the cause is found",
     "Wait for it to fix itself once every user’s browser cache has refreshed"
    ],
    1,

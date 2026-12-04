@@ -110,8 +110,8 @@ Content.script("vibe-coding-2-1", {
    [
     "One clear action",
     "As many actions as possible",
-    "Reading every block",
-    "Following on all social networks"
+    "To reading every block to the end",
+    "To following the company on social media"
    ],
    0,
    "If there are three actions, the visitor takes none."
@@ -122,7 +122,7 @@ Content.script("vibe-coding-2-1", {
     "AI can’t write website copy and always produces it in a generic tone, however you phrase the request",
     "Otherwise the model fills gaps with generic phrases and invented facts",
     "To make the page longer so it ranks better in search for the company’s key queries",
-    "Texts load faster"
+    "Ready texts make the page load faster"
    ],
    1,
    "Facts — prices, addresses, testimonials — must be yours and real."
@@ -131,9 +131,9 @@ Content.script("vibe-coding-2-1", {
    "Why add “don’t change the texts” to a styling request?",
    [
     "It speeds up the model and shortens the time it takes to reply",
-    "It’s required by HTML",
+    "Without this phrase the model will break the markup",
     "Otherwise the model often rewrites your wording along the way",
-    "To save tokens"
+    "So the model’s answer is shorter"
    ],
    2,
    "Targeted edits keep each step from breaking the previous one."
@@ -142,7 +142,7 @@ Content.script("vibe-coding-2-1", {
    "What’s a common reason a landing page opens slowly on a phone?",
    [
     "Too few fonts loaded for the page text",
-    "A short headline",
+    "An overly long headline",
     "Too few buttons and links on the first screen",
     "Heavy images on the first screen"
    ],

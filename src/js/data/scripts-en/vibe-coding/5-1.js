@@ -87,7 +87,7 @@ Content.script("vibe-coding-5-1", {
    [
     "Ask AI to rewrite the code entirely",
     "Reinstall all the project’s dependencies",
-    "Switch frameworks",
+    "Add logging to every function",
     "Reproduce the bug with exact steps"
    ],
    3,
@@ -99,7 +99,7 @@ Content.script("vibe-coding-5-1", {
     "In the frontend: the data arrived but rendered wrong",
     "On the server, in the request handler returning an empty array",
     "In the database: the query returned an empty set without an error",
-    "In the network cable"
+    "In the server’s CORS settings"
    ],
    0,
    "A 500 would point to the server; a 200 with an empty screen points to the frontend."
@@ -107,10 +107,10 @@ Content.script("vibe-coding-5-1", {
   [
    "What should you ask the assistant before it changes code?",
    [
-    "To hurry up",
+    "To fix the most likely cause right away",
     "For two or three hypotheses and how to check each",
     "To rewrite all files related to the bug right away",
-    "To add more features"
+    "To fully refactor the module with the bug"
    ],
    1,
    "Once the cause is confirmed, the fix is usually small."
@@ -119,9 +119,9 @@ Content.script("vibe-coding-5-1", {
    "Two fix attempts failed. What now?",
    [
     "Keep fixing on top, adding more details about the error and the logs to each new attempt",
-    "Delete the project",
+    "Switch to another model and try there",
     "Roll back to a working state and start a new chat with the full bug description",
-    "Turn off error messages"
+    "Wrap the failing spot in try/catch"
    ],
    2,
    "A long conversation full of failed attempts confuses the model."

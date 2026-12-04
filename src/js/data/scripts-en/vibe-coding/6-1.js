@@ -87,8 +87,8 @@ Content.script("vibe-coding-6-1", {
    [
     "One main scenario that truly works end to end",
     "As many features as possible, to learn at once which ones users need",
-    "Only the interface",
-    "A payment system"
+    "A finished interface for every screen",
+    "Sign-up and payments"
    ],
    0,
    "One feature people can use beats ten that are only drawn."
@@ -98,8 +98,8 @@ Content.script("vibe-coding-6-1", {
    [
     "The complete interface of every app screen built first",
     "A small scenario that works from the button to the database",
-    "A database table",
-    "A CSS layout technique"
+    "One database table with every field",
+    "A complete backend without an interface"
    ],
    1,
    "After each slice: browser check, tests and a commit."
@@ -110,7 +110,7 @@ Content.script("vibe-coding-6-1", {
     "As the final decision, saved straight to the database",
     "As something to hide from the user, showing only the result after moderator review",
     "As a suggestion the code validates and the user can edit",
-    "As test data"
+    "As a draft that a moderator always edits"
    ],
    2,
    "The model makes mistakes, so its output is a draft to check."

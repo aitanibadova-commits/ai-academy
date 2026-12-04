@@ -28,9 +28,9 @@ Content.lesson("Извлечение данных в схему", {
    text: "1. Разметить вручную 30 документов.\n2. Прогнать извлечение.\n3. Для каждого поля посчитать долю совпадений.\n4. Поля с точностью < 95% — добавить правила и пример.\n5. В продакшене: проверять все confidence=low + 5% случайных."
   },
   quiz: [
-   ["Как выбрать документы для ручной проверки при обработке 1 000 счетов?",["Проверить все до единого","Не проверять","Записи с низкой уверенностью плюс случайная выборка","Первые 10 обработанных и последние 10, по которым видно, не устала ли модель"],2,"Сочетание целевой и случайной проверки эффективно выявляет ошибки."],
-   ["Как измерить качество извлечения?",["Спросить модель, насколько она уверена в каждом поле","Сравнить с ручной разметкой на выборке и посчитать точность по полям","По скорости работы","По длине ответа"],1,"Только сравнение с эталоном даёт реальную метрику."],
-   ["Точность по полю «дата оплаты» — 80%, остальные — 98%. Что делать?",["Сменить модель на более крупную и дорогую","Уточнить правила и добавить примеры именно для этого поля","Удалить поле","Ничего"],1,"Улучшайте точечно — там, где ошибки."]
+   ["Как выбрать документы для ручной проверки при обработке 1 000 счетов?",["Проверить все до единого","Проверять только записи, где модель отметила сомнение словами","Записи с низкой уверенностью плюс случайная выборка","Первые 10 обработанных и последние 10, по которым видно, не устала ли модель"],2,"Сочетание целевой и случайной проверки эффективно выявляет ошибки."],
+   ["Как измерить качество извлечения?",["Спросить модель, насколько она уверена в каждом поле","Сравнить с ручной разметкой на выборке и посчитать точность по полям","По тому, как быстро модель обработала файлы","По тому, все ли поля заполнены"],1,"Только сравнение с эталоном даёт реальную метрику."],
+   ["Точность по полю «дата оплаты» — 80%, остальные — 98%. Что делать?",["Сменить модель на более крупную и дорогую","Уточнить правила и добавить примеры именно для этого поля","Убрать это поле из извлечения","Повысить порог уверенности для всех полей"],1,"Улучшайте точечно — там, где ошибки."]
   ],
   lab: {
    title: "Извлечение из счетов",
@@ -62,9 +62,9 @@ Content.lesson("Извлечение данных в схему", {
    text: "1. Label 30 documents by hand.\n2. Run the extraction.\n3. Compute the match rate for each field.\n4. Fields below 95% — add rules and an example.\n5. In production: review all confidence=low + 5% random."
   },
   quiz: [
-   ["How do you choose documents for manual review when processing 1,000 invoices?",["Check every one","Check none","Low-confidence records plus a random sample","The first 10 and the last 10, to see whether the model got tired"],2,"Combining targeted and random checks catches errors efficiently."],
-   ["How do you measure extraction quality?",["Ask the model how confident it is in each field","Compare with manual labels on a sample and compute per-field accuracy","By speed","By answer length"],1,"Only comparison with ground truth gives a real metric."],
-   ["“Payment date” accuracy is 80%, other fields 98%. What do you do?",["Switch to a larger, more expensive model","Refine rules and add examples specifically for that field","Delete the field","Nothing"],1,"Improve precisely where the errors are."]
+   ["How do you choose documents for manual review when processing 1,000 invoices?",["Check every one","Check only records where the model voiced doubt in words","Low-confidence records plus a random sample","The first 10 and the last 10, to see whether the model got tired"],2,"Combining targeted and random checks catches errors efficiently."],
+   ["How do you measure extraction quality?",["Ask the model how confident it is in each field","Compare with manual labels on a sample and compute per-field accuracy","By how quickly the model processed the files","By whether every field is filled in"],1,"Only comparison with ground truth gives a real metric."],
+   ["“Payment date” accuracy is 80%, other fields 98%. What do you do?",["Switch to a larger, more expensive model","Refine rules and add examples specifically for that field","Drop that field from extraction","Raise the confidence threshold for all fields"],1,"Improve precisely where the errors are."]
   ],
   lab: {
    title: "Extracting from invoices",
@@ -105,15 +105,15 @@ Content.lesson("Извлечение данных в схему", {
   ],
   quiz2: [
    ["После запуска извлечения из 900 счетов общая точность 96%, но в 23 платежах перепутаны суммы с НДС и без. Какое изменение даст наибольший эффект?",["Перейти на более дорогую модель","Разделить и однозначно определить поля сумм и добавить проверку кодом «без НДС + НДС = итог» с отправкой несовпадений на ручную проверку","Увеличить случайную выборку для ручной проверки до 50% счетов и вручную исправлять каждую найденную ошибку в суммах НДС и итога","Убрать поле НДС из схемы"],1,"Причина — неоднозначность схемы, а арифметическое правило ловит ошибку автоматически."],
-   ["HR извлекает из 2 000 резюме «опыт в годах». Встречаются «2019 — н.в.», «3,5 года», «с 2021». Что нужно в схеме?",["Тип «строка» — пусть модель копирует как есть, а аналитики сами разберутся в форматах при построении отчёта","Тип «число», правило расчёта от даты начала до текущей даты с округлением до 0,5 и пример для каждого формата","Убрать поле","Попросить кандидатов переписать резюме"],1,"Нормализация с правилом и примерами делает поле сравнимым."],
+   ["HR извлекает из 2 000 резюме «опыт в годах». Встречаются «2019 — н.в.», «3,5 года», «с 2021». Что нужно в схеме?",["Тип «строка» — пусть модель копирует как есть, а аналитики сами разберутся в форматах при построении отчёта","Тип «число», правило расчёта от даты начала до текущей даты с округлением до 0,5 и пример для каждого формата","Убрать поле","Попросить модель выбрать самый частый формат и приводить к нему остальные"],1,"Нормализация с правилом и примерами делает поле сравнимым."],
    ["Структурированный вывод через API всегда даёт валидный JSON. Что это значит для контроля качества?",["Контроль качества больше не нужен","Формат можно не проверять, но значения всё равно нужно сверять с эталоном и валидировать правилами","Можно не хранить ссылку на исходный файл, раз все значения уже лежат в проверенной структуре","Точность автоматически выше 99%"],1,"Схема гарантирует форму, а не правильность значений."]
   ],
   quizWhy: [
-   {why:["Сплошная проверка съедает всю экономию от автоматизации.","Без проверок ошибки уходят в учёт незамеченными.","","Первые 10 — нерепрезентативная выборка, она не покрывает сомнительные записи."],sec:2},
-   {why:["У модели нет эталона, объективно оценить себя она не может.","","Скорость не связана с правильностью значений.","Длина ответа ничего не говорит о точности полей."],sec:3},
-   {why:["Смена модели без адресной работы над полем может не решить проблему.","","Удаление поля ломает процесс, которому оно нужно.","80% по дате оплаты — прямой риск просроченных платежей."],sec:3},
+   {why:["Сплошная проверка съедает всю экономию от автоматизации.","Модель часто ошибается уверенно, без слов сомнения, — такой фильтр пропустит ошибки.","","Первые 10 — нерепрезентативная выборка, она не покрывает сомнительные записи."],sec:2},
+   {why:["У модели нет эталона, объективно оценить себя она не может.","","Скорость не связана с правильностью значений.","Заполненное поле ещё не значит верное: значение может быть взято не оттуда."],sec:3},
+   {why:["Смена модели без адресной работы над полем может не решить проблему.","","Удаление поля ломает процесс, которому оно нужно.","Проблема в одном поле: общий порог отправит на проверку лишнее, а правила для даты оплаты не улучшит."],sec:3},
    {why:["Дорогая модель не исправит неоднозначное определение поля.","","Большая выборка дорога и ловит ошибки лишь случайно.","Поле НДС нужно бухгалтерии, удаление ломает учёт."],sec:5},
-   {why:["Строки в разных форматах нельзя сравнивать и сортировать.","","Поле нужно для отбора кандидатов.","Это нереалистично и перекладывает работу на кандидатов."],sec:4},
+   {why:["Строки в разных форматах нельзя сравнивать и сортировать.","","Поле нужно для отбора кандидатов.","«Самый частый формат» не определяет правило расчёта для «2019 — н.в.» и «с 2021» — значения останутся несравнимыми."],sec:4},
    {why:["Валидный JSON может содержать неверные значения.","","Ссылка на исходник нужна для разбора ошибок независимо от формата.","Формат не влияет на правильность извлечённых значений."],sec:4}
   ],
   slow: {
@@ -206,15 +206,15 @@ Content.lesson("Извлечение данных в схему", {
   ],
   quiz2: [
    ["After launching extraction on 900 invoices, overall accuracy is 96%, but 23 payments have net and gross amounts swapped. Which change has the biggest effect?",["Move to a more expensive model","Split and unambiguously define the amount fields and add a code check “net + VAT = total” that routes mismatches to manual review","Raise the random review sample to 50% of invoices and manually fix every error found in the VAT and total amounts","Remove the VAT field from the schema"],1,"The cause is schema ambiguity, and an arithmetic rule catches the error automatically."],
-   ["HR extracts “years of experience” from 2,000 résumés. Entries include “2019 — present”, “3.5 years”, “since 2021”. What does the schema need?",["Type “string” — let the model copy as is, and analysts will sort out the formats when building the report","Type “number”, a rule computing from the start date to today rounded to 0.5, and an example for each format","Drop the field","Ask candidates to rewrite their résumés"],1,"Normalization with a rule and examples makes the field comparable."],
+   ["HR extracts “years of experience” from 2,000 résumés. Entries include “2019 — present”, “3.5 years”, “since 2021”. What does the schema need?",["Type “string” — let the model copy as is, and analysts will sort out the formats when building the report","Type “number”, a rule computing from the start date to today rounded to 0.5, and an example for each format","Drop the field","Ask the model to pick the most common format and convert the rest to it"],1,"Normalization with a rule and examples makes the field comparable."],
    ["Structured outputs via API always return valid JSON. What does that mean for quality control?",["QA is no longer needed","You can skip format checks, but values still need comparison with ground truth and rule validation","You no longer need a link to the source file, since all values sit in a validated structure","Accuracy is automatically above 99%"],1,"A schema guarantees shape, not correct values."]
   ],
   quizWhy: [
-   {why:["Checking everything eats all the savings from automation.","Without checks, errors reach the books unnoticed.","","The first 10 aren’t a representative sample and don’t cover doubtful records."],sec:2},
-   {why:["The model has no ground truth and can’t judge itself objectively.","","Speed has nothing to do with correct values.","Answer length says nothing about field accuracy."],sec:3},
-   {why:["Switching models without targeted work on the field may not fix it.","","Deleting the field breaks the process that needs it.","80% on due date is a direct risk of late payments."],sec:3},
+   {why:["Checking everything eats all the savings from automation.","The model is often confidently wrong, without words of doubt — this filter will miss errors.","","The first 10 aren’t a representative sample and don’t cover doubtful records."],sec:2},
+   {why:["The model has no ground truth and can’t judge itself objectively.","","Speed has nothing to do with correct values.","A filled field isn’t necessarily correct: the value may come from the wrong place."],sec:3},
+   {why:["Switching models without targeted work on the field may not fix it.","","Deleting the field breaks the process that needs it.","The problem is in one field: a global threshold sends extra records to review and doesn’t improve the payment-date rules."],sec:3},
    {why:["A pricier model won’t fix an ambiguous field definition.","","A bigger sample is costly and catches errors only by chance.","Accounting needs the VAT field; removing it breaks bookkeeping."],sec:5},
-   {why:["Strings in different formats can’t be compared or sorted.","","The field is needed to screen candidates.","Unrealistic, and it shifts the work onto candidates."],sec:4},
+   {why:["Strings in different formats can’t be compared or sorted.","","The field is needed to screen candidates.","“The most common format” doesn’t define how to compute “2019 – present” or “since 2021” — values stay incomparable."],sec:4},
    {why:["Valid JSON can still contain wrong values.","","A source link is needed to investigate errors regardless of format.","Format doesn’t affect the correctness of extracted values."],sec:4}
   ],
   slow: {

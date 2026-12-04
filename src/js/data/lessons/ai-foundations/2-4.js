@@ -28,9 +28,9 @@ Content.lesson("Структурированный вывод", {
    text: "Верни ТОЛЬКО JSON без пояснений:\n{\n  \"field_1\": string,            // описание\n  \"field_2\": number | null,     // null если нет данных\n  \"status\": \"A\" | \"B\" | \"C\",\n  \"items\": string[],\n  \"notes\": string | null        // сомнения и допущения\n}"
   },
   quiz: [
-   ["Модель возвращает то «Москва», то «г. Москва», то «Moscow». Что добавить?",["Попросить быть аккуратнее с названиями городов во всех ответах","Список допустимых значений или правило нормализации","Повысить температуру","Ничего, это нормально"],1,"Нормализация задаётся явно."],
+   ["Модель возвращает то «Москва», то «г. Москва», то «Moscow». Что добавить?",["Попросить быть аккуратнее с названиями городов во всех ответах","Список допустимых значений или правило нормализации","Снизить температуру до нуля","Ничего: разные написания модель потом сама объединит"],1,"Нормализация задаётся явно."],
    ["Как надёжнее всего получать JSON в автоматизации через API?",["Попросить «ответь в JSON»","Использовать режим строгого вывода или вызов инструмента со схемой плюс валидацию","Парсить свободный текст ответа регулярными выражениями и исправлять найденные ошибки формата вручную","Просить прислать ответ дважды и сравнивать два JSON между собой, оставляя совпадающие поля"],1,"Встроенные механизмы структурированного вывода + валидация — промышленный стандарт."],
-   ["Что делать с полем, для которого в документе нет данных?",["Модель должна угадать значение по похожим документам","Возвращать null и при необходимости пояснение в notes","Пропускать весь документ","Писать «неизвестно» разными словами"],1,"Явный null отличает «нет данных» от ошибки."]
+   ["Что делать с полем, для которого в документе нет данных?",["Модель должна угадать значение по похожим документам","Возвращать null и при необходимости пояснение в notes","Пропускать документ целиком и отправлять его вручную","Писать «неизвестно» в каждом пустом поле"],1,"Явный null отличает «нет данных» от ошибки."]
   ],
   lab: {
    title: "Схема для обработки заявок",
@@ -62,9 +62,9 @@ Content.lesson("Структурированный вывод", {
    text: "Return ONLY JSON with no explanations:\n{\n  \"field_1\": string,            // description\n  \"field_2\": number | null,     // null if no data\n  \"status\": \"A\" | \"B\" | \"C\",\n  \"items\": string[],\n  \"notes\": string | null        // doubts and assumptions\n}"
   },
   quiz: [
-   ["The model returns “NYC”, “New York” and “New York City” interchangeably. What do you add?",["Ask it to be careful with city names in all answers","A list of allowed values or a normalization rule","Raise the temperature","Nothing, that’s fine"],1,"Normalization has to be specified."],
+   ["The model returns “NYC”, “New York” and “New York City” interchangeably. What do you add?",["Ask it to be careful with city names in all answers","A list of allowed values or a normalization rule","Lower the temperature to zero","Nothing: the model will merge spellings later itself"],1,"Normalization has to be specified."],
    ["What is the most reliable way to get JSON in API automation?",["Ask it to “answer in JSON” and include a sample of the desired object","Use a strict output mode or a tool call with a schema, plus validation","Parse the free-text answer with regular expressions and fix any format errors found by hand","Ask for the answer twice"],1,"Built-in structured output plus validation is the industry standard."],
-   ["What should happen for a field the document has no data for?",["The model should guess from similar documents","Return null and, if needed, explain in notes","Skip the whole document","Write “unknown” in various words"],1,"An explicit null distinguishes “no data” from an error."]
+   ["What should happen for a field the document has no data for?",["The model should guess from similar documents","Return null and, if needed, explain in notes","Skip the whole document and send it for manual work","Write “unknown” in every empty field"],1,"An explicit null distinguishes “no data” from an error."]
   ],
   lab: {
    title: "A schema for processing requests",
@@ -106,15 +106,15 @@ Content.lesson("Структурированный вывод", {
   quiz2: [
    ["Финотдел извлекает из счетов поле amount (number). Счёт на «2,4 млн руб.» записан как 2.4, и проверка схемы пройдена. Что исправит проблему системно?",["Попросить модель внимательнее относиться к суммам и перепроверять разряды в каждом счёте перед ответом","Переименовать поле в amount_rub с правилом «целое число рублей» и добавить бизнес-правило на минимальную сумму","Перейти на CSV","Хранить сумму строкой"],1,"Единицы в названии поля плюс бизнес-правило устраняют и причину, и тихие ошибки."],
    ["HR-бот извлекает из анкет поле probation. Где-то срок не указан, где-то написано «без испытательного срока». Оба случая дают null, и отчёт показывает 40% «нет данных». Как исправить?",["Сделать поле обязательной строкой, чтобы модель всегда писала хоть что-то вместо пустого значения","По умолчанию ставить 3 месяца, как чаще всего бывает в трудовых договорах, и помечать такие записи","Убрать поле из схемы","Разделить значения: число месяцев, NONE — «не предусмотрен», null — «не указано»"],3,"«Не указано» и «не применимо» — разные факты, и схема должна их различать."],
-   ["Команда включила строгий режим JSON и убрала валидацию: «ошибок парсинга больше нет». Через месяц в CRM нашли сделки с датой закрытия раньше даты создания. Что упустили?",["Строгий режим гарантирует форму, но не смысл — нужны бизнес-правила","Строгий режим был включён неправильно и пропускал часть ответов без проверки схемы","Нужно было выгружать CSV","Модель ошибалась намеренно"],0,"Синтаксическая корректность не означает смысловой."]
+   ["Команда включила строгий режим JSON и убрала валидацию: «ошибок парсинга больше нет». Через месяц в CRM нашли сделки с датой закрытия раньше даты создания. Что упустили?",["Строгий режим гарантирует форму, но не смысл — нужны бизнес-правила","Строгий режим был включён неправильно и пропускал часть ответов без проверки схемы","Нужно было выгружать CSV","Модель стала хуже после обновления провайдера"],0,"Синтаксическая корректность не означает смысловой."]
   ],
   quizWhy: [
-   {why:["Просьба не задаёт, какое написание правильное.","","Температура увеличит вариативность, а не уберёт её.","Для CRM и отчётов это не нормально: записи не сгруппируются."],sec:0},
+   {why:["Просьба не задаёт, какое написание правильное.","","Нулевая температура делает ответы стабильнее, но не задаёт единый формат названия — нужен список значений.","Для CRM и отчётов это не нормально: записи не сгруппируются."],sec:0},
    {why:["Простая просьба не защищает от пояснений и сломанного синтаксиса.","","Регулярки ломаются на первом нестандартном ответе.","Два ответа не делают ни один из них корректным."],sec:2},
    {why:["Угаданное значение хуже отсутствующего — оно выглядит как факт.","","Пропуск документа теряет остальные корректные поля.","Разные формулировки «неизвестно» ломают фильтры и агрегации."],sec:1},
    {why:["Внимательность не задаёт ни единиц, ни масштаба — ошибка повторится.","","CSV не решает проблему единиц.","Строка только спрячет ошибку и сломает расчёты."],sec:4},
    {why:["Обязательная строка заставит модель придумывать текст там, где данных нет.","Значение по умолчанию выдаёт вымысел за факт.","Удаление поля теряет важную для HR информацию.",""],sec:4},
-   {why:["","Режим работал верно: он и не проверяет смысл.","CSV не добавляет проверки бизнес-правил.","Модель не «хочет» ошибаться — ошибку не поймала система."],sec:5}
+   {why:["","Режим работал верно: он и не проверяет смысл.","CSV не добавляет проверки бизнес-правил.","Провайдер ни при чём: строгий режим и не проверял смысл, ошибку не поймала система."],sec:5}
   ],
   slow: {
    analogy: "Представьте бланк в банке: у каждого поля своё место и подсказка — «дата: ДД.ММ.ГГГГ», «сумма цифрами». Если дать человеку чистый лист, каждый заполнит по-своему, и операционист будет разбираться час. Структурированный вывод — это бланк для модели. А валидация — операционист, который сверяет, что сумма цифрами совпадает с суммой прописью.",
@@ -207,15 +207,15 @@ Content.lesson("Структурированный вывод", {
   quiz2: [
    ["Finance extracts an amount field (number) from invoices. An invoice for “$2.4M” is recorded as 2.4, and schema validation passes. What fixes this systematically?",["Ask the model to be more careful with amounts and double-check the digits on every invoice before answering","Rename the field to amount_usd with a “whole dollars” rule and add a minimum-amount business rule","Switch to CSV","Store the amount as a string"],1,"Units in the field name plus a business rule remove both the cause and the silent errors."],
    ["An HR bot extracts a probation field from forms. Some forms don’t mention it, others say “no probation period”. Both yield null, and the report shows 40% “no data”. How do you fix it?",["Make the field a required string so the model always writes something instead of leaving an empty value","Default to 3 months, as is most common in employment contracts, and flag those records for review","Remove the field from the schema","Split the values: number of months, NONE for “not applicable”, null for “not stated”"],3,"“Not stated” and “not applicable” are different facts, and the schema must distinguish them."],
-   ["A team turned on strict JSON mode and removed validation: “no more parse errors”. A month later the CRM has deals closed before they were created. What was missed?",["Strict mode guarantees form, not meaning — business rules are needed","Strict mode was misconfigured and let some answers through without schema checks","They should have exported CSV","The model erred on purpose"],0,"Syntactic correctness doesn’t imply semantic correctness."]
+   ["A team turned on strict JSON mode and removed validation: “no more parse errors”. A month later the CRM has deals closed before they were created. What was missed?",["Strict mode guarantees form, not meaning — business rules are needed","Strict mode was misconfigured and let some answers through without schema checks","They should have exported CSV","The model got worse after a provider update"],0,"Syntactic correctness doesn’t imply semantic correctness."]
   ],
   quizWhy: [
-   {why:["A request doesn’t specify which spelling is correct.","","Temperature increases variation rather than removing it.","For CRMs and reports it’s not fine: records won’t group."],sec:0},
+   {why:["A request doesn’t specify which spelling is correct.","","Zero temperature makes answers more stable but doesn’t set one name format — you need a list of values.","For CRMs and reports it’s not fine: records won’t group."],sec:0},
    {why:["A plain request doesn’t prevent preambles or broken syntax.","","Regexes break on the first non-standard response.","Two answers don’t make either of them valid."],sec:2},
    {why:["A guessed value is worse than a missing one — it looks like a fact.","","Skipping the document loses the other valid fields.","Different wordings of “unknown” break filters and aggregations."],sec:1},
    {why:["Care doesn’t define units or scale — the error will recur.","","CSV doesn’t solve the units problem.","A string only hides the error and breaks calculations."],sec:4},
    {why:["A required string forces the model to invent text where there is no data.","A default passes fiction off as fact.","Removing the field loses information HR needs.",""],sec:4},
-   {why:["","The mode worked correctly: it simply doesn’t check meaning.","CSV adds no business-rule checks.","The model doesn’t “want” to err — the system failed to catch it."],sec:5}
+   {why:["","The mode worked correctly: it simply doesn’t check meaning.","CSV adds no business-rule checks.","The provider isn’t to blame: strict mode never checked meaning, and the system didn’t catch the error."],sec:5}
   ],
   slow: {
    analogy: "Think of a bank form: every field has its place and a hint — “date: MM/DD/YYYY”, “amount in figures”. Hand someone a blank sheet instead and everyone fills it differently, and the clerk spends an hour sorting it out. Structured output is a form for the model. Validation is the clerk who checks that the amount in figures matches the amount in words.",

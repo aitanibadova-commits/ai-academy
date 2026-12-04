@@ -30,9 +30,9 @@ Content.lesson("Рассуждение и декомпозиция задач", 
    text: "Выполни анализ по шагам. Пиши рассуждения в <анализ>, итог — в <ответ>.\n1. Выпиши требования и ограничения из контекста.\n2. Оцени каждый вариант по каждому требованию (таблица).\n3. Найди противоречия и недостающие данные.\n4. Дай рекомендацию и условия, при которых она изменится."
   },
   quiz: [
-   ["Для какой задачи режим расширенного мышления даёт наибольший выигрыш?",["Исправить опечатки в длинном деловом письме клиенту","Выбрать поставщика по 6 критериям с расчётом стоимости владения","Перевести короткую фразу","Придумать заголовок"],1,"Многошаговый анализ с расчётами — основной сценарий для рассуждающих моделей."],
-   ["Зачем задавать шаги рассуждения явно?",["Модель иначе не думает и сразу пишет готовый ответ без какого-либо анализа","Чтобы управлять логикой анализа и проверять промежуточные выводы","Это экономит токены: модель не тратит время на поиск подходящего порядка анализа сама","Так быстрее"],1,"Явная структура делает анализ прозрачным и воспроизводимым."],
-   ["Зачем разделять <анализ> и <ответ>?",["Для красоты","Чтобы использовать чистый итог и при этом иметь возможность проверить ход рассуждения","Так требует модель: без двух блоков она не может отделить рассуждение от вывода и путает их в тексте","Чтобы ответ был длиннее"],1,"Это удобно и для проверки, и для автоматизации."]
+   ["Для какой задачи режим расширенного мышления даёт наибольший выигрыш?",["Исправить опечатки в длинном деловом письме клиенту","Выбрать поставщика по 6 критериям с расчётом стоимости владения","Перевести короткую фразу на английский","Придумать заголовок для поста"],1,"Многошаговый анализ с расчётами — основной сценарий для рассуждающих моделей."],
+   ["Зачем задавать шаги рассуждения явно?",["Модель иначе не думает и сразу пишет готовый ответ без какого-либо анализа","Чтобы управлять логикой анализа и проверять промежуточные выводы","Это экономит токены: модель не тратит время на поиск подходящего порядка анализа сама","Так модель отвечает быстрее"],1,"Явная структура делает анализ прозрачным и воспроизводимым."],
+   ["Зачем разделять <анализ> и <ответ>?",["Чтобы ответ выглядел аккуратнее","Чтобы использовать чистый итог и при этом иметь возможность проверить ход рассуждения","Так требует модель: без двух блоков она не может отделить рассуждение от вывода и путает их в тексте","Чтобы модель тратила больше токенов на рассуждение"],1,"Это удобно и для проверки, и для автоматизации."]
   ],
   lab: {
    title: "Декомпозиция управленческого решения",
@@ -64,9 +64,9 @@ Content.lesson("Рассуждение и декомпозиция задач", 
    text: "Do the analysis step by step. Put reasoning in <analysis>, the conclusion in <answer>.\n1. List the requirements and constraints from the context.\n2. Score each option against each requirement (table).\n3. Find contradictions and missing data.\n4. Recommend, and state the conditions under which the recommendation changes."
   },
   quiz: [
-   ["For which task does extended thinking help the most?",["Fixing typos in a long business email to a client","Choosing a vendor across 6 criteria with a cost-of-ownership calculation","Translating a short phrase","Coming up with a headline"],1,"Multi-step analysis with calculations is the core use case for reasoning models."],
-   ["Why set the reasoning steps explicitly?",["Otherwise the model doesn’t think and writes a finished answer with no analysis","To control the logic of the analysis and check intermediate conclusions","It saves tokens: the model doesn’t spend effort working out the order of analysis on its own","It is faster"],1,"Explicit structure makes the analysis transparent and repeatable."],
-   ["Why separate <analysis> and <answer>?",["For looks","To use a clean conclusion while still being able to check the reasoning","The model requires it: without two blocks it can’t tell reasoning from conclusion and mixes them up","To make the answer longer"],1,"It helps both verification and automation."]
+   ["For which task does extended thinking help the most?",["Fixing typos in a long business email to a client","Choosing a vendor across 6 criteria with a cost-of-ownership calculation","Translate a short phrase into English","Come up with a headline for a post"],1,"Multi-step analysis with calculations is the core use case for reasoning models."],
+   ["Why set the reasoning steps explicitly?",["Otherwise the model doesn’t think and writes a finished answer with no analysis","To control the logic of the analysis and check intermediate conclusions","It saves tokens: the model doesn’t spend effort working out the order of analysis on its own","The model answers faster"],1,"Explicit structure makes the analysis transparent and repeatable."],
+   ["Why separate <analysis> and <answer>?",["So the answer looks neater","To use a clean conclusion while still being able to check the reasoning","The model requires it: without two blocks it can’t tell reasoning from conclusion and mixes them up","So the model spends more tokens on reasoning"],1,"It helps both verification and automation."]
   ],
   lab: {
    title: "Decomposing a management decision",

@@ -30,9 +30,9 @@ Content.lesson("Capstone: AI-система для вашей работы", {
    text: "1. Задача и текущий процесс (шаги, время, проблемы)\n2. Архитектура решения (шаги, где AI, где человек)\n3. Промпты / системная инструкция (приложение)\n4. Данные и безопасность\n5. Контроль качества: тестовый набор, рубрика, результаты\n6. Эффект: до / после\n7. План развития"
   },
   quiz: [
-   ["Какой процесс лучше подходит для итогового проекта?",["Разовая задача","Повторяющийся процесс от 2 часов в неделю с понятным результатом","Самый сложный процесс компании, где эффект от автоматизации будет заметнее всего","Любой"],1,"Повторяемость и измеримость — основа для эффекта."],
-   ["Без чего проект нельзя считать завершённым?",["Без красивого оформления и единого стиля всех материалов","Без проверки на реальных данных и измерения эффекта","Без видео","Без презентации со слайдами для руководства и коллег"],1,"Проверка и метрика отличают проект от идеи."],
-   ["Что показать работодателю в первую очередь?",["Длину и сложность своих промптов и число использованных инструментов","Задачу, решение, контроль качества и измеренный эффект","Список прочитанных статей, пройденных курсов и полученных сертификатов","Скриншоты чатов"],1,"Бизнес-результат и методика — сильнейший аргумент."]
+   ["Какой процесс лучше подходит для итогового проекта?",["Разовая задача, которую давно откладывали","Повторяющийся процесс от 2 часов в неделю с понятным результатом","Самый сложный процесс компании, где эффект от автоматизации будет заметнее всего","Любой процесс, где используется текст"],1,"Повторяемость и измеримость — основа для эффекта."],
+   ["Без чего проект нельзя считать завершённым?",["Без красивого оформления и единого стиля всех материалов","Без проверки на реальных данных и измерения эффекта","Без видео с демонстрацией работы","Без презентации со слайдами для руководства и коллег"],1,"Проверка и метрика отличают проект от идеи."],
+   ["Что показать работодателю в первую очередь?",["Длину и сложность своих промптов и число использованных инструментов","Задачу, решение, контроль качества и измеренный эффект","Список прочитанных статей, пройденных курсов и полученных сертификатов","Скриншоты лучших ответов модели"],1,"Бизнес-результат и методика — сильнейший аргумент."]
   ],
   lab: {
    title: "Итоговый проект",
@@ -65,9 +65,9 @@ Content.lesson("Capstone: AI-система для вашей работы", {
    text: "1. Task and current process (steps, time, problems)\n2. Solution architecture (steps, where AI, where the human)\n3. Prompts / system instruction (appendix)\n4. Data and security\n5. Quality control: test set, rubric, results\n6. Effect: before / after\n7. Roadmap"
   },
   quiz: [
-   ["Which process fits the capstone best?",["A one-off task","A repeating process of 2+ hours a week with a clear result","The company’s most complex process, where the effect of automation will be most visible","Any"],1,"Repeatability and measurability are the basis for an effect."],
-   ["Without what can the project not be considered finished?",["Nice formatting and a consistent style across all materials","Testing on real data and measuring the effect","A video","A slide presentation for management and colleagues"],1,"Testing and a metric separate a project from an idea."],
-   ["What should you show an employer first?",["The length and complexity of your prompts and how many tools you used","The task, the solution, quality control and the measured effect","A list of articles read, courses completed and certificates earned","Chat screenshots"],1,"Business results and method are the strongest argument."]
+   ["Which process fits the capstone best?",["A one-off task that’s long been put off","A repeating process of 2+ hours a week with a clear result","The company’s most complex process, where the effect of automation will be most visible","Any process that involves text"],1,"Repeatability and measurability are the basis for an effect."],
+   ["Without what can the project not be considered finished?",["Nice formatting and a consistent style across all materials","Testing on real data and measuring the effect","Without a demo video","A slide presentation for management and colleagues"],1,"Testing and a metric separate a project from an idea."],
+   ["What should you show an employer first?",["The length and complexity of your prompts and how many tools you used","The task, the solution, quality control and the measured effect","A list of articles read, courses completed and certificates earned","Screenshots of the model’s best answers"],1,"Business results and method are the strongest argument."]
   ],
   lab: {
    title: "Capstone project",
