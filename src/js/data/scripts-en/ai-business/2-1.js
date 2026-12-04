@@ -113,7 +113,7 @@ Content.script("ai-business-2-1", {
     "Counting from the model’s speed and forgetting human checking and edit time",
     "Forgetting the monthly service fee and the cost of tokens under heavy load on the system",
     "Using a spreadsheet",
-    "Measuring the baseline too carefully and over too long a period, which delays the pilot"
+    "Measuring on a week with normal load"
    ],
    0,
    "If an employee checks a draft for five minutes, savings are counted from those five minutes, not from zero."
@@ -132,7 +132,7 @@ Content.script("ai-business-2-1", {
   [
    "Why measure the baseline before the pilot?",
    [
-    "It’s a legal requirement",
+    "To report on the pilot to accounting",
     "To give the model example data so it can be trained on it",
     "Without it, it’s impossible to prove that things got better",
     "To reduce API costs"
@@ -144,7 +144,7 @@ Content.script("ai-business-2-1", {
    "What makes a pilot an experiment rather than a demo?",
    [
     "A beautiful presentation of results for management with quotes from the happiest participants",
-    "Using the newest model",
+    "Using the newest, most capable model",
     "Running it on the most successful and illustrative examples, picked by the project team in advance",
     "A metric, success threshold and timeframe set in advance, ideally with a control group"
    ],

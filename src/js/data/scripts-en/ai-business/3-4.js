@@ -110,9 +110,9 @@ Content.script("ai-business-3-4", {
    "What is escalation in an AI support process?",
    [
     "A planned handover of a case to a person when the cost of error is high or the model can’t cope",
-    "A system failure",
+    "An automatic retry when the model fails",
     "Raising the model’s priority in the provider’s queue when a customer waits too long for a reply",
-    "Sending the customer to the website"
+    "Sending the customer to the FAQ page"
    ],
    0,
    "Without escalation rules, the hardest requests get the least suitable answers."
@@ -122,8 +122,8 @@ Content.script("ai-business-3-4", {
    [
     "The customer’s tone and how irritated their latest messages sound",
     "The number of repeated messages or a key-customer flag in the CRM",
-    "Sarcasm",
-    "The topic of the request"
+    "Sarcasm in the customer’s last message",
+    "The topic of the request from free text"
    ],
    1,
    "Counters and CRM data give an exact answer, while the model recognizes text signals."
@@ -131,10 +131,10 @@ Content.script("ai-business-3-4", {
   [
    "Why does the operator need a summary on escalation?",
    [
-    "For the report",
+    "For the monthly escalation report",
     "To evaluate the model’s work on each case separately",
     "So the customer doesn’t have to explain everything again",
-    "To speed up the model"
+    "So the operator doesn’t have to read the conversation at all"
    ],
    2,
    "The operator opens the ticket and continues the conversation without asking the customer to retell it."
@@ -144,7 +144,7 @@ Content.script("ai-business-3-4", {
    [
     "To spend time",
     "Because complaints are rare and you can’t build statistics across all channels from them",
-    "The law requires random checks of a set share of all support dialogues every month",
+    "Complaints arrive late, while a sample is available immediately",
     "Missed escalations and wrong answers don’t always end in a complaint"
    ],
    3,

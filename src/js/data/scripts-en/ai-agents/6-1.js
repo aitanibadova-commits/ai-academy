@@ -107,7 +107,7 @@ Content.script("ai-agents-6-1", {
     "When the steps are fixed and known in advance, but there are many",
     "Whenever you need to save on model and tool calls",
     "When the steps aren’t known in advance and depend on what previous steps find",
-    "For any single API call"
+    "When the agent must answer a single simple question"
    ],
    2,
    "If a chain or one agent with tools can solve the task, choose those."
@@ -116,7 +116,7 @@ Content.script("ai-agents-6-1", {
    "Why make the plan explicit?",
    [
     "A model with an explicit plan runs faster and uses fewer tokens",
-    "Providers require it",
+    "Without an explicit plan the model can’t call tools",
     "With an explicit plan there’s no longer any need for step or budget limits",
     "It can be shown to a person, checked for risks and saved as task state"
    ],
@@ -127,8 +127,8 @@ Content.script("ai-agents-6-1", {
    "Which multi-agent pattern do teams usually start with for business tasks?",
    [
     "Hierarchical",
-    "Free-form",
-    "Random",
+    "With a free-form one, where agents negotiate among themselves",
+    "With a mesh, where every agent talks to every other",
     "Fully parallel without coordination"
    ],
    0,
@@ -139,7 +139,7 @@ Content.script("ai-agents-6-1", {
    [
     "Keep working quietly so the task still gets finished in the end",
     "Stop and return partial results with an honest note",
-    "Delete its work",
+    "Restart the task with a simplified plan",
     "Raise its own limit if the task is almost finished"
    ],
    1,

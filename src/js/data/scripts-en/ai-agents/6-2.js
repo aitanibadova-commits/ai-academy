@@ -118,7 +118,7 @@ Content.script("ai-agents-6-2", {
     "Finding the client in the CRM by ID",
     "Understanding what a partner wants from free text",
     "Matching a request against contract terms",
-    "Drafting a reply"
+    "Draft a reply to the partner"
    ],
    0,
    "Rules are more reliable as an ordinary scenario; the model handles judgment."
@@ -128,7 +128,7 @@ Content.script("ai-agents-6-2", {
    [
     "The agent works only at night, when system load is at its lowest",
     "The agent processes real requests, but its results are only compared with people’s work",
-    "The agent works without logs",
+    "The agent runs without logs so as not to influence people",
     "The agent sends replies to customers itself, but people can recall them later"
    ],
    1,
@@ -138,7 +138,7 @@ Content.script("ai-agents-6-2", {
    "Why agree on success metrics before launch?",
    [
     "Model providers require it when an agent is connected to production",
-    "To make the prompt shorter",
+    "So the prompt and model can be tuned to the metrics in advance",
     "So the launch decision rests on results on a task set, not on demo impressions",
     "Metrics are only needed for management reports and don’t affect the launch decision"
    ],

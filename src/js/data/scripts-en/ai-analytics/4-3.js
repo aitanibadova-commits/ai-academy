@@ -88,7 +88,7 @@ Content.script("ai-analytics-4-3", {
     "Check properties of the result on data: granularity, completeness, an independent total",
     "Read the query carefully once more, line by line, checking the syntax of every join it contains",
     "Ask the model whether it’s sure about the result and have it explain every line of the query in detail",
-    "Run it twice"
+    "Run it twice and compare the results"
    ],
    0,
    "A logical error often looks natural in the text."
@@ -98,7 +98,7 @@ Content.script("ai-analytics-4-3", {
    [
     "Sort the report by customer and scroll through it looking for gaps in the alphabet",
     "Compare with the source using NOT EXISTS or a LEFT JOIN with a NULL check",
-    "Count the columns",
+    "Compare row counts before and after the changes",
     "Look at the chart by customer"
    ],
    1,
@@ -107,7 +107,7 @@ Content.script("ai-analytics-4-3", {
   [
    "Why review a query in a new chat?",
    [
-    "It’s cheaper",
+    "In a new chat the model sees more context about the query",
     "New chats respond faster and don’t use up the daily message limit",
     "In the same chat the model tends to defend its own version",
     "In old chats the model gradually loses the text of the query"
@@ -119,8 +119,8 @@ Content.script("ai-analytics-4-3", {
    "What should you remember about EXPLAIN ANALYZE in PostgreSQL?",
    [
     "It only reads the plan, never the data",
-    "It deletes data",
-    "It works only on small tables",
+    "It saves the plan to speed up the next run",
+    "It only works with SELECT queries without joins",
     "It actually executes the query"
    ],
    3,

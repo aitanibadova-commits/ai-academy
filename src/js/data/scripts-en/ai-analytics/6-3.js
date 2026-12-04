@@ -116,7 +116,7 @@ Content.script("ai-analytics-6-3", {
     "With exporting all available data, so something interesting can be found in it later",
     "With choosing attractive charts and a report template that the data will later fill in",
     "With a precise question: metric, period, comparison and the decision at stake",
-    "With training a model"
+    "With choosing a model for the analysis"
    ],
    2,
    "A study that starts from data drowns in slices; one that starts from a question narrows the search."
@@ -125,8 +125,8 @@ Content.script("ai-analytics-6-3", {
    "Why write down in advance what will confirm a hypothesis?",
    [
     "To make the report longer, with a methodology section for the manager",
-    "pandas requires it",
-    "To avoid doing a data audit",
+    "So the model knows what answer is expected",
+    "So you can skip checking data once the criterion exists",
     "To guard against fitting an explanation to whatever chart comes out"
    ],
    3,
@@ -138,7 +138,7 @@ Content.script("ai-analytics-6-3", {
     "A switch of accounting system or data recording logic",
     "A seasonal promotion run by competitors in the same month",
     "A new report design with different colors and block order",
-    "Growth in headcount"
+    "A rise in catalogue prices"
    ],
    0,
    "That’s why the data audit comes before the first calculations: an accounting artifact is easy to mistake for a finding."
@@ -148,7 +148,7 @@ Content.script("ai-analytics-6-3", {
    [
     "The same change in the metric within each segment taken separately",
     "A change in the overall metric due to shifting segment weights",
-    "A bug in the code",
+    "A calculation error from averaging averages",
     "A seasonal fluctuation of the metric"
    ],
    1,

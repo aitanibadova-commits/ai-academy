@@ -107,7 +107,7 @@ Content.script("ai-analytics-4-2", {
    [
     "Its size in megabytes on the server’s disk",
     "The number of columns and their data types",
-    "Its sort order",
+    "The order in which rows are sorted by key",
     "What one row of the table means"
    ],
    3,
@@ -119,7 +119,7 @@ Content.script("ai-analytics-4-2", {
     "Orders with several payments repeat, and the sums add up the repeats",
     "Payments are stored in another currency and converted at the rate during the join",
     "The database is slow to refresh aggregates, so old and new values get summed together",
-    "NULLs are counted"
+    "Rows with NULL get into the join and count as zeros"
    ],
    0,
    "Aggregate the detailed table before joining."
@@ -130,7 +130,7 @@ Content.script("ai-analytics-4-2", {
     "Speeds up the query because the filter is applied before the tables are joined",
     "Removes unmatched rows, effectively making it an INNER JOIN",
     "Adds rows with NULLs on the left",
-    "Nothing"
+    "Nothing changes: LEFT JOIN keeps all left rows"
    ],
    1,
    "Move such a condition into ON."
@@ -141,7 +141,7 @@ Content.script("ai-analytics-4-2", {
     "COUNT(*)",
     "SUM(1)",
     "COUNT(DISTINCT order id)",
-    "AVG(id)"
+    "COUNT(item id)"
    ],
    2,
    "COUNT(*) would count lines, not orders."

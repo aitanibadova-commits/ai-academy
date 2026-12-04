@@ -104,7 +104,7 @@ Content.script("ai-business-2-2", {
    [
     "Too few participants for the result to be statistically significant at all",
     "Not measuring how things were before, so there’s nothing to compare with",
-    "Using a new model",
+    "Choosing a model that’s too new to have a track record",
     "Too short a timeframe for the pilot"
    ],
    1,
@@ -116,7 +116,7 @@ Content.script("ai-business-2-2", {
     "To make the report more detailed and convincing for management",
     "Management requires it; without risk metrics the pilot won’t be approved",
     "Speeding up is worthless if the number of errors grows",
-    "To slow down the pilot"
+    "To stop the pilot in time if it drags on"
    ],
    2,
    "A one-third speedup is worth nothing if errors double, so look at both types at once."
@@ -126,7 +126,7 @@ Content.script("ai-business-2-2", {
    [
     "After the pilot, looking at the results",
     "At the midpoint checkpoint",
-    "Never — impressions are enough",
+    "Once the first results are clear",
     "Before the pilot starts"
    ],
    3,
@@ -137,7 +137,7 @@ Content.script("ai-business-2-2", {
    [
     "It removes the influence of season, workload and other external factors",
     "Faster results than a regular pilot, because two groups are compared at once",
-    "Cheaper licenses",
+    "Lets you skip measuring the baseline",
     "More enthusiastic participants who are keener to try new things and give more feedback"
    ],
    0,

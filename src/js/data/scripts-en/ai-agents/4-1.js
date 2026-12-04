@@ -119,10 +119,10 @@ Content.script("ai-agents-4-1", {
   [
    "Why give nodes meaningful names?",
    [
-    "The platforms require it when you save a workflow",
+    "Without unique names the platform won’t save the workflow",
     "Expressions referring to them stay readable as the workflow grows",
     "A workflow with clear names runs noticeably faster",
-    "It hides the model"
+    "The model understands what is needed from the node names"
    ],
    1,
    "“Classify email” is readable in an expression; “Node 7” is not."
@@ -133,7 +133,7 @@ Content.script("ai-agents-4-1", {
     "Written directly into the node settings",
     "In the model’s system prompt",
     "In the platform’s credentials store",
-    "In the workflow’s name"
+    "In workflow variables visible to every editor"
    ],
    2,
    "Then the key isn’t exported with the workflow and can be replaced in one place."
@@ -142,7 +142,7 @@ Content.script("ai-agents-4-1", {
    "What is the right way to test a workflow?",
    [
     "Run it on live customer emails after every edit to see real results straight away",
-    "Test only the model node",
+    "Test only the model node carefully: the rest is deterministic",
     "Check the first example and assume the rest will behave the same way",
     "Run a set of saved test inputs, including empty and unusual ones, through to the end"
    ],

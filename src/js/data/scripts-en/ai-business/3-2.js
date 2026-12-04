@@ -110,9 +110,9 @@ Content.script("ai-business-3-2", {
    "Why check transcripts before a mass launch?",
    [
     "To lower the cost of processing each call and cut the bill for API usage overall",
-    "The model can’t read transcripts",
+    "The model can’t understand spoken language without editing",
     "If the manager’s and customer’s lines are mixed up, the conclusions will be wrong",
-    "For legal reasons only"
+    "Transcripts must be anonymised as lawyers require"
    ],
    2,
    "Speech recognition errors and speaker-label mix-ups carry straight into the summary and conclusions."
@@ -120,7 +120,7 @@ Content.script("ai-business-3-2", {
   [
    "What does the “not discussed” rule in a summary prompt do?",
    [
-    "Shortens the summary",
+    "The summary becomes shorter and quicker to read",
     "Speeds up call processing, because empty topics are skipped entirely",
     "Hides the customer’s sensitive data from the final summary",
     "Protects against the model filling in what it expects"
@@ -133,8 +133,8 @@ Content.script("ai-business-3-2", {
    [
     "By a checklist of actions, with yes/no/partly and a quote for each item",
     "With the question “did the call go well” and an overall score from one to five",
-    "By call length",
-    "By the customer’s tone"
+    "By the share of time the manager spoke",
+    "By the customer’s tone at the end of the call"
    ],
    0,
    "A checklist with quotes shows which items a manager skips systematically."
@@ -144,8 +144,8 @@ Content.script("ai-business-3-2", {
    [
     "The model by eye, after reading all of the month’s transcripts in one big request",
     "A spreadsheet, after the model has extracted the objections in a single format",
-    "The manager from memory",
-    "No one — it doesn’t matter"
+    "The sales lead after listening to calls",
+    "The model, in the same per-call summary"
    ],
    1,
    "The model finds themes well, but counting is more reliable in a spreadsheet."

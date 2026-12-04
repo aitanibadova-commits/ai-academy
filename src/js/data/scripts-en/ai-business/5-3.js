@@ -111,10 +111,10 @@ Content.script("ai-business-5-3", {
   [
    "Which process is a good fit for the final project?",
    [
-    "A rare, unique task",
+    "A rare task where AI will shine the most",
     "A frequent process with a clear input and result that takes noticeable time",
     "A process where errors are very costly and hard to check",
-    "All processes of a department at once"
+    "Several of the team’s processes at once, so the effect is bigger"
    ],
    1,
    "Start with one narrow, frequent process and one input channel."
@@ -122,7 +122,7 @@ Content.script("ai-business-5-3", {
   [
    "What should happen when the model’s answer fails validation?",
    [
-    "The case is quietly skipped",
+    "The case is skipped and goes into the weekly report",
     "Accept the answer as is and flag it in the log",
     "Retry once, then send the case to a person",
     "Stop the whole workflow until a developer fixes the prompt and restarts it"
@@ -134,8 +134,8 @@ Content.script("ai-business-5-3", {
    "What is shadow mode?",
    [
     "Running the workflow at night, when load on systems and staff is lowest",
-    "Hiding the workflow from management",
-    "Running without a log",
+    "Running the workflow on test data only",
+    "Workflow answers go straight to customers and people check them later",
     "The workflow processes the real flow in parallel with people, and its results are only compared, not used"
    ],
    3,
@@ -145,9 +145,9 @@ Content.script("ai-business-5-3", {
    "Why does a workflow need an owner?",
    [
     "Someone must receive error notifications, review disputed cases and update prompts",
-    "For reporting to management",
+    "So there’s someone to blame for the model’s mistakes",
     "To manually approve every case before the workflow passes it on",
-    "The law requires it"
+    "Without an owner the provider won’t issue an API key"
    ],
    0,
    "Without an owner and metrics, a month later no one knows whether the workflow works."

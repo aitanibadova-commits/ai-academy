@@ -124,7 +124,7 @@ Content.script("ai-agents-1-3", {
     "Calculating a total with discount rules",
     "Understanding a customer’s free-text email",
     "Writing a proposal text",
-    "Summarizing a meeting"
+    "Summarise a meeting from its transcript"
    ],
    0,
    "Calculations and lookups are done precisely and cheaply by code."
@@ -134,7 +134,7 @@ Content.script("ai-agents-1-3", {
    [
     "It uses a fast and inexpensive model",
     "You can’t describe its output in one clear sentence",
-    "It runs in parallel",
+    "It runs in parallel with other steps",
     "It is followed by a mandatory human checkpoint step"
    ],
    1,

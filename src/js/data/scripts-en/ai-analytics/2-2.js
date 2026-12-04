@@ -111,7 +111,7 @@ Content.script("ai-analytics-2-2", {
    [
     "To clean the whole file at once and return a finished table without notes",
     "A diagnosis: a list of problems with columns and example rows",
-    "A dashboard",
+    "Charts of the main columns right away",
     "A short summary of what is in the data and the conclusions that can be drawn"
    ],
    1,
@@ -123,7 +123,7 @@ Content.script("ai-analytics-2-2", {
     "Over the original columns, so the table has no extra columns and no confusion",
     "In a different file, deleting the source as no longer needed",
     "In new columns or a separate sheet, keeping the raw data",
-    "Nowhere — only in charts"
+    "Into a separate copy that you later paste over the source"
    ],
    2,
    "You’ll need the source when a new problem turns up."
@@ -132,7 +132,7 @@ Content.script("ai-analytics-2-2", {
    "How can you catch a day-month mix-up in dates?",
    [
     "Sort by year and look at the first and last rows of the table",
-    "Count the rows",
+    "Filter out values that weren’t recognised as dates",
     "Ask the model whether it’s sure about the format",
     "Check a row where the day is greater than twelve"
    ],
@@ -145,7 +145,7 @@ Content.script("ai-analytics-2-2", {
     "Some numbers were stored as text and weren’t counted before",
     "The sum formula is wrong and now counts some rows twice after the edit",
     "Some rows with amounts were accidentally deleted while cleaning spaces",
-    "Nothing"
+    "The spaces counted as zeros and shifted the total"
    ],
    0,
    "It’s worth noting in the report."

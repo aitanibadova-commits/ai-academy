@@ -88,7 +88,7 @@ Content.script("ai-business-4-3", {
     "How the expert does the work today, shown on a real case",
     "An old instruction approved several years ago by the department’s management",
     "A template from the internet",
-    "The model’s general knowledge of how such processes usually work"
+    "A typical process the model describes"
    ],
    0,
    "An old instruction is often outdated, and a living expert shows the current process and its caveats."
@@ -98,8 +98,8 @@ Content.script("ai-business-4-3", {
    [
     "A noun, like “document check”",
     "A verb, a performer and a result",
-    "Just the name of the system",
-    "A paragraph about the step’s history"
+    "The system and screen where the step happens",
+    "The step’s goal and why it’s needed"
    ],
    1,
    "A step with a performer and result can be executed without questions."
@@ -108,7 +108,7 @@ Content.script("ai-business-4-3", {
    "What is usually missing from procedures?",
    [
     "Titles, a clear structure of sections and a linked table of contents",
-    "Step numbers",
+    "Links to the systems where each step happens",
     "Exceptions: what to do when something goes off the main path",
     "The company logo, owner contacts and the date of the last review"
    ],
@@ -119,7 +119,7 @@ Content.script("ai-business-4-3", {
    "When is an SOP ready?",
    [
     "When the expert has read and approved it without remarks",
-    "When it’s longer than five pages",
+    "When every click is described in it",
     "When the model wrote it from the expert interview transcript and checked it itself",
     "When someone who has never done the process can work from it"
    ],

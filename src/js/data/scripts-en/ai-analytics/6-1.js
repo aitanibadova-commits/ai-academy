@@ -91,8 +91,8 @@ Content.script("ai-analytics-6-1", {
    [
     "Which decision they’ll make looking at the screen, and how often",
     "Which charts, colors and fonts they want on the main screen",
-    "Which BI tool to use",
-    "How many filters to add"
+    "Which BI tool they’re used to",
+    "How many filters and tabs they need"
    ],
    0,
    "The answer determines metrics and detail."
@@ -102,8 +102,8 @@ Content.script("ai-analytics-6-1", {
    [
     "Shares take up more storage space and slow down the nightly refresh of the data mart",
     "So shares are recalculated correctly for any grouping instead of averaging percentages",
-    "BI tools can’t display percentages",
-    "It’s faster to type"
+    "BI tools round ready-made percentages badly",
+    "It makes the data mart easier to eyeball"
    ],
    1,
    "Conversion = sum of payments / sum of leads."
@@ -112,7 +112,7 @@ Content.script("ai-analytics-6-1", {
    "What makes a KPI card meaningful?",
    [
     "A large font and a number clearly visible from anywhere in the meeting room",
-    "An animation",
+    "Colour coding: green is good, red is bad",
     "A comparison with a comparable previous period or the plan",
     "A bright color that draws attention to the figure on the screen"
    ],
@@ -123,7 +123,7 @@ Content.script("ai-analytics-6-1", {
    "What should be checked before showing a dashboard?",
    [
     "Only the colors, fonts and labels on the charts",
-    "Nothing",
+    "How fast the dashboard loads",
     "The BI tool’s version and the dashboard’s compatibility with the client’s mobile app",
     "Reconciliation with the source, extreme filters, empty values and division by zero"
    ],

@@ -83,7 +83,7 @@ Content.script("ai-agents-3-1", {
    [
     "The model itself while it generates the answer",
     "The API provider, automatically on its own servers, without your code",
-    "The user",
+    "The user, by confirming each call in the chat",
     "Your program, which receives the model’s structured request"
    ],
    3,
@@ -95,7 +95,7 @@ Content.script("ai-agents-3-1", {
     "The description: what it does, when to use it and what it returns",
     "The tool’s internal code, which the model reads before every single call",
     "The tool’s position in the list: the model favours the first ones it sees",
-    "The length of the name"
+    "The tool’s name: the model guesses its purpose from it"
    ],
    0,
    "A clear description reduces wrong tool choices."
@@ -106,7 +106,7 @@ Content.script("ai-agents-3-1", {
     "Run the tool anyway, since the model decided so",
     "Don’t run it; return an error result with a clear explanation",
     "Silently skip the call and carry on as if it succeeded",
-    "Restart the conversation"
+    "Ask the model to rephrase the arguments and run it again"
    ],
    1,
    "Seeing the reason, the model can correct itself."
@@ -114,7 +114,7 @@ Content.script("ai-agents-3-1", {
   [
    "Why log every iteration of the loop?",
    [
-    "It is required by the API",
+    "Without a log the provider won’t return tool results",
     "A log speeds the agent up on the next iterations",
     "Without a log, debugging an agent turns into guesswork",
     "To show the user a detailed account of the work right in the chat"

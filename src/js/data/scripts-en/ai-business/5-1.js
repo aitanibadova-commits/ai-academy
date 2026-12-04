@@ -112,9 +112,9 @@ Content.script("ai-business-5-1", {
   [
    "Where should an AI strategy start?",
    [
-    "With choosing the newest model",
+    "With choosing a model and provider",
     "With buying subscriptions for all departments",
-    "With hiring developers",
+    "With hiring an AI development team",
     "With the company’s business goals"
    ],
    3,
@@ -126,7 +126,7 @@ Content.script("ai-business-5-1", {
     "A project with high value and low complexity",
     "A project with high value and high complexity",
     "Any cheap project",
-    "A project without metrics, so it can’t visibly fail"
+    "A project competitors are already doing"
    ],
    0,
    "Quick wins deliver results in weeks and build the team’s trust."
@@ -134,10 +134,10 @@ Content.script("ai-business-5-1", {
   [
    "Why build a shared foundation?",
    [
-    "To slow down projects",
+    "So all projects go through one team",
     "Many initiatives rely on the same services, data rules and training",
     "To replace business owners with a centralised artificial intelligence team",
-    "To justify the budget"
+    "To get a volume discount from the provider"
    ],
    1,
    "Building the foundation once is cheaper than having each department solve it anew."
@@ -146,7 +146,7 @@ Content.script("ai-business-5-1", {
    "How often should the roadmap be revised?",
    [
     "Never: it is approved once for the whole period",
-    "Every day",
+    "Every month, as new models come out",
     "About once a quarter, based on results",
     "Only when the company’s management changes"
    ],

@@ -85,7 +85,7 @@ Content.script("ai-analytics-6-4", {
    [
     "The repeat-purchase share in the partner channel fell by five points last quarter",
     "The overall drop in repeat purchases is explained by changes in one partner channel",
-    "Other channels didn’t change",
+    "The other channels didn’t change over the quarter",
     "Revisit the partner program terms and test the change on some partners"
    ],
    3,
@@ -96,8 +96,8 @@ Content.script("ai-analytics-6-4", {
    [
     "It may be a confounder such as region, so check within segments or run an experiment",
     "Long delivery definitely scares customers off, so it must be cut everywhere at once",
-    "Delivery has no effect at all",
-    "The data is wrong"
+    "Delivery has no effect: only prices matter",
+    "The data must be wrong, since the conclusion is unexpected"
    ],
    0,
    "A correlation becomes a cause only after checks within segments or an experiment."
@@ -119,7 +119,7 @@ Content.script("ai-analytics-6-4", {
     "Name a plausible figure and send the correction by email after the meeting",
     "Ask AI right during the meeting and read out its answer, citing it as the source",
     "Honestly say it wasn’t checked, why it matters and how to check it",
-    "Change the subject"
+    "Steer to a nearby topic where you have data"
    ],
    2,
    "One invented figure devalues all the correct ones, while an honest answer builds trust."

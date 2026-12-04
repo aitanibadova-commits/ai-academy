@@ -111,8 +111,8 @@ Content.script("ai-business-4-2", {
    "What is AI’s role in building a financial model?",
    [
     "Calculating the final numbers right in the chat, with no spreadsheet, as a yearly forecast",
-    "Replacing the CFO",
-    "Forecasting the market without data",
+    "Supply industry profitability benchmarks for the assumptions",
+    "Forecast demand from general knowledge of the market",
     "Designing the structure, writing and checking formulas, while the spreadsheet calculates"
    ],
    3,
@@ -123,8 +123,8 @@ Content.script("ai-business-4-2", {
    [
     "A bare number inside a formula that won’t change when the scenario changes",
     "A number on the assumptions sheet that feeds several formulas at once",
-    "A cell-protection password",
-    "A chart"
+    "A value copied from another sheet as text",
+    "A total pinned to the top of the sheet"
    ],
    0,
    "All input numbers belong on the assumptions sheet, and formulas refer only there."
@@ -134,8 +134,8 @@ Content.script("ai-business-4-2", {
    [
     "Because of an error in the profit formula that leaves out part of the costs",
     "Profit and cash flow differ: payment delays, advances, equipment purchases",
-    "Because of taxes only",
-    "This can’t happen"
+    "Because of taxes paid in advance",
+    "If profit was calculated without depreciation"
    ],
    1,
    "A separate cash flow block shows the month with the lowest balance."
@@ -146,7 +146,7 @@ Content.script("ai-business-4-2", {
     "The model’s color scheme, sheet formatting and tab order",
     "Who owns the model and who last edited each formula",
     "How much the output depends on each key driver",
-    "How many sheets there are"
+    "How the total changes from month to month"
    ],
    2,
    "The result often depends almost entirely on one or two assumptions — those are the ones to refine."

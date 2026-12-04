@@ -110,7 +110,7 @@ Content.script("ai-analytics-2-1", {
     "Consistency",
     "Completeness",
     "Timeliness",
-    "Volume"
+    "Accuracy"
    ],
    0,
    "Check unique values and duplicates."
@@ -120,7 +120,7 @@ Content.script("ai-analytics-2-1", {
    [
     "To sort and filter the table by its key more quickly",
     "One record counted twice inflates every total",
-    "It’s required by Excel",
+    "Without a unique key you can’t build a pivot table",
     "To find the newest record for every customer"
    ],
    1,
@@ -132,7 +132,7 @@ Content.script("ai-analytics-2-1", {
     "Spend an hour carefully looking through the table row by row by eye",
     "Ask the model whether the data looks fine and request a list of problems it found",
     "Reconciling a total with a figure known from another source",
-    "Counting the columns"
+    "Check that the row count matches what you expected"
    ],
    2,
    "One reconciliation often catches more problems than an hour of looking."
@@ -142,7 +142,7 @@ Content.script("ai-analytics-2-1", {
    [
     "Accepted as fact if they sound plausible",
     "Ignored entirely",
-    "Used only to label the charts",
+    "Accept them if the model explained its guess",
     "Confirmed with the data owner"
    ],
    3,

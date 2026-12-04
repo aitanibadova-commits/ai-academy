@@ -108,7 +108,7 @@ Content.script("ai-agents-5-2", {
     "At each further step the agent switches to a more expensive model",
     "Providers charge an extra fee for any task that lasts longer than a minute",
     "Each step resends the prompt, tool descriptions and the growing history",
-    "Output tokens get cheaper over time"
+    "Every tool call is billed separately at a fixed price"
    ],
    2,
    "The tenth step carries everything accumulated over the previous nine."
@@ -117,7 +117,7 @@ Content.script("ai-agents-5-2", {
    "What breaks prefix caching?",
    [
     "Long tool descriptions that don’t fit into the cache in full",
-    "Using several tools",
+    "Using several tools in one request",
     "Sending some requests via the Batch API instead of a normal synchronous call",
     "Putting the current time or random IDs at the start of the system prompt"
    ],
@@ -130,7 +130,7 @@ Content.script("ai-agents-5-2", {
     "Retry with increasing delay and jitter, and queue tasks under load",
     "Retry the request in a tight loop until the provider finally succeeds",
     "Switch to another provider at once and never go back",
-    "Drop the task silently"
+    "Drop the task and tell the user the service is unavailable"
    ],
    0,
    "Respect the retry header and cap how many agents run at once."
@@ -141,7 +141,7 @@ Content.script("ai-agents-5-2", {
     "For an interactive agent loop where each step waits for the last",
     "For independent calls whose results aren’t needed right away",
     "When a user is waiting a few seconds for a reply in the chat",
-    "Only for image models"
+    "For tasks where each call depends on a human reply"
    ],
    1,
    "Each step of an agent loop depends on the previous one, so batch suits separate calls."

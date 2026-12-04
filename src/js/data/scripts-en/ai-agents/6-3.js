@@ -109,7 +109,7 @@ Content.script("ai-agents-6-3", {
    [
     "A full record of one task: every model and tool call with inputs, outputs and time, linked by a task ID",
     "A chart of the agent’s average response time by day and hour over the past month",
-    "A list of API errors only",
+    "A time-sorted list of API errors",
     "The history of system prompt changes with the date, author and text of each version"
    ],
    0,
@@ -121,7 +121,7 @@ Content.script("ai-agents-6-3", {
     "So the model gets events in batches and understands context better",
     "To smooth peaks, stay within limits and not lose tasks on failures",
     "To skip logging: the queue itself keeps the full event history",
-    "Queues make calls free"
+    "A queue lets you skip spending limits"
    ],
    1,
    "The number of workers is the main knob for throughput."
@@ -129,7 +129,7 @@ Content.script("ai-agents-6-3", {
   [
    "What protects against a customer getting two emails after a retry?",
    [
-    "A bigger model",
+    "Having the model check the email text before sending",
     "A longer timeout, so the first email goes out before the retry",
     "An idempotency key checked before each external action",
     "Disabling retries entirely for every step of the workflow"
@@ -141,7 +141,7 @@ Content.script("ai-agents-6-3", {
    "How should a new agent version be rolled out?",
    [
     "To all users at once, to gather feedback faster and fix the errors quickly",
-    "Only after a month without changes",
+    "After a month of tests on a production copy — to everyone at once",
     "Swap it in quietly without recording the version in traces, so analytics aren’t confused",
     "Gradually: task set, a small share of traffic, metric comparison, then everyone, with fast rollback"
    ],

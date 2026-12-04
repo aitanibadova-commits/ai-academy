@@ -116,7 +116,7 @@ Content.script("ai-business-1-2", {
    [
     "With a map of a specific process broken into steps",
     "With choosing the most powerful model on the market and testing it",
-    "With a chatbot on the website",
+    "With a website chatbot, where AI is most visible",
     "With buying licenses for the whole company and general training"
    ],
    0,
@@ -127,8 +127,8 @@ Content.script("ai-business-1-2", {
    [
     "Analyzing rare supply contracts with non-standard terms, penalties and exceptions",
     "Extracting fields from frequent, uniform incoming requests with quick checking",
-    "Calculating warehouse balances",
-    "Choosing a supplier"
+    "Calculating stock levels from delivery notes",
+    "The final choice of supplier in a tender"
    ],
    1,
    "The best candidates are frequent, uniform, with a low cost of error and quick verification."
@@ -137,9 +137,9 @@ Content.script("ai-business-1-2", {
    "Why shouldn’t a model be the source of precise figures?",
    [
     "Models can’t read numbers and mix up digits whatever the length of the answer is",
-    "It’s forbidden by law",
+    "Providers don’t contractually guarantee numeric accuracy",
     "Calculations and reconciliations are done more reliably by a database, formula or script",
-    "Numbers make the answers longer"
+    "Models round all numbers to whole values"
    ],
    2,
    "The model can help write a formula, but it phrases its own errors just as smoothly."
@@ -148,7 +148,7 @@ Content.script("ai-business-1-2", {
    "When does automating a step save little?",
    [
     "When the step is frequent and repeated many times a day",
-    "When the input is uniform",
+    "When the input data is uniform",
     "When the cost of an error at this step is low",
     "When checking the result takes as long as doing the work"
    ],

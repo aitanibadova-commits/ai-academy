@@ -106,7 +106,7 @@ Content.script("ai-analytics-3-1", {
    [
     "Only the name of the function you need and the desired result in one line",
     "The sheet and column layout, a few sample rows, the program version and language",
-    "The whole workbook",
+    "A sample formula copied from another sheet",
     "Nothing extra — the model can see the open table in full, with all of its sheets"
    ],
    1,
@@ -116,7 +116,7 @@ Content.script("ai-analytics-3-1", {
    "Why ask the model to list assumptions?",
    [
     "To make the answer more detailed and convincing for colleagues who read it",
-    "It’s required by Excel",
+    "Without a list of assumptions the formula won’t pass syntax checking",
     "Each assumption, like “codes are unique,” tells you what to check",
     "So the formula needn’t be tested on data"
    ],
@@ -128,7 +128,7 @@ Content.script("ai-analytics-3-1", {
    [
     "The formula slows down noticeably on large tables with thousands of rows",
     "This function doesn’t work in Google Sheets and breaks the file when opened",
-    "None",
+    "It hides errors only when printing, not on screen",
     "Unexpected errors vanish along with expected ones"
    ],
    3,
@@ -140,7 +140,7 @@ Content.script("ai-analytics-3-1", {
     "After it passes on a few control rows with known answers",
     "Straight away, to see results on every row and spot errors by eye",
     "Once the model confirms that the formula is correct",
-    "Never"
+    "As soon as the formula works on the first row"
    ],
    0,
    "Include an empty value, a duplicate and an unusual format among the control rows."

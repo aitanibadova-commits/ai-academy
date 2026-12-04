@@ -87,7 +87,7 @@ Content.script("ai-content-2-2", {
    [
     "A thesis — one statement of what the reader should understand or do",
     "Choosing a color scheme and illustration style",
-    "Hashtags",
+    "A set of hashtags and keywords",
     "A finished catchy headline that the content of the post is then fitted to"
    ],
    0,
@@ -98,7 +98,7 @@ Content.script("ai-content-2-2", {
    [
     "To make the prompt longer: models obey detailed requests with lots of context better",
     "It sets the text apart, and the model mustn’t invent it",
-    "The model requires source material, or it refuses to write",
+    "Without it the model will refuse to write on a niche topic",
     "To save time"
    ],
    1,
@@ -110,7 +110,7 @@ Content.script("ai-content-2-2", {
     "Outlines look neater and are easier to show to a manager for approval",
     "Without a ready outline the model can’t write long texts coherently and in order",
     "An outline can be fixed in a minute, while rewriting a text takes long",
-    "Platforms require it"
+    "Platforms rank structured texts higher"
    ],
    2,
    "When the structure is right, the draft comes out with almost no edits."
@@ -119,8 +119,8 @@ Content.script("ai-content-2-2", {
    "How should a long article be generated?",
    [
     "In one big request, so the model keeps the whole text in mind at once",
-    "Only the conclusion",
-    "Backward from the end",
+    "The conclusion first, then the rest",
+    "Several full versions, then stitch the best parts",
     "Outline first, then each section separately with a reminder of the thesis"
    ],
    3,

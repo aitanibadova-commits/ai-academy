@@ -112,7 +112,7 @@ Content.script("ai-agents-1-2", {
     "The workflow has less code and a simpler interface",
     "The model is too large to work freely",
     "You can draw the task’s path in advance",
-    "The task involves text"
+    "The task involves a lot of incoming natural-language text"
    ],
    2,
    "If the steps are the same or follow clear rules, a workflow is more reliable and cheaper."
@@ -133,7 +133,7 @@ Content.script("ai-agents-1-2", {
    [
     "Each decision may be inaccurate, and an early error derails the rest",
     "Models get tired and slow down towards the end of a chain",
-    "Long chains are illegal",
+    "The model runs long chains more slowly, and checks make up for it",
     "Checks speed the agent up and save tokens at every step of a long chain"
    ],
    0,

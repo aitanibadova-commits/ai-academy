@@ -108,7 +108,7 @@ Content.script("ai-agents-2-1", {
     "The chain runs faster because all of its steps can run in parallel",
     "Fewer tokens are spent at every single step, since each model sees only its own fragment",
     "A first-step error doesn’t quietly pass through the whole chain",
-    "The model writes longer answers"
+    "The model sees the whole chain history at every step"
    ],
    2,
    "If a check fails, the step is repeated or the task goes to a person."
@@ -140,7 +140,7 @@ Content.script("ai-agents-2-1", {
    [
     "When the answer on that path differs only in tone and style",
     "When it has its own data, tools or safety rules",
-    "Always — more paths are better",
+    "Always: the more paths, the more accurate the answers",
     "Never: one shared path should handle every task with one prompt"
    ],
    1,

@@ -106,7 +106,7 @@ Content.script("ai-content-2-1", {
    [
     "The model is outdated and doesn’t know recent topics and formats",
     "The request is too long, so the model loses the main point",
-    "Ideas are always banal",
+    "The model deliberately avoids controversial topics",
     "The model returns the most probable answers for a general input"
    ],
    3,
@@ -118,7 +118,7 @@ Content.script("ai-content-2-1", {
     "What only you have: customer questions, objections, data, experience",
     "Lists of trending topics from analytics services and weekly roundups",
     "Competitors’ headlines",
-    "Random words"
+    "Random word combinations for freshness"
    ],
    0,
    "Ideas that grow from your audience’s real questions are by definition not banal."
@@ -128,8 +128,8 @@ Content.script("ai-content-2-1", {
    [
     "To save tokens: evaluating in the same request costs several times more",
     "Evaluating along the way kills unusual ideas that seem strange at first",
-    "The model can’t evaluate ideas",
-    "It’s required by the plan"
+    "The model judges ideas poorly while there are few of them",
+    "It makes it easier to count the ideas"
    ],
    1,
    "Broad generation first, then strict selection as a separate step."
@@ -138,9 +138,9 @@ Content.script("ai-content-2-1", {
    "What should a selected idea become before writing?",
    [
     "Straight into a finished text while the idea is fresh and still has energy",
-    "A hashtag and a short caption",
+    "Into a headline and short caption",
     "A short brief: for whom, the main idea, format, what makes it different",
-    "A survey"
+    "Into a poll for followers"
    ],
    2,
    "An idea without a brief often turns into generic text during writing."

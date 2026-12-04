@@ -91,7 +91,7 @@ Content.script("ai-content-1-3", {
    [
     "A realistic publishing rhythm you can sustain",
     "The color scheme and fonts for all future posts",
-    "The number of hashtags",
+    "A set of hashtags for each section",
     "The publishing schedules of the main competitors"
    ],
    0,
@@ -103,7 +103,7 @@ Content.script("ai-content-1-3", {
     "It makes the table more detailed and clearer for the manager who approves it",
     "A key idea is half a finished post, unlike a bare topic",
     "Platforms require it when you upload scheduled posts via a planner",
-    "It replaces the date"
+    "It replaces the publication date field"
    ],
    1,
    "“Résumé mistakes” says nothing; a stated idea shows what to write."
@@ -111,10 +111,10 @@ Content.script("ai-content-1-3", {
   [
    "Who should enter event and holiday dates?",
    [
-    "The model, by guessing",
-    "No one",
+    "The model, from what it knows about holidays",
+    "The scheduling service, automatically",
     "You, by hand, after checking",
-    "The platform"
+    "The model, if asked to cite a source"
    ],
    2,
    "The model may get the dates of holidays and industry events wrong."
@@ -123,8 +123,8 @@ Content.script("ai-content-1-3", {
    "Why keep a reserve of evergreen posts?",
    [
     "To post more often than the main plan allows and grow reach faster",
-    "For SEO",
-    "To replace the main plan",
+    "So search engines see regular updates",
+    "To eventually replace the main plan with it",
     "So the plan survives when something goes wrong"
    ],
    3,

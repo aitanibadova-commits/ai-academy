@@ -110,7 +110,7 @@ Content.script("ai-business-3-1", {
    [
     "Models can’t count and mix up the order of numbers on a one-to-ten scale",
     "Without descriptions of the levels, the numbers come out random",
-    "It’s too short",
+    "The model always gives middling scores, around five",
     "The CRM doesn’t support decimal numbers and rounds every score"
    ],
    1,
@@ -120,7 +120,7 @@ Content.script("ai-business-3-1", {
    "Why ask the model for quotes from the lead?",
    [
     "To make the answer longer and look better justified to the head of the sales team",
-    "For SEO",
+    "So the model paraphrases the request less",
     "So a manager can verify the conclusion in seconds and catch invented signs",
     "So the customer sees their own words in the email and feels they were read carefully"
    ],
@@ -131,7 +131,7 @@ Content.script("ai-business-3-1", {
    "What makes an email personal?",
    [
     "A compliment to the company and its successes",
-    "The recipient’s name in the subject line",
+    "The recipient’s name in the subject and first line",
     "A detailed description of the product and all its features",
     "A specific reason and facts from the customer card"
    ],
@@ -143,7 +143,7 @@ Content.script("ai-business-3-1", {
    [
     "Write shorter and not mention what isn’t in the card",
     "Make up plausible details so the email sounds personal",
-    "Refuse to write",
+    "Refuse to write until the card is filled in",
     "Search the internet for the missing client data and not cite any links"
    ],
    0,

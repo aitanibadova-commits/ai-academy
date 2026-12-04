@@ -110,7 +110,7 @@ Content.script("ai-business-4-4", {
    [
     "The model, from the request text and amount",
     "Explicit workflow rules and an authority matrix",
-    "The requester",
+    "The requester, naming the approver in the request",
     "Whoever answers first in the approvers’ shared chat"
    ],
    1,
@@ -122,7 +122,7 @@ Content.script("ai-business-4-4", {
     "Fill in a plausible value from similar requests",
     "Reject the request",
     "Return null so the workflow asks the requester",
-    "Approve the request and flag the missing field for the accountant"
+    "Mark the request as urgent"
    ],
    2,
    "The workflow asks a clarifying question before the request moves on."
@@ -131,8 +131,8 @@ Content.script("ai-business-4-4", {
    "Why phrase policy flags as “possible non-compliance”?",
    [
     "To sound polite towards the person who submitted it",
-    "It’s required by n8n for any text field in a workflow",
-    "To hide problems",
+    "That way the model makes fewer wording mistakes",
+    "To relieve the model of responsibility for mistakes",
     "The flag is a hint for the approver, not a verdict"
    ],
    3,
@@ -143,8 +143,8 @@ Content.script("ai-business-4-4", {
    [
     "The model has no right to approve and outputs only fields and flags in a rigid schema",
     "A longer prompt that explicitly forbids the model from obeying any text found in documents",
-    "Faster processing",
-    "Turning off the log"
+    "Having a second model check the document first",
+    "Stripping formatting from documents"
    ],
    0,
    "Even if a document says the request is approved, the model can’t change its status."

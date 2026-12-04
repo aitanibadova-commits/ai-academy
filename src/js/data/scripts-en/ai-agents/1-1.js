@@ -117,7 +117,7 @@ Content.script("ai-agents-1-1", {
     "It runs on a larger, more expensive model with a bigger context window",
     "The model itself chooses the next step as it works",
     "It has a nicer interface, more settings and a detailed chat history",
-    "It never makes mistakes"
+    "It can be handed a whole task without any checks at all"
    ],
    1,
    "In a chatbot a person chooses the step, in a workflow a developer does in advance, in an agent the model does."
@@ -138,7 +138,7 @@ Content.script("ai-agents-1-1", {
    [
     "Code is easier to read and maintain than long model instructions in natural language",
     "Models usually ignore any limits that are written into the instructions as text",
-    "It makes the agent faster",
+    "Code lets the model extend the limit itself when the task is nearly done",
     "It fires even when the model is sure it just needs a bit more"
    ],
    3,
@@ -149,7 +149,7 @@ Content.script("ai-agents-1-1", {
    [
     "The agent adjusts its plan based on what it observes",
     "The tools themselves write the final answer to the user",
-    "Results are shown to the customer",
+    "Tool results are shown to the customer verbatim as the answer",
     "It doesn’t: only the system prompt determines quality"
    ],
    0,

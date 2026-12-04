@@ -110,7 +110,7 @@ Content.script("ai-content-1-4", {
    [
     "It was trained badly on literary texts and personal blogs",
     "It picks the most probable words for the task",
-    "It’s tired",
+    "Its safety settings restrict it",
     "It always copies the style of one popular author"
    ],
    1,
@@ -122,7 +122,7 @@ Content.script("ai-content-1-4", {
     "A list of adjectives describing your tone",
     "The guide’s title and a brief brand description",
     "Sample excerpts from your own texts",
-    "Its length"
+    "A detailed description of the target audience"
    ],
    2,
    "Samples let the model see the phrasing pattern rather than guess it."
@@ -130,9 +130,9 @@ Content.script("ai-content-1-4", {
   [
    "What should you do when a generation contains a phrase foreign to you?",
    [
-    "Ignore it",
-    "Switch models",
-    "Delete the whole text",
+    "Leave it: readers won’t notice",
+    "Switch to a different model",
+    "Regenerate the text without changes",
     "Add it to the list of bans"
    ],
    3,
@@ -143,7 +143,7 @@ Content.script("ai-content-1-4", {
    [
     "Personal stories and first-person experience",
     "Sentence length and paragraph rhythm",
-    "Paragraph breaks",
+    "Subheadings and paragraph breaks",
     "Synonyms for your favourite words"
    ],
    0,

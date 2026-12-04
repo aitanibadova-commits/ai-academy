@@ -84,7 +84,7 @@ Content.script("ai-agents-5-3", {
    "Why isn’t a ban in the system prompt enough?",
    [
     "System prompts are too short to hold all the necessary restrictions",
-    "Bans slow the model down",
+    "Prohibitions make the model cautious and get in the way of the task",
     "Providers truncate the system prompt when it contains too many rules",
     "The model can err or follow a planted instruction; the real boundary is permissions and code"
    ],
@@ -97,7 +97,7 @@ Content.script("ai-agents-5-3", {
     "From the session",
     "From the model’s arguments",
     "From the email text",
-    "From the system prompt"
+    "From the system prompt, where it’s inserted at launch"
    ],
    0,
    "Then even an agent that has been talked into something won’t get someone else’s data."
@@ -117,7 +117,7 @@ Content.script("ai-agents-5-3", {
    "How should an agent wait for a decision?",
    [
     "Keep the agent process open in memory until the person answers",
-    "Retry the tool until it succeeds",
+    "Keep calling the approval tool until it gets an answer",
     "Save the state in a database and resume when the answer arrives",
     "Ask the model to decide on its own if the person is slow to reply"
    ],

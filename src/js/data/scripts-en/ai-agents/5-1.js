@@ -116,7 +116,7 @@ Content.script("ai-agents-5-1", {
     "Read the agent’s final message describing in detail the work it has done",
     "Check that the ticket exists in the system with the right fields",
     "Ask the agent whether it succeeded and record its answer",
-    "Count the words in its answer"
+    "Match the agent’s reply against a success-message template"
    ],
    1,
    "Checking the final state in code leaves no room for argument."
@@ -125,7 +125,7 @@ Content.script("ai-agents-5-1", {
    "Why check the trajectory, not just the answer?",
    [
     "Trajectories are shorter than answers, quicker to review and easier to compare across versions",
-    "It is required by the API",
+    "The trajectory shows how much a run cost",
     "An error or forbidden step can hide behind a correct-looking answer",
     "Checking the trajectory fully replaces the set of test tasks and their references"
    ],
@@ -135,7 +135,7 @@ Content.script("ai-agents-5-1", {
   [
    "Why run each task several times?",
    [
-    "To use up the budget",
+    "To average the response time and find the fastest run",
     "The model remembers previous runs and solves the task better each time",
     "The first runs warm the model up, and only the last one should be scored",
     "An agent may pass once and fail the next time; reliability means passing every time"
@@ -148,7 +148,7 @@ Content.script("ai-agents-5-1", {
    [
     "Find the step where things went wrong and fix the most frequent source of errors",
     "Rewrite the whole system prompt from scratch with more rules and examples",
-    "Switch to a bigger model",
+    "Switch to a larger model and rerun the set",
     "Remove the failed tasks from the set so the metrics reflect typical work"
    ],
    0,

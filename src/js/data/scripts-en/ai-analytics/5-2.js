@@ -112,8 +112,8 @@ Content.script("ai-analytics-5-2", {
    [
     "The one-sentence conclusion the chart should show",
     "The color scheme and fonts to be used on the chart",
-    "The file name",
-    "The number of bars on the chart"
+    "Which chart type looks most impressive",
+    "How many series fit on one chart"
    ],
    0,
    "If you can’t state the conclusion, it’s too early for a chart."
@@ -123,8 +123,8 @@ Content.script("ai-analytics-5-2", {
    [
     "A pie chart with ten slices",
     "Bars sorted by value",
-    "A scatter plot",
-    "A line"
+    "A scatter plot of two categories",
+    "A line connecting categories in alphabetical order"
    ],
    1,
    "Start the value axis at zero for bars."
@@ -133,9 +133,9 @@ Content.script("ai-analytics-5-2", {
    "Why must a bar chart’s value axis start at zero?",
    [
     "It’s the library’s default, and the settings don’t allow changing it at all",
-    "It saves space on the slide",
+    "So the bars fit on a slide without cropping",
     "A bar’s length must be proportional to the value, or differences look bigger",
-    "It looks modern"
+    "Most companies’ style guides require it"
    ],
    2,
    "A line chart doesn’t need zero, but label a truncated axis."
@@ -145,7 +145,7 @@ Content.script("ai-analytics-5-2", {
    [
     "The chart draws faster that way and puts less load on the computer when shown",
     "Charts can’t be built from raw data: libraries accept only summary tables",
-    "To use more memory",
+    "So the chart updates automatically when data changes",
     "You see exactly which numbers are drawn and can reconcile them"
    ],
    3,

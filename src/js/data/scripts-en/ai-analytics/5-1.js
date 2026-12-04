@@ -80,8 +80,8 @@ Content.script("ai-analytics-5-1", {
    "What’s the best way to describe your dataframe to the model?",
    [
     "Describe in words which columns it has and roughly what each of them means",
-    "Send nothing",
-    "Upload the whole database into the chat",
+    "Send just the column names on one line",
+    "Upload the whole file into the chat",
     "Paste the output of df.info() and df.head() plus a couple of raw file lines"
    ],
    3,
@@ -93,7 +93,7 @@ Content.script("ai-analytics-5-1", {
     "Stops the code if the key on the right isn’t unique",
     "Speeds up the merge of large tables using an index",
     "Removes duplicate keys from the right table automatically before merging",
-    "Sorts the result"
+    "Keeps only rows whose key was found on the right"
    ],
    0,
    "Also check that the row count didn’t change."
@@ -103,8 +103,8 @@ Content.script("ai-analytics-5-1", {
    [
     "To hide bad dates so they don’t distract anyone in the report",
     "So unrecognized values become empty instead of crashing, and many empties reveal a wrong format",
-    "To make dates parse faster",
-    "It’s required"
+    "So dates are automatically converted to one time zone",
+    "Without it pandas can’t read Russian dates"
    ],
    1,
    "Specify the date format explicitly."
@@ -113,7 +113,7 @@ Content.script("ai-analytics-5-1", {
    "What does assert do in analysis code?",
    [
     "Prints a message to the log if the condition is false and carries on running",
-    "Speeds up the code",
+    "Checks column types and fixes them",
     "Stops execution if a condition, like matching totals, is false",
     "Saves an intermediate file with the check result to compare by hand later"
    ],

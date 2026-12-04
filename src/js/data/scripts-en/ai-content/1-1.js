@@ -86,7 +86,7 @@ Content.script("ai-content-1-1", {
     "The company",
     "The product",
     "A person similar to the reader",
-    "The CEO, always"
+    "The founder telling the company’s story"
    ],
    2,
    "Readers empathize with a person, not a logo, and see themselves in the hero’s place."
@@ -95,7 +95,7 @@ Content.script("ai-content-1-1", {
    "What drives a story forward?",
    [
     "A detailed list of the product’s advantages and how it beats competitors",
-    "Beautiful words",
+    "Vivid language and imagery",
     "Statistics and figures that back up every single claim in the story",
     "Conflict — what stops the hero from getting what they want"
    ],
@@ -107,8 +107,8 @@ Content.script("ai-content-1-1", {
    [
     "It shows the solution isn’t obvious and makes the turning point more valuable",
     "To make the text longer so the reader stays on the story page for more time",
-    "Readers like sad stories",
-    "It’s required by the format"
+    "Failure evokes sympathy, and sympathy boosts reach",
+    "Without a setback the story won’t pass platform moderation"
    ],
    0,
    "A journey with failures makes the solution convincing."
@@ -118,8 +118,8 @@ Content.script("ai-content-1-1", {
    [
     "Invent it from scratch, adding real details at the very end for credibility",
     "Help structure the material and suggest options, while details come from reality",
-    "Fully replace the interview",
-    "Guarantee virality"
+    "Replace the interview with the hero if it’s hard to get",
+    "Add vivid details that never happened, to bring it to life"
    ],
    1,
    "AI can’t invent your real story — only help tell it."

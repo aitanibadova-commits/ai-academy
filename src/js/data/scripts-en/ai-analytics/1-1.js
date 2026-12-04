@@ -110,7 +110,7 @@ Content.script("ai-analytics-1-1", {
    "What’s the best way to figure out which question to ask?",
    [
     "Build as many charts as possible and see which stands out",
-    "Let the model choose",
+    "Ask the model to suggest the most interesting questions for the data",
     "Start with the biggest dataset available to the team",
     "Ask which decision will be made from the answer"
    ],
@@ -133,8 +133,8 @@ Content.script("ai-analytics-1-1", {
    [
     "To make the report look more solid, with more sections for management to read",
     "They set the testing plan and protect against fitting conclusions to findings",
-    "The model requires them, otherwise it can’t build the analysis",
-    "To skip the brief"
+    "Without hypotheses the model can’t suggest an analysis method",
+    "To save time on the analysis brief"
    ],
    1,
    "AI is good at suggesting alternative hypotheses — ask it."
@@ -142,7 +142,7 @@ Content.script("ai-analytics-1-1", {
   [
    "What does the analysis brief do?",
    [
-    "Replaces the analysis",
+    "It replaces the final report for management",
     "It lists every chart and table that must go into the final report, in the order shown",
     "Acts as a contract: decision, question, hypotheses, data, criteria and deadline",
     "It stores the raw data and intermediate calculations"

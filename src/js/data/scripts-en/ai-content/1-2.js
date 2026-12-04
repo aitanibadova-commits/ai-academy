@@ -120,8 +120,8 @@ Content.script("ai-content-1-2", {
    "Where should pillars come from?",
    [
     "The audience’s questions, tasks and fears",
-    "From the week’s trending topics",
-    "Competitors’ blogs",
+    "From the week’s trending topics on social media",
+    "From the sections of successful competitor blogs",
     "From model suggestions and lists of popular queries"
    ],
    0,
@@ -130,10 +130,10 @@ Content.script("ai-content-1-2", {
   [
    "What happens if almost all pillars are about sales?",
    [
-    "Sales grow",
+    "Sales will grow, just more slowly",
     "People stop reading",
-    "Nothing changes",
-    "Engagement doubles"
+    "Reach will hold up if the writing is good",
+    "Engagement will grow among those ready to buy"
    ],
    1,
    "Check pillars by role: value, trust, engagement and sales."
@@ -144,7 +144,7 @@ Content.script("ai-content-1-2", {
     "Ask friends and colleagues whether the topic interests them and count how many say yes",
     "Publish one post in the pillar and see how many likes it collects in a day",
     "Ask the model for twenty topics and see whether it starts repeating",
-    "Count the words"
+    "Compare it with competitors’ sections"
    ],
    2,
    "If the model quickly repeats itself, the pillar is too narrow or too vague."

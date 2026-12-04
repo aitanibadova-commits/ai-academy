@@ -114,7 +114,7 @@ Content.script("ai-analytics-1-2", {
    [
     "It has a target and an owner attached",
     "It is always expressed as a percentage of plan",
-    "It’s calculated by AI",
+    "It is calculated automatically, with no manual edits",
     "It is shown on the dashboard’s main screen"
    ],
    0,
@@ -126,7 +126,7 @@ Content.script("ai-analytics-1-2", {
     "Average the daily conversions so that every day carries equal weight",
     "Divide the sum of numerators by the sum of denominators",
     "Take the conversion of the median day so outliers don’t skew the total",
-    "Use the best day"
+    "Take the last day’s conversion as the most recent"
    ],
    1,
    "Otherwise a day with ten visitors weighs as much as a day with ten thousand."
@@ -134,7 +134,7 @@ Content.script("ai-analytics-1-2", {
   [
    "What is a guardrail metric for?",
    [
-    "To replace the KPI",
+    "To have something to compare past-period KPIs against",
     "To replace the main KPI once it stops growing and the team loses its motivation",
     "To signal that the KPI’s growth was achieved to the business’s detriment",
     "To track how much the department spends on AI tools"
@@ -147,7 +147,7 @@ Content.script("ai-analytics-1-2", {
    [
     "By choosing the final definition of the metric for the team to avoid wasting time on debates",
     "By inventing industry benchmarks that are handy to compare with",
-    "By deleting old metrics",
+    "Decide which old metrics are no longer needed",
     "By asking questions the passport doesn’t answer, like returns or time zones"
    ],
    3,

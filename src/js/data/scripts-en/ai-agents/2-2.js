@@ -113,8 +113,8 @@ Content.script("ai-agents-2-2", {
    "What distinguishes the orchestrator pattern from a parallel run?",
    [
     "The orchestrator uses a more expensive, smarter model than the workers",
-    "It never runs in parallel",
-    "It has no tools, only model calls",
+    "Its subtasks always run strictly one after another",
+    "Its workers can’t call tools",
     "The model decides the number and content of subtasks while working"
    ],
    3,
@@ -126,7 +126,7 @@ Content.script("ai-agents-2-2", {
     "A separate, clean context — only its compressed result reaches the orchestrator",
     "A worker is always cheaper because it runs on a small model",
     "It talks to the user while the orchestrator is busy planning the next subtasks",
-    "It replaces the system prompt"
+    "It keeps a shared history for all the other workers"
    ],
    0,
    "Everything the worker read stays with it, so the orchestrator’s context doesn’t overflow."
@@ -136,7 +136,7 @@ Content.script("ai-agents-2-2", {
    [
     "So the report looks fuller and the orchestrator trusts its conclusions",
     "Otherwise the orchestrator takes gaps for an absence of data",
-    "It is required by JSON",
+    "Without it the report won’t pass schema validation",
     "To grade the worker and penalise it for the gaps in its research"
    ],
    1,

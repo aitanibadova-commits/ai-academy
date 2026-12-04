@@ -104,8 +104,8 @@ Content.script("ai-agents-2-3", {
    "What makes a critic in a reflection loop genuinely useful?",
    [
     "Concrete, checkable criteria",
-    "A long, flattering prompt",
-    "Asking it to improve everything",
+    "A detailed critic role: “you are a strict, experienced editor”",
+    "A request to “find and fix everything that could be better”",
     "Using the same prompt as the generator"
    ],
    0,
@@ -117,7 +117,7 @@ Content.script("ai-agents-2-3", {
     "To save tokens and time when the text is already short and nearly finished",
     "Otherwise it finds something to change even in good text and spoils it",
     "Otherwise the critic can’t produce an answer in the required format and the loop stops",
-    "It makes the loop longer"
+    "So the critic sends the text back less often"
    ],
    1,
    "The loop should stop when the work is genuinely ready."
@@ -126,7 +126,7 @@ Content.script("ai-agents-2-3", {
    "Which signal makes reflection on code most reliable?",
    [
     "How confidently and in how much detail the model describes its own code",
-    "The length of the code",
+    "A second model’s review of the code’s style and readability",
     "The results of running tests and the error messages",
     "Asking the model to “carefully check your code”"
    ],

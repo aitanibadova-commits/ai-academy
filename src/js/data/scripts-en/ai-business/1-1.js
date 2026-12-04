@@ -116,7 +116,7 @@ Content.script("ai-business-1-1", {
    [
     "Forecasting demand a year ahead for all product groups and regions",
     "Legal assessment of a new contract with a major client, with no lawyer involved",
-    "Deciding on customer compensation",
+    "Deciding customer compensation without a manager",
     "Drafting replies from the knowledge base, reviewed by an operator"
    ],
    3,
@@ -126,7 +126,7 @@ Content.script("ai-business-1-1", {
    "A model produced a confident figure in a report, but the source data wasn’t in the prompt. What is the right conclusion?",
    [
     "The model may have invented it: give it the data and check figures against the source",
-    "Models can’t be used for reports",
+    "The figure can be trusted if it’s close to last year’s",
     "The figure is probably correct: the model answered confidently and without caveats, so it knows the data",
     "Ask the model the same question again in a new chat and see whether the figure matches"
    ],
@@ -147,10 +147,10 @@ Content.script("ai-business-1-1", {
   [
    "Why is AI usually more effective as an assistant than as a replacement?",
    [
-    "Models work slowly",
+    "Models are still too slow for the task flow",
     "Assistants are cheaper to license, while full replacement needs a separate provider plan",
     "The person keeps the judgment and accountability while AI removes routine",
-    "Fully replacing staff with AI is forbidden by law in almost every country in the world"
+    "Providers forbid using models without an employee involved"
    ],
    2,
    "AI takes drafts, search and summaries; the employee stays accountable for decisions. This pays back faster and is safer."

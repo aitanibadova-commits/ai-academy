@@ -108,7 +108,7 @@ Content.script("ai-analytics-3-2", {
     "Drag fields around in the builder until the result looks like the report you need",
     "Add every column to the pivot so nothing is missed",
     "Phrase the question in one sentence and break it into rows, columns, values and filters",
-    "Sort the data"
+    "Sort the data by date and remove empty rows"
    ],
    2,
    "This removes random dragging of fields."
@@ -118,7 +118,7 @@ Content.script("ai-analytics-3-2", {
    [
     "The number of unique orders in the period",
     "The number of customers who placed orders",
-    "Revenue",
+    "The total of all items in the orders",
     "The number of lines, not orders"
    ],
    3,
@@ -130,7 +130,7 @@ Content.script("ai-analytics-3-2", {
     "Divide total revenue by total number of orders",
     "Average the average order values of all the chain’s stores",
     "Take the value of the largest store as the most representative",
-    "Sum the averages"
+    "Add up the stores’ average checks and divide by their number"
    ],
    0,
    "Averages and shares don’t average directly."
@@ -140,8 +140,8 @@ Content.script("ai-analytics-3-2", {
    [
     "The pivot is too big, so the program rounds the intermediate subtotals by row",
     "A filter, empty values, text instead of numbers or an outdated source range",
-    "An unsuitable chart type was chosen",
-    "The font"
+    "The pivot rounds values to whole numbers",
+    "The pivot doesn’t refresh until the file is saved"
    ],
    1,
    "An Excel table makes the range expand by itself."

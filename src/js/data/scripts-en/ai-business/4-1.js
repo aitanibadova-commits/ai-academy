@@ -88,9 +88,9 @@ Content.script("ai-business-4-1", {
    "Who should do the calculations in P&L analysis?",
    [
     "The model, right in the text of its answer",
-    "The executive",
+    "A financial analyst by hand, with the model only writing text",
     "Code or a spreadsheet; the model explains",
-    "No one — estimates are enough"
+    "The model, if asked to double-check the calculation"
    ],
    2,
    "A model reasons about numbers well but is unreliable at adding up columns in its head."
@@ -100,7 +100,7 @@ Content.script("ai-business-4-1", {
    [
     "Choosing a chart color and the report template for management",
     "Writing the conclusion for management on variances right away",
-    "Sending the report",
+    "Ask the model to list the main variances",
     "Reconciling the model’s totals with the report"
    ],
    3,
@@ -110,7 +110,7 @@ Content.script("ai-business-4-1", {
    "What three factors is a revenue variance broken into?",
    [
     "Volume, price and mix",
-    "Season, weather, mood",
+    "Seasonality, marketing and competitors",
     "Plan, actual, forecast",
     "Taxes, interest, depreciation"
    ],
@@ -122,7 +122,7 @@ Content.script("ai-business-4-1", {
    [
     "Hides bad news from management in the final report",
     "Makes the model comment only on significant variances",
-    "Speeds up the calculation",
+    "The model calculates variances faster and more accurately",
     "Replaces the number check"
    ],
    1,

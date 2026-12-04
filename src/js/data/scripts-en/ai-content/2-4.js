@@ -86,9 +86,9 @@ Content.script("ai-content-2-4", {
    "Why is “improve the text” a bad task for an editor?",
    [
     "It’s too short, so the model doesn’t know what length of text to return",
-    "Models can’t edit",
+    "The model reads it as a request to shorten the text",
     "It’s too broad: the model rewrites everything and decides what an improvement is",
-    "It’s impolite"
+    "The model will return only a grade, not edits"
    ],
    2,
    "A narrow task gives precise edits; a broad one gives a rewritten text."
@@ -97,7 +97,7 @@ Content.script("ai-content-2-4", {
    "What should you ask the model for during editing?",
    [
     "A completely new text on the same topic in a better style",
-    "Only a score",
+    "A score for the text on a ten-point scale",
     "A shorter, catchier title for the post",
     "A list of edits: quote, problem, suggested alternative"
    ],
@@ -108,8 +108,8 @@ Content.script("ai-content-2-4", {
    "Why fix structure before style?",
    [
     "Otherwise you’ll polish what you later delete",
-    "Style doesn’t matter",
-    "The model requires it",
+    "The model fixes style on its own, so you can leave it",
+    "The model can’t edit style and structure in a single pass",
     "Structure is easier and quicker to fix than style"
    ],
    0,
@@ -118,9 +118,9 @@ Content.script("ai-content-2-4", {
   [
    "Who checks facts, numbers and quotes?",
    [
-    "The model, automatically",
+    "The model, if search is enabled",
     "You, against the primary source",
-    "No one",
+    "The proofreader during copy-editing",
     "Readers, after publication"
    ],
    1,

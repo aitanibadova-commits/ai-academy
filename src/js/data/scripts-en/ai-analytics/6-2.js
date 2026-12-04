@@ -85,8 +85,8 @@ Content.script("ai-analytics-6-2", {
    [
     "A description of what’s on the chart",
     "The conclusion the chart proves",
-    "The data source",
-    "The date"
+    "The metric name and period",
+    "The question the slide answers"
    ],
    1,
    "Reading only the titles should give the whole story."
@@ -97,7 +97,7 @@ Content.script("ai-analytics-6-2", {
     "A chart type for comparing three metrics: the starting, intermediate and final values",
     "A data-cleaning method: find the missing-value situation, duplicate complication and fix",
     "A story order: what everyone agrees on, what changed, what you propose",
-    "A color scheme"
+    "A slide template with three columns"
    ],
    2,
    "It leads the listener from the familiar to the new."
@@ -106,8 +106,8 @@ Content.script("ai-analytics-6-2", {
    "How do you direct attention to one series on a chart?",
    [
     "Make every line a different bright color so that each series is clearly visible",
-    "Add a 3D effect to the key line",
-    "Remove the title",
+    "Make the key line thicker and keep the other colours",
+    "Move the key series onto a separate right-hand axis",
     "Make all series gray and the key one a contrasting color with a label"
    ],
    3,
@@ -119,7 +119,7 @@ Content.script("ai-analytics-6-2", {
     "The model can add plausible causes that aren’t in the data",
     "To make the text longer and look more thorough",
     "The slide template requires it and won’t accept text without labels",
-    "To save time"
+    "So the manager can skip the hypotheses"
    ],
    0,
    "Give AI tables with numbers rather than asking it to explain."

@@ -110,7 +110,7 @@ Content.script("ai-agents-3-2", {
    [
     "Each application integrating with each service separately",
     "Models answering complex requests too slowly when the context is large",
-    "The cost of tokens",
+    "The high token cost of calling tools",
     "Translating requests between different programming languages and formats"
    ],
    0,
@@ -122,7 +122,7 @@ Content.script("ai-agents-3-2", {
     "Prompts",
     "Tools",
     "Resources",
-    "Themes"
+    "Notifications the server sends to the client"
    ],
    1,
    "Tools are functions the model calls itself — the same tool use as before."
@@ -130,10 +130,10 @@ Content.script("ai-agents-3-2", {
   [
    "What should you give a third-party MCP server?",
    [
-    "An admin token so nothing fails",
-    "Your personal password, to avoid creating a key",
+    "An admin token, so permissions never get in the way",
+    "Your own account key, so the server sees what you see",
     "A key with the minimum permissions needed",
-    "Nothing, and hope it all works by itself"
+    "Full access for the test, then narrow permissions later"
    ],
    2,
    "The agent gets all the server’s tools with the server’s permissions."

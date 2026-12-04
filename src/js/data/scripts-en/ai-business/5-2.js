@@ -104,8 +104,8 @@ Content.script("ai-business-5-2", {
    [
     "People need training, rules and support to use the tool well and safely",
     "Licenses are too expensive, so companies buy them for only some employees",
-    "Models are too slow",
-    "Licenses expire quickly"
+    "Staff don’t trust AI until IT approves it",
+    "Licences don’t cover work with company data"
    ],
    0,
    "Without training, people get weak answers; without rules, they put data at risk."
@@ -115,7 +115,7 @@ Content.script("ai-business-5-2", {
    [
     "A long, detailed policy that spells out every possible case and the sanctions for violations",
     "One page with concrete examples of what’s allowed, not allowed and what to check",
-    "Strict penalties",
+    "A technical block on everything not explicitly allowed",
     "Approval of the rules by lawyers only, with every employee signing that they’ve read them"
    ],
    1,
@@ -127,7 +127,7 @@ Content.script("ai-business-5-2", {
     "The AI service vendor",
     "The IT department that set up the tool",
     "The person who sent it",
-    "No one"
+    "The manager who approved using AI"
    ],
    2,
    "AI is the employee’s tool, and the employee checks its work like an intern’s."
@@ -136,8 +136,8 @@ Content.script("ai-business-5-2", {
    "Why review AI mistakes openly instead of punishing them?",
    [
     "To save time on internal investigations",
-    "Mistakes don’t matter",
-    "The law requires it",
+    "Mistakes with AI happen less often than without it",
+    "A review helps decide who shouldn’t use AI",
     "Punishment makes people hide AI use, and risks go underground"
    ],
    3,

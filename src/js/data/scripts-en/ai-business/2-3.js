@@ -112,7 +112,7 @@ Content.script("ai-business-2-3", {
     "Ask the model to answer more confidently and never leave fields empty",
     "Use longer, more detailed prompts with examples for every field",
     "Forbid guessing and allow it to return null when a field is absent",
-    "Turn off the log"
+    "Raise the temperature so the model repeats templates less"
    ],
    2,
    "A model that’s allowed to say “I don’t know” makes mistakes less often and more visibly."
@@ -121,7 +121,7 @@ Content.script("ai-business-2-3", {
    "What is prompt injection?",
    [
     "A fast way to write prompts from ready-made templates in a library",
-    "A type of model update",
+    "A model error where it ignores part of the instructions",
     "A way to save tokens by compressing the prompt into short commands",
     "Text in the input data that looks like a command to the model"
    ],
@@ -134,7 +134,7 @@ Content.script("ai-business-2-3", {
     "To check every new prompt version against known correct answers",
     "To train the model from scratch on company data",
     "To show customers how well the system works using its best answers",
-    "To replace the log"
+    "To fine-tune the model on the best answers"
    ],
    0,
    "Without such a set, every prompt change is an experiment on live customers."
@@ -142,9 +142,9 @@ Content.script("ai-business-2-3", {
   [
    "Why is sampled review needed even after a successful launch?",
    [
-    "The law requires it for any AI system",
+    "To confirm to the provider that the model is used by the rules",
     "Quality can drift: inputs change, the provider updates the model",
-    "To slow down the process",
+    "So operators stay sharp and keep their skills",
     "To train newcomers on real examples of the model’s answers and mistakes"
    ],
    1,

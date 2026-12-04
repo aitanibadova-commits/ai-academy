@@ -109,10 +109,10 @@ Content.script("ai-content-2-3", {
   [
    "How many ideas can a short video hold?",
    [
-    "As many as possible",
+    "As many as you can fit in",
     "One idea",
-    "Exactly three",
-    "It doesn’t matter"
+    "Exactly three, by the rule of three",
+    "It depends only on speaking pace"
    ],
    1,
    "If there are three ideas, that’s three videos, not one."
@@ -121,9 +121,9 @@ Content.script("ai-content-2-3", {
    "What is a two-column script?",
    [
     "Text in two languages: original on the left, subtitle translation on the right",
-    "Two versions of the script",
+    "Two script versions for an A/B test",
     "What’s heard on the left, what’s seen on screen on the right",
-    "Script and comments"
+    "The script on the left, editor’s notes on the right"
    ],
    2,
    "The picture shouldn’t simply duplicate the words."
@@ -132,7 +132,7 @@ Content.script("ai-content-2-3", {
    "How do you check a video’s running time reliably?",
    [
     "Count the words by eye and divide by an average speaking pace",
-    "Ask the model",
+    "Ask the model to estimate the duration",
     "Look at the voiceover file size and convert it into minutes",
     "Read the script aloud with a timer at your normal pace"
    ],
@@ -145,7 +145,7 @@ Content.script("ai-content-2-3", {
     "Ask the model to shorten a specific block, cutting introductions and repetitions first",
     "Speak faster when recording",
     "Delete the hook at the start so the video gets straight to the point and saves seconds",
-    "Leave it as is"
+    "Leave it: the platform will trim the excess"
    ],
    0,
    "Shortening a specific block keeps the important parts, such as the example."

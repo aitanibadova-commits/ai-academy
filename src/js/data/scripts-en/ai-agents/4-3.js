@@ -112,7 +112,7 @@ Content.script("ai-agents-4-3", {
     "An invalid API key or expired access rights",
     "A wrong data format in the incoming request",
     "A timeout or a rate-limit error",
-    "A missing record"
+    "A missing record in the database"
    ],
    2,
    "Temporary errors usually pass after a pause; permanent ones need a fix."
@@ -122,7 +122,7 @@ Content.script("ai-agents-4-3", {
    [
     "Pass it on anyway: the next step will sort out the format itself",
     "Keep re-asking the model in a loop until the JSON eventually passes validation",
-    "Delete the item",
+    "Skip the item and carry on, marking it done in the log",
     "One retry with the validation error, then manual review if it still fails"
    ],
    3,
@@ -133,7 +133,7 @@ Content.script("ai-agents-4-3", {
    [
     "So items can be rerun after the cause is fixed, losing nothing",
     "To slow the workflow down and stay under rate limits",
-    "Platforms require it",
+    "So the platform retries them automatically until they pass",
     "So errors stay out of the log and don’t distract the team"
    ],
    0,
@@ -144,7 +144,7 @@ Content.script("ai-agents-4-3", {
    [
     "Restarting at night, when the systems have the fewest users",
     "Idempotent steps: look up existing records and mark items processed",
-    "A larger model",
+    "Rerunning on a larger model",
     "Wiping all of the batch’s records from the CRM beforehand to start clean"
    ],
    1,

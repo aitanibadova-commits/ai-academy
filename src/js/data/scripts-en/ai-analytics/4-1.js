@@ -103,10 +103,10 @@ Content.script("ai-analytics-4-1", {
   [
    "What happens if you don’t give the model a schema?",
    [
-    "It refuses",
-    "It asks for the password and database access",
+    "It will refuse to write the query and ask for the schema",
+    "It will write standard SQL with no table names",
     "It invents plausible tables and fields",
-    "It always guesses correctly from the task"
+    "It will guess the fields from a typical schema for the industry"
    ],
    2,
    "Paste CREATE TABLE output or a short column list."
@@ -115,7 +115,7 @@ Content.script("ai-analytics-4-1", {
    "Why can BETWEEN with dates be dangerous?",
    [
     "It runs slowly and doesn’t use indexes on the date field",
-    "It doesn’t exist in SQL",
+    "BETWEEN excludes both ends of the range",
     "It counts duplicates whenever dates repeat across different rows of the table",
     "On a field with time, the last day of the period is almost entirely dropped"
    ],
@@ -138,8 +138,8 @@ Content.script("ai-analytics-4-1", {
    [
     "Straight on the production database without limits, to see the full result",
     "With read-only permissions, with LIMIT or a narrow period",
-    "On a colleague’s laptop that has a copy",
-    "Nowhere — trust it"
+    "On a database copy the model asks you to export",
+    "In a test database filled with data the model made up"
    ],
    1,
    "Never give the model passwords or connection strings."

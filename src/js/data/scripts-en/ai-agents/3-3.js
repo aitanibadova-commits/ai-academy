@@ -112,7 +112,7 @@ Content.script("ai-agents-3-3", {
     "The system instructions that are repeated in every single request",
     "Tool results such as full API responses or page dumps",
     "The user’s first message describing the task",
-    "The model’s name"
+    "Tool descriptions sent with every request"
    ],
    1,
    "Return only the needed fields and summarize used results."
@@ -145,7 +145,7 @@ Content.script("ai-agents-3-3", {
     "Short, self-contained facts with a source and date",
     "The full conversation transcript, uncut and word for word",
     "Every tool response in full, exactly in the form in which it came",
-    "The model’s reasoning"
+    "The model’s reasoning during each task"
    ],
    0,
    "A full conversation is an archive; memory holds facts useful in the future."

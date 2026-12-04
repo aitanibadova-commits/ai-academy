@@ -83,7 +83,7 @@ Content.script("ai-business-3-3", {
   [
    "Why is a long “All about delivery” document bad for AI?",
    [
-    "It’s too expensive",
+    "A long document is more expensive to process for every question",
     "Models can’t read long texts and cut them off entirely after the first page or so",
     "It has no clear title, so search can’t work out the document’s topic from its name alone",
     "A retrieved fragment can contain timelines without the conditions they apply to"
@@ -95,9 +95,9 @@ Content.script("ai-business-3-3", {
    "Who decides which version is correct when contradictions are found?",
    [
     "The article owner",
-    "The model",
-    "The customer",
-    "The most recent operator"
+    "The model, by the most recent date in the text",
+    "The operator who answers this topic most often",
+    "A majority vote in the support team"
    ],
    0,
    "The model quickly finds conflicting versions but doesn’t know which one is in force."
@@ -107,7 +107,7 @@ Content.script("ai-business-3-3", {
    [
     "Answer from the model’s general knowledge",
     "Not write an answer and tell the operator what’s missing",
-    "Invent a plausible rule",
+    "Answer from a similar article, warning the customer",
     "Send the customer a link to the site and close the request without an operator"
    ],
    1,
@@ -116,10 +116,10 @@ Content.script("ai-business-3-3", {
   [
    "What do operators’ edits to drafts give you?",
    [
-    "Nothing useful",
+    "A reason to cut operator headcount",
     "Grounds for penalising operators who edit too often",
     "Free quality labeling for improving the base and the prompt",
-    "A way to shorten replies"
+    "Data for the provider to fine-tune the model"
    ],
    2,
    "Wrong facts lead to fixing the base; tone and structure problems lead to fixing the prompt."
