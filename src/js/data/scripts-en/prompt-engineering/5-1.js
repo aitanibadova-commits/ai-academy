@@ -116,7 +116,7 @@ Content.script("prompt-engineering-5-1", {
     "The prompt is longer than three lines and won’t fit on screen",
     "You want a longer, more detailed answer than the model gives in one go",
     "It mixes several kinds of work and errors can’t be located",
-    "The task is in English"
+    "The task needs an answer longer than a page"
    ],
    2,
    "Split where you see a concrete problem: omissions, mixed stages, untraceable errors."
@@ -124,7 +124,7 @@ Content.script("prompt-engineering-5-1", {
   [
    "In what format should intermediate results be requested?",
    [
-    "Free prose",
+    "Free text, whatever reads best",
     "Whatever the model prefers: it will choose the format that best carries meaning to the next step",
     "A single short sentence with the step’s main conclusion, keeping the next prompt compact",
     "A clear format: a list, a fixed-column table, numbered items"
@@ -137,8 +137,8 @@ Content.script("prompt-engineering-5-1", {
    [
     "The next prompt doesn’t remember other chats, and each prompt must make sense on its own",
     "Models remember previous chats anyway, but pasting explicitly speeds up generation and saves tokens",
-    "It makes the answer shorter",
-    "It is required by the API"
+    "The next answer comes out shorter",
+    "Without it the API won’t link the steps into a chain"
    ],
    0,
    "Explicit passing keeps every step self-contained."
@@ -146,9 +146,9 @@ Content.script("prompt-engineering-5-1", {
   [
    "A chain’s output is wrong. What is the efficient way to debug it?",
    [
-    "Rerun the whole chain from scratch",
+    "Rerun the whole chain from the start",
     "Find the first step whose output is wrong and fix only its prompt",
-    "Add a new step at the end",
+    "Add a final step that checks the result",
     "Change all prompts at once and compare the new output with the old one to see if it improved"
    ],
    1,

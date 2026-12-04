@@ -79,7 +79,7 @@ Content.script("prompt-engineering-2-1", {
    [
     "Only the official XML tags",
     "Random letters, so the model doesn’t get distracted",
-    "A different name for each mention of a block",
+    "Short letter labels like <a>, <b>",
     "Names that describe the content, used consistently"
    ],
    3,
@@ -90,8 +90,8 @@ Content.script("prompt-engineering-2-1", {
    [
     "So a phrase in the email isn’t taken as a command",
     "To make the prompt look professional and tidy",
-    "To speed up the answer",
-    "Models require it for tags to work"
+    "Without it the model won’t see the tag boundaries",
+    "That way the model answers more briefly"
    ],
    0,
    "Tags plus this sentence reduce the risk of the model obeying text from the material."
@@ -111,9 +111,9 @@ Content.script("prompt-engineering-2-1", {
    "Why name template variables the same as your spreadsheet columns?",
    [
     "Models only read English variable and column names",
-    "It shortens the prompt",
+    "The model understands the variable’s purpose better",
     "So the template can later be filled automatically from the data",
-    "It hides the data from the model"
+    "That way the template passes error checks"
    ],
    2,
    "A spreadsheet row becomes a set of values for the template — the bridge to automation."

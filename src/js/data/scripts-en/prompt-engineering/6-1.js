@@ -119,7 +119,7 @@ Content.script("prompt-engineering-6-1", {
    "Which task is the best candidate for a team’s prompt system?",
    [
     "A rare task with varied documents and costly errors, where savings per case are greatest",
-    "Final decisions about discounts, since they take managers the most time every week",
+    "Final decisions on customer discounts",
     "Any task the manager mentions",
     "A frequent, uniform task with a clear result and a checkable error"
    ],
@@ -132,7 +132,7 @@ Content.script("prompt-engineering-6-1", {
     "It holds common rules, tone and boundaries so every scenario behaves consistently",
     "It replaces all task templates, so separate scenario prompts are no longer needed at all",
     "It stores test results and the history of all model answers for each scenario over the month",
-    "It is only for the manager"
+    "It sets a role for the manager only"
    ],
    0,
    "Templates then don’t repeat the same rules over and over."
@@ -140,9 +140,9 @@ Content.script("prompt-engineering-6-1", {
   [
    "How should a human check be described for a scenario?",
    [
-    "“Look at the answer”",
+    "Briefly: “look over the answer before sending”",
     "Concretely, e.g. “check prices against the price list and dates against the order”",
-    "“Trust the model”",
+    "No check is needed if the prompt is tested",
     "It doesn’t need describing: the employee knows what to check in each answer"
    ],
    1,
@@ -152,9 +152,9 @@ Content.script("prompt-engineering-6-1", {
    "Why start with a pilot of two or three people?",
    [
     "Models can’t handle more users and will start mixing up their requests with each other",
-    "Pilots are required by law",
+    "A pilot cuts token spending",
     "To build a test set from real tasks, find errors and refine before a wider rollout",
-    "To keep the system secret"
+    "So management doesn’t see a rough version"
    ],
    2,
    "Where people still redo the result shows exactly where the system isn’t ready."

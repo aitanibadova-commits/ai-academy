@@ -82,9 +82,9 @@ Content.script("prompt-engineering-4-3", {
   [
    "What is the main tool for consistent terminology in translation?",
    [
-    "A higher temperature",
+    "A low temperature for translation",
     "Translating one sentence per request so the model doesn’t mix up the context of terms",
-    "Asking for a formal tone",
+    "A request to translate formally and consistently",
     "A glossary of terms and their translations given in the prompt"
    ],
    3,
@@ -96,7 +96,7 @@ Content.script("prompt-engineering-4-3", {
     "The model may drop provisos or soften obligations",
     "Models can’t write simply",
     "Friendly texts come out too long for a contract and don’t fit the template",
-    "Contracts can’t be rewritten at all by law"
+    "The model will refuse to alter legal text"
    ],
    0,
    "List what must be kept and ask for a final check against the original’s terms."
@@ -107,7 +107,7 @@ Content.script("prompt-engineering-4-3", {
     "Convert them at a plausible rate for the document’s date and show the new amount instead",
     "Keep the original values unless you give a rate and ask for conversion",
     "Round them",
-    "Remove them from the text and list them separately in a table at the end of the document"
+    "Write the currency out in words without figures"
    ],
    1,
    "A plausible but wrong conversion is worse than the original value."
@@ -115,10 +115,10 @@ Content.script("prompt-engineering-4-3", {
   [
    "What is a quick way to catch gross errors in a translation?",
    [
-    "Ask the model whether it is correct",
+    "Ask the model to rate its own translation",
     "Read only the first paragraph: if it’s right, the rest has been translated just as well",
     "Translate it back in a separate request and compare with the original",
-    "Count the words"
+    "Compare the length of the translation and the original"
    ],
    2,
    "A back-translation reveals lost or distorted places, though it doesn’t replace a native speaker for important texts."

@@ -115,9 +115,9 @@ Content.script("prompt-engineering-6-2", {
    "Why write separate documents for users and maintainers?",
    [
     "Users need practical instructions; maintainers need the design and reasons — one text suits neither",
-    "To double the page count",
+    "So the documentation looks more substantial",
     "Maintainers don’t read user guides",
-    "It is a legal requirement"
+    "It makes translating the docs easier"
    ],
    0,
    "A short user guide plus a separate technical description serves both readers."
@@ -125,9 +125,9 @@ Content.script("prompt-engineering-6-2", {
   [
    "Why record the reason for each prompt rule?",
    [
-    "To make the prompt longer",
+    "So the model understands the rule better",
     "So nobody removes a rule that looks unnecessary and brings back the old error",
-    "Models require reasons",
+    "Without a reason the model ignores the rule",
     "To credit the rule’s author and the date it was added to the team’s prompt"
    ],
    1,
@@ -137,9 +137,9 @@ Content.script("prompt-engineering-6-2", {
    "Which inputs should a live demo include?",
    [
     "Only the best answers, hand-picked and checked by the team in advance so the demo goes smoothly",
-    "Only edge cases",
+    "Only edge cases where the system fails",
     "A typical input, a hard one and one where the system should decline or ask a question",
-    "Random inputs from the internet"
+    "Inputs suggested by the audience on the spot"
    ],
    2,
    "Showing how the system handles difficulty builds more trust than polished examples."
@@ -148,8 +148,8 @@ Content.script("prompt-engineering-6-2", {
    "How should you talk about the system’s risks in a presentation?",
    [
     "Avoid the topic of risks unless directly asked about them",
-    "Say it always works",
-    "Blame the model for any errors",
+    "Say there are no risks since everything was tested",
+    "Attribute errors to the model’s limitations",
     "Name the limitations and safeguards yourself, before the questions"
    ],
    3,

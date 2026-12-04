@@ -109,9 +109,9 @@ Content.script("prompt-engineering-2-2", {
    "Why list the allowed values of a category field, such as priority?",
    [
     "Otherwise the model invents its own wording and the data can’t be grouped",
-    "It shortens the answer",
+    "So the model’s answer is shorter",
     "JSON requires it: without a list of values the field counts as invalid and is dropped",
-    "It speeds up generation"
+    "The model makes fewer JSON syntax errors"
    ],
    0,
    "Fixed values turn the answer into data you can count and filter."
@@ -133,7 +133,7 @@ Content.script("prompt-engineering-2-2", {
     "To save tokens on polite introductions",
     "Models write better JSON that way: without surrounding text they get brackets and quotes wrong less",
     "Any extra text or wrapper can break the program that parses the answer",
-    "It hides the reasoning"
+    "That way the model doesn’t show its reasoning"
    ],
    2,
    "If you need comments, give them their own field inside the structure."

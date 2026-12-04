@@ -109,10 +109,10 @@ Content.script("prompt-engineering-3-2", {
   [
    "Why do models invent precise details such as clause numbers?",
    [
-    "They are designed to deceive",
+    "The model deliberately fills gaps to please the user",
     "When the fact is missing, the most plausible continuation is often a typical but false detail",
     "They copy details from the internet in real time without checking which document they belong to",
-    "Only cheap models do it"
+    "Only small, fast models do this"
    ],
    1,
    "A model predicts plausible text and doesn’t reliably distinguish “I know” from “this is how it’s usually written”."
@@ -121,7 +121,7 @@ Content.script("prompt-engineering-3-2", {
    "What is the strongest single technique against invention?",
    [
     "Writing “don’t make things up” in capitals several times at the start and end of the prompt",
-    "Raising the temperature",
+    "Lower the temperature to zero",
     "Putting the relevant source text in the prompt and asking to answer only from it",
     "Asking for a longer answer with more details, figures and clause numbers"
    ],
@@ -132,7 +132,7 @@ Content.script("prompt-engineering-3-2", {
    "Why ask for verbatim quotes before the conclusion?",
    [
     "Quotes make the answer look more scholarly and solid to readers",
-    "It shortens the answer",
+    "Quotes make the answer shorter",
     "Models can’t paraphrase in their own words, and without quotes they confuse the source’s meaning",
     "Quotes are easy to verify by search, and the conclusion stays grounded in them"
    ],
@@ -143,9 +143,9 @@ Content.script("prompt-engineering-3-2", {
    "Why isn’t a clause reference alone proof of a fact?",
    [
     "The model can invent a reference too; it needs a quote that can be found at that place",
-    "References are always wrong",
+    "The model always picks references at random",
     "Clause numbers in documents change daily, with every update of the company knowledge base",
-    "References are only for lawyers"
+    "A clause number doesn’t show when the document was updated"
    ],
    0,
    "A reference plus a quote shows immediately whether the fact was really there."

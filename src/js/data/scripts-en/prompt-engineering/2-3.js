@@ -110,7 +110,7 @@ Content.script("prompt-engineering-2-3", {
    [
     "Strictly follow the 50-word limit",
     "Follow the examples and write longer",
-    "Refuse to answer",
+    "Write 50 words, but in the examples’ style",
     "Write exactly 75 words, averaging the two"
    ],
    1,
@@ -122,7 +122,7 @@ Content.script("prompt-engineering-2-3", {
     "Models ignore single examples and look only at the instruction",
     "It takes too many tokens and pushes the instruction out of the model’s context during generation",
     "The model treats it as a template and copies it too closely",
-    "It makes the model slower"
+    "It takes up space where the instruction could be"
    ],
    2,
    "Two to five varied examples convey the pattern without inviting copying."
@@ -131,8 +131,8 @@ Content.script("prompt-engineering-2-3", {
    "Which example adds the most value to a classification prompt?",
    [
     "Another typical case the model already handles",
-    "A very long example",
-    "An example from an unrelated task, for variety",
+    "The longest, most detailed example in the set",
+    "An example from a similar task, for variety",
     "A borderline case with the correct label"
    ],
    3,
@@ -142,7 +142,7 @@ Content.script("prompt-engineering-2-3", {
    "How can you stop the model from repeating a good phrase from the examples in every answer?",
    [
     "Mark them as samples of style and ask not to repeat their wording",
-    "Remove all examples",
+    "Remove all examples and describe the style in words",
     "Put the examples after the task, at the very end, so they influence the start of the answer less",
     "Use only one example so there’s less for the model to repeat across samples"
    ],

@@ -106,7 +106,7 @@ Content.script("prompt-engineering-4-1", {
     "Asking it to be shorter",
     "Saying who will read it and what decision they will make",
     "Asking for a formal tone and a business style of writing",
-    "Pasting the text twice"
+    "Ask it to bold the key points"
    ],
    1,
    "Reader and purpose determine what the summary keeps and what it cuts."
@@ -117,7 +117,7 @@ Content.script("prompt-engineering-4-1", {
     "The most likely value",
     "A value from a similar email",
     "An empty field or “no data”",
-    "The word unknown in every field"
+    "The template’s default value"
    ],
    2,
    "An invented value that looks real is worse than an honest gap."
@@ -127,7 +127,7 @@ Content.script("prompt-engineering-4-1", {
    [
     "Quotes make the table look prettier and fuller for a manager",
     "It forces the model to write more and fill in all the other fields more carefully",
-    "Quotes are required by JSON",
+    "Without a quote the model will leave the field empty",
     "The value can be checked in seconds, even automatically"
    ],
    3,
@@ -138,7 +138,7 @@ Content.script("prompt-engineering-4-1", {
    [
     "One email per request (or small batches), then merge",
     "All hundred in one request to save time and get the big picture at once",
-    "Only the first ten",
+    "A sample of ten emails, the rest by analogy",
     "Ask the model to skim them all and pick out the gist of each"
    ],
    0,

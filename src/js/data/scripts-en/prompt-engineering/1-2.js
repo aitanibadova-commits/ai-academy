@@ -121,7 +121,7 @@ Content.script("prompt-engineering-1-2", {
    [
     "Otherwise the model has to guess what to replace the forbidden thing with",
     "Prohibitions don’t work at all; models don’t notice them and do the opposite",
-    "It makes the prompt shorter",
+    "It keeps the prompt shorter",
     "Models ignore negative words and read “don’t do X” as “do X” in most cases"
    ],
    0,
@@ -133,7 +133,7 @@ Content.script("prompt-engineering-1-2", {
     "Shorter answers",
     "An honest list of gaps instead of a confident invented answer",
     "A more formal tone and fewer colloquial turns in the text that the customer sees",
-    "Faster generation"
+    "The model will start refusing any question more often"
    ],
    1,
    "Without a legitimate way out, the model tries to answer anyway, because the task sounds mandatory."
@@ -144,7 +144,7 @@ Content.script("prompt-engineering-1-2", {
     "Nothing — the model will figure it out and pick whichever requirement matters more",
     "Write both requirements in capital letters and repeat them at the start and end of the prompt",
     "Name the priority explicitly, e.g. keep three main benefits within the limit",
-    "Remove the length limit"
+    "Drop the length limit"
    ],
    2,
    "Without a stated priority, the model sacrifices something at random."

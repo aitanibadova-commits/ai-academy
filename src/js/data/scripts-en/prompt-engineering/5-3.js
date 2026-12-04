@@ -89,8 +89,8 @@ Content.script("prompt-engineering-5-3", {
    [
     "Rules that apply in every conversation: purpose, constraints, default format",
     "The specific customer email to analyze that the user brought in today",
-    "This week’s figures",
-    "A one-off question"
+    "This week’s sales figures",
+    "A one-off follow-up question"
    ],
    0,
    "What doesn’t change between conversations goes into the system prompt."
@@ -98,10 +98,10 @@ Content.script("prompt-engineering-5-3", {
   [
    "What makes indirect prompt injection especially dangerous?",
    [
-    "It is always written in capitals",
+    "It can’t be seen in the logs",
     "The instruction arrives inside data the model reads, and the user may not know about it",
     "It only affects old models that can’t tell data apart from instructions and commands",
-    "It requires API access"
+    "It only works via the API, not in chat"
    ],
    1,
    "Emails, web pages and documents can all carry hidden instructions."
@@ -112,7 +112,7 @@ Content.script("prompt-engineering-5-3", {
     "A longer, more detailed system prompt with a list of all forbidden actions",
     "Asking the model to be careful and double-check every instruction in the data before acting",
     "Giving the assistant only the permissions and tools its task needs",
-    "Using a higher temperature"
+    "Lower the temperature to make the model more predictable"
    ],
    2,
    "A tricked model can only do what it is allowed to do at all."
@@ -122,7 +122,7 @@ Content.script("prompt-engineering-5-3", {
    [
     "They make the prompt too long and costly, since secrets take up tokens in every request",
     "Models can’t read secrets and confuse them with ordinary instruction text, breaking answers",
-    "It slows down answers",
+    "Secrets in the prompt slow down answers",
     "A persistent user may extract the prompt in part or in paraphrase"
    ],
    3,

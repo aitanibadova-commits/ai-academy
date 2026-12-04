@@ -116,8 +116,8 @@ Content.script("prompt-engineering-3-1", {
    [
     "It is formed before anything has been calculated or compared",
     "Models write first lines carelessly and work more carefully towards the end of an answer",
-    "First lines are limited in length",
-    "The model can’t see the question yet"
+    "The first line is limited in tokens",
+    "At the start of the answer the model sees the data less well"
    ],
    0,
    "When steps come first, the conclusion rests on intermediate results already written down."
@@ -128,7 +128,7 @@ Content.script("prompt-engineering-3-1", {
     "Comparing three offers with penalties",
     "Translating a short email",
     "Applying return rules to a case",
-    "Calculating a budget"
+    "Calculating a budget across several items"
    ],
    1,
    "For simple tasks reasoning only lengthens the answer; it pays off for calculations, rules and comparisons."
@@ -139,7 +139,7 @@ Content.script("prompt-engineering-3-1", {
     "Asking for a longer answer that spells out every reasoning step in great detail",
     "Asking the model to think harder and check itself after every sentence of the answer",
     "Naming the steps and criteria yourself, including the ones that mustn’t be skipped",
-    "Raising the temperature"
+    "Add “this is very important” at the end"
    ],
    2,
    "Steps you set hand the model your method and protect against skipping critical checks."
@@ -149,7 +149,7 @@ Content.script("prompt-engineering-3-1", {
    [
     "Ask it to redo everything from scratch, starting at step one",
     "Start a new chat with the same prompt and compare the two resulting answers with each other",
-    "Accept the answer anyway",
+    "Fix the conclusion by hand and move on",
     "Point to the step and ask it to recalculate from there"
    ],
    3,

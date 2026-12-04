@@ -105,7 +105,7 @@ Content.script("prompt-engineering-1-3", {
    "What is the difference between a role and a persona?",
    [
     "A role shapes expertise and content; a persona shapes how the assistant sounds",
-    "There is none",
+    "Nothing: they’re two names for the same technique",
     "A persona is only used with images and voice; for text answers a role is always enough",
     "A role is set by the user in each message, while the model picks a persona from context"
    ],
@@ -117,8 +117,8 @@ Content.script("prompt-engineering-1-3", {
    [
     "Be friendly, professional, attentive and always polite with every single customer",
     "Short sentences, no emoji, one phrase of sympathy if the person is upset",
-    "Sound modern",
-    "Write in a pleasant style"
+    "Sound modern and informal",
+    "Write like an experienced support agent"
    ],
    1,
    "Observable features can be checked in any answer."
@@ -126,7 +126,7 @@ Content.script("prompt-engineering-1-3", {
   [
    "Why should sample phrases differ in content?",
    [
-    "So the prompt is longer",
+    "So the model sees a wider range of topics",
     "Models ignore similar examples and only take the first and last of the whole set into account",
     "So the model adopts the manner rather than copying the same words",
     "To test the model’s memory and its ability to tell similar phrases apart"
@@ -138,8 +138,8 @@ Content.script("prompt-engineering-1-3", {
    "A user asks directly whether they are talking to a bot. What should the persona do?",
    [
     "Insist it is a human support employee",
-    "Change the subject",
-    "Make a joke",
+    "Dodge the question and return to the customer’s issue",
+    "Answer with a joke in the persona’s voice",
     "Answer honestly that it is an assistant"
    ],
    3,

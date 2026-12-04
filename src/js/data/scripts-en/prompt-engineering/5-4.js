@@ -111,7 +111,7 @@ Content.script("prompt-engineering-5-4", {
     "A one-off prompt for a specific email",
     "A template for a recurring task that passed testing and works without the author",
     "Any prompt that gave a good answer at least once on a real task of the team",
-    "A prompt only its author understands"
+    "The longest prompt with detailed rules"
    ],
    1,
    "The library holds tested prompts for recurring tasks that others can use on their own."
@@ -119,8 +119,8 @@ Content.script("prompt-engineering-5-4", {
   [
    "You have five nearly identical prompts for different products. What should you do?",
    [
-    "Keep all five",
-    "Delete four at random",
+    "Keep all five so nothing breaks",
+    "Keep the best one and delete the rest",
     "Turn them into one template with variables",
     "Merge them into one very long prompt"
    ],
@@ -130,8 +130,8 @@ Content.script("prompt-engineering-5-4", {
   [
    "Why keep a changelog for each prompt version?",
    [
-    "It is required by the model",
-    "To make the card longer",
+    "Without a log the model won’t understand the new version",
+    "So the prompt card looks complete",
     "To track who used the prompt and how often, and take it into account when assigning bonuses",
     "To know what changed, why and how it was tested — and to roll back if needed"
    ],
@@ -142,9 +142,9 @@ Content.script("prompt-engineering-5-4", {
    "Why does every prompt need an owner?",
    [
     "Someone must answer questions, accept edits and retest it as models and processes change",
-    "To collect fees",
+    "So that only one person ever makes edits",
     "Owners write all the prompts themselves, while other staff only use them in their work",
-    "It is a legal requirement"
+    "So there’s someone to blame for model errors"
    ],
    0,
    "Without an owner a prompt goes stale and nobody notices."
