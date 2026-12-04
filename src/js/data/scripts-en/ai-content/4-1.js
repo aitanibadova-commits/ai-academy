@@ -91,7 +91,7 @@ Content.script("ai-content-4-1", {
    [
     "The voice itself: synthesis sounds flat and emotionless",
     "A text written for the eye rather than the ear",
-    "The microphone",
+    "The quality of the microphone used for the sample",
     "The output file format and its bitrate"
    ],
    1,
@@ -101,7 +101,7 @@ Content.script("ai-content-4-1", {
    "How should numbers and abbreviations be written for voiceover?",
    [
     "As digits and symbols, as usual in text",
-    "In parentheses",
+    "As digits, with an explanation in brackets",
     "In words, the way they should sound",
     "In capitals so the voice stresses them with intonation"
    ],
@@ -112,8 +112,8 @@ Content.script("ai-content-4-1", {
    "Why voice a long text in fragments?",
    [
     "It’s cheaper: services charge less for short fragments",
-    "Speech services require it",
-    "It sounds louder",
+    "Speech services don’t accept long texts",
+    "Short fragments sound louder and cleaner",
     "An error costs one short re-take, and long generations tend to drift"
    ],
    3,
@@ -125,7 +125,7 @@ Content.script("ai-content-4-1", {
     "Your own, or a person’s who has given explicit consent with clear boundaries",
     "Anyone’s whose recordings you have, if the voice is only for internal company videos",
     "Any celebrity’s",
-    "A colleague’s without asking, if the video is internal and only staff will ever hear it"
+    "A colleague’s, if it’s for internal training"
    ],
    0,
    "Using someone’s voice without permission violates their rights and deceives the audience."

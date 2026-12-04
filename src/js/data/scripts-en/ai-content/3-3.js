@@ -110,7 +110,7 @@ Content.script("ai-content-3-3", {
    "Where is an avatar most appropriate?",
    [
     "The founder’s personal stories about how the business started",
-    "Apologies",
+    "A company apology to customers",
     "Instructions, product updates and versions in other languages",
     "Emotional appeals to the audience at difficult moments for the company"
    ],
@@ -122,7 +122,7 @@ Content.script("ai-content-3-3", {
    [
     "It’s expensive: an avatar minute costs more than a shoot",
     "Platforms forbid videos where an avatar takes up more than half of the running time",
-    "The avatar gets tired",
+    "Long avatar videos take longer to generate",
     "A talking head tires viewers, and an avatar’s unnatural details are noticed faster"
    ],
    3,
@@ -133,7 +133,7 @@ Content.script("ai-content-3-3", {
    [
     "Your own, or that of a person who has given explicit consent",
     "Anyone’s, if the video is non-commercial",
-    "Only celebrities’",
+    "Public figures whose recordings are freely available",
     "Colleagues’ without asking, if the video stays internal and never leaves the company"
    ],
    0,
@@ -142,9 +142,9 @@ Content.script("ai-content-3-3", {
   [
    "What is an avatar’s main benefit for content?",
    [
-    "It fully replaces all live videos",
+    "It lets you do without live filming altogether",
     "Outdated blocks can be updated without reshooting",
-    "It writes scripts",
+    "It writes the script for each video itself",
     "It noticeably increases followers and reach"
    ],
    1,

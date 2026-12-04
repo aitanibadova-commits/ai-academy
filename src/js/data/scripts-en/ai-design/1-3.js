@@ -104,7 +104,7 @@ Content.script("ai-design-1-3", {
    [
     "It’s longer",
     "It’s the team’s shared opinion about what users think of the product overall",
-    "It’s a quote from a respondent that the whole team found most striking",
+    "It’s a respondent’s verbatim quote",
     "It’s a non-obvious understanding of the cause and motive behind behavior"
    ],
    3,
@@ -116,7 +116,7 @@ Content.script("ai-design-1-3", {
     "In tensions: people say one thing and do another",
     "Only in the largest group of respondents",
     "In competitors’ apps that have already solved a similar problem",
-    "In the model’s suggestions"
+    "In the conclusions the model suggests"
    ],
    0,
    "Tension suggests where a solution might be non-obvious."
@@ -127,7 +127,7 @@ Content.script("ai-design-1-3", {
     "As broad as possible, so the team’s imagination isn’t limited",
     "It opens many solutions but keeps the focus on the problem",
     "It already contains the solution, so the team doesn’t waste time searching",
-    "It’s a yes/no question"
+    "A yes-or-no question about the problem"
    ],
    1,
    "Not “how to improve money tracking” and not “how to add a button.”"
@@ -135,10 +135,10 @@ Content.script("ai-design-1-3", {
   [
    "By which criteria should a concept be selected?",
    [
-    "Impressiveness",
+    "By how impressive it looks",
     "Which one the model liked most when it compared all the concepts on a ten-point scale",
     "How directly it solves the problem, its value, feasibility and difference from existing solutions",
-    "The number of features"
+    "By how many features it covers"
    ],
    2,
    "Rating on value to the user and complexity is convenient."

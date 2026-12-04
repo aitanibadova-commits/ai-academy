@@ -112,9 +112,9 @@ Content.script("ai-content-5-4", {
   [
    "What is the heart of a content system?",
    [
-    "Daily random posts",
+    "Daily posts on whatever topics come up",
     "A core piece — one deeply worked topic a week that derivatives grow from",
-    "A large ad budget",
+    "A regular promotion budget",
     "A new tool every week to keep up with the market, and constant experiments"
    ],
    1,
@@ -123,7 +123,7 @@ Content.script("ai-content-5-4", {
   [
    "Why leave a free slot in each week’s plan?",
    [
-    "To rest",
+    "So the team has time to rest",
     "Platforms require it: without breaks the algorithm cuts the reach of posts",
     "A plan without slack breaks at the first unexpected event",
     "To post less and avoid overloading followers with content during the week"
@@ -134,9 +134,9 @@ Content.script("ai-content-5-4", {
   [
    "Why produce content in batches?",
    [
-    "It’s more fun",
+    "It makes approval with the manager easier",
     "Batches are cheaper to publish: scheduling services discount bulk uploads of material",
-    "Platforms prefer batches",
+    "Platforms promote post series better",
     "Switching between tasks eats the most time, and batches keep the result consistent"
    ],
    3,
@@ -146,8 +146,8 @@ Content.script("ai-content-5-4", {
    "What does a rights register record?",
    [
     "Each resource’s source, terms, attribution, consents and labeling rule",
-    "Only account passwords",
-    "Follower counts",
+    "Account and service logins",
+    "Licences for the software you use",
     "Publishing times and the reach of each piece by platform for the whole year"
    ],
    0,

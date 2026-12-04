@@ -116,8 +116,8 @@ Content.script("ai-design-2-3", {
    [
     "Real behavior: where people hesitate, make mistakes and get lost",
     "People’s opinions about the design, colors and overall impression of the screens",
-    "Competitors’ products",
-    "Only completion time"
+    "How participants compare it with competitors",
+    "Only the time taken for each task"
    ],
    0,
    "People may say everything is clear and still fail to find the button."
@@ -127,7 +127,7 @@ Content.script("ai-design-2-3", {
    [
     "As step-by-step instructions with the button and menu names",
     "As the user’s goal, without words from the interface",
-    "As a yes/no question",
+    "As a question about whether the participant likes the screen",
     "As a multiple-choice quiz so the results are quicker to count"
    ],
    1,
@@ -137,7 +137,7 @@ Content.script("ai-design-2-3", {
    "What should you do when a participant gets stuck?",
    [
     "Show them the right button so no time is lost, and mark the spot as a problem in the notes",
-    "End the test",
+    "Move on to the next task without asking anything",
     "Not help, and ask a neutral question like “What do you expect to see here?”",
     "Explain how it should be done and ask them to redo the task from the start with the hint"
    ],
@@ -148,8 +148,8 @@ Content.script("ai-design-2-3", {
    "How should problems be prioritized?",
    [
     "By how much the team and the client dislike them",
-    "Alphabetically",
-    "By the model’s opinion",
+    "In the order the problems came up",
+    "By the score of a model that analysed the recordings",
     "By severity and by how many participants they appeared with"
    ],
    3,

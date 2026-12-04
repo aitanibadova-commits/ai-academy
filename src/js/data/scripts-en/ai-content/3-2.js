@@ -88,7 +88,7 @@ Content.script("ai-content-3-2", {
     "A finished ad from one idea, with scenes, sound and editing",
     "One short shot from a description of what’s visible in it",
     "A full-length film with plot and dialogue from a single description",
-    "A script"
+    "A scene with several cuts following a script"
    ],
    1,
    "The generator creates a shot, and editing assembles the story."
@@ -96,8 +96,8 @@ Content.script("ai-content-3-2", {
   [
    "Why is image-to-video more reliable for a series?",
    [
-    "It generates the video faster",
-    "It’s free",
+    "It generates the clip faster and cheaper",
+    "It produces longer clips without cuts",
     "The reference frame keeps the character, objects and palette the same",
     "It needs no prompt: the model works out motion from the picture itself"
    ],
@@ -107,9 +107,9 @@ Content.script("ai-content-3-2", {
   [
    "How many camera movements should one shot have?",
    [
-    "As many as possible",
-    "None",
-    "Exactly three",
+    "Two or three, so the shot looks more dynamic",
+    "None: generators don’t understand camera moves",
+    "As many as the shot lasts in seconds",
     "One, named explicitly"
    ],
    3,
@@ -120,8 +120,8 @@ Content.script("ai-content-3-2", {
    [
     "Simplify the shot: remove background people, shorten the action, change the angle",
     "Generate the same shot a hundred more times until the artifact disappears by chance",
-    "Publish it anyway",
-    "Switch to text"
+    "Cover the artefact with text or a sticker in the edit",
+    "Lengthen the prompt with every background detail"
    ],
    0,
    "A simpler scene leaves the model less to make up."

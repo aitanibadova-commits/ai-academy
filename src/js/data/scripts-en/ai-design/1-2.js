@@ -102,7 +102,7 @@ Content.script("ai-design-1-2", {
    [
     "To make the report longer and more solid for the client who pays for the research",
     "The model requires it, otherwise it can’t group the findings into themes",
-    "For design purposes",
+    "Quotes are needed to decorate the report slides",
     "It makes the material verifiable and catches invented claims"
    ],
    3,
@@ -112,8 +112,8 @@ Content.script("ai-design-1-2", {
    "Why does the number of respondents per theme matter?",
    [
     "A theme named by one person and by nine out of twelve carry different weight",
-    "It doesn’t matter for qualitative interviews",
-    "Only for reports",
+    "It doesn’t matter: qualitative research is about depth, not frequency",
+    "Only to build a chart in the report",
     "To impress management with the scale of the research and the number of people interviewed"
    ],
    0,
@@ -124,7 +124,7 @@ Content.script("ai-design-1-2", {
    [
     "As full research data, provided the synthetic sample is large enough",
     "Only as a warm-up to test question wording or sketch hypotheses",
-    "Instead of interviews",
+    "Instead of interviews when the budget is tight",
     "In final presentations as a supplement to real customer interviews"
    ],
    1,

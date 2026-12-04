@@ -110,8 +110,8 @@ Content.script("ai-design-4-1", {
    [
     "Knowing only the category, the model reaches for its most common words",
     "The model is lazy and gives the first options it finds without trying the others",
-    "Names are always similar",
-    "The prompt is too long"
+    "The category simply has few good words",
+    "The prompt is too long and the model loses details"
    ],
    0,
    "Even five lines of brief radically change the output."
@@ -121,8 +121,8 @@ Content.script("ai-design-4-1", {
    [
     "To get fewer options and avoid overwhelming the client",
     "Descriptive, associative and invented names work differently and are easier to compare separately",
-    "The model requires it",
-    "To save time"
+    "The model can’t produce different name types in one request",
+    "It’s quicker to get the required number of options"
    ],
    1,
    "Mixing everything together makes it harder to see each strategy’s logic."
@@ -133,7 +133,7 @@ Content.script("ai-design-4-1", {
     "The number of syllables and how it sounds aloud",
     "The name’s length and how easy it is to pronounce in other languages",
     "Domain, social handle and trademark availability",
-    "Alphabetical order"
+    "That the model finds no similar competitor names"
    ],
    2,
    "The model may confidently give wrong answers about availability."
@@ -142,8 +142,8 @@ Content.script("ai-design-4-1", {
    "How should names be presented to a client?",
    [
     "As a long list of fifty options, sorted by the model’s score from best to worst",
-    "Only the favorite",
-    "Without explanation",
+    "One best name, so attention isn’t scattered",
+    "As a list without explanations, so as not to impose a view",
     "Three to five names in context: idea, usage example, sketched sign"
    ],
    3,

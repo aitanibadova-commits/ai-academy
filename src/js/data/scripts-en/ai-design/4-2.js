@@ -112,8 +112,8 @@ Content.script("ai-design-4-2", {
    [
     "Producing the final logo file in vector form",
     "Sketches and mood boards for finding directions",
-    "Choosing fonts",
-    "Registering the trademark"
+    "Choosing fonts for the logo",
+    "Checking the mark is unique"
    ],
    1,
    "The final mark is redrawn in vector by the designer, controlling every line."
@@ -122,7 +122,7 @@ Content.script("ai-design-4-2", {
    "What should a prompt for mark sketches ask for?",
    [
     "3D, gold, highlights and the brand name in large letters under the mark in the centre",
-    "As many details as possible, so the designer has plenty to choose from later",
+    "Detailed rendering with textures and shadows",
     "A simple flat shape, one color, white background, no text or effects",
     "A photorealistic image"
    ],
@@ -132,9 +132,9 @@ Content.script("ai-design-4-2", {
   [
    "Why not simply auto-trace a generated sketch for the final logo?",
    [
-    "It’s too slow",
+    "Tracing takes too long",
     "Vector files after tracing are too big for the website and for printing on merchandise",
-    "Clients don’t like vector",
+    "Tracing changes the mark’s colours",
     "Auto-tracing gives uneven curves and extra nodes without precise geometry"
    ],
    3,
@@ -145,8 +145,8 @@ Content.script("ai-design-4-2", {
    [
     "Insert your own vector file into the mockup",
     "Ask the generator to draw the logo on a mug",
-    "Show only on a white sheet",
-    "Don’t show mockups at all"
+    "Only on white, so nothing distracts",
+    "Mockups aren’t needed: the vector file is enough"
    ],
    0,
    "A generator redrawing the logo will distort its shape."

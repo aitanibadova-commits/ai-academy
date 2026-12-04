@@ -118,7 +118,7 @@ Content.script("ai-design-3-2", {
     "Through concrete traits: technique, era, material, palette, level of detail",
     "With the word “stylish” or “premium”",
     "With a famous artist’s name and the title of their best-known series of works",
-    "With a brand name"
+    "The name of a brand you want to resemble"
    ],
    0,
    "Breaking a style into traits lets you reproduce it without others’ names."
@@ -129,7 +129,7 @@ Content.script("ai-design-3-2", {
     "Generators don’t know them and ignore them",
     "Copying a recognizable manner for a commercial project can lead to a claim",
     "Pictures get darker and lose detail when the prompt names a specific person",
-    "It’s too long"
+    "Artists’ names overload the prompt"
    ],
    1,
    "Rely on movements and techniques — culture’s shared language."
@@ -140,7 +140,7 @@ Content.script("ai-design-3-2", {
     "Sharp shadows, drama and a sense of tension",
     "Neon effects",
     "Calm and understated luxury",
-    "High contrast and deep blacks"
+    "High contrast and saturated colours"
    ],
    2,
    "“Pompous gloss” is often cured with one phrase about soft light without highlights."
@@ -149,7 +149,7 @@ Content.script("ai-design-3-2", {
    "How should color be set?",
    [
     "With one word like “bright” or “pastel”",
-    "Randomly",
+    "List every colour you like",
     "Only later, in a graphics editor, after generation is finished",
     "With a scheme: two or three main colors and an accent"
    ],

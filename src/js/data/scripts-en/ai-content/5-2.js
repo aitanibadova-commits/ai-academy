@@ -115,7 +115,7 @@ Content.script("ai-content-5-2", {
    "What is the main safeguard of auto-publishing?",
    [
     "A fast, stable internet connection so posts aren’t lost while uploading to platforms",
-    "Posting more often",
+    "Publishing strictly on schedule without failures",
     "One caption for every platform, so there are no differences between versions of the piece",
     "Only pieces with “approved” status from a person enter the queue"
    ],
@@ -126,9 +126,9 @@ Content.script("ai-content-5-2", {
    "What should a person decide rather than the machine?",
    [
     "What to publish and whether to publish it now",
-    "The exact minute of posting",
-    "The file name",
-    "The order of hashtags"
+    "The exact minute of publication on each platform",
+    "The file format and size",
+    "The set of hashtags for each platform"
    ],
    0,
    "The machine publishes; a person decides."
@@ -139,7 +139,7 @@ Content.script("ai-content-5-2", {
     "To give the team more work and assign a separate owner to each platform",
     "Platforms differ in aspect ratio, caption length and manner",
     "To avoid links and not lead the audience away from a platform that penalises it",
-    "It’s required by law"
+    "Platforms block identical posts as spam"
    ],
    1,
    "Posting the same thing everywhere is a common auto-posting mistake."
@@ -147,10 +147,10 @@ Content.script("ai-content-5-2", {
   [
    "Why is a pause button needed?",
    [
-    "To save money",
+    "To suspend payment for the scheduling service",
     "To test the publishing queue and check that the schedule fires on time on every platform",
     "Scheduled content doesn’t know what’s happening in the world and may become inappropriate",
-    "Platforms require it"
+    "So platforms don’t flag the account as a bot"
    ],
    2,
    "Decide in advance who pauses the queue and check it takes a couple of minutes."

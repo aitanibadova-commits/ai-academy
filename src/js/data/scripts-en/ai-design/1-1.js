@@ -116,8 +116,8 @@ Content.script("ai-design-1-1", {
    [
     "With generating several screen options to show the client a direction straight away, before anything else",
     "With understanding people: who they are, what they’re trying to do, what gets in their way",
-    "With choosing colors",
-    "With a logo"
+    "With choosing a palette and fonts",
+    "With a moodboard of references"
    ],
    1,
    "Without understanding people, any screens are guesses."
@@ -128,7 +128,7 @@ Content.script("ai-design-1-1", {
     "Ideation",
     "Writing interface copy",
     "Testing whether the solution works",
-    "Making wireframes"
+    "Building a clickable prototype"
    ],
    2,
    "A model asked to evaluate usability gives general advice, not your users’ real problems."
@@ -138,7 +138,7 @@ Content.script("ai-design-1-1", {
    [
     "It’s expensive and slow to make",
     "AI can’t make detailed prototypes, so they have to be assembled entirely by hand",
-    "It loads slowly",
+    "It’s hard to open on a participant’s phone",
     "It’s harder to throw away, and users discuss colors instead of logic"
    ],
    3,
@@ -150,7 +150,7 @@ Content.script("ai-design-1-1", {
     "Getting a beautiful result right away and skipping the stages of understanding",
     "Using too many colors and effects on a single interface screen at the same time",
     "Generating too few options and choosing a weak one from among them",
-    "Hiring an illustrator"
+    "Rely on a ready-made UI template"
    ],
    0,
    "Before generating screens, formulate for whom and what problem they solve."

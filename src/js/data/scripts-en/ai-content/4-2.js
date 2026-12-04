@@ -124,9 +124,9 @@ Content.script("ai-content-4-2", {
    "What should you decide before writing a podcast script?",
    [
     "The intro music and the episode’s sound design",
-    "The episode cover",
+    "The episode cover and title",
     "The format: solo, host dialogue or guest interview",
-    "The publication date"
+    "The release date and length"
    ],
    2,
    "Everything else depends on the format."
@@ -135,8 +135,8 @@ Content.script("ai-content-4-2", {
    "What makes a podcast dialogue worth listening to?",
    [
     "Hosts agreeing with each other on everything and keeping the tone",
-    "Long introductions",
-    "Identical voices",
+    "Detailed introductions that set up the topic",
+    "Similar voices, so the sound is cohesive",
     "Friction, different positions and specifics"
    ],
    3,
@@ -146,9 +146,9 @@ Content.script("ai-content-4-2", {
    "When should a music track’s license be checked?",
    [
     "Before the track lands on the timeline",
-    "After publication",
-    "Only if there’s a complaint",
-    "Never"
+    "After publishing, if a claim comes in",
+    "Before publishing, once the edit is done",
+    "Not needed if the track is AI-generated"
    ],
    0,
    "Check commercial use, attribution, platforms and rights on your plan."
@@ -159,7 +159,7 @@ Content.script("ai-content-4-2", {
     "“In the style of” a famous artist, naming their best-known song and album",
     "By properties of the sound: genre, mood, tempo, instruments and purpose",
     "With a song title and the artist the new melody should sound like",
-    "With one word"
+    "A single genre word; the model fills in the rest"
    ],
    1,
    "Imitating an artist can be blocked and may draw a rights holder’s claim."

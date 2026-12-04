@@ -88,7 +88,7 @@ Content.script("ai-content-3-1", {
     "To explain in a split second what the piece is about and stand out in the feed",
     "To be a beautiful picture that people enjoy looking at for a long time",
     "To show as many details of the piece as possible so the viewer gets it all at once",
-    "To repeat the title"
+    "Repeat the headline word for word"
    ],
    0,
    "A cover is designed for the thumbnail, not for the full-size impression."
@@ -98,7 +98,7 @@ Content.script("ai-content-3-1", {
    [
     "To save disk space",
     "It’s most often seen small, in the feed and on a phone",
-    "Platforms require a small preview size for all uploaded covers",
+    "Platforms compress large covers and ruin the quality",
     "Large images load slowly and reduce the post’s reach in the algorithms"
    ],
    1,
@@ -108,9 +108,9 @@ Content.script("ai-content-3-1", {
    "Where is it more reliable to add text to a cover?",
    [
     "Generate the lettering in the image within the same prompt",
-    "In the video description",
+    "In the video description, leaving the cover text-free",
     "In a graphics editor, over space reserved for it",
-    "Nowhere"
+    "Ask the generator to redraw the text until it comes out clean"
    ],
    2,
    "Generators don’t always render letters accurately; in the editor you control font and contrast."
@@ -119,8 +119,8 @@ Content.script("ai-content-3-1", {
    "How do you make covers recognizable as a series?",
    [
     "Use a new style every time so the covers never get boring",
-    "Add more colors",
-    "Use different fonts",
+    "Keep the same palette while changing the style",
+    "Use a different generator each time for freshness",
     "Save a successful prompt as a template and change only the subject"
    ],
    3,

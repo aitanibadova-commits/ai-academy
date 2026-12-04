@@ -111,7 +111,7 @@ Content.script("ai-design-2-2", {
    [
     "Only the word to rewrite",
     "The brand’s history, mission, values and examples of advertising campaigns from recent years",
-    "A list of competitors",
+    "A list of competitors and their wording",
     "The screen, what the user just did, their state, available actions and a length limit"
    ],
    3,
@@ -121,8 +121,8 @@ Content.script("ai-design-2-2", {
    "What should a button say?",
    [
     "What will happen when it’s pressed: verb plus object",
-    "“OK” or “Next”",
-    "A joke",
+    "A short, universal “OK” or “Next”",
+    "A friendly phrase in the brand’s voice",
     "The product name with a short tagline next to it"
    ],
    0,
@@ -133,7 +133,7 @@ Content.script("ai-design-2-2", {
    [
     "An error code and a link to technical documentation for developers",
     "What happened and what to do now, without blaming the user",
-    "An apology only",
+    "An apology and a suggestion to try later",
     "Exclamation marks and large red text so the user is sure to notice the error"
    ],
    1,
@@ -142,10 +142,10 @@ Content.script("ai-design-2-2", {
   [
    "Where is a joking tone inappropriate?",
    [
-    "In an empty state",
+    "In the empty state of a new section",
     "After a completed action, when the user has successfully placed an order",
     "In messages about money, security and deleting data",
-    "In small hints"
+    "In first-run tips"
    ],
    2,
    "In serious situations, jokes irritate and get in the way of understanding."

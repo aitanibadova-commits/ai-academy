@@ -90,7 +90,7 @@ Content.script("ai-design-3-1", {
    "Why does “cozy home office” give faceless pictures?",
    [
     "The generator is weak and doesn’t understand complex scenes",
-    "The prompt is too long",
+    "The prompt is too short for the generator",
     "Cozy scenes can’t be generated: content filters block them",
     "Abstract words turn into the most common clichés"
    ],
@@ -101,9 +101,9 @@ Content.script("ai-design-3-1", {
    "Why name the medium explicitly?",
    [
     "The same scene as a photo, gouache or vector illustration is a different picture",
-    "The generation service requires it",
+    "Without a medium the generator only returns photos",
     "Generation runs faster that way and the pictures come out at a higher resolution",
-    "It removes text"
+    "Naming the medium removes stray text from the image"
    ],
    0,
    "Without a medium you get a random mix of photo, render and illustration."
@@ -111,10 +111,10 @@ Content.script("ai-design-3-1", {
   [
    "Why describe where the empty space is?",
    [
-    "For beauty and breathing room",
+    "Empty space makes the image feel light and airy",
     "A designer needs room for a headline in a specific placement",
     "Generators work better when they know where to leave emptiness in the frame",
-    "To reduce file size"
+    "It makes the file smaller"
    ],
    1,
    "Otherwise you get a striking picture with nowhere to put the headline."
@@ -123,9 +123,9 @@ Content.script("ai-design-3-1", {
    "How should you iterate on a result?",
    [
     "Rewrite the whole prompt",
-    "Add the word “masterpiece” and “8K” to the prompt",
+    "Add quality words like “masterpiece” or “8K”",
     "Change one block at a time and compare",
-    "Generate a hundred times without changes"
+    "Regenerate unchanged until you get lucky"
    ],
    2,
    "If you change everything at once, you won’t know what helped."

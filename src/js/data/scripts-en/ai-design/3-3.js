@@ -112,7 +112,7 @@ Content.script("ai-design-3-3", {
   [
    "Why does a series drift when only the scene changes?",
    [
-    "The generator is broken",
+    "The generator was updated between requests",
     "Each generation starts from randomness, and unspecified details are decided anew",
     "The prompt is too short, so the model fills in the scene from recent pictures in the feed",
     "The scenes are too different, so the generator picks a new style for each new scene"
@@ -124,9 +124,9 @@ Content.script("ai-design-3-3", {
    "What is a style anchor?",
    [
     "The first picture of the series, uploaded into every next request as the sample",
-    "A logo",
+    "A logo placed on every image",
     "A short unchanging text block describing the series’ visual language, copied verbatim",
-    "A color code"
+    "A set of palette HEX codes"
    ],
    2,
    "It’s copied into every prompt without rephrasing."
@@ -136,7 +136,7 @@ Content.script("ai-design-3-3", {
    [
     "Any illustration from the internet, as long as it fits the mood and colors",
     "A competitor’s artwork, if you change its colors and don’t name the source in the brief",
-    "A random photo",
+    "A stock photo without checking the licence",
     "Your own or licensed work, such as the best picture of the series"
    ],
    3,
@@ -147,8 +147,8 @@ Content.script("ai-design-3-3", {
    [
     "All pictures together on one canvas, shrunk down, against a checklist",
     "Each picture separately at full size, carefully and one at a time, comparing every detail",
-    "Only the first and last",
-    "By asking the model"
+    "Compare the first and last image",
+    "Ask the model to rate how consistent the series is"
    ],
    0,
    "An outlier is immediately visible when the series is viewed together."

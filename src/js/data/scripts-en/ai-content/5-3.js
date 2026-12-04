@@ -109,9 +109,9 @@ Content.script("ai-content-5-3", {
    "What should content metrics depend on?",
    [
     "The goal of the piece: reach, trust or inquiries",
-    "The number of likes",
+    "From the number of likes, the clearest metric",
     "Competitors’ numbers in the same niche for last month",
-    "The day of the week"
+    "From the day of the week and posting time"
    ],
    0,
    "The same post can fail in reach and succeed in inquiries."
@@ -122,7 +122,7 @@ Content.script("ai-content-5-3", {
     "Passive likes",
     "Actions that require effort: saving, sharing, watching to the end, clicking",
     "Growth in followers during the week after the piece was published",
-    "Number of impressions only"
+    "The number of feed impressions"
    ],
    1,
    "Effortful actions show the piece was genuinely useful."
@@ -130,10 +130,10 @@ Content.script("ai-content-5-3", {
   [
    "What does a sharp drop in the first seconds of a retention graph mean?",
    [
-    "The video is too short",
-    "The music is too loud",
+    "The video is too short for the algorithm",
+    "The music drowns out the voice",
     "The hook didn’t work",
-    "The platform failed"
+    "The platform barely showed the video in the first hours"
    ],
    2,
    "Match the drop point to the script to see what happened at that moment."
@@ -142,8 +142,8 @@ Content.script("ai-content-5-3", {
    "How should an observation be turned into action?",
    [
     "Change everything at once: format, time, topic, delivery",
-    "Copy the viral video",
-    "Ignore it",
+    "Copy the format of a competitor’s most successful video",
+    "Wait another month of data before changing anything",
     "Formulate a hypothesis and test it with one change"
    ],
    3,

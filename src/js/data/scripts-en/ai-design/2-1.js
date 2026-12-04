@@ -109,9 +109,9 @@ Content.script("ai-design-2-1", {
    "What should you formulate before generating a screen?",
    [
     "The color scheme, fonts and icon style, so the screen looks finished right away",
-    "The font",
+    "The font and screen grid",
     "The user’s task: who came, from where, what they want and where they’ll go next",
-    "The number of buttons"
+    "The number of buttons and fields"
    ],
    2,
    "This sentence defines the structure better than any description of blocks."
@@ -120,7 +120,7 @@ Content.script("ai-design-2-1", {
    "Why give the model a content inventory?",
    [
     "To make the prompt longer: with a detailed request the model generates neater screens",
-    "Tools require it",
+    "Without an inventory the tool can’t build a grid",
     "To speed up generation: with a ready list the model spends less time looking for elements",
     "Otherwise it adds typical elements from other products that you don’t have"
    ],
@@ -131,9 +131,9 @@ Content.script("ai-design-2-1", {
    "Which screen states are forgotten most often?",
    [
     "The empty state and the error",
-    "The ideal state",
-    "The colored version",
-    "The desktop version"
+    "The state after a successful action",
+    "The dark theme",
+    "The tablet version"
    ],
    0,
    "Generators almost always draw the ideal state with everything loaded and filled in."
@@ -144,7 +144,7 @@ Content.script("ai-design-2-1", {
     "To save time on drawing",
     "So the team discusses structure rather than colors and fonts",
     "Wireframing tools don’t support color or custom fonts at all",
-    "Clients prefer gray"
+    "Grey prints better for discussion"
    ],
    1,
    "Visual style is added later, once the structure is agreed."
