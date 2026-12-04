@@ -4,7 +4,7 @@ function PHASES_FOR(L){ const t=lessonType(L);
   if(t==='capstone') return ['intro','theory','deep','practice','lab','summary'];
   if(t==='practical') return ['intro','practice','video','theory','deep','check','lab','summary'];
   if(t==='deep') return ['intro','video','theory','deep','podcast','check','practice','lab','summary'];
-  const hasLab=lessonBlocks(L).some(b=>b.type==='lab'); return hasLab&&L.kind!=='video'?['intro','video','theory','check','lab','summary']:['intro','video','theory','check','summary'] }
+  const hasLab=lessonBlocks(L).some(b=>b.type==='lab'); return hasLab?['intro','video','theory','check','lab','summary']:['intro','video','theory','check','summary'] }
 
 /* ---------- Режим урока ----------
    «Простой» — только главное: старт, видео/слайды, теория, проверка, итоги; боковые панели (программа курса,

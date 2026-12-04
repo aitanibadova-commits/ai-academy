@@ -25,7 +25,7 @@ function lessonBlocks(L){
   else B.push({type:'text',heading:L.title,paras});
   if(L.title==='Tokens') B.push({type:'interactive',widget:'tokens'});
   if(L.title==='Context Window') B.push({type:'interactive',widget:'context'});
-  if(L.kind==='interactive'&&!special[L.title]) B.push({type:'interactive',widget:'compare'});
+  if(L.course==='prompt-engineering'&&!special[L.title]) B.push({type:'interactive',widget:'compare'});
   B.push({type:'prompt',title:$t('lessoblock.shablon_dlya_etogo'),text:`${$t('lessoblock.ty')} {{${$t('lessoblock.rol')}}}${$t('lessoblock.zadacha')} ${L.title.toLowerCase()} ${$t('lessoblock.dlya')} {{${$t('lessoblock.situaciya')}}}${$t('lessoblock.kontekst')} {{${$t('ai.kontekst')}}}${$t('lessoblock.format_spisok_iz')}`});
   if(c.cat==='dev'||c.cat==='analytics') B.push({type:'code',lang:c.cat==='dev'?'typescript':'sql',code:c.cat==='dev'?`${$t('lessoblock.zapros_k_ai')} = await ai.complete({\n  system: "${$t('lessoblock.ty_senior_razrabotchik')}",\n  messages: [{ role: "user", content: task }],\n});`:`${$t('lessoblock.vyruchka_po_kogortam')}'month', first_order) AS cohort,\n       COUNT(DISTINCT user_id) AS users,\n       SUM(revenue) AS revenue\nFROM orders_by_user\nGROUP BY 1\nORDER BY 1;`});
   if(SC&&SC.q&&SC.q.length) quizBlocks(SC.q).forEach(b=>B.push(b));

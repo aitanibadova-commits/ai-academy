@@ -4,6 +4,7 @@
 I18N.add({
  "model.otdelnyy_kurs_po":["Отдельный курс по каждой модели: возможности, ограничения, тарифы, уроки, симулятор и changelog."],
  "model.obnovleno":["· обновлено"],
+ "tools.tarify_na_saite":["тарифы — на сайте сервиса, цены меняются","pricing — on the vendor’s site, prices change"],
  "model.trenirovatsya_v_simuly":["Тренироваться в симуляторе"],
  "model.vozmozhnosti":["Возможности"],
  "model.ogranicheniya":["Ограничения"],

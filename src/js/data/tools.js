@@ -5,5 +5,8 @@ const TOOL_DEF='ChatGPT:Text,Claude:Text,Gemini:Text,Perplexity:Research,Noteboo
 const TOOL_CATS=['Text','Image','Video','Audio','Coding','Research','Automation','Agents','Productivity'];
 const TOOLS=TOOL_DEF.map(([name,cat],i)=>({slug:slugify(name),name,cat,
   desc:{Text:'Написание, редактура и анализ текстов.',Image:'Генерация и редактирование изображений.',Video:'Создание и монтаж видео с помощью AI.',Audio:'Голос, речь и музыка.',Coding:'Написание, объяснение и отладка кода.',Research:'Поиск, анализ источников и данных.',Automation:'Связывает сервисы и автоматизирует процессы.',Agents:'Платформа для создания AI-агентов.',Productivity:'Встречи, заметки, документы и презентации.'}[cat],
-  pricing:['Freemium','Бесплатно','Платно','Freemium'][hash(name)%4],rating:(4+(hash(name)%10)/10).toFixed(1),
+  /* цен и рейтингов не выдумываем: тариф — только из проверенной карточки модели (MODEL_DEF), иначе — ссылка на сайт сервиса; рейтинга нет (нет данных) */
+  pricing:null,rating:null,
   uses:{Text:['Письма','Статьи','Редактура'],Image:['Креативы','Мудборды','Иллюстрации'],Video:['Реклама','Обучение','Соцсети'],Audio:['Озвучка','Подкасты','Транскрибация'],Coding:['Прототипы','Рефакторинг','Дебаг'],Research:['Обзоры','Факт-чекинг','Данные'],Automation:['CRM','Отчёты','Уведомления'],Agents:['Поддержка','Ресёрч','Операции'],Productivity:['Встречи','Презентации','Заметки']}[cat]}));
+/* тариф из карточки модели, если она есть (models.js загружается раньше страниц) */
+function toolPricing(t){ const m=typeof MODELS!=='undefined'&&MODELS.find(x=>x.name===t.name); return m&&m.pricing||null }

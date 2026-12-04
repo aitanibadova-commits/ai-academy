@@ -47,7 +47,10 @@ const scriptOf=L=>L?(lessonLang(L)==='en'?SCRIPTS_EN[L.id]:SCRIPTS[L.id])||null:
 const extOf=L=>L?(lessonLang(L)==='en'?EXTS_EN[L.id]:EXTS[L.id])||null:null;
 /* мета урока без загрузки контента */
 const lessonMeta=L=>(L&&LESSON_META[L.id])||null;
-Object.values(LESSONS).forEach(L=>{ const m=LESSON_META[L.id]; if(m&&m.mins) L.mins=m.mins });
+/* длительность урока — не выдуманная: у pro-уроков из LESSON_META, у остальных = видео по записи озвучки + чтение продолжения по числу слов + ~2 мин на проверку */
+Object.values(LESSONS).forEach(L=>{ const m=LESSON_META[L.id]; if(m&&m.mins){ L.mins=m.mins; return }
+  const v=typeof VOICE_MIN!=='undefined'?VOICE_MIN[L.id]:0, r=typeof EXT_READ_MIN!=='undefined'?(EXT_READ_MIN[L.id]||0):0;
+  if(v) L.mins=v+r+2 });
 
 /**
  * contentNeeds(page, arg, arg2) — какой контент уроков нужен странице ДО отрисовки.

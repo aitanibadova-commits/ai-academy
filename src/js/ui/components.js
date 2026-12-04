@@ -20,7 +20,7 @@ const UI={
         <h3><a href="#/course/${c.slug}">${esc(cTitle(c,Auth.user&&isEnrolled(c.slug)?courseLang(c.slug):prefLang()))}</a></h3>
         <div class="meta"><span>${c.modules.length} ${$t('compo.moduley')}</span><span>${c.practices} ${$t('compo.praktik')}</span><span>${c.projects} ${$t('compo.proekt')}</span></div>
         <div class="models"><span class="mini-model lang-tag">RU${COURSE_EN[c.slug]?' · EN':''}</span>${c.models.map(m=>`<span class="mini-model">${esc(m)}</span>`).join('')}</div>
-        <div style="margin-top:auto;padding-top:6px">${p?`<div class="row between xs muted" style="margin-bottom:6px"><span>${$t('compo.progress')}</span><span>${p}%</span></div>${UI.bar(p)}`:`<span class="xs muted">★ ${c.rating} ${$t('compo.obnovlen')} ${c.updated.toLowerCase()}</span>`}</div>
+        <div style="margin-top:auto;padding-top:6px">${p?`<div class="row between xs muted" style="margin-bottom:6px"><span>${$t('compo.progress')}</span><span>${p}%</span></div>${UI.bar(p)}`:`<span class="xs muted">${$t('compo.obnovlen')} ${c.updated.toLowerCase()}</span>`}</div>
       </div></article>`;
   },
   sectionHead:(t,sub,action)=>`<div class="row between" style="margin-bottom:var(--s5);align-items:flex-end"><div><h2 class="h2">${t}</h2>${sub?`<p class="muted" style="margin-top:8px;max-width:60ch">${sub}</p>`:''}</div>${action||''}</div>`

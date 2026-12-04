@@ -19,7 +19,7 @@ Pages.courses=(q)=>{
         ${sel('skill',$t('catal.navyk'),SKILLS.map(s=>[s,s]))}
         ${sel('dur',$t('catal.dlitelnost'),[['s',$t('catal.do_12_chasov')],['m',$t('catal.12_16_chasov')],['l',$t('catal.bolshe_16_chasov')]])}
         ${sel('lang',$t('catal.yazyk_obucheniya'),[['ru',$t('catal.russkiy')],['en','English']])}
-        ${sel('format',$t('catal.format'),[[$t('catal.video_praktika'),$t('catal.video_praktika')],[$t('catal.interaktiv'),$t('catal.interaktiv')],[$t('catal.proektnyy'),$t('catal.proektnyy')]])}
+        ${sel('format',$t('catal.format'),[...new Set(all.map(c=>c.format))].map(v=>[v,v]))}
         ${sel('sort',$t('catal.sortirovka'),[['pop',$t('catal.po_populyarnosti')],['new',$t('catal.snachala_obnovlennye')],['short',$t('catal.snachala_korotkie')]])}
         <button class="btn sm ghost" data-go="#/courses">${$t('catal.sbrosit_filtry')}</button>
       </aside>
@@ -34,7 +34,9 @@ Pages.courses.after=(q)=>{
   $$('[data-filter]').forEach(el=>el.addEventListener(el.tagName==='INPUT'?'change':'change',()=>upd(el.dataset.filter,el.value)));
   $$('[data-chip]').forEach(el=>el.addEventListener('click',()=>upd(el.dataset.chip,el.getAttribute('aria-pressed')==='true'?'':el.dataset.v)));
 };
+/* месяц создания своего курса — настоящий, а не заглушка */
+function customMonth(c){ const d=new Date(c.created||Date.now()); const m=d.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(/\s*г\.?$/,''); return m.charAt(0).toUpperCase()+m.slice(1) }
 function hydrateCustom(c){ const modules=c.modules.map((m,mi)=>({title:m.title,practice:$t('catal.praktika'),project:false,lessons:m.lessons.map((l,li)=>{ const L={id:l.id,title:l.title,course:c.slug,module:mi,idx:li,mins:8,kind:'text'}; LESSONS[l.id]=L; return L })}));
-  return {...c,modules,lessonCount:modules.reduce((a,m)=>a+m.lessons.length,0),practices:modules.length,projects:0,popularity:0,rating:'—',format:$t('catal.interaktiv'),version:'1.0',updated:$t('catal.sentyabr_2026'),changelog:[{v:'1.0',date:$t('catal.sentyabr_2026'),items:[$t('catal.kurs_sozdan_v')]}],models:c.models||['Claude'],skills:c.skills||['Prompt Engineering']} }
+  return {...c,modules,lessonCount:modules.reduce((a,m)=>a+m.lessons.length,0),practices:modules.length,projects:0,popularity:0,rating:'—',format:$t('catal.interaktiv'),version:'1.0',updated:customMonth(c),changelog:[{v:'1.0',date:customMonth(c),items:[$t('catal.kurs_sozdan_v')]}],models:c.models||['Claude'],skills:c.skills||['Prompt Engineering']} }
 function findCourse(slug){ return courseBy(slug)||Store.get().customCourses.map(hydrateCustom).find(c=>c.slug===slug) }
 

@@ -49,8 +49,13 @@ def ext_index():
         for course in sorted(os.listdir(base)):
             for f in sorted(os.listdir(os.path.join(base, course))):
                 if re.fullmatch(r'\d+-\d+\.js', f): files['%s-%s' % (course, f[:-3])] = 'data/ext/%s/%s' % (course, f)
-    wr(os.path.join(SRC, 'js', 'data', 'ext-index.js'), '/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   EXT_FILES — продолжения видеоуроков: id урока → файл, грузится лениво (Content.ensure("ext:"+id)). */\n'
-       'const EXT_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\n')
+    # время на чтение продолжения урока (доп. разделы, разбор, вопросы-ответы): слова / 150 в минуту — для честной длительности урока
+    read = {}
+    for i, p in files.items():
+        words = len(re.findall(r'[A-Za-zА-Яа-яЁё0-9]+', open(os.path.join(SRC, 'js', p), encoding='utf-8').read()))
+        read[i] = max(1, round(words / 150))
+    wr(os.path.join(SRC, 'js', 'data', 'ext-index.js'), '/* СГЕНЕРИРОВАНО tools/build.py — не править руками.\n   EXT_FILES — продолжения видеоуроков: id урока → файл, грузится лениво (Content.ensure("ext:"+id)).\n   EXT_READ_MIN — минуты на чтение продолжения (по числу слов, 150 слов в минуту). */\n'
+       'const EXT_FILES=' + json.dumps(files, ensure_ascii=False, indent=0) + ';\nconst EXT_READ_MIN=' + json.dumps(read, separators=(',', ':')) + ';\n')
     return list(files.values())
 
 def en_index(kind):
