@@ -89,10 +89,10 @@ Content.script("claude-mastery-4-3", {
   [
    "What must match for the cache to hit?",
    [
-    "The model’s answer",
+    "The user’s last message",
     "The exact prefix — the beginning of the request",
     "Only the user’s question at the very end",
-    "The time of the request"
+    "The model and temperature of the request"
    ],
    1,
    "One changed character at the beginning and there’s no match."
@@ -103,7 +103,7 @@ Content.script("claude-mastery-4-3", {
     "At the start of the system instruction so the model knows the context at once",
     "In the tool descriptions",
     "After the cache point, for example in the user message",
-    "In the cache_control field of the system block"
+    "In a separate metadata parameter at the start of the request"
    ],
    2,
    "Order the request from permanent to changing."
@@ -113,7 +113,7 @@ Content.script("claude-mastery-4-3", {
    [
     "input_tokens",
     "output_tokens",
-    "stop_reason",
+    "cache_creation_input_tokens",
     "cache_read_input_tokens"
    ],
    3,

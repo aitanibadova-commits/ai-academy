@@ -109,7 +109,7 @@ Content.script("claude-mastery-2-2", {
    "When is an artifact more useful than an ordinary answer?",
    [
     "For a quick yes-or-no question",
-    "For small talk",
+    "For talking an idea through with the model",
     "For a self-contained result you’ll keep working with: a document, code, a page",
     "Only for images and diagrams"
    ],
@@ -119,7 +119,7 @@ Content.script("claude-mastery-2-2", {
   [
    "How should you request a change to an artifact?",
    [
-    "“Redo everything”",
+    "Describe the desired result again from scratch",
     "Start a new chat each time and paste in the latest version of the artifact in full",
     "Copy the artifact to your machine and keep editing it by hand without going back to the model",
     "Name the exact place to change and say what to leave untouched"
@@ -133,7 +133,7 @@ Content.script("claude-mastery-2-2", {
     "Switch back to the good version and continue from it",
     "Start over from scratch in a new chat with the same prompt",
     "Keep editing until it improves, adding new clarifications to every request",
-    "Delete the artifact"
+    "Ask the model in words to undo the last change"
    ],
    0,
    "Every edit creates a new version you can return to."
@@ -141,9 +141,9 @@ Content.script("claude-mastery-2-2", {
   [
    "What should you check before publishing an artifact?",
    [
-    "Its color scheme",
+    "That it opens correctly on a phone",
     "That it contains no internal data, client names or confidential figures",
-    "Its file size",
+    "That all the links inside work",
     "Nothing — only you can see a published artifact, even via the link"
    ],
    1,

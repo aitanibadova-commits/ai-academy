@@ -89,9 +89,9 @@ Content.script("claude-mastery-3-2", {
   [
    "What is CLAUDE.md for?",
    [
-    "Storing passwords",
+    "Store access keys for the project’s services",
     "A changelog for users: what’s new in each version, with dates and ticket numbers",
-    "Replacing tests",
+    "A project description for users on GitHub",
     "Project memory the agent reads every session: commands, structure, rules, prohibitions"
    ],
    3,
@@ -102,8 +102,8 @@ Content.script("claude-mastery-3-2", {
    [
     "When the agent repeats the same mistake",
     "Before the project starts, as many as possible",
-    "Never — the agent remembers on its own",
-    "Only once a year"
+    "When the agent writes code in a different style",
+    "Once a month, after review"
    ],
    0,
    "The best source of rules is the agent’s mistakes."
@@ -111,9 +111,9 @@ Content.script("claude-mastery-3-2", {
   [
    "Why ask the agent for small commits?",
    [
-    "Git requires it",
+    "Without small commits the agent can’t roll back a mistake",
     "They are easy to read, review and roll back step by step",
-    "They make the code faster",
+    "That way the agent makes fewer code mistakes",
     "They save disk space and room in the repository history"
    ],
    1,
@@ -122,10 +122,10 @@ Content.script("claude-mastery-3-2", {
   [
    "Where should a large task’s plan be kept?",
    [
-    "Only in session memory",
-    "In a chat message",
+    "In the session’s memory until the task is done",
+    "In the first message of the session",
     "In a file in the repository",
-    "Nowhere — just start coding"
+    "In the developer’s personal notes outside the repo"
    ],
    2,
    "A plan in a file survives clearing the context."

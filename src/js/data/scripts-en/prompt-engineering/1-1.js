@@ -102,7 +102,7 @@ Content.script("prompt-engineering-1-1", {
    "Where should the rules that apply to every question in a conversation go?",
    [
     "Repeated in every user message",
-    "In the assistant’s first reply",
+    "In the assistant’s first reply, as an example",
     "In the system message or project settings",
     "At the end of the data block"
    ],
@@ -126,7 +126,7 @@ Content.script("prompt-engineering-1-1", {
     "So the model doesn’t mistake a phrase from the email for an instruction, or vice versa",
     "It makes the prompt shorter",
     "Models can’t read unmarked text",
-    "It lowers the cost of the request, since tagged text is billed at a reduced token rate"
+    "The request is processed faster"
    ],
    0,
    "A clear boundary shows where the request ends and the material begins."
@@ -136,8 +136,8 @@ Content.script("prompt-engineering-1-1", {
    [
     "Make the tone more formal and ask for restraint",
     "Add data and state that only it may be relied on",
-    "Shorten the task",
-    "Raise the temperature"
+    "Cut the task down to one sentence",
+    "Ask the model to be more careful"
    ],
    1,
    "Inventions usually mean too little data or no instruction to rely only on the material provided."

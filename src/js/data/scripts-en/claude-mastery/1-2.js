@@ -110,8 +110,8 @@ Content.script("claude-mastery-1-2", {
    [
     "Write “no, redo it” several times in a row until the answer is the one you want",
     "Edit your original message, adding the missing context",
-    "Start a new account",
-    "Turn on web search"
+    "Start a new chat with the same message",
+    "Turn on web search so the model finds what’s missing"
    ],
    1,
    "Editing creates a new branch and keeps failed attempts out of the context."
@@ -119,7 +119,7 @@ Content.script("claude-mastery-1-2", {
   [
    "Why start a new chat for a new task?",
    [
-    "Old chats get deleted",
+    "Long chats hit the message limit faster",
     "New chats run a fresher and more accurate version of the model than old ones",
     "Everything in the chat affects the answer, and old topics add noise",
     "It’s required by the settings: one chat can’t hold two different tasks"
@@ -131,8 +131,8 @@ Content.script("claude-mastery-1-2", {
    "Where should a permanent instruction like “answer in English, conclusion first” go?",
    [
     "Into the start of every single message",
-    "Into the file name",
-    "Nowhere — Claude will guess",
+    "In the first message of every new chat",
+    "Nowhere: Claude will remember from past chats",
     "Into personal preferences"
    ],
    3,
@@ -143,8 +143,8 @@ Content.script("claude-mastery-1-2", {
    [
     "Asking for a summary of goals and decisions and continuing in a new chat",
     "Repeat the original instructions again at the start of every next message, in capital letters",
-    "Turning on thinking mode",
-    "Uploading more files"
+    "Turn on extended thinking",
+    "Upload the source files again"
    ],
    0,
    "Early agreements get lost among dozens of messages."

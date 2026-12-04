@@ -124,8 +124,8 @@ Content.script("claude-mastery-1-1", {
    [
     "Translating a short text into another language",
     "Math, logic, planning and debugging",
-    "Fixing typos",
-    "Writing a headline for a blog post"
+    "Fixing typos in a long text",
+    "Brainstorming headline options"
    ],
    1,
    "For writing and simple questions it mostly adds response time."
@@ -134,7 +134,7 @@ Content.script("claude-mastery-1-1", {
    "How should you choose between two models?",
    [
     "Read online rankings and pick the model that leads on most of the public benchmarks",
-    "Always take the newest",
+    "Always pick the newest one available",
     "Send the same prompt from your work to both and compare by your criteria",
     "Ask Claude which model is best and have it justify the answer with a table of pros and cons"
    ],
@@ -146,7 +146,7 @@ Content.script("claude-mastery-1-1", {
    [
     "Switch to the top-tier model at once",
     "Turn on thinking mode",
-    "Try again tomorrow",
+    "Send the same request again",
     "Whether the prompt lacks context"
    ],
    3,

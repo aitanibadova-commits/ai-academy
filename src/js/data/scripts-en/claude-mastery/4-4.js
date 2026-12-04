@@ -102,10 +102,10 @@ Content.script("claude-mastery-4-4", {
   [
    "What problem does MCP solve?",
    [
-    "It makes models smarter",
-    "It replaces the API",
+    "Improves the model’s answer quality",
+    "Replaces the Messages API for tool calls",
     "One server per system works in any compatible client instead of an integration per app",
-    "It stores chat history"
+    "Stores the agent’s history and memory"
    ],
    2,
    "Systems provide servers, applications act as clients."
@@ -115,7 +115,7 @@ Content.script("claude-mastery-4-4", {
    [
     "Resources",
     "Prompts",
-    "Logs",
+    "Autocomplete suggestions",
     "Tools"
    ],
    3,
@@ -125,7 +125,7 @@ Content.script("claude-mastery-4-4", {
    "What should you do before connecting a new server to Claude?",
    [
     "Test it with an inspector: list tools, call each by hand, check errors",
-    "Nothing",
+    "Connect it right away and test it live",
     "Give it admin rights so all of its tools work without restrictions or access errors",
     "Publish it online so other users can test it and leave reviews"
    ],
@@ -137,8 +137,8 @@ Content.script("claude-mastery-4-4", {
    [
     "Full admin rights",
     "Read-only access",
-    "Delete rights just in case",
-    "Access to all company systems"
+    "Read and write, so you don’t have to reconfigure",
+    "Access to every table in the requests database"
    ],
    1,
    "An MCP server is a door into your system."

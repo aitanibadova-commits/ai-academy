@@ -111,8 +111,8 @@ Content.script("claude-mastery-2-1", {
   [
    "Why allow the answer “not stated in the document”?",
    [
-    "To make answers shorter",
-    "The model requires it",
+    "To keep answers short and free of caveats",
+    "Without it the model refuses to answer from the document",
     "So the model can skip hard questions and not waste time and tokens on them",
     "It reduces plausible fabrications when the information is missing"
    ],
@@ -123,7 +123,7 @@ Content.script("claude-mastery-2-1", {
    "How can you quickly check a document map’s usefulness?",
    [
     "See whether all sections, including appendices, are present",
-    "Count its lines",
+    "Count how many items it has",
     "Ask the model whether it’s sure the document map is complete",
     "Compare it with the map another model made"
    ],

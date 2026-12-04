@@ -127,8 +127,8 @@ Content.script("claude-mastery-5-3", {
    "What does a reliable system have to do?",
    [
     "Handle every possible input perfectly",
-    "Never call the API twice for one item",
-    "Work without logs",
+    "Stay within one API call per item",
+    "Run without human involvement",
     "Notice when it didn’t cope and tell a person"
    ],
    3,
@@ -139,8 +139,8 @@ Content.script("claude-mastery-5-3", {
    [
     "Where its cause is: prompt, data, code or the task itself",
     "Where it’s most visible to users and management",
-    "Always in the code",
-    "Always in the prompt"
+    "First in code, then in the prompt",
+    "In the prompt: it’s fastest"
    ],
    0,
    "Find the cause first, then fix it at its source."
@@ -150,7 +150,7 @@ Content.script("claude-mastery-5-3", {
    [
     "Improve the prompt",
     "Add English and empty emails to the test set",
-    "Make it more reliable",
+    "Make the system more reliable",
     "Try something new and see what happens"
    ],
    1,

@@ -89,8 +89,8 @@ Content.script("claude-mastery-4-2", {
    [
     "Your program",
     "Claude, on Anthropic’s servers",
-    "The user’s browser",
-    "Nobody — it’s simulated"
+    "The user’s client app, automatically",
+    "The tool’s vendor, at the model’s request"
    ],
    0,
    "All real actions go through code you wrote and control."
@@ -98,10 +98,10 @@ Content.script("claude-mastery-4-2", {
   [
    "What tells your code the model wants to use a tool?",
    [
-    "An empty response",
+    "A response with no text in content",
     "stop_reason equal to tool_use and a tool_use block in content",
     "A special X-Tool-Call HTTP header in the server response",
-    "The word “tool” in the text"
+    "The tool’s name in the response text"
    ],
    1,
    "Your code finds the block, takes the name and parameters and calls the function."
@@ -110,7 +110,7 @@ Content.script("claude-mastery-4-2", {
    "A tool fails because the order doesn’t exist. What should you return?",
    [
     "Nothing — end the dialog and tell the user there was a server error",
-    "A made-up order",
+    "An empty result, so the model carries on",
     "A tool_result with is_error true and a clear explanation",
     "Only the raw stack trace, so the model works out the cause itself"
    ],
@@ -120,8 +120,8 @@ Content.script("claude-mastery-4-2", {
   [
    "Why put a limit on loop steps?",
    [
-    "The API requires it",
-    "To speed up the model",
+    "The API doesn’t allow more than ten steps",
+    "Long loops lower the model’s answer quality",
     "To keep the tool descriptions in cache between loop steps",
     "So a data error doesn’t turn into endless requests"
    ],

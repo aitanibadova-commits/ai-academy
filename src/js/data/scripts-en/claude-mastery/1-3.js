@@ -112,7 +112,7 @@ Content.script("claude-mastery-1-3", {
   [
    "When is it time to create a project?",
    [
-    "For any single question, even a one-off, so the history is all kept in one place",
+    "For any question, so chats don’t get lost",
     "Only for team accounts",
     "When you’re uploading the same files for the third time for recurring tasks",
     "When a chat gets longer than ten messages and the model starts forgetting the beginning"
@@ -125,7 +125,7 @@ Content.script("claude-mastery-1-3", {
    [
     "Today’s specific task",
     "The full text of every project document, pasted straight into the instructions so the model sees it",
-    "Passwords for services the project needs to connect to",
+    "A list of every file in the knowledge base with a short description",
     "Role, goal, tone, default format and how to use the base"
    ],
    3,
@@ -137,7 +137,7 @@ Content.script("claude-mastery-1-3", {
     "You can see where a fact comes from and check it quickly",
     "It makes answers longer and more detailed",
     "It’s a mandatory condition for uploading files to a project",
-    "It speeds up the model"
+    "Otherwise the model won’t use the uploaded files"
    ],
    0,
    "A cited answer becomes checkable."
@@ -147,8 +147,8 @@ Content.script("claude-mastery-1-3", {
    [
     "Add the new version next to the old one, labelled with dates",
     "Replace the old version with the new one",
-    "Leave both and hope",
-    "Delete the whole project"
+    "Keep both, marking the new one in its name",
+    "Create a new project with the updated policy"
    ],
    1,
    "Two versions of one policy cause contradictory answers."

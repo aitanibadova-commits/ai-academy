@@ -89,8 +89,8 @@ Content.script("claude-mastery-2-3", {
   [
    "What turns three retellings into a usable comparison?",
    [
-    "Asking for a shorter answer",
-    "Uploading the files as images",
+    "A request to make the summaries shorter",
+    "Uploading all three documents as one file",
     "Asking for a recommendation first, and only then an explanation of why that option was chosen",
     "Criteria set in advance and a table with options in columns"
    ],
@@ -103,7 +103,7 @@ Content.script("claude-mastery-2-3", {
     "To see its assumptions and correct them if needed",
     "To make the answer longer and look more thorough to the reader",
     "Otherwise it can’t calculate and gives random numbers instead of totals",
-    "To save tokens"
+    "Otherwise the model won’t show intermediate values in the table"
    ],
    0,
    "Normalizing units always involves assumptions."
@@ -114,7 +114,7 @@ Content.script("claude-mastery-2-3", {
     "By eye, right in the answer text",
     "With code execution, when available",
     "By asking twice and averaging the two results",
-    "By rounding everything"
+    "Ask the model to calculate only the total rows"
    ],
    1,
    "Eyeballed calculations over a long table are unreliable."
@@ -122,10 +122,10 @@ Content.script("claude-mastery-2-3", {
   [
    "You asked “why is option B better.” What’s the risk?",
    [
-    "The answer will be too short",
+    "The answer will be too short and lack detail",
     "The model will refuse a leading question and ask you to rephrase it neutrally",
     "The model will tend to confirm your framing and argue for B",
-    "Nothing"
+    "The model will compare options by its criteria, not yours"
    ],
    2,
    "Add a step asking for the strongest arguments against the conclusion."

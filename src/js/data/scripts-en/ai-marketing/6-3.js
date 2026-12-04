@@ -111,7 +111,7 @@ Content.script("ai-marketing-6-3", {
    [
     "A full sentence stating the slide’s conclusion",
     "A one- or two-word topic",
-    "The company name",
+    "The section name and slide number",
     "A question to the audience that the slide answers"
    ],
    0,
@@ -123,7 +123,7 @@ Content.script("ai-marketing-6-3", {
     "To make the deck longer and show how much work the team has done",
     "Audiences are persuaded by what you reject and why, too",
     "The corporate template requires it for any strategy presentation",
-    "To confuse critics"
+    "To answer every budget question in advance"
    ],
    1,
    "Strategy is a choice, and showing the alternatives prepares you for objections."
@@ -131,7 +131,7 @@ Content.script("ai-marketing-6-3", {
   [
    "What makes an honest results review possible?",
    [
-    "A beautiful report",
+    "A detailed report with exports from every dashboard",
     "Lots of charts and a dashboard that refreshes every hour across all channels",
     "A measurement plan with goals and hypotheses written down before launch",
     "Management’s opinion, voiced at the wrap-up meeting after the campaign ended"
@@ -143,8 +143,8 @@ Content.script("ai-marketing-6-3", {
    "Is “insufficient data” an acceptable verdict on a hypothesis?",
    [
     "No, a verdict must be yes or no",
-    "Only for small campaigns",
-    "Only if management agrees",
+    "Only if the campaign was short",
+    "Only if the hypothesis was a minor one",
     "Yes, it’s normal and honest"
    ],
    3,

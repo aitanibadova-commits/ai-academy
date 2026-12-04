@@ -119,8 +119,8 @@ Content.script("ai-marketing-6-2", {
    "Why do materials made in separate chats often not fit together?",
    [
     "Different chats run different models, and each writes in its own style that can’t be changed at all",
-    "Chats are too short",
-    "The images are too big to fit into the next chat’s context together with the texts",
+    "One chat’s context is too small for a whole campaign",
+    "The model deliberately picks a new style in each chat for variety",
     "In each new chat the model starts from scratch and fills gaps in its own way"
    ],
    3,
@@ -130,9 +130,9 @@ Content.script("ai-marketing-6-2", {
    "What is the big idea of a campaign?",
    [
     "One thought that ties together all of the campaign’s materials",
-    "The largest, most expensive ad of the campaign",
-    "The biggest budget",
-    "The main channel"
+    "The main slogan, repeated word for word in every channel",
+    "The creative that takes most of the budget",
+    "The lead channel the campaign is built around"
    ],
    0,
    "Choose the idea that unfolds into dozens of materials and honestly rests on the product."
@@ -140,10 +140,10 @@ Content.script("ai-marketing-6-2", {
   [
    "When should the measurement plan be written?",
    [
-    "After launch",
+    "After launch, once the first data comes in",
     "Before launch",
-    "At the end of the quarter",
-    "It isn’t needed"
+    "At the end of the campaign, before the report",
+    "It isn’t needed if goals are set up in the ad dashboard"
    ],
    1,
    "Otherwise the data needed to answer key questions may never be collected."
@@ -151,10 +151,10 @@ Content.script("ai-marketing-6-2", {
   [
    "Which decisions in the campaign chain does a person make?",
    [
-    "None — the model does everything",
-    "Only the budget",
+    "Only approving the final budget",
+    "Only choosing channels; the model does the rest",
     "Approving the brief, choosing the big idea, agreeing the plan and budget, checking materials",
-    "Only the font"
+    "Only proofreading the texts before launch"
    ],
    2,
    "A mistake at the first step would otherwise quietly multiply across all materials."

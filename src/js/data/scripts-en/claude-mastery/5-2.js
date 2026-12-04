@@ -115,7 +115,7 @@ Content.script("claude-mastery-5-2", {
     "Choosing the server and cloud provider the future automation will run on",
     "A short spec and a prompt that works reliably by hand on real examples",
     "Buying a year’s worth of tokens up front so the automation never stops on a limit",
-    "Writing the logs"
+    "Setting up logging and monitoring"
    ],
    1,
    "Automation doesn’t fix a weak prompt; it repeats its mistakes more often."
@@ -123,10 +123,10 @@ Content.script("claude-mastery-5-2", {
   [
    "How do you get reliably parseable output?",
    [
-    "Ask for a nice coherent paragraph",
+    "Ask in words for a strict JSON answer",
     "Raise the temperature so the model follows the format more closely",
     "Describe a tool with a field schema and require it via tool_choice",
-    "Use streaming"
+    "Turn on streaming and assemble the answer in parts"
    ],
    2,
    "The answer arrives as parameters following your schema."
@@ -135,8 +135,8 @@ Content.script("claude-mastery-5-2", {
    "An answer fails validation in code. What should the program do?",
    [
     "Write it anyway and add a flag for the month-end report",
-    "Delete the request",
-    "Stop working forever",
+    "Skip the item and continue",
+    "Halt all processing until a manual check",
     "Retry or send the item to a manual review queue"
    ],
    3,
@@ -147,8 +147,8 @@ Content.script("claude-mastery-5-2", {
    [
     "To check every prompt change against a reference and catch regressions",
     "To train the model on your own data",
-    "To save tokens",
-    "It’s required by the API"
+    "To pick the cheapest model",
+    "So the model sees examples in every request"
    ],
    0,
    "Without it, any prompt improvement is a hope, not a check."

@@ -89,8 +89,8 @@ Content.script("claude-mastery-3-1", {
   [
    "What should your first requests in an unfamiliar project be?",
    [
-    "Large refactors",
-    "Deleting unused files",
+    "With a small edit, to test the agent",
+    "With deleting unused files",
     "Questions about how the project is structured, without changes",
     "Updating all dependencies to their latest versions"
    ],
@@ -101,7 +101,7 @@ Content.script("claude-mastery-3-1", {
    "What does plan mode do?",
    [
     "Executes changes faster because it doesn’t ask for permission at every step of the work",
-    "Turns off permissions",
+    "Lets the agent change code without confirmations",
     "Deletes the session history and starts working on the task with a clean context",
     "Explores code and proposes a plan without changing anything until you approve"
    ],
@@ -113,8 +113,8 @@ Content.script("claude-mastery-3-1", {
    [
     "Include a check in the task, such as running the relevant tests",
     "Ask it whether it’s sure and has checked everything",
-    "Use a longer prompt",
-    "Turn off confirmations"
+    "Ask in the prompt to “check everything very carefully”",
+    "Read the agent’s final summary of what it did"
    ],
    0,
    "If there are no tests, ask it to first write one that reproduces the error."
@@ -122,10 +122,10 @@ Content.script("claude-mastery-3-1", {
   [
    "You’re moving to a new task in the same session. What should you do?",
    [
-    "Nothing",
+    "Nothing: the agent will separate the tasks itself",
     "Clear the context with /clear",
-    "Restart your computer",
-    "Reinstall Claude Code"
+    "List in a message which files to forget",
+    "Restart the terminal"
    ],
    1,
    "Old details shouldn’t interfere with the new task."

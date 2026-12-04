@@ -108,8 +108,8 @@ Content.script("claude-mastery-3-3", {
    [
     "By matching the task to the skill’s description",
     "It loads every skill in full at the start of each task",
-    "Only when you type its file path",
-    "At random"
+    "Only when you explicitly name the skill",
+    "Based on which files are open in the project"
    ],
    0,
    "That’s why the description must say when to use the skill."
@@ -117,10 +117,10 @@ Content.script("claude-mastery-3-3", {
   [
    "A skill doesn’t trigger when it should. What do you fix first?",
    [
-    "The scripts",
+    "The scripts inside the skill",
     "The description",
-    "The folder name",
-    "The model"
+    "The skill’s folder name",
+    "The model the session runs on"
    ],
    1,
    "A good description names the situations and the words users phrase them with."
@@ -129,7 +129,7 @@ Content.script("claude-mastery-3-3", {
    "When is a subagent a good fit?",
    [
     "For a constant back-and-forth dialog with you, over the whole session",
-    "For every small question",
+    "For every small question about the code",
     "For a well-defined task with lots of reading and a short result",
     "When it needs the full main conversation with all its decisions"
    ],
@@ -141,7 +141,7 @@ Content.script("claude-mastery-3-3", {
    [
     "Nothing — it sees the whole conversation and will work out what’s needed and in what form",
     "Only the file names",
-    "Your account password, so it can sign in to the services the task requires on its own",
+    "A list of all project files",
     "Goal, boundaries and answer format, since it doesn’t see your conversation"
    ],
    3,

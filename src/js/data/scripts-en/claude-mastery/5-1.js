@@ -120,8 +120,8 @@ Content.script("claude-mastery-5-1", {
    [
     "An audit of the real tasks of an ordinary week",
     "Configuring all the available tools and integrations",
-    "Writing a long system prompt",
-    "Buying a bigger plan"
+    "With a long system prompt covering every case",
+    "With switching to the most capable model"
    ],
    0,
    "Without it you’ll automate what’s pleasant rather than what’s important."
@@ -141,9 +141,9 @@ Content.script("claude-mastery-5-1", {
    "A task repeats with the same context every time. Which tool fits?",
    [
     "A new chat each time with the same paste",
-    "The API only",
+    "Go straight to API automation",
     "A project with instructions and knowledge",
-    "None"
+    "Personal preferences in account settings"
    ],
    2,
    "A new chat inside a project starts from a ready context."
@@ -151,8 +151,8 @@ Content.script("claude-mastery-5-1", {
   [
    "Where should good prompts be kept?",
    [
-    "In chat history",
-    "In memory",
+    "In the chat history where they already worked",
+    "In Claude’s memory, by asking it to remember",
     "Nowhere — write new ones for each specific task",
     "In a library with names, usage notes and examples"
    ],
