@@ -114,8 +114,8 @@ Content.script("ai-design-6-2", {
    "How many options should you show a client?",
    [
     "As many as AI can generate, so the client can pick the one they like",
-    "Exactly ten",
-    "Only sketches",
+    "Exactly ten, so there’s a choice",
+    "All the sketches, so the client sees the process",
     "One recommended concept or two or three fundamentally different ones"
    ],
    3,
@@ -125,9 +125,9 @@ Content.script("ai-design-6-2", {
    "What should a presentation start with?",
    [
     "The task in the client’s words",
-    "The logo",
-    "The price",
-    "A list of tools"
+    "With the final logo, large",
+    "With cost and timeline",
+    "With an overview of the tools used"
    ],
    0,
    "If you start with the logo, the client judges it by taste, not by the task."
@@ -138,7 +138,7 @@ Content.script("ai-design-6-2", {
     "Hidden completely",
     "As “AI option → your decision” pairs showing selection and craft",
     "Make AI the main character of the case, showing how it came up with everything itself",
-    "As a full list of the prompts used at each stage, without commentary"
+    "As a list of prompts for each image"
    ],
    1,
    "Employers look for taste, selection and craft."
@@ -146,10 +146,10 @@ Content.script("ai-design-6-2", {
   [
    "What should a learning project’s results be?",
    [
-    "Invented sales growth",
-    "Round impact figures that look good on a slide",
+    "The client’s expected sales growth",
+    "An estimated effect in percent based on similar projects",
     "The system itself: what it can do and where it works",
-    "Nothing at all"
+    "The client’s feedback on the work"
    ],
    2,
    "An honest “conceptual project” inspires more trust than invented numbers."

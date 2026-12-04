@@ -115,8 +115,8 @@ Content.script("ai-design-5-2", {
   [
    "What should a video edit be built on?",
    [
-    "An empty timeline",
-    "The longest clips",
+    "On the music: cut clips on the beats",
+    "On the best clips, building the story around them",
     "The approved animatic, replacing frames with finished clips",
     "The order in which the clips were generated, from first to last with no reshuffling"
    ],
@@ -127,7 +127,7 @@ Content.script("ai-design-5-2", {
    "Why do short cuts help AI video?",
    [
     "They make files smaller, so the video loads faster and stutters less on viewers’ phones",
-    "Platforms require them",
+    "Platforms promote fast-paced videos more",
     "They replace color correction: with frequent cuts the tone difference between clips is invisible",
     "Clips often drift toward the end, and short shots and cuts hide small discrepancies"
    ],
@@ -138,9 +138,9 @@ Content.script("ai-design-5-2", {
    "Where should titles and taglines be added?",
    [
     "In editing, in the brand’s font",
-    "Generate them inside the clip",
+    "Generate them inside the clip via the prompt",
     "Only in the description below",
-    "Nowhere"
+    "As a voice-over instead of on-screen text"
    ],
    0,
    "Generators distort letters in motion, while editing fixes text in seconds."
@@ -151,7 +151,7 @@ Content.script("ai-design-5-2", {
     "Nothing, automation takes every platform format into account",
     "That the product stays in frame and titles are within safe zones",
     "Only the file size and bitrate",
-    "Only the music"
+    "That the music wasn’t cut off"
    ],
    1,
    "The platform’s interface covers the top and bottom of a vertical screen."

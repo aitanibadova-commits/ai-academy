@@ -120,7 +120,7 @@ Content.script("ai-design-5-1", {
   [
    "Why approve a storyboard before generating any clips?",
    [
-    "Generators require it",
+    "Generators won’t accept shots without a storyboard",
     "Changing a storyboard frame takes a minute, redoing an edited video takes a day",
     "It makes the video longer, so it can fit more scenes than it would without a storyboard",
     "Storyboards are only needed for films and big commercials with a shooting budget"
@@ -134,7 +134,7 @@ Content.script("ai-design-5-1", {
     "A detailed re-description of the picture, with all its objects and colors",
     "Quality keywords: 4K, cinematic, highly detailed, smooth and realistic",
     "What changes over time: verbs, pace and camera behavior",
-    "The brand name"
+    "On the style and palette of the future video"
    ],
    2,
    "The model already sees the picture and needs to know how it moves."
@@ -142,9 +142,9 @@ Content.script("ai-design-5-1", {
   [
    "What are the three layers of motion?",
    [
-    "Color, light and shadow on screen",
+    "Light, colour and texture",
     "Start, middle and end",
-    "Foreground, on-screen text and the logo",
+    "Foreground, midground and background",
     "Subject, camera and environment"
    ],
    3,
@@ -154,8 +154,8 @@ Content.script("ai-design-5-1", {
    "What should you do if the same detail breaks in every take?",
    [
     "Fix the source or simplify the motion",
-    "Keep generating until it works",
-    "Increase the clip length",
+    "Keep generating takes until one works",
+    "Lengthen the clip so the detail has time to settle",
     "Add more details to the prompt"
    ],
    0,

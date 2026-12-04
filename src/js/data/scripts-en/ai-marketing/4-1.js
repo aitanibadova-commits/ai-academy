@@ -110,8 +110,8 @@ Content.script("ai-marketing-4-1", {
    "What should a social network’s success metric depend on?",
    [
     "The role it plays in the funnel",
-    "The number of likes",
-    "The number of posts",
+    "From the number of likes on posts",
+    "From how regularly you post",
     "The competitors’ follower count"
    ],
    0,
@@ -123,7 +123,7 @@ Content.script("ai-marketing-4-1", {
     "Too few images",
     "The audience is interested in its own problems, not the company",
     "The posts are too short and don’t show what the company is up to",
-    "There are no hashtags, so the algorithm can’t show the posts to anyone beyond followers"
+    "It lacks hashtags and keywords"
    ],
    1,
    "Build rubrics around the audience’s problems, with sales as a smaller share."
@@ -131,10 +131,10 @@ Content.script("ai-marketing-4-1", {
   [
    "What should a person add to an AI-written post?",
    [
-    "More emoji",
+    "More emoji and exclamations for liveliness",
     "More keywords and hashtags so the post shows up more often in recommendations",
     "Real stories, an expert’s opinion and concrete details of the work",
-    "Nothing"
+    "Nothing, if the post passed fact-checking"
    ],
    2,
    "Posts written entirely by the model often sound faceless."
@@ -142,7 +142,7 @@ Content.script("ai-marketing-4-1", {
   [
    "Why can’t AI write reviews on customers’ behalf?",
    [
-    "It’s too expensive",
+    "The model will refuse to write reviews",
     "AI writes reviews poorly: they come out far too polished",
     "Reviews aren’t needed once the product already has a platform rating",
     "It deceives the audience and violates platform rules"

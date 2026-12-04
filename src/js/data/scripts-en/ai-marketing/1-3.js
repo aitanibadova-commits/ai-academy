@@ -88,8 +88,8 @@ Content.script("ai-marketing-1-3", {
    "Which of these counts as a competitor?",
    [
     "Only companies with the same product, price and audience that operate in your region",
-    "Only market leaders",
-    "Only companies in your city",
+    "Only the market leaders in your category",
+    "Companies with a similar product in your city",
     "Anything a customer can choose instead of you, including “doing nothing” and “doing it yourself”"
    ],
    3,
@@ -100,8 +100,8 @@ Content.script("ai-marketing-1-3", {
    [
     "No link to a primary source — the claim doesn’t go into the table",
     "Take facts from the model’s memory if it answers confidently and in detail",
-    "Any plausible fact will do",
-    "Only figures are needed"
+    "A fact is fine if two models confirm it",
+    "Only figures go into the table, not wording"
    ],
    0,
    "The model’s knowledge about specific companies may be outdated or wrong."
@@ -112,7 +112,7 @@ Content.script("ai-marketing-1-3", {
     "An insight is longer and rests on more respondents than an ordinary observation does",
     "An insight explains what lies behind the behavior and suggests an action",
     "An observation is always wrong, because it relies on what customers say rather than on what they do",
-    "There’s no difference"
+    "An insight is confirmed by a survey; an observation isn’t"
    ],
    1,
    "“Customers complain about delivery” is an observation; an insight explains why and what to do."
@@ -121,9 +121,9 @@ Content.script("ai-marketing-1-3", {
    "When does a conclusion from reviews remain a hypothesis?",
    [
     "When it’s backed by many similar quotes",
-    "When the model is sure about it",
+    "When the model marked it as uncertain",
     "When it rests on a single vivid quote",
-    "When the review is long"
+    "When the reviews come from the last month"
    ],
    2,
    "Every insight should rest on several verbatim quotes from different reviews."

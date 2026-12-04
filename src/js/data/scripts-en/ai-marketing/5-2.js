@@ -89,7 +89,7 @@ Content.script("ai-marketing-5-2", {
   [
    "What makes a hypothesis different from an idea?",
    [
-    "It’s longer",
+    "A hypothesis is always data-based; an idea isn’t",
     "It’s approved by management and included in the marketing team’s quarterly plan",
     "It states what changes, for whom, what result is expected and why",
     "It always comes true if an experienced marketer with data has formulated it"
@@ -101,8 +101,8 @@ Content.script("ai-marketing-5-2", {
    "Why change only one element in an A/B test?",
    [
     "To save time on preparing the variants for launch",
-    "Platforms don’t allow more",
-    "It’s cheaper",
+    "Platforms don’t allow changing more than one element",
+    "A one-change test collects data faster",
     "Otherwise you won’t know what caused the difference"
    ],
    3,
@@ -113,8 +113,8 @@ Content.script("ai-marketing-5-2", {
    [
     "Early on, the difference fluctuates due to chance, and the leader may be a fluke",
     "It’s against platform rules: a test can’t be stopped before the paid period ends",
-    "The budget will be wasted",
-    "The model forbids it"
+    "Stopping the test resets the campaign’s learning",
+    "The leader will win anyway, so wait for the report"
    ],
    0,
    "Stick to the duration and volume from the plan and check significance with a calculator or code."
@@ -124,8 +124,8 @@ Content.script("ai-marketing-5-2", {
    [
     "Yes, it knows marketing and has seen millions of ad headlines",
     "No — it relies on texts, not your customers’ behavior",
-    "Only for small audiences",
-    "Only with a long prompt"
+    "Yes, if you give it past test data",
+    "Yes, if you ask it to explain its choice"
    ],
    1,
    "The model helps formulate and analyze tests, but the decision rests on data."

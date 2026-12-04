@@ -106,7 +106,7 @@ Content.script("ai-marketing-4-2", {
   [
    "What is the basis of a working email list?",
    [
-    "A purchased database",
+    "A purchased list for the right industry",
     "Subscribers who agreed to receive emails themselves",
     "Addresses collected from websites and open company directories",
     "Competitors’ customers whose addresses come from public sources"
@@ -118,9 +118,9 @@ Content.script("ai-marketing-4-2", {
    "Why split the list into segments?",
    [
     "To send more emails to each subscriber without spam complaints",
-    "Email systems require it",
+    "Email services block one email sent to the whole list",
     "Each segment needs its own message for its situation",
-    "To save money"
+    "To pay the service only for active segments"
    ],
    2,
    "A newcomer needs an introduction; a lapsed customer needs a reason to come back."
@@ -128,9 +128,9 @@ Content.script("ai-marketing-4-2", {
   [
    "What must be checked in an AI-written email?",
    [
-    "Only the font",
+    "The layout and design on a phone",
     "Only the subject line and preheader",
-    "Nothing",
+    "Nothing, if the email was built from a template",
     "Prices, dates, promotion terms and names"
    ],
    3,
@@ -141,7 +141,7 @@ Content.script("ai-marketing-4-2", {
    [
     "It improves deliverability for everyone else",
     "To free up storage space in the email service",
-    "They break the system and slow down every send",
+    "Inactive addresses slow down sending",
     "The law requires it"
    ],
    0,

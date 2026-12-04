@@ -105,7 +105,7 @@ Content.script("ai-marketing-2-1", {
   [
    "Why does a USP requested without data come out as a template?",
    [
-    "The model is tired",
+    "The model avoids bold wording out of caution",
     "The prompt is too long, so the model loses the point among extra details about the company",
     "The model has nothing to rely on except the most popular advertising phrases",
     "USPs always come out as templates whoever writes them, so only the delivery matters"
@@ -116,9 +116,9 @@ Content.script("ai-marketing-2-1", {
   [
    "What is the competitor swap test?",
    [
-    "Comparing prices",
+    "Comparing prices with the nearest competitor",
     "Copying a competitor’s USP and swapping their name for yours to see how it sounds",
-    "Asking competitors for feedback",
+    "Surveying a competitor’s customers about your USP",
     "Putting a competitor’s name into the wording: if it still sounds true, the USP isn’t unique"
    ],
    3,
@@ -128,9 +128,9 @@ Content.script("ai-marketing-2-1", {
    "What does a message hierarchy consist of?",
    [
     "The main promise, three pillars and proof under each",
-    "A logo, colors and a font",
+    "Logo, slogan and brand colours",
     "A full list of all product features by importance",
-    "Headlines for each channel"
+    "A separate headline for each channel"
    ],
    0,
    "The hierarchy becomes a shared source for the website, ads, newsletters and sales."
@@ -140,8 +140,8 @@ Content.script("ai-marketing-2-1", {
    [
     "To get more text and pick the longest and most detailed of the variants",
     "Otherwise the model produces rephrasings of one idea instead of real alternatives",
-    "It’s required by the course",
-    "To save tokens"
+    "That way the model keeps to the character limit better",
+    "To make each option shorter"
    ],
    1,
    "Angles like result, fear, difference and proof give genuinely different ideas."

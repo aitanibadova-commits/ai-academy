@@ -109,9 +109,9 @@ Content.script("ai-design-6-1", {
    "What should come before generating any logo?",
    [
     "Choosing a generator and its subscription plan",
-    "A color palette",
+    "A colour palette and font pairing",
     "A brand platform: audience, problem, difference and character",
-    "A mockup"
+    "Mockups of the applications"
    ],
    2,
    "Every visual decision should be derived from the brand’s character."
@@ -120,8 +120,8 @@ Content.script("ai-design-6-1", {
    "Why write brand character as contrasts like “friendly but not childish”?",
    [
     "It sounds more professional and solid in a presentation",
-    "Generators require it",
-    "To make the brief longer",
+    "Generators understand paired descriptions better",
+    "Contrasts make the brief shorter",
     "It’s easier to translate into concrete visual decisions"
    ],
    3,
@@ -131,9 +131,9 @@ Content.script("ai-design-6-1", {
    "How do you test whether an identity works as a system?",
    [
     "Cover the logo and check whether the brand is still recognizable",
-    "Make the logo bigger",
+    "Check the logo at its largest size",
     "Generate more variations of each item and pick the best one",
-    "Ask the generator"
+    "Ask the model to rate how coherent the identity is"
    ],
    0,
    "An identity is a set of rules, not just a logo."
@@ -143,8 +143,8 @@ Content.script("ai-design-6-1", {
    [
     "For bureaucratic reporting to the studio’s management",
     "It becomes the basis of the client presentation and portfolio case study",
-    "Generators need it",
-    "To slow the project down"
+    "So the generator remembers past decisions",
+    "To count billable hours more precisely"
    ],
    1,
    "You can answer “why this color” with a link to the strategy."

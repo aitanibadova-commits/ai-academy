@@ -114,7 +114,7 @@ Content.script("ai-marketing-1-2", {
   [
    "Why does a persona “off the top of the model’s head” come out as a stereotype?",
    [
-    "The model is lazy",
+    "The model deliberately simplifies to keep the answer short",
     "The prompt is too short, so the model fills the persona with data from industry-wide ad reports",
     "The model knows nothing about your customers and reproduces the most common template",
     "Personas are always stereotypes whoever writes them, so this is a normal, expected result of the method"
@@ -126,8 +126,8 @@ Content.script("ai-marketing-1-2", {
    "What is more useful to segment customers by?",
    [
     "Age, gender, income and place of residence",
-    "Their zodiac sign",
-    "Their favorite social network",
+    "By the channel they came through",
+    "By favourite social network and time online",
     "The situation in which they came for the product"
    ],
    3,
@@ -138,7 +138,7 @@ Content.script("ai-marketing-1-2", {
    [
     "Customers’ own words become headlines, keywords and arguments",
     "To make the persona longer and more convincing in a presentation for management",
-    "For legal reasons",
+    "Quotes are needed to confirm consent to data processing",
     "So the model works faster and doesn’t spend tokens retelling reviews"
    ],
    0,
@@ -149,7 +149,7 @@ Content.script("ai-marketing-1-2", {
    [
     "“Would you buy this if the price were lower?”",
     "Questions about what the person has already done in the past",
-    "Leading questions",
+    "Questions about what the person likes in the product",
     "Questions about their future plans and wishes"
    ],
    1,

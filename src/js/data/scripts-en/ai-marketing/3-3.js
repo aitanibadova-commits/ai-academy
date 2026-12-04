@@ -91,8 +91,8 @@ Content.script("ai-marketing-3-3", {
    [
     "Opening the generator and making a couple dozen test images to choose the best from",
     "One thought the person should grasp in a second, and a visual metaphor for it",
-    "Choosing a font",
-    "The logo"
+    "With choosing the font and palette",
+    "With the logo and brand elements"
    ],
    1,
    "An idea prompt gives a scene that conveys the message, not just a pretty object."
@@ -101,9 +101,9 @@ Content.script("ai-marketing-3-3", {
    "Why add text and the logo in an editor rather than in the generator?",
    [
     "Generators can’t draw letters or signs at all",
-    "It’s cheaper",
+    "Adding it in an editor is cheaper than generating",
     "Letters can be distorted, and the model won’t reproduce your logo",
-    "Text isn’t needed"
+    "Text from a generator can’t be changed after export"
    ],
    2,
    "This gives control over the font and lets one visual adapt to different headlines."
@@ -113,7 +113,7 @@ Content.script("ai-marketing-3-3", {
    [
     "Change every word in each prompt so the creatives never repeat or bore people",
     "Use different generators so that each creative has its own recognizable manner and look",
-    "Generate one image",
+    "Generate the whole series in one request",
     "Fix the style part of the prompt and change only the subject and scene"
    ],
    3,
@@ -123,9 +123,9 @@ Content.script("ai-marketing-3-3", {
    "Why must a feed video work without sound?",
    [
     "Feeds are often watched with the sound off",
-    "Sound is expensive",
+    "Silent videos are cheaper to produce",
     "Platforms ban sound in feed ads by default",
-    "Captions look nicer"
+    "Captions improve rankings in the platform’s search"
    ],
    0,
    "Key voice lines should move into captions that can be read in time."

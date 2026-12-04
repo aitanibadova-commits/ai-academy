@@ -112,7 +112,7 @@ Content.script("ai-foundations-4-3", {
     "Ask the model whether it is biased",
     "Run the request at a lower temperature",
     "Change one attribute, such as name or age, in an otherwise identical CV and compare the ratings",
-    "Ask for longer explanations"
+    "Ask the model to explain each score in more detail"
    ],
    2,
    "If the same CV gets a different rating with a different name or age, the model relies on an attribute that shouldn’t matter."
@@ -132,9 +132,9 @@ Content.script("ai-foundations-4-3", {
    "Why isn’t removing names always enough to anonymize a text?",
    [
     "Indirect details such as a rare job title or exact date can still identify a person",
-    "Models can restore names from tokens",
-    "Labels like Client A break the model",
-    "Names are needed for the model to understand the text"
+    "The model reconstructs names from the document context",
+    "Labels like “Client A” confuse the model",
+    "Without names the model struggles to tell who said what"
    ],
    0,
    "Read the text as an outsider would: if you can tell who it is about, generalize the details."
@@ -144,8 +144,8 @@ Content.script("ai-foundations-4-3", {
    [
     "Using a paid plan",
     "Your own creative contribution: concept, selection and substantial editing",
-    "Writing a very long prompt",
-    "Generating many variants"
+    "A detailed prompt describing every detail",
+    "A “made with AI” tag in the file metadata"
    ],
    1,
    "Rules vary by country, but the more of your own creative input the result contains, the stronger your position."

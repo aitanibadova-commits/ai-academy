@@ -108,7 +108,7 @@ Content.script("ai-marketing-5-1", {
   [
    "Why ask for a funnel-stage breakdown instead of “what’s wrong”?",
    [
-    "It’s shorter",
+    "It makes the answer shorter",
     "It locates the stage where the problem arose instead of inviting a guess",
     "Models don’t understand a vague “what’s wrong” question and reply to it with a refusal",
     "It’s required by ad accounts when statistics are exported to a model for analysis"
@@ -120,9 +120,9 @@ Content.script("ai-marketing-5-1", {
    "How should calculations on large tables be done?",
    [
     "Trust the model’s mental arithmetic if it shows the intermediate steps of the calculation",
-    "Round everything",
+    "Round intermediate values to whole numbers",
     "Use a data analysis mode with code or check formulas in your own spreadsheet",
-    "Skip calculations"
+    "Ask the model to compute only the total rows"
    ],
    2,
    "Every number in a conclusion must be traceable to the source data."
@@ -131,8 +131,8 @@ Content.script("ai-marketing-5-1", {
    "What is “the creatives are fatigued”?",
    [
     "An established fact that needs no checking",
-    "A metric",
-    "A bidding strategy",
+    "A separate metric in the ad dashboard",
+    "A signal to change the bidding strategy",
     "A hypothesis that needs checking via frequency and CTR of old creatives"
    ],
    3,
@@ -142,8 +142,8 @@ Content.script("ai-marketing-5-1", {
    "Why be careful with conclusions based on a few conversions?",
    [
     "With few events, chance easily looks like a trend",
-    "They’re always wrong",
-    "Ad accounts hide them",
+    "Dashboards don’t show conclusions for a small number of events",
+    "Few conversions means a setup error",
     "They’re expensive to count: ad accounts charge for detailed conversion statistics"
    ],
    0,

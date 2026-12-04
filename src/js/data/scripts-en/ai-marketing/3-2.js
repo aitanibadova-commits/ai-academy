@@ -105,7 +105,7 @@ Content.script("ai-marketing-3-2", {
    "Why do “10 headlines” without angles come out alike?",
    [
     "The model produces the most probable, typical copy — synonyms of one idea",
-    "The model is lazy",
+    "The model saves tokens and doesn’t explore options",
     "Ten is too many: after five variants the model starts repeating its first wordings",
     "Headlines are always alike when the product is the same, and that’s normal for advertising"
    ],
@@ -117,8 +117,8 @@ Content.script("ai-marketing-3-2", {
    [
     "Trust the model’s count, since it knows a line’s exact length in characters",
     "Put the limits in the prompt, ask for the length and double-check with a formula",
-    "Ignore them",
-    "Cut the text mechanically"
+    "Write without limits; the platform will truncate",
+    "Cut the finished text to the limit in a spreadsheet"
    ],
    1,
    "Models are poor at counting characters, so length should be checked separately."
@@ -127,7 +127,7 @@ Content.script("ai-marketing-3-2", {
    "What does the rule “only facts from the brief” protect against?",
    [
     "Ad texts that are too long",
-    "Typos",
+    "From typos and errors in names",
     "Invented numbers, guarantees and promises",
     "Rejections by the ad platform’s moderation"
    ],
@@ -139,7 +139,7 @@ Content.script("ai-marketing-3-2", {
    [
     "The ten most beautiful headlines picked by the team, with as many images to match for every pair",
     "As many variants as possible, launched at the same time with an equal budget for each of them",
-    "Variants from different products",
+    "Options for different products in one ad group",
     "A deliberate set by angle, with one change within a pair and a stated hypothesis"
    ],
    3,

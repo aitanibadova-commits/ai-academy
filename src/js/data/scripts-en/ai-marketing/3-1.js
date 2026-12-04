@@ -101,7 +101,7 @@ Content.script("ai-marketing-3-1", {
     "From search engine statistics services and SEO tools",
     "From the model’s answer when asked to estimate demand",
     "From competitors’ articles that already rank at the top",
-    "From a guess"
+    "From the number of search results"
    ],
    0,
    "A model doesn’t know real volumes and may invent plausible numbers."
@@ -111,8 +111,8 @@ Content.script("ai-marketing-3-1", {
    [
     "A random set of keywords collected in one go from search engine suggestions",
     "A group of queries with the same intent that one page answers",
-    "All queries of a website",
-    "Queries from one day"
+    "All queries the site appears for in search",
+    "Queries sharing the same main keyword"
    ],
    1,
    "If a search engine shows the same pages for two queries, they can usually be merged."
@@ -120,8 +120,8 @@ Content.script("ai-marketing-3-1", {
   [
    "Where should building a content plan start?",
    [
-    "With a list of interesting topics",
-    "With choosing fonts",
+    "With a list of topics the team finds interesting",
+    "With a list of the highest-volume queries",
     "With the quarter’s goal and metric",
     "With the publishing schedule"
    ],

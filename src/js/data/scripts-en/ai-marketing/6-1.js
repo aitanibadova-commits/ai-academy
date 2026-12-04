@@ -108,10 +108,10 @@ Content.script("ai-marketing-6-1", {
   [
    "What is a cohort in retention analysis?",
    [
-    "All of the company’s customers at once",
+    "Customers in one income segment",
     "Customers with the largest orders over the whole time",
     "A group of customers who made their first purchase in the same month",
-    "Customers from one city"
+    "Customers who came from one channel"
    ],
    2,
    "For each cohort you look at what share came back after one, two or three months."
@@ -119,7 +119,7 @@ Content.script("ai-marketing-6-1", {
   [
    "Why do many customers leave after the first purchase?",
    [
-    "Prices are too low",
+    "Prices turned out higher than competitors’",
     "They get too many emails from the company and unsubscribe from everything, purchases included",
     "Competitors always offer new customers better terms, so people leave for them after the first purchase",
     "They didn’t get value the first time: didn’t figure it out or ran into a problem"
@@ -131,9 +131,9 @@ Content.script("ai-marketing-6-1", {
    "Why shouldn’t discounts be the main retention tool?",
    [
     "They bring customers back briefly and train them to wait for discounts",
-    "They’re illegal",
+    "Customers see a discount as a sign of a poor product",
     "Customers dislike discounts and see them as a sign of a poor product",
-    "They’re hard to set up"
+    "Discounts are hard to personalise"
    ],
    0,
    "Retention is built on value, and a discount only postpones the reason for leaving."
@@ -141,10 +141,10 @@ Content.script("ai-marketing-6-1", {
   [
    "Where should the reasons customers leave come from?",
    [
-    "The model’s guesses",
+    "From the model’s guesses based on purchase data",
     "Reviews, support requests, cancellation surveys and conversations with customers",
     "Competitors’ reports and industry studies on customer churn in your niche",
-    "Management’s opinion"
+    "From the sales team’s opinion"
    ],
    1,
    "Numbers show when people leave, but not why."

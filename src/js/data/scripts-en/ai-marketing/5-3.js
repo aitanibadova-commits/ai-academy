@@ -78,7 +78,7 @@ Content.script("ai-marketing-5-3", {
   [
    "What should a marketing report start with?",
    [
-    "Methodology",
+    "With the method and data sources",
     "A list of all the report’s charts with descriptions",
     "The history of the campaign and how the idea came about",
     "The main conclusion in one sentence"
@@ -91,8 +91,8 @@ Content.script("ai-marketing-5-3", {
    [
     "What the next lead will cost if you add money to the channel",
     "The average cost per lead over a month across all of the company’s channels",
-    "The minimum possible cost",
-    "The cost per click"
+    "The lowest lead price over the period",
+    "The cost per click in the auction"
    ],
    0,
    "Because channels saturate, each additional lead usually gets more expensive."
@@ -100,10 +100,10 @@ Content.script("ai-marketing-5-3", {
   [
    "Why ask the model for several scenarios instead of “the optimal allocation”?",
    [
-    "To get more text",
+    "So management picks the scenario itself",
     "You see the space of decisions, the assumptions and the cost of error",
     "The model can’t optimize and always splits the budget equally",
-    "Managers like long reports"
+    "Scenarios are easier to check with a formula"
    ],
    1,
    "Discussion then focuses on assumptions rather than tastes."
@@ -111,10 +111,10 @@ Content.script("ai-marketing-5-3", {
   [
    "How should bad news appear in a report?",
    [
-    "In the appendix",
+    "In an appendix with the details",
     "Softened as much as possible and surrounded by good news so the impression isn’t spoiled",
     "In the first lines: what happened, why, what we’re doing, when to expect results",
-    "Not at all"
+    "At the end, after conclusions and plans"
    ],
    2,
    "A manager who learns about a problem from your report trusts you more."

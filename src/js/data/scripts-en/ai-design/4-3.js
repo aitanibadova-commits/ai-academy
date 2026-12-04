@@ -109,9 +109,9 @@ Content.script("ai-design-4-3", {
    "Around what should a brand book be structured?",
    [
     "The order in which the identity was created",
-    "The designer’s portfolio",
+    "The best work of the designer who created the identity",
     "The tasks of the people who will apply it",
-    "Alphabetical order"
+    "The structure of well-known companies’ brand books"
    ],
    2,
    "Brand books are read by people with a task: a post, a banner, a sign."
@@ -120,7 +120,7 @@ Content.script("ai-design-4-3", {
    "Which rule is checkable?",
    [
     "Use the logo carefully and always with respect for the brand’s visual identity",
-    "Make it look good",
+    "The logo must always be easy to read",
     "Leave enough space",
     "Minimum logo width is 24 px on screen, clear space equals the letter height"
    ],
@@ -131,8 +131,8 @@ Content.script("ai-design-4-3", {
    "What belongs in a section on generating visuals?",
    [
     "A style anchor, prompt template, reference images and prohibitions",
-    "Only a list of generators",
-    "The logo generation prompt",
+    "A list of generators with their prices",
+    "The prompt the logo was generated from",
     "Artists’ names to imitate and links to their best-known works online"
    ],
    0,
@@ -143,8 +143,8 @@ Content.script("ai-design-4-3", {
    [
     "Prompts expire legally after a year and must be re-registered together with the trademark",
     "Wording that worked in one generator version may give a different result in the next",
-    "To make the brand book longer",
-    "Clients ask for it"
+    "Prompts need updating to follow new design trends",
+    "Generators remember prompts and stop following them"
    ],
    1,
    "A brand book is a living document and needs a responsible owner."

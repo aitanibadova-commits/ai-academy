@@ -111,7 +111,7 @@ Content.script("ai-marketing-1-1", {
    [
     "More followers",
     "Increase repeat orders among customers who first bought in the last six months",
-    "Become the most recognizable brand in our category in the region by the end of the year",
+    "Become the best-known brand in the niche",
     "Post every day on every social network and reply to each comment within an hour of it appearing"
    ],
    1,
@@ -121,9 +121,9 @@ Content.script("ai-marketing-1-1", {
    "What does the funnel show?",
    [
     "The marketing department’s org chart and who is responsible for which channel",
-    "The ad budget",
+    "How the ad budget is split across channels",
     "The stages a person goes through to become a customer, and where people drop out",
-    "The list of products"
+    "The product’s path from warehouse to customer"
    ],
    2,
    "The funnel helps direct effort to where the most people are lost."
@@ -133,7 +133,7 @@ Content.script("ai-marketing-1-1", {
    [
     "On all funnel stages equally, so that none of them sags and growth stays balanced overall",
     "On the cheapest channel, where a lead costs the least, and move the whole budget there",
-    "On the newest platform",
+    "On the newest platform, while competition there is low",
     "On the bottleneck — the stage with the greatest loss relative to expectations"
    ],
    3,
@@ -144,8 +144,8 @@ Content.script("ai-marketing-1-1", {
    [
     "Analyze data, propose hypotheses and find weak spots, while decisions stay with you",
     "Choose the positioning on its own and approve it without agreeing it with the team at all",
-    "Invent customer data",
-    "Replace customer research"
+    "Fill out customer personas with plausible details",
+    "Replace interviews with a survey of synthetic customers"
    ],
    0,
    "The model structures well and finds what’s been missed, but positioning is a strategic decision."
