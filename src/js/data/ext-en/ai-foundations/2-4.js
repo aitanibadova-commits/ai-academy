@@ -59,7 +59,7 @@ Content.ext("ai-foundations-2-4", {
   ],
   [
    "What if the model adds explanations or a wrapper to the JSON?",
-   "First strengthen the instruction: “The answer is only a JSON object; the first character is an opening curly brace; no explanations or code markup.” In the API use strict output mode or a prefill with an opening brace. Also make the parser tolerant: let it cut out the object from the first opening brace to the last closing one. But if explanations appear regularly, fix the prompt, not just the parser."
+   "First strengthen the instruction: “The answer is only a JSON object; the first character is an opening curly brace; no explanations or code markup.” In the API use strict output mode, or, if the model supports prefill, start the answer with an opening brace. Also make the parser tolerant: let it cut out the object from the first opening brace to the last closing one. But if explanations appear regularly, fix the prompt, not just the parser."
   ],
   [
    "Can I get structured output in an ordinary chat?",

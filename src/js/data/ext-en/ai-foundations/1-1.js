@@ -23,7 +23,7 @@ Content.ext("ai-foundations-1-1", {
   ],
   [
    "You can set the opening in chat too",
-   "Prefill, discussed in the lesson, is available in the API, but you can get a similar effect in an ordinary chat. Describe how the answer must begin: “Start straight with the line Conclusion: and one sentence, no introduction.” Or give a template to fill in: section headings with blank space for the text. The model continues the document, and the specified first line sets the trajectory just as a prefill does. It is an easy way to remove polite preambles and get the required shape immediately."
+   "Prefill, discussed in the lesson, is available in the API only for some models, but you can get a similar effect in an ordinary chat. Describe how the answer must begin: “Start straight with the line Conclusion: and one sentence, no introduction.” Or give a template to fill in: section headings with blank space for the text. The model continues the document, and the specified first line sets the trajectory just as a prefill does. It is an easy way to remove polite preambles and get the required shape immediately."
   ]
  ],
  "walk": {

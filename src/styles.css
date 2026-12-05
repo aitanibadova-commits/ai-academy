@@ -1295,7 +1295,7 @@ kbd{font-family:var(--f-code);font-size:12px;padding:3px 8px;border-radius:7px;b
   .mo-frame p,.mo-type,.mo-quote p{font-size:max(11px,2.9cqw)}.mo-code{font-size:max(9px,2.3cqw)}
   .mo-list li,.mo-items p,.mo-box p,.mo-arcwrap .mo-box p,.mo-step p,.mo-table td,.mo-paper-h b{font-size:max(10px,2.5cqw)}.mo-deco{display:none}.mo-cols{grid-template-columns:1fr}
   .mo-kick,.mo-hud small,.mo-tag,.mo-term-bar,.mo-items .mono,.mo-table th,.mo-note,.mo-step span,.mo-eye,.mo-sub,.mo-bar span{font-size:max(8px,1.9cqw)}.mo-hud b{font-size:max(12px,3.4cqw)}.mo-bar b{font-size:max(10px,2.4cqw)}
-  .mo-chart{height:24cqw}.mo-items{gap:1.6cqw}.mo-list{gap:1.2cqw}
+  .mo-chart{height:24cqw}.mo-chart+.mo-note{margin-top:max(30px,8cqw)}/* подпись столбца в две строки не наезжает на пояснение */.mo-items{gap:1.6cqw}.mo-list{gap:1.2cqw}
   .mo-flow{grid-template-columns:1fr 1fr}.mo-flow .mo-rail,.mo-step::before{display:none}.mo-arcwrap{grid-template-columns:1fr;padding-top:0;gap:1.6cqw}.mo-arc{display:none}
   .mo-split{grid-template-columns:1fr;gap:2.4cqw}.mo-link{display:none}.mo-film{display:none}
   .deck.mo .sl-cc{font-size:clamp(11px,3.2cqw,22px)}}
