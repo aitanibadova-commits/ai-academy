@@ -1,7 +1,7 @@
 # Онбординг в 3 шага, пропуск с черновиком, доопрос на дашборде, режим ?ask=
 import asyncio, os
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 T="Store.set({tours:{home:1,dashboard:1,course:1,lesson2:1,account:1}})"
 async def signup(pg,email):
     await pg.goto(U); await pg.wait_for_timeout(1000); await pg.evaluate(T); await pg.evaluate("location.hash='#/signup'"); await pg.wait_for_timeout(900)

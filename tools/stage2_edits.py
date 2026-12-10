@@ -1,6 +1,6 @@
 # Этап 2: контент уроков — по требованию; код, которому нужна только сводка, читает LESSON_META.
 import sys, os
-SRC = '/srv/ai-academy/src'
+SRC = __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'src')
 
 def edit(path, pairs):
     p = os.path.join(SRC, path); s = open(p, encoding='utf-8').read()

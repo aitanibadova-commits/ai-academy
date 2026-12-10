@@ -1,7 +1,7 @@
 # Заголовки вкладки на всех страницах, прокрутка при «Назад», закрытие нижнего листа
 import asyncio, os, json
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1280,'height':800}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:200]))

@@ -7,7 +7,7 @@
 # python3 tests/responsive.py [quick]  → tests/out/responsive.json + сводка в консоль
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
-U = os.environ.get('APP', 'file:///srv/ai-academy/dist/web/index.html')
+U = os.environ.get('APP', 'file://'+__import__('os').path.abspath('dist/web/index.html'))
 QUICK = 'quick' in sys.argv
 VIEWS = [('320x640', 320, 640, True), ('360x740', 360, 740, True), ('390x844', 390, 844, True), ('844x390', 844, 390, True),
          ('768x1024', 768, 1024, True), ('1024x768', 1024, 768, True), ('1366x768', 1366, 768, False), ('1920x1080', 1920, 1080, False)]

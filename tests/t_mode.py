@@ -1,7 +1,7 @@
 # Режимы урока: простой (по умолчанию для новичка) — можно пройти урок целиком; переключение; скрытый этап по ссылке.
 import asyncio, os
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 T="Store.set({tours:{home:1,dashboard:1,course:1,lesson2:1,account:1}})"
 BUSY="!document.querySelector('#main [aria-busy=true]')&&document.body.dataset.page==='lesson'&&!!document.querySelector('#l7Path')"
 async def main():

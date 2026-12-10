@@ -1,7 +1,7 @@
 # Этапы 6–7: модалки вместо prompt/confirm, туры тренажёра и симулятора, «Объясни проще», локальный режим, диагностика, фолбэки
 import asyncio, os
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); errs=[]; dialogs=[]

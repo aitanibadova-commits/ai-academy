@@ -3,7 +3,7 @@
 import asyncio, os, sys, json, collections, io
 from PIL import Image
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html'); THEME=sys.argv[1] if len(sys.argv)>1 else 'dark'; MOB='mobile' in sys.argv
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html')); THEME=sys.argv[1] if len(sys.argv)>1 else 'dark'; MOB='mobile' in sys.argv
 CAND=r"""()=>{ const P=s=>{ const m=s.match(/rgba?\(([^)]+)\)/); if(!m) return null; const p=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0],p[1],p[2],p.length>3?p[3]:1] };
  const out=[]; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); const seen=new Set();
  while(w.nextNode()){ const t=w.currentNode; if(!t.textContent.trim()) continue; const el=t.parentElement; if(!el||seen.has(el)) continue; seen.add(el);

@@ -4,7 +4,7 @@
 # python3 tests/compat/devices.py
 import asyncio, os, sys, time
 from playwright.async_api import async_playwright
-U = os.environ.get('APP', 'file:///srv/ai-academy/dist/web/index.html')
+U = os.environ.get('APP', 'file://'+__import__('os').path.abspath('dist/web/index.html'))
 res = []
 def check(n, ok, info=''): res.append(ok); print(('PASS' if ok else 'FAIL'), n, '' if ok else info, flush=True)
 DEVICES = os.environ.get('ONLY','').split(',') if os.environ.get('ONLY') else ['iPhone SE', 'iPhone 14 Pro Max', 'Pixel 7', 'Galaxy S9+', 'iPad Mini', 'iPad Pro 11 landscape', 'Desktop 1366', 'Desktop 1920']

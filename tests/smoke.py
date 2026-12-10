@@ -1,7 +1,7 @@
 # Быстрая проверка: загрузка, регистрация, несколько страниц, ошибки. APP=<url>
 import asyncio, os, json, sys
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 TOURS="Store.set({tours:{home:1,dashboard:1,course:1,lesson2:1,account:1,simulator:1,practice:1}})"
 async def main():
   async with async_playwright() as p:

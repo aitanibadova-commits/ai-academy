@@ -3,7 +3,8 @@
 // Порядок файлов = порядок подключения; check-order.js проверяет, что при загрузке ничего не читается раньше объявления.
 const fs = require('fs'), path = require('path');
 const { load } = require('/tmp/aia/ana/lib.js');
-const SRC = '/srv/ai-academy/work.html', OUT = '/srv/ai-academy/src';
+const ROOT = path.resolve(__dirname, '..');
+const SRC = path.join(ROOT, 'work.html'), OUT = path.join(ROOT, 'src');
 
 // [файл, описание, ключи операторов]. Ключ: имена через запятую (как в ls.js) или 'L<строка>'.
 const LAYOUT = [

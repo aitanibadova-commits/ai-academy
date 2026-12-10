@@ -1,7 +1,7 @@
 # Урок на телефоне: одна колонка, панели — нижним листом, закреплённые элементы не перекрывают друг друга
 import asyncio, os, json
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 OV="""()=>{ const sel=['.p-bottom','.tabbar','#aiFab','.cont-widget','.lesson-mobile-bar','#toast .toast-item']; const els=sel.flatMap(s=>[...document.querySelectorAll(s)].filter(e=>e.offsetParent!==null||getComputedStyle(e).position==='fixed').map(e=>[s,e.getBoundingClientRect()])).filter(([s,r])=>r.width>0&&r.height>0);
  const out=[]; for(let i=0;i<els.length;i++) for(let j=i+1;j<els.length;j++){ const a=els[i][1], b=els[j][1]; const x=Math.min(a.right,b.right)-Math.max(a.left,b.left), y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top); if(x>2&&y>2) out.push(els[i][0]+' × '+els[j][0]) }
  const cols=getComputedStyle(document.querySelector('.player')).gridTemplateColumns; return {overlaps:out, cols, hscroll:document.documentElement.scrollWidth>innerWidth+1} }"""

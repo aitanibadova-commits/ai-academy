@@ -2,7 +2,7 @@
 # новый ученик в чистом браузере → «Восстановить из архива» → прогресс и заметка на месте.
 import asyncio, os, sys
 from playwright.async_api import async_playwright
-U = os.environ.get('APP', 'file:///srv/ai-academy/dist/web/index.html')
+U = os.environ.get('APP', 'file://'+__import__('os').path.abspath('dist/web/index.html'))
 res = []
 def check(n, ok, info=''): res.append(ok); print(('PASS' if ok else 'FAIL'), n, '' if ok else info, flush=True)
 async def fresh(p):

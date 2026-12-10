@@ -1,7 +1,7 @@
 # Доступность: поля без подписи, кнопки без имени, видимость фокуса, клавиатура в модалках. python3 tests/a11y.py
 import asyncio, os, json, collections
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 JS=r"""()=>{ const name=e=>e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||(e.id&&document.querySelector(`label[for="${CSS.escape(e.id)}"]`)?.textContent)||e.closest('label')?.textContent||'';
  const vis=e=>e.offsetParent!==null||getComputedStyle(e).position==='fixed';
  const f=[...document.querySelectorAll('input:not([type=hidden]),textarea,select')].filter(vis).filter(e=>!name(e).trim()&&!(e.placeholder&&e.closest('.composer'))).map(e=>(e.id||e.name||e.className||e.type).toString().slice(0,30));

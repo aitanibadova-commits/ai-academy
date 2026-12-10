@@ -4,7 +4,7 @@
 import asyncio, os, sys
 from playwright.async_api import async_playwright
 from PIL import Image, ImageChops
-U = os.environ.get('APP', 'file:///srv/ai-academy/dist/web/index.html')
+U = os.environ.get('APP', 'file://'+__import__('os').path.abspath('dist/web/index.html'))
 PAGES = ['#/', '#/courses', '#/course/ai-foundations', '#/models', '#/prompts', '#/tools', '#/projects', '#/community', '#/signup', '#/login', '#/practice']
 USER = ['#/dashboard', '#/progress', '#/account?tab=settings', '#/account?tab=data', '#/lesson/ai-foundations-1-1?p=intro', '#/lesson/ai-foundations-1-1?p=theory', '#/lesson/ai-foundations-1-1?p=quiz']
 async def shoot(p, out, mobile):

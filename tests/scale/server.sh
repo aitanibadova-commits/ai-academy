@@ -4,7 +4,7 @@ start_server() {
   PORT=$1; DATA=$2; SERVER=${SERVER:-dev}
   case "$SERVER" in
     node) ( cd hosted && exec env PORT=$PORT DATA_DIR=$DATA WORKERS=${WORKERS:-2} TRUST_PROXY=1 node server/node.mjs ) > "$DATA.log" 2>&1 & ;;
-    cf)   WR=${WRANGLER:-/srv/cfwork/node_modules/.bin/wrangler}; FAKE=""
+    cf)   WR=${WRANGLER:-npx wrangler}; FAKE=""
           if [ "$DEV_FAKE_AI" = 1 ]; then   # заглушка модели — отдельным процессом, Worker ходит к ней по адресу из переменной
             FPORT=$((PORT+100)); node -e "import('./hosted/server/fake-ai.mjs').then(m=>m.startFakeAi($FPORT,'dev-key'))" > "$DATA.fake.log" 2>&1 & FAKEPID=$!
             U=http://127.0.0.1:$FPORT

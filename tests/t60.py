@@ -1,7 +1,7 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
 S='/tmp/aia'
-import os; U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+import os; U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 CHK="""()=>{ const c=document.querySelector('#tour .tour-card'); if(!c) return null; const r=c.getBoundingClientRect(); const h=document.querySelector('#tour .tour-hole').getBoundingClientRect(); const T=Tour.cur; return {n:T.i+1,of:T.steps.length,title:document.querySelector('[data-t=title]').textContent, inside:r.left>=0&&r.top>=0&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5, holeVis:h.width>0&&h.bottom>0&&h.top<innerHeight, overlap: !(r.right<h.left||r.left>h.right||r.bottom<h.top||r.top>h.bottom), side:c.dataset.side} }"""
 async def tour(pg,name,errs):
     await pg.wait_for_timeout(1900)

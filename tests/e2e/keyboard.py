@@ -2,7 +2,7 @@
 # пропуск к содержимому; модальный тур держит фокус внутри; поиск открывается с клавиатуры, Esc закрывает и возвращает фокус.
 import asyncio, os, sys
 from playwright.async_api import async_playwright
-U = os.environ.get('APP', 'file:///srv/ai-academy/dist/web/index.html')
+U = os.environ.get('APP', 'file://'+__import__('os').path.abspath('dist/web/index.html'))
 res = []
 def check(n, ok, info=''): res.append(ok); print(('PASS' if ok else 'FAIL'), n, '' if ok else info, flush=True)
 FOCUS = """(()=>{ const e=document.activeElement; if(!e||e===document.body) return {body:true}; const cs=getComputedStyle(e);

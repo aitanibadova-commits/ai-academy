@@ -1,6 +1,6 @@
 import asyncio, json, sys
 from playwright.async_api import async_playwright
-import os; U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+import os; U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 CHECK="""()=>{ const out={}; const main=document.querySelector('#main'); const txt=document.body.innerText;
  out.bad=[...new Set((txt.match(/\\bundefined\\b|\\bNaN\\b|\\[object Object\\]|\\bnull\\b|Infinity/g)||[]))];
  out.overflow=document.documentElement.scrollWidth>innerWidth+1?document.documentElement.scrollWidth:0;

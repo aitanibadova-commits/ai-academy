@@ -2,7 +2,7 @@
 # Запуск: python3 tests/t_curv2.py   (APP=<url сборки>, по умолчанию dist/web/index.html)
 import asyncio, os, json
 from playwright.async_api import async_playwright
-U = os.environ.get('APP', 'file:///srv/ai-academy/dist/web/index.html')
+U = os.environ.get('APP', 'file://'+__import__('os').path.abspath('dist/web/index.html'))
 ok_all = True
 def check(name, cond, extra=''):
     global ok_all

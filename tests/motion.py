@@ -1,7 +1,7 @@
 # prefers-reduced-motion: после загрузки страницы не должно идти ни одной анимации и постоянного цикла перерисовки
 import asyncio, os, json
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); ctx=await b.new_context(viewport={'width':1280,'height':860},reduced_motion='reduce')

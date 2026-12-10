@@ -1,6 +1,6 @@
 import asyncio, json
 from playwright.async_api import async_playwright
-import os; U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+import os; U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 MOCK="""
 (()=>{ const store=JSON.parse(localStorage.getItem('mockdb')||'{}'); const persist=()=>localStorage.setItem('mockdb',JSON.stringify(store));
  const mk=(path)=>({async get(){ const d=store[path]; return {id:path.split('/').pop(),exists:!!d,data:()=>d,metadata:{}} }, async set(d){ store[path]=JSON.parse(JSON.stringify(d)); persist() }, async delete(){ delete store[path]; persist() }});

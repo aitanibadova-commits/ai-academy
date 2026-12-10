@@ -6,7 +6,7 @@
 # Так же проверяется импорт резервной копии с нагрузкой. python3 tests/security/xss_fuzz.py
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
-U = os.environ.get('APP', 'file:///srv/ai-academy/dist/web/index.html')
+U = os.environ.get('APP', 'file://'+__import__('os').path.abspath('dist/web/index.html'))
 P = '"\'><img src=x onerror="window.__xss=(window.__xss||[]).concat(location.hash)"><svg onload="window.__xss=(window.__xss||[]).concat(location.hash)">'
 PJ = json.dumps(P)
 # TYPES=1 — подменять нагрузкой и числа/флаги (так выглядит испорченная или поддельная резервная копия или синхронизация)

@@ -1,7 +1,7 @@
 import asyncio
 from playwright.async_api import async_playwright
 S='/tmp/aia'
-import os; U=os.environ.get('APP','file:///srv/ai-academy/dist/web/index.html')
+import os; U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/web/index.html'))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"]); pg=await (await b.new_context(viewport={'width':1600,'height':950})).new_page()

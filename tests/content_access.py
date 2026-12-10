@@ -1,7 +1,7 @@
 # Какие страницы читают контент уроков (PRO/PRO_X/NARR…) и каких уроков. Нужен для правил ленивой загрузки.
 import asyncio, json, os, sys, collections
 from playwright.async_api import async_playwright
-U=os.environ.get('APP','file:///srv/ai-academy/dist/instr.html')
+U=os.environ.get('APP','file://'+__import__('os').path.abspath('dist/instr.html'))
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1280,'height':860}); errs=[]

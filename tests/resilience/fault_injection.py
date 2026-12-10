@@ -2,7 +2,7 @@
 # и даёт пользователю продолжить. python3 tests/resilience/fault_injection.py
 import asyncio, os, sys, json
 from playwright.async_api import async_playwright
-U = os.environ.get('APP', 'file:///srv/ai-academy/dist/web/index.html')
+U = os.environ.get('APP', 'file://'+__import__('os').path.abspath('dist/web/index.html'))
 results = []
 def check(name, ok, info=''):
     results.append(ok); print(('PASS' if ok else 'FAIL'), name, info if not ok or os.environ.get('V') else '', flush=True)
