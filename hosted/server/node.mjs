@@ -93,9 +93,9 @@ if (cluster.isPrimary && N > 1) {
   }
 
   async function serveStatic(req, res, url) {
-    let p; try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400); return res.end(); }
+    let p; try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400, SEC); return res.end(); }
     p = path.normalize(p).replace(/^([/\\])+/, ''); if (!p || p.endsWith('/') || p.endsWith(path.sep)) p += 'index.html';
-    const file = path.join(SITE, p); if (!file.startsWith(SITE + path.sep)) { res.writeHead(400); return res.end(); }
+    const file = path.join(SITE, p); if (!file.startsWith(SITE + path.sep)) { res.writeHead(400, SEC); return res.end(); }
     let c; try { c = await fileEntry(file); } catch { c = null; }
     if (!c) { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', ...SEC }); return res.end('not found'); }
     const h = { 'content-type': c.type, etag: c.etag, vary: 'accept-encoding', 'accept-ranges': 'bytes', ...SEC };
@@ -123,9 +123,13 @@ if (cluster.isPrimary && N > 1) {
   const MAX_BODY = 6 * 1024 * 1024;
   async function serveApi(req, res, url) {
     const chunks = []; let size = 0;
-    for await (const ch of req) { size += ch.length; if (size > MAX_BODY) { res.writeHead(413, { 'content-type': 'application/json' }); return res.end('{"error":"too_large"}'); } chunks.push(ch); }
+    // превышение лимита — отвечаем 413 и закрываем соединение (connection: close): недочитанное тело запроса иначе
+    // осталось бы в буфере keep-alive и рассинхронизировало бы следующий запрос на том же соединении.
+    for await (const ch of req) { size += ch.length; if (size > MAX_BODY) { res.writeHead(413, { 'content-type': 'application/json', connection: 'close', ...SEC }); return res.end('{"error":"too_large"}'); } chunks.push(ch); }
     const headers = new Headers();
-    for (const [k, v] of Object.entries(req.headers)) if (k !== 'x-nf-client-connection-ip') headers.set(k, Array.isArray(v) ? v.join(', ') : v);
+    // присланный клиентом адрес не пропускаем внутрь: x-nf-client-connection-ip ставим сами (ниже), а x-forwarded-for
+    // берём только за доверенным прокси (TRUST_PROXY) — иначе им можно было бы подменить адрес и обойти лимиты.
+    for (const [k, v] of Object.entries(req.headers)) if (k !== 'x-nf-client-connection-ip' && !(k === 'x-forwarded-for' && !TRUST_PROXY)) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
     // адрес ученика — для лимитов попыток входа. Заголовок от клиента не принимаем: ставим сами.
     const ip = TRUST_PROXY ? String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress : req.socket.remoteAddress;
     headers.set('x-nf-client-connection-ip', String(ip || 'local').replace(/^::ffff:/, ''));

@@ -22,7 +22,10 @@ export function sessionCookie(value, maxAgeSec) {
   if (maxAgeSec === 0) parts.push('Max-Age=0'); else if (maxAgeSec) parts.push(`Max-Age=${maxAgeSec}`);
   return parts.join('; ');
 }
-export const clientIp = req => (req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'local';
+// Адрес ученика — только из заголовка, который ставит сам хостинг (node.mjs и worker.mjs задают его по сокету/cf-connecting-ip,
+// Netlify — на своём крае). Присланный клиентом x-forwarded-for НЕ берём даже как запасной: иначе на неверно настроенном
+// хостинге по нему можно было бы менять себе «адрес» в каждом запросе и обходить лимиты попыток входа и квоты.
+export const clientIp = req => String(req.headers.get('x-nf-client-connection-ip') || '').split(',')[0].trim() || 'local';
 export const normEmail = e => String(e || '').trim().toLowerCase();
 /* Адрес — только из безопасных символов: без ; , < > " ( ) : [ ] \ и пробелов. Такие символы допускает стандарт, но разборщики
    адресов (в том числе nodemailer ≤ 10.1.3, GHSA-8c8m-p3m8-cjg8 и др.) на них ошибаются и могут отправить письмо не туда. */
