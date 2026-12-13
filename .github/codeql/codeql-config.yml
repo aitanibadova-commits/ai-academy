@@ -1,0 +1,8 @@
+name: ai-academy
+# generated copies of src/ and archived versions
+paths-ignore:
+  - dist2
+  - hosted
+  - old
+  - src_stage1
+  - '**/data/voice*/**'
